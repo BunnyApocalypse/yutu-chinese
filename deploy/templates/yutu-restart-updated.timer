@@ -1,0 +1,11 @@
+[Unit]
+Description=Restart the programs an update replaced, daily
+
+[Timer]
+# After the day's updates: Caddy's at 03:00 (yutu-caddy-update.timer) and
+# dnf-automatic's, at 06:00 and up to an hour later (its own timer).
+OnCalendar=*-*-* 08:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
