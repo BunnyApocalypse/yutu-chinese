@@ -605,6 +605,7 @@ dialog.side-menu::backdrop {
 
 .trace-tip-text .note-badge {
   height: auto;
+  margin-left: 0;
   cursor: default;
 }
 

@@ -84,12 +84,13 @@ export function fillTraceAid(element, aid, char, script) {
   const pieces = [bold, ' '];
   if (aid.kind === 'tip') {
     // Written by an AI model and checked by no one: the dashed box, as on
-    // the word's page (trustBadge in wordPage.js).
+    // the word's page (trustBadge in wordPage.js). Before the text, so that
+    // it shows even where a long tip is cut short.
     const badge = document.createElement('span');
     badge.className = 'note-badge unchecked';
     badge.textContent = t('page.noteBadgeAi');
     badge.title = t('page.tipUnchecked');
-    pieces.push(mixedSpan(aid.text, script), ' ', badge);
+    pieces.push(badge, ' ', mixedSpan(aid.text, script));
   } else if (aid.structure.kind === 'sound-meaning') {
     const { structure, clue, meaningPart, soundPart } = aid;
     if (meaningPart) {

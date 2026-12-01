@@ -62,7 +62,9 @@
 - `data/makemeahanzi/`: how each character is built (parts, radical, meaning part and sound part), LGPL-3.0; used by the word page.
 - `data/unihan/`: which characters are standard in Taiwan (CNS 11643 planes 1 and 2) and on the mainland (通用规范汉字表), from Unicode's Unihan, Unicode License v3; written by `scripts/build-character-sets.js`, read only by `scripts/build-part-keys.js`.
 - `src/cardManager.js`, `src/cardsPanel.js`: managing cards by hand (`docs/cards.md`): the plain calculation, and its page side in the Decks tab.
-- `src/leeches.js`: which cards are leeches, suspended cards, and the two leech exports (`docs/cards.md`). Plain calculation.
+- `src/leeches.js`: which cards are leeches and which are tamed, suspended cards, a tone leech's repeated wrong tone, and the two leech exports (`docs/cards.md`). Plain calculation.
+- `src/leechHelp.js`: what shows above the writing area while a leech's missed character is traced: its tip or Make Me a Hanzi's line (`docs/cards.md`).
+- `src/characterAids.js`: loads the "How to remember it" tips and Make Me a Hanzi's characters once, for the word's page and tracing a leech.
 - `src/merge.js`: combines what is on the device with a backup from another device (`docs/merging.md`). Plain calculation.
 - `src/sync.js`: syncing: sends this device's batch of changes and takes in the other devices', through a storage handed in (`docs/sync.md`).
 - `src/syncControl.js`: syncing in the app: turning it on and off, syncing, its status (`docs/sync.md`).

@@ -640,6 +640,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (!pinyinElement.hidden && pinyinElement.textContent !== '') {
       reading = pinyinElement.cloneNode(true);
       reading.removeAttribute('id');
+      // From the second character traced on, the reading line is already
+      // made invisible below (ghost): the copy must not be.
+      reading.classList.remove('ghost');
       traceTip.prepend(reading);
     }
     const besideReading = reading ? Math.floor((room - reading.getBoundingClientRect().height - gap) / lineHeight) : 0;
