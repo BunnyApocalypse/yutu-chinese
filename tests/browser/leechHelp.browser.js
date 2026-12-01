@@ -232,6 +232,26 @@ describe('help with a leech', { concurrency: false }, () => {
     assert.notEqual(await suggested(), 'Again');
   });
 
+  it('traces only the characters missed before, where the reviews say', async () => {
+    // Only 小 was missed when last forgotten: 大 missed now is a slip.
+    await inDatabase(`
+      stores.reviews.getAll().onsuccess = (event) => {
+        for (const review of event.target.result.filter((each) => each.cardId.endsWith('#writing'))) {
+          stores.reviews.delete(review.id);
+        }
+      };
+    `);
+    await putMiss('writing', 20, { passedPerChar: [true, false] });
+    await makeDue(card('writing'));
+    await missBoth();
+    await waitUntil(page, `document.getElementById('status').textContent === 'Trace 小 once'`, 'tracing 小 alone');
+    assert.equal(await textOf(page, 'trace-label'), 'Leech · trace 1 of 1');
+    // 大 keeps its verdict: the card is still failed.
+    await tap(page, 'skip-trace-button');
+    await waitUntil(page, grades, 'the grades');
+    assert.equal(await suggested(), 'Again');
+  });
+
   it('turns tracing off from the pop-up, and then does not trace', async () => {
     await inDatabase(`stores.settings.put({ key: 'leechTraceExplained', value: false });`);
     await makeDue(card('writing'));

@@ -98,6 +98,37 @@ export function sameWrongTones(lastMiss) {
   return (position, tone) => passed[position] === false && given[position] === tone;
 }
 
+// For a leech's writing card (review.js, traceIfLeech): which of its
+// characters were missed in its earlier reviews, so that only those are
+// traced (the owner, 2026-12-01: in 於是, a leech for 於, a 是 slipping once
+// for messy writing was traced too). Only reviews made in the app say which
+// character was missed; reviews brought over from Skritter or Anki don't.
+//
+// card:    the writing card
+// reviews: the word's reviews (any card), before the answer just given
+// length:  how many characters are written on the card
+// Returns a Set of positions, or null if no review of the card says which
+// characters were missed (then every character missed now is traced).
+export function pastMissedChars(card, reviews, length) {
+  let known = false;
+  const missed = new Set();
+  for (const review of reviews) {
+    const passed = review.passedPerChar;
+    // A review of the word when it was written differently says nothing
+    // about these characters.
+    if (review.cardId !== card.id || review.markedKnown || !Array.isArray(passed) || passed.length !== length) {
+      continue;
+    }
+    known = true;
+    passed.forEach((each, position) => {
+      if (each === false) {
+        missed.add(position);
+      }
+    });
+  }
+  return known ? missed : null;
+}
+
 // How many of `cards` were tamed at or after `since` and are tamed still:
 // leeches whose first right answer a week or more after their last miss was
 // then. For the line above the Words tab's leeches (wordsPanel.js).

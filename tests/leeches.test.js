@@ -10,6 +10,7 @@ import {
   isLeechAnswered,
   tamedSince,
   sameWrongTones,
+  pastMissedChars,
   lastMisses,
   lastMissOf,
   lapsesOf,
@@ -190,4 +191,22 @@ test('the leeches can be taken elsewhere as a list and as a prompt', () => {
   assert.match(prompt, /^- 学习 \(xuéxí\): to study; to learn\. I keep forgetting: writing \(forgotten 8 times\)\.$/m);
   assert.match(prompt, /^- 愛 \(ài\): to love\. I keep forgetting: tones \(forgotten 7 times\); meaning \(forgotten 6 times\)\.$/m);
   assert.match(prompt, /mnemonic/);
+});
+
+test("a writing leech's characters missed before: only those are traced", () => {
+  const writing = card(study, 'writing', 8);
+  const review = (passedPerChar, extra = {}) => ({ cardId: writing.id, grade: AGAIN, passedPerChar, ...extra });
+  // 學 missed twice before, 習 never: only 學 counts.
+  assert.deepEqual([...pastMissedChars(writing, [review([false, true]), review([false, true]), review([true, true])], 2)], [0]);
+  // Both missed at one time or another.
+  assert.deepEqual([...pastMissedChars(writing, [review([false, true]), review([true, false])], 2)].sort(), [0, 1]);
+  // Right every time the app recorded: none (an empty set, not null).
+  assert.equal(pastMissedChars(writing, [review([true, true])], 2).size, 0);
+  // Nothing says which character: imported reviews, another card, "I know
+  // this word", a review of the word written with other characters.
+  assert.equal(pastMissedChars(writing, [{ cardId: writing.id, grade: AGAIN }], 2), null);
+  assert.equal(pastMissedChars(writing, [{ ...review([false, true]), cardId: `${study.id}#tone` }], 2), null);
+  assert.equal(pastMissedChars(writing, [review([false, true], { markedKnown: true })], 2), null);
+  assert.equal(pastMissedChars(writing, [review([false, true, true])], 2), null);
+  assert.equal(pastMissedChars(writing, [], 2), null);
 });

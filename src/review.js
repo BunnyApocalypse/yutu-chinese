@@ -64,6 +64,7 @@ import {
   isLeech,
   isLeechAnswered,
   sameWrongTones,
+  pastMissedChars,
   lastMisses,
   lastMissOf,
   lapsesOf,
@@ -551,7 +552,11 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (!isLeechAnswered(current.card, settings.leechLapses, lastMissOfCard(current.card), false, finishedAt.getTime())) {
       return;
     }
-    const missed = result.passedPerChar.flatMap((passed, index) => (passed === false ? [index] : []));
+    // Missed now, and missed before where the card's reviews say
+    // (pastMissedChars): the characters that make it a leech.
+    const missed = result.passedPerChar.flatMap((passed, index) =>
+      passed === false && (pastMissed === null || pastMissed.has(index)) ? [index] : [],
+    );
     const shown = current;
     const started = flows.writing.trace(missed, {
       onChar: (char) => {
@@ -1740,6 +1745,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     showPrompt(asked.prompt);
     // Kept for looking back at the card (the sentence shown in full then).
     current.withSentence = Boolean(asked.prompt);
+    lookUpPastMisses(current, Array.from(asked.text).filter((char) => char.trim() !== '').length);
     // "Show pinyin", "Show zhuyin" or, with both, "Show reading".
     pinyinButton.textContent = t(PINYIN_BUTTON[readingStyle()]);
     pinyinButton.hidden = false;
@@ -1813,6 +1819,23 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       onContinue: () => grade(suggested),
       // ‹ on a word not yet touched: the cards graded before.
       backToCard: backToCard(),
+    });
+  }
+
+  // A leech's writing card: the characters missed in its earlier reviews
+  // (pastMissedChars in leeches.js), read as the card comes up, as for a
+  // tone card below; null until then, or if the reviews don't say.
+  let pastMissed = null;
+  function lookUpPastMisses(shown, length) {
+    pastMissed = null;
+    const { word, card } = shown;
+    if (practicing || lesson !== null || !card || lapsesOf(card) < settings.leechLapses) {
+      return;
+    }
+    getReviewsOfWord(word.id).then((reviews) => {
+      if (current === shown) {
+        pastMissed = pastMissedChars(card, reviews, length);
+      }
     });
   }
 
