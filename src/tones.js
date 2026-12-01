@@ -18,11 +18,6 @@ import { t } from './text.js';
 // neither function is called while the files are being loaded.
 import { spokenSyllables } from './speechPlan.js';
 
-// How each tone is shown on its button and in messages: the mark on the
-// letter a, which is easier to read at a glance than the bare mark. The
-// neutral tone has no mark.
-export const TONE_LABELS = { 1: 'ā', 2: 'á', 3: 'ǎ', 4: 'à', 5: 'a' };
-
 // Splits one reading into syllables: "nv3'er2" → ["nv3", "er2"]. Each run of
 // letters followed by a tone number is one syllable; anything else
 // (apostrophes, spaces) is skipped.

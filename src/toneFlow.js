@@ -2,7 +2,7 @@
 // either with the five tone buttons or by drawing the tone mark on the card.
 
 import { showReading, writtenSyllables } from './readingStyle.js';
-import { TONE_LABELS, describeReading } from './tones.js';
+import { describeReading } from './tones.js';
 import { recognizeToneMark } from './toneMark.js';
 import { fillMixed, fillReading, langFor } from './lang.js';
 import { faceArrow, BACK, FORWARD } from './faceArrow.js';
@@ -426,7 +426,12 @@ export function createToneFlow(elements) {
     }
     state = passed ? 'right' : 'wrong';
     taps.mark();
-    statusElement.textContent = passed ? t('tone.right') : t('tone.not', { tone: TONE_LABELS[tone] });
+    // A wrong tone is named on its whole syllable, "Not jià", not on a bare
+    // vowel (the owner, 2026-12-01: "Not à" was strange), in the learner's
+    // reading style.
+    statusElement.textContent = passed
+      ? t('tone.right')
+      : t('tone.not', { tone: showReading(expected.syllable.slice(0, -1) + tone) });
     // No Next button (the owner, 2026-10-26, as on a writing card): a tap
     // on the card goes on, or › (here "Go on"), or Enter.
     cardFace.append(skipArrow);

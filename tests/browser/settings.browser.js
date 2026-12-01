@@ -118,7 +118,8 @@ describe('settings', { concurrency: false }, () => {
     assert.match(face, /xīngqī/);
     assert.doesNotMatch(face, /Taiwan/);
     await practice('星期', 'tone');
-    assert.match(await giveTones([1, 2]), /^Not á/);
+    // The wrong tone named on its whole syllable (the owner, 2026-12-01).
+    assert.match(await giveTones([1, 2]), /^Not qí\./);
   });
 
   it('accepts a neutral tone the dictionary has, and one added to the word', async () => {
@@ -129,7 +130,7 @@ describe('settings', { concurrency: false }, () => {
     assert.match(await textOf(page, 'card-face'), /accepted as a regional or neutral-tone variant of zhīdào/);
     // It has no xīngqi for 星期 ...
     await practice('星期', 'tone');
-    assert.match(await giveTones([1, 5]), /^Not a\b/);
+    assert.match(await giveTones([1, 5]), /^Not qi\./);
     // ... so that is added to the word.
     await openDeckPage(page);
     await type(page, 'word-search', '星期');
