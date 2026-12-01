@@ -75,6 +75,30 @@ const putForgottenCard = (page, { id = '愛|ai4#meaning', wordId = '愛|ai4', ty
     };
   })`);
 
+// Puts a review graded Again straight into the database, `daysAgo` days ago:
+// by default of 貓's tone card.
+const putMiss = (page, { id, cardId = '貓|mao1#tone', wordId = '貓|mao1', type = 'tone', daysAgo }) =>
+  page.evaluate(`new Promise((resolve, reject) => {
+    const request = indexedDB.open('hanzi-trainer');
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const tx = request.result.transaction(['reviews'], 'readwrite');
+      tx.objectStore('reviews').put({
+        id: '${id}',
+        cardId: '${cardId}',
+        wordId: '${wordId}',
+        type: '${type}',
+        time: Date.now() - ${daysAgo} * 24 * 60 * 60 * 1000,
+        grade: 1,
+      });
+      tx.oncomplete = () => {
+        request.result.close();
+        resolve(true);
+      };
+      tx.onabort = () => reject(tx.error);
+    };
+  })`);
+
 const rows = (count) => `document.querySelectorAll('#word-list li').length === ${count}`;
 
 // One browser, and the steps in order: each builds on the one before.
@@ -249,5 +273,26 @@ describe('leeches', { concurrency: false }, () => {
       'Review',
     );
     assert.doesNotMatch(await textOf(page, 'card-type'), /writing/i);
+  });
+
+  // A leech answered right a week or more after it was last forgotten is
+  // tamed, and no longer listed, until it is forgotten again (the owner,
+  // 2026-12-01; leeches.js).
+  it('leaves tamed leeches out of the list', async () => {
+    // 貓's tone card, forgotten 7 times, last 20 days ago, and reviewed 4
+    // days ago (putForgottenCard), right since every later review is.
+    await putForgottenCard(page, { id: '貓|mao1#tone', wordId: '貓|mao1', type: 'tone', lapses: 7 });
+    await putMiss(page, { id: 'tamed-miss', daysAgo: 20 });
+    await reloadApp(page);
+    await tap(page, 'words-tab');
+    await choose(page, 'word-filter', 'leeches');
+    await waitUntil(page, `document.querySelectorAll('#word-list li').length > 0`, 'the leeches');
+    assert.doesNotMatch(await textOf(page, 'word-list'), /tones/);
+    // Forgotten 6 days ago, reviewed right 2 days later: not tamed yet.
+    await putMiss(page, { id: 'recent-miss', daysAgo: 6 });
+    await reloadApp(page);
+    await tap(page, 'words-tab');
+    await choose(page, 'word-filter', 'leeches');
+    await waitUntil(page, `document.getElementById('word-list').textContent.includes('tones · forgotten 7 times')`, 'the tone leech');
   });
 });

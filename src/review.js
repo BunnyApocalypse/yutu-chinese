@@ -47,7 +47,16 @@ const PINYIN_BUTTON = {
   zhuyinPinyin: 'review.readingButton',
   pinyinZhuyin: 'review.readingButton',
 };
-import { isLeech, lapsesOf, isSuspended, withSuspended, becameLeech } from './leeches.js';
+import {
+  isLeech,
+  isLeechAnswered,
+  lastMisses,
+  lastMissOf,
+  lapsesOf,
+  isSuspended,
+  withSuspended,
+  becameLeech,
+} from './leeches.js';
 import { speak } from './speech.js';
 import { markedKnown, withStartedOver } from './cardManager.js';
 import { ask } from './confirm.js';
@@ -455,7 +464,39 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // hint in itself, and the word's page it opens shows the word. Put away
   // again with the grades (hideGrades).
   function showLeechTag() {
-    leechTag.hidden = !current || practicing || !isLeech(current.card, settings.leechLapses);
+    leechTag.hidden = !current || practicing || !leechAnswered();
+  }
+
+  // When each card was last forgotten (lastMisses in leeches.js), for
+  // taming: worked out once from the reviews held, and again only when they
+  // change (read afresh, one added, or one corrected). Null until the
+  // reviews are first read: until then a card with enough lapses counts as a
+  // leech, as before taming.
+  let misses = null; // { from, count, byCard }
+  function lastMissOfCard(card) {
+    if (!reviewsRead || !card) {
+      return null;
+    }
+    if (misses?.from !== reviewTimes || misses.count !== reviewTimes.length) {
+      misses = { from: reviewTimes, count: reviewTimes.length, byCard: lastMisses(reviewTimes) };
+    }
+    return lastMissOf(card, misses.byCard);
+  }
+
+  // True if the card on screen, as just answered, is a leech: a tamed one
+  // answered wrong is one again, and one answered right a week after it was
+  // last forgotten is tamed by this answer (leeches.js). Only writing and
+  // tone cards are judged by the app; a meaning or pinyin card's answer is
+  // the learner's to grade, so it goes by the card as it was.
+  function leechAnswered() {
+    const judged = current.type === 'writing' || current.type === 'tone';
+    return isLeechAnswered(
+      current.card,
+      settings.leechLapses,
+      lastMissOfCard(current.card),
+      judged && suggested !== null ? suggested !== AGAIN : null,
+      finishedAt ? finishedAt.getTime() : Date.now(),
+    );
   }
   leechTag.addEventListener('click', () => openAbout());
 
@@ -614,7 +655,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
           // Without "· 1 back".
           label: past ? labelFor(word, type) : typeElement.textContent,
           // On a leech, what that is and where leeches are listed.
-          facts: isLeech(card, settings.leechLapses)
+          facts: isLeech(card, settings.leechLapses, lastMissOfCard(card))
             ? t('review.leech', { count: lapsesOf(card) })
             : lapsesOf(card) > 0
               ? t('review.forgotten', { count: lapsesOf(card) })
@@ -1108,6 +1149,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const held = reviewTimes.findIndex((time) => time.id === review.id);
     if (held !== -1) {
       reviewTimes[held] = reviewTime(review);
+      misses = null; // a grade changed: when cards were last forgotten may too
     }
   }
 

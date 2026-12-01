@@ -7,24 +7,86 @@
 // stored for this: the count is part of the card, and comes out the same
 // when cards are worked out afresh from their reviews (merge.js).
 //
-// A leech is only pointed out. What to do about it (a mnemonic, a better
-// meaning, practice) is the learner's business, which is what the exports
-// below are for.
+// A leech is tamed (the owner, 2026-12-01) once it is answered right at
+// least TAMED_AFTER_DAYS after it was last forgotten: it is then no longer a
+// leech, until it is forgotten again. Measured on the owner's history before
+// choosing (2026-12-01, `docs/cards.md`): a streak of right answers says
+// little, since after a miss the reviews come a day or two apart, but a
+// right answer after a week is as good a sign as one after a month or three.
+// Like the lapses, the last miss is worked out from the reviews, so it is the
+// same on every device and nothing is stored for it.
+//
+// What to do about a leech (a mnemonic, a better meaning, practice) is the
+// learner's business, which is what the exports below are for.
 
-import { cardIdFor } from './session.js';
+import { cardIdFor, lastReviewOf } from './session.js';
+import { AGAIN } from './scheduler.js';
 import { t, formatList } from './text.js';
 
 export const DEFAULT_LEECH_LAPSES = 6;
 export const MIN_LEECH_LAPSES = 2;
 export const MAX_LEECH_LAPSES = 30;
+export const TAMED_AFTER_DAYS = 7;
+const TAMED_AFTER_MS = TAMED_AFTER_DAYS * 24 * 60 * 60 * 1000;
 
 // How often a card has been forgotten.
 export function lapsesOf(card) {
   return (card && card.fsrsState && card.fsrsState.lapses) || 0;
 }
 
-export function isLeech(card, threshold) {
-  return lapsesOf(card) >= threshold;
+// True if a miss at `lastMissAt` and a right answer at `rightAt` are far
+// enough apart to tame a leech.
+const tamedBy = (lastMissAt, rightAt) => rightAt - lastMissAt >= TAMED_AFTER_MS;
+
+// card:       the card record
+// threshold:  how many lapses make a leech (the setting)
+// lastMissAt: when the card was last forgotten (lastMissOf), or null when
+//             that is not known: then a card with enough lapses counts as a
+//             leech, as before taming existed
+export function isLeech(card, threshold, lastMissAt = null) {
+  if (lapsesOf(card) < threshold) {
+    return false;
+  }
+  // Every review after the last miss was right, so the card's last review
+  // is its latest right answer.
+  return lastMissAt === null || !tamedBy(lastMissAt, lastReviewOf(card));
+}
+
+// The same, at the moment a card has just been answered and not yet graded.
+// answeredRight: true or false as the answer was judged, or null if the app
+//                doesn't judge this kind (the learner grades it); now: the
+//                answer's time. Answered wrong, a leech is one again even if
+//                it was tamed; answered right a week after the last miss, it
+//                is tamed by this answer.
+export function isLeechAnswered(card, threshold, lastMissAt, answeredRight, now) {
+  if (lapsesOf(card) < threshold) {
+    return false;
+  }
+  if (answeredRight === false || lastMissAt === null) {
+    return true;
+  }
+  return !tamedBy(lastMissAt, answeredRight ? now : lastReviewOf(card));
+}
+
+// When each card was last forgotten: a Map from card ID to the time of its
+// newest review graded Again. Reviews may be whole reviews or the few fields
+// Review keeps of each ({ cardId, time, grade, markedKnown }).
+export function lastMisses(reviews) {
+  const last = new Map();
+  for (const review of reviews) {
+    if (review.grade === AGAIN && !review.markedKnown && review.time > (last.get(review.cardId) ?? -Infinity)) {
+      last.set(review.cardId, review.time);
+    }
+  }
+  return last;
+}
+
+// When a card was last forgotten, from lastMisses; null if it never was
+// since it began (a card started over begins afresh: its misses before that
+// don't count).
+export function lastMissOf(card, misses) {
+  const time = misses.get(card.id);
+  return time !== undefined && time >= (card.firstReviewedAt ?? -Infinity) ? time : null;
 }
 
 // ---- Suspended cards ----
@@ -89,8 +151,9 @@ function mostMissedCharacter(word, card, reviews) {
 //
 // words:     word records
 // cards:     card records
-// reviews:   review records (only used to say which character of a writing
-//            card is missed; an empty list leaves that out)
+// reviews:   review records: they say which leeches are tamed (left out
+//            here) and which character of a writing card is missed; an
+//            empty list leaves both out
 // threshold: how many lapses make a leech
 //
 // Returns [{ word, card, lapses, script, missedChar }], most forgotten first:
@@ -99,8 +162,9 @@ function mostMissedCharacter(word, card, reviews) {
 //               mostMissedCharacter; else null
 export function findLeeches(words, cards, reviews, threshold) {
   const wordOf = new Map(words.map((word) => [word.id, word]));
+  const misses = lastMisses(reviews);
   return cards
-    .filter((card) => isLeech(card, threshold) && wordOf.has(card.wordId))
+    .filter((card) => isLeech(card, threshold, lastMissOf(card, misses)) && wordOf.has(card.wordId))
     .map((card) => {
       const word = wordOf.get(card.wordId);
       const writing = card.type === 'writing';

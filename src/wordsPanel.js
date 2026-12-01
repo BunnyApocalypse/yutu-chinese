@@ -117,6 +117,8 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
   // The reviews, read only once the leeches are listed (see renderList);
   // null until then, and again after anything changes.
   let reviews = null;
+  // The reading of the reviews under way, if any (renderList).
+  let readingReviews = null;
   // The leeches in the list as it is shown, for the two export buttons.
   let shownLeeches = [];
   // The words in the list as it is shown (all of them, not only the rows
@@ -698,17 +700,22 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
     // forgotten are listed, the most forgotten first, each with what is
     // forgotten about it.
     const onlyLeeches = filterSelect.value === 'leeches';
-    if (onlyLeeches && reviews === null) {
-      // The reviews say which character of a word is missed. They are only
-      // read when wanted, since there can be very many; the list is shown
-      // again once they are here.
-      getAll('reviews').then((all) => {
+    // Waiting for the reviews: the leeches can't be listed yet.
+    const leechesWaiting = onlyLeeches && reviews === null;
+    if (leechesWaiting && !readingReviews) {
+      // The reviews say which leeches are tamed and which character of a
+      // word is missed. They are only read when wanted, since there can be
+      // very many (seconds on a tablet); the list is shown once they are
+      // here. Listing every card with enough lapses meanwhile, then only
+      // those not tamed, made the list jump.
+      readingReviews = getAll('reviews').then((all) => {
         reviews = all;
+        readingReviews = null;
         renderList();
       });
     }
     const { leechLapses } = getSettings();
-    shownLeeches = onlyLeeches ? findLeeches(searched, cards, reviews || [], leechLapses) : [];
+    shownLeeches = onlyLeeches && !leechesWaiting ? findLeeches(searched, cards, reviews, leechLapses) : [];
     const leechesOf = new Map();
     for (const leech of shownLeeches) {
       leechesOf.set(leech.word.id, [...(leechesOf.get(leech.word.id) || []), leech]);
@@ -738,8 +745,9 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
           : filtered;
     listedWords = matching;
     byId('leech-export').hidden = shownLeeches.length === 0;
-    listNote.textContent =
-      matching.length > MAX_ROWS
+    listNote.textContent = leechesWaiting
+      ? t('main.loading')
+      : matching.length > MAX_ROWS
         ? t('words.showingFirst', { shown: MAX_ROWS, count: matching.length })
         : matching.length > 0
           ? ''
