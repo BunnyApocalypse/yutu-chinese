@@ -213,6 +213,43 @@ describe('help with a leech', { concurrency: false }, () => {
     assert.equal(await suggested(), 'Again');
   });
 
+
+  it('puts the arrows away while tracing, and they do nothing then', async () => {
+    // The owner, 2026-12-01: "If I use the back or forward arrows while
+    // rewriting leeches, it breaks things." Tracing went back to 大 with the
+    // arrows left as they were on 小, so ‹ was there, and went back a card.
+    await makeDue(card('writing'));
+    await missBoth();
+    await waitUntil(page, `document.getElementById('status').textContent === 'Trace 大 once'`, 'tracing 大');
+    const unavailable = (id) => page.evaluate(`document.getElementById('${id}').classList.contains('unavailable')`);
+    assert.equal(await unavailable('back-button'), true, '‹ while tracing 大');
+    assert.equal(await unavailable('skip-button'), true, '› while tracing 大');
+    // Even pressed (a hidden button can still be clicked from a script) or
+    // by the keys: still tracing 大.
+    await tap(page, 'back-button');
+    await tap(page, 'skip-button');
+    await page.evaluate(`['ArrowLeft', 'ArrowRight'].forEach((key) => document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })))`);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    assert.equal(await textOf(page, 'status'), 'Trace 大 once');
+    assert.equal(await textOf(page, 'trace-label'), 'Leech · trace 1 of 2');
+    await trace('大');
+    await waitUntil(page, `document.getElementById('status').textContent === 'Trace 小 once'`, 'tracing 小');
+    assert.equal(await unavailable('back-button'), true, '‹ while tracing 小');
+    assert.equal(await unavailable('skip-button'), true, '› while tracing 小');
+    await trace('小');
+    // After tracing, ‹ goes back to 大 to practice it, and › on again, and
+    // the grades are as they were.
+    await waitUntil(page, grades, 'the grades after tracing');
+    assert.equal(await unavailable('back-button'), false, '‹ after tracing');
+    await tap(page, 'back-button');
+    await waitUntil(page, `document.querySelector('#word-row .slot.current')?.textContent === '大'`, 'back on 大');
+    await waitUntil(page, `!document.getElementById('skip-button').classList.contains('unavailable')`, '› on 大');
+    await tap(page, 'skip-button');
+    await waitUntil(page, `document.querySelector('#word-row .slot.current')?.textContent === '小'`, 'on to 小');
+    assert.equal(await page.evaluate(`document.getElementById('study-area').classList.contains('tracing')`), false);
+    assert.equal(await isShown(page, 'trace-row'), false);
+  });
+
   it('takes a character written right after all out of tracing', async () => {
     await makeDue(card('writing'));
     await missBoth();
