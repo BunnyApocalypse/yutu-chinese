@@ -31,7 +31,18 @@ import { charactersElement, mixedSpan, entryRow, whenHeld } from './wordRows.js'
 import { fillMixed } from './lang.js';
 import { showReading } from './readingStyle.js';
 import { lapsesOf } from './leeches.js';
-import { findLeeches, describeLeech, describeSuspended, leechList, leechPrompt } from './leeches.js';
+import {
+  findLeeches,
+  describeLeech,
+  describeSuspended,
+  leechList,
+  leechPrompt,
+  tamedSince,
+  TAMED_AFTER_DAYS,
+} from './leeches.js';
+
+// The line above the leeches counts those tamed in this many days.
+const TAMED_LINE_DAYS = 30;
 import {
   checkWord,
   newWordRecords,
@@ -745,6 +756,19 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
           : filtered;
     listedWords = matching;
     byId('leech-export').hidden = shownLeeches.length === 0;
+    // Above the leeches: how many of these words' leeches were tamed in the
+    // last 30 days, and what taming is (the owner, 2026-12-01). Only good
+    // news: with none tamed, only what taming is.
+    const tamedLine = byId('leech-tamed-line');
+    tamedLine.hidden = !onlyLeeches || leechesWaiting;
+    if (!tamedLine.hidden) {
+      const ids = new Set(searched.map((word) => word.id));
+      const since = Date.now() - TAMED_LINE_DAYS * 24 * 60 * 60 * 1000;
+      const tamed = tamedSince(cards.filter((card) => ids.has(card.wordId)), reviews, leechLapses, since);
+      tamedLine.textContent =
+        (tamed > 0 ? `${t('words.tamedRecently', { count: tamed, days: TAMED_LINE_DAYS })} ` : '') +
+        t('words.tamedMeans', { days: TAMED_AFTER_DAYS });
+    }
     listNote.textContent = leechesWaiting
       ? t('main.loading')
       : matching.length > MAX_ROWS

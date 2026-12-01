@@ -24,7 +24,7 @@ const MAX_NEW_WORDS_PER_DAY = 50;
 // elements: the panel's parts:
 //   panel, openButton, closeButton, scriptSelect, pronunciationSelect,
 //   readingStyleSelect,
-//   handwritingSelect, themeRadios (the three choices of look), lessonsCheckbox, strokeCountCheckbox,
+//   handwritingSelect, themeRadios (the three choices of look), lessonsCheckbox, traceLeechesCheckbox, strokeCountCheckbox,
 //   mistakeCountCheckbox, fontSelect, languageSelect, reviewStartCheckbox,
 //   exampleSentencesCheckbox,
 //   hintSelect, newWordsInput, gradeButtonsSelect, retentionSelect,
@@ -74,6 +74,9 @@ const MAX_NEW_WORDS_PER_DAY = 50;
 //                   the owner, 2026-11-04). Off by default.
 //   lessons:        true to teach a word before it is first written from
 //                   memory (tones, tracing; see review.js)
+//   traceLeeches:   true to trace a writing leech's missed characters once,
+//                   with a way to remember them, before grading it
+//                   (review.js; the owner, 2026-12-01). On by default.
 //   strokeCountInReview: true to show how many strokes a character has
 //                   ("3/7") in Review too; it is always shown in Learn and
 //                   Free practice. Off by default, since it is a hint (the
@@ -140,6 +143,7 @@ export async function createSettings(elements, onChange) {
     handwritingSelect,
     themeRadios,
     lessonsCheckbox,
+    traceLeechesCheckbox,
     strokeCountCheckbox,
     mistakeCountCheckbox,
     fontSelect,
@@ -183,6 +187,7 @@ export async function createSettings(elements, onChange) {
     theme: await getSetting('theme', 'auto'),
     font: await getSetting('font', 'system'),
     lessons: await getSetting('lessons', true),
+    traceLeeches: await getSetting('traceLeeches', true),
     reviewStart: await getSetting('reviewStart', true),
     addExampleSentences: await getSetting('addExampleSentences', false),
     strokeCountInReview: await getSetting('strokeCountInReview', false),
@@ -226,6 +231,7 @@ export async function createSettings(elements, onChange) {
       radio.checked = radio.value === settings.theme;
     }
     lessonsCheckbox.checked = settings.lessons;
+    traceLeechesCheckbox.checked = settings.traceLeeches;
     reviewStartCheckbox.checked = settings.reviewStart;
     exampleSentencesCheckbox.checked = settings.addExampleSentences;
     strokeCountCheckbox.checked = settings.strokeCountInReview;
@@ -310,6 +316,8 @@ export async function createSettings(elements, onChange) {
   }
 
   lessonsCheckbox.addEventListener('change', () => change('lessons', lessonsCheckbox.checked));
+
+  traceLeechesCheckbox.addEventListener('change', () => change('traceLeeches', traceLeechesCheckbox.checked));
 
   reviewStartCheckbox.addEventListener('change', () => change('reviewStart', reviewStartCheckbox.checked));
 

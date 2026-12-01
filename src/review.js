@@ -9,7 +9,20 @@
 // What they share lives here: choosing the next card, the grade buttons, and
 // saving.
 
-import { getAll, getAllInParts, countAll, putAll, saveReview, saveKnown, startCardsOver, randomId } from './db.js';
+import {
+  getAll,
+  getAllInParts,
+  countAll,
+  putAll,
+  saveReview,
+  saveKnown,
+  startCardsOver,
+  randomId,
+  getSetting,
+  setSetting,
+  getReviewsOfWord,
+} from './db.js';
+import { traceAidFor, fillTraceAid } from './leechHelp.js';
 import { gradeOptions, gradeButtons, gradeFor, retrievability, AGAIN, GOOD } from './scheduler.js';
 import { deckWithInside, isInDecks, dailyGoal, startingLevel } from './decks.js';
 import { createDeckChooser } from './deckChooser.js';
@@ -50,6 +63,7 @@ const PINYIN_BUTTON = {
 import {
   isLeech,
   isLeechAnswered,
+  sameWrongTones,
   lastMisses,
   lastMissOf,
   lapsesOf,
@@ -106,6 +120,9 @@ const RECHECK_MS = 15 * 1000;
 // elements: the page elements review controls:
 //   countsElement, typeElement, meaningElement, pinyinElement, pinyinButton,
 //   gradeRow, verdictRow, practiceAgainButton, editWordButton, leechTag, donePanel, doneMessage, studyArea, scriptFlag,
+//   traceRow, skipTraceButton, traceTip (tracing a leech), traceDialog,
+//   traceExplainText, traceDialogTrace, traceDialogOff (its first pop-up),
+//   showText(title, text) (a pop-up with a text in full: main.js's tell),
 //   lessonNote, skipLessonButton, lessonNextButton, learnNextButton, addWordsButton,
 //   startLevelButton, otherLevelButton, lessonBackButton, countsRow,
 //   reviewNowButton, learnStrip, learnedPill,
@@ -139,6 +156,14 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     pinyinElement,
     pinyinButton,
     gradeRow,
+    traceRow,
+    skipTraceButton,
+    traceTip,
+    traceDialog,
+    traceExplainText,
+    traceDialogTrace,
+    traceDialogOff,
+    showText,
     verdictRow,
     practiceAgainButton,
     editWordButton,
@@ -326,6 +351,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     verdictRow.hidden = true;
     // A sentence's writing card has its sentence under the meaning (showMeaning).
     meaningElement.classList.remove('with-sentence');
+    // Tracing a leech belongs to the card it was begun on.
+    dropTracing();
     // Made invisible at a new word's first look (showLessonStep).
     meaningElement.classList.remove('ghost');
     pinyinElement.classList.remove('ghost');
@@ -404,6 +431,13 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // True while the grades are put away for practice.
   let gradesAway = false;
   function startPractice() {
+    // Tracing a leech is practice too, but with only "Skip tracing" under
+    // the area (traceIfLeech).
+    if (flows.writing.isTracing()) {
+      writingButtons.hidden = true;
+      gradeRow.hidden = true;
+      return;
+    }
     // Out of the way of the writing while practicing.
     cardAboutButton.hidden = true;
     writingButtons.hidden = false;
@@ -464,7 +498,18 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // hint in itself, and the word's page it opens shows the word. Put away
   // again with the grades (hideGrades).
   function showLeechTag() {
-    leechTag.hidden = !current || practicing || !leechAnswered();
+    if (!current || practicing) {
+      leechTag.hidden = true;
+      return;
+    }
+    // A leech before this answer that this answer tames: "Tamed ✓" in
+    // its place, for this answer only (the owner, 2026-12-01); after that
+    // the card is like any other, with no tag, until forgotten again.
+    const leech = leechAnswered();
+    const tamed = !leech && isLeech(current.card, settings.leechLapses, lastMissOfCard(current.card));
+    leechTag.hidden = !(leech || tamed);
+    leechTag.classList.toggle('tamed', tamed);
+    leechTag.textContent = t(tamed ? 'review.tamedTag' : 'review.leechTag');
   }
 
   // When each card was last forgotten (lastMisses in leeches.js), for
@@ -482,6 +527,188 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     }
     return lastMissOf(card, misses.byCard);
   }
+
+  // ---- Tracing a leech's missed characters (leechHelp.js) ----
+  //
+  // A writing card that is a leech, answered with characters missed: before
+  // the grades, each missed character is traced once over its outline, its
+  // next stroke shown (wordFlow's trace), with a way to remember it over the
+  // reading and the meaning (showTraceAid). Nothing is saved and the grade is
+  // the one suggested before; "Skip tracing", in the grades' place, goes
+  // straight to them. The setting `traceLeeches` (on by default) switches it
+  // off; the first time, a pop-up says why it happens (explainTracingOnce).
+  // The owner, 2026-12-01, from pictures (local/leech-mockups/).
+
+  // Starts tracing if the card just written is a leech with characters
+  // missed; result: as wordFlow's onWordDone gives it.
+  function traceIfLeech(result) {
+    if (!settings.traceLeeches || practicing || lesson !== null || current?.type !== 'writing') {
+      return;
+    }
+    if (!isLeechAnswered(current.card, settings.leechLapses, lastMissOfCard(current.card), false, finishedAt.getTime())) {
+      return;
+    }
+    const missed = result.passedPerChar.flatMap((passed, index) => (passed === false ? [index] : []));
+    const shown = current;
+    const started = flows.writing.trace(missed, {
+      onChar: (char) => showTraceAid(char, shown),
+      onDone: () => {
+        if (current === shown) {
+          endTracing();
+        }
+      },
+    });
+    if (!started) {
+      return;
+    }
+    // The grades, "Practice again" and "About this word" wait; "Skip
+    // tracing" in the grades' place.
+    gradeRow.hidden = true;
+    practiceAgainButton.hidden = true;
+    cardAboutButton.hidden = true;
+    traceRow.hidden = false;
+    explainTracingOnce();
+  }
+
+  // Tracing is over: the grades as they were offered.
+  function endTracing() {
+    traceRow.hidden = true;
+    hideTraceAid();
+    if (options) {
+      gradeRow.hidden = false;
+      practiceAgainButton.hidden = false;
+      showCardAbout();
+    }
+  }
+
+  skipTraceButton.addEventListener('click', () => flows.writing.stopTracing());
+
+  // Tracing left behind without being finished (the card graded by a key,
+  // or another card shown): only what is on screen is put away.
+  function dropTracing() {
+    traceRow.hidden = true;
+    hideTraceAid();
+    flows.writing.dropTracing();
+  }
+
+  // The way to remember the character traced, laid over the room of the
+  // reading and the meaning, from under the card's top line, so that
+  // nothing moves (style.css, .trace-tip). The reading stays as its first
+  // line where the tip fits beside it (the owner, 2026-12-01); a tip too long
+  // even without it is cut, and a tap shows it all.
+  let traceAidShown = null; // { char, aid, script } while shown
+  async function showTraceAid(char, shown) {
+    const aid = await traceAidFor(char);
+    if (current !== shown || !flows.writing.isTracing()) {
+      return;
+    }
+    if (!aid) {
+      hideTraceAid();
+      return;
+    }
+    traceAidShown = { char, aid, script: cardScript(shown.word) };
+    placeTraceAid();
+  }
+
+  function placeTraceAid() {
+    if (!traceAidShown) {
+      return;
+    }
+    const { char, aid, script } = traceAidShown;
+    const text = document.createElement('p');
+    text.className = 'trace-tip-text';
+    fillTraceAid(text, aid, char, script);
+    // The room: from under the card's top line to the bottom of the meaning
+    // and the reading, whichever is lower.
+    traceTip.hidden = false;
+    traceTip.replaceChildren(text);
+    const header = traceTip.parentElement.getBoundingClientRect();
+    const typeRow = typeElement.parentElement.getBoundingClientRect();
+    const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--space-tiny')) || 4;
+    const top = typeRow.bottom + gap;
+    const bottom = Math.max(
+      ...[pinyinElement, meaningElement].filter((element) => !element.hidden).map((element) => element.getBoundingClientRect().bottom),
+    );
+    const room = bottom - top;
+    traceTip.style.top = `${top - header.top}px`;
+    traceTip.style.height = `${room}px`;
+    // How many lines the text takes in full, and how many fit.
+    text.style.setProperty('--trace-lines', 'none');
+    const lineHeight = parseFloat(getComputedStyle(text).lineHeight);
+    const needed = Math.round(text.getBoundingClientRect().height / lineHeight);
+    let reading = null;
+    if (!pinyinElement.hidden && pinyinElement.textContent !== '') {
+      reading = pinyinElement.cloneNode(true);
+      reading.removeAttribute('id');
+      traceTip.prepend(reading);
+    }
+    const besideReading = reading ? Math.floor((room - reading.getBoundingClientRect().height - gap) / lineHeight) : 0;
+    let lines;
+    if (reading && needed <= besideReading) {
+      lines = needed;
+    } else {
+      reading?.remove();
+      lines = Math.max(1, Math.floor(room / lineHeight));
+    }
+    text.style.setProperty('--trace-lines', String(lines));
+    // Cut: a tap shows it all, as on a long meaning (clamp.js).
+    const cut = needed > lines;
+    text.classList.toggle('has-more', cut);
+    if (cut) {
+      text.tabIndex = 0;
+      text.setAttribute('role', 'button');
+      text.setAttribute('aria-description', t('common.showsAll'));
+      text.addEventListener('click', () => showText(char, text.textContent));
+      text.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          showText(char, text.textContent);
+        }
+      });
+    }
+    pinyinElement.classList.add('ghost');
+    meaningElement.classList.add('ghost');
+  }
+
+  // Placed again when the screen turns or the window changes size.
+  window.addEventListener('resize', () => requestAnimationFrame(placeTraceAid));
+
+  function hideTraceAid() {
+    if (!traceAidShown && traceTip.hidden) {
+      return;
+    }
+    traceAidShown = null;
+    traceTip.hidden = true;
+    traceTip.replaceChildren();
+    pinyinElement.classList.remove('ghost');
+    meaningElement.classList.remove('ghost');
+  }
+
+  // The first time a leech is traced, a pop-up says why, with a way to
+  // switch it off (the owner, 2026-12-01: "Turn tracing off", over a way to
+  // Settings). Once seen it is not shown again, on any device: a setting
+  // like any other, combined with the others (merge.js).
+  async function explainTracingOnce() {
+    if (await getSetting('leechTraceExplained', false)) {
+      return;
+    }
+    await setSetting('leechTraceExplained', true);
+    const { word, card } = current;
+    traceExplainText.replaceChildren();
+    fillMixed(
+      traceExplainText,
+      t('trace.explain', { word: word[cardScript(word)], count: lapsesOf(card) }),
+      cardScript(word),
+    );
+    traceDialog.showModal();
+  }
+
+  traceDialogTrace.addEventListener('click', () => traceDialog.close());
+  traceDialogOff.addEventListener('click', async () => {
+    traceDialog.close();
+    flows.writing.stopTracing();
+    await settings.change('traceLeeches', false);
+  });
 
   // True if the card on screen, as just answered, is a leech: a tamed one
   // answered wrong is one again, and one answered right a week after it was
@@ -1524,6 +1751,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
           showPrompt(word[script]);
         }
         offerGrades(suggestGrade(result), details(result));
+        // A leech with characters missed: traced once before the grades.
+        traceIfLeech(result);
       },
       // The last character's verdict was overruled, which can change the suggestion.
       onVerdictChange(result) {
@@ -1540,8 +1769,32 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     });
   }
 
+  // A leech's tone card: whether a wrong tone repeats the one given when it
+  // was last forgotten (sameWrongTones in leechHelp.js). The word's reviews
+  // are read for it, only for a leech (an index makes that quick, db.js);
+  // until they are here, nothing repeats.
+  let toneRepeats = () => false;
+  function lookUpToneRepeats(shown) {
+    toneRepeats = () => false;
+    const { word, card } = shown;
+    if (practicing || lapsesOf(card) < settings.leechLapses) {
+      return;
+    }
+    getReviewsOfWord(word.id).then((reviews) => {
+      if (current !== shown) {
+        return;
+      }
+      const lastMiss = reviews
+        .filter((review) => review.cardId === card.id && review.grade === AGAIN && !review.markedKnown)
+        .sort((a, b) => a.time - b.time)
+        .at(-1);
+      toneRepeats = sameWrongTones(lastMiss);
+    });
+  }
+
   function showToneCard() {
     const { word } = current;
+    lookUpToneRepeats(current);
     showAskedMeaning(word);
     // What to save about a tone card.
     const details = ({ givenTones, passedPerChar, variantPerChar }) => ({
@@ -1557,6 +1810,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       reading: readingOf(word),
       answers: toneAnswersOf(word),
       offerHelp: offerToneHelp(),
+      // On a leech: "You said jià last time too."
+      repeatsLastMiss: (position, tone) => toneRepeats(position, tone),
       onDone(result) {
         offerGrades(toneSuggestion(result.passedPerChar), details(result));
       },

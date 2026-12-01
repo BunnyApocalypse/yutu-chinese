@@ -1,0 +1,284 @@
+// Help with a leech at the moment it is missed (src/leechHelp.js; the owner,
+// 2026-12-01): a writing leech's missed characters traced once before the
+// grades, with a way to remember each above the area, and a pop-up the first
+// time; a tone leech saying the same wrong tone was given last time; "Tamed
+// ✓" on the answer that tames a leech, and the line above the Words tab's
+// leeches.
+//
+// Run with: npm run test:browser
+
+import { describe, it, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+
+import {
+  startApp,
+  startBrowsers,
+  reloadApp,
+  writingArea,
+  drawStroke,
+  loadStrokeData,
+  tap,
+  choose,
+  textOf,
+  isShown,
+  waitUntil,
+} from './harness.js';
+
+const DAY = 24 * 60 * 60 * 1000;
+
+// One browser, and the steps in order: each builds on the one before.
+describe('help with a leech', { concurrency: false }, () => {
+  let app;
+  let browsers;
+  let page;
+
+  // Runs JavaScript in the page with `stores`: the database's stores, by name, open for writing.
+  const inDatabase = (body) =>
+    page.evaluate(`new Promise((resolve, reject) => {
+      const opening = indexedDB.open('hanzi-trainer');
+      opening.onsuccess = () => {
+        const tx = opening.result.transaction(['words', 'cards', 'reviews', 'settings'], 'readwrite');
+        const stores = {
+          words: tx.objectStore('words'),
+          cards: tx.objectStore('cards'),
+          reviews: tx.objectStore('reviews'),
+          settings: tx.objectStore('settings'),
+        };
+        const result = {};
+        ${body}
+        tx.oncomplete = () => {
+          opening.result.close();
+          resolve(JSON.stringify(result));
+        };
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error);
+      };
+    })`).then(JSON.parse);
+
+  const all = (storeName) => inDatabase(`stores.${storeName}.getAll().onsuccess = (event) => { result.all = event.target.result; };`).then((result) => result.all);
+
+  // A card learned long ago, forgotten `lapses` times, last reviewed
+  // `reviewedDaysAgo` days ago, due in `dueIn` milliseconds.
+  const card = (type, { lapses = 7, dueIn = -DAY, reviewedDaysAgo = 3 } = {}) => {
+    const now = Date.now();
+    return {
+      id: `大小|da4xiao3#${type}`,
+      wordId: '大小|da4xiao3',
+      type,
+      due: now + dueIn,
+      firstReviewedAt: now - 300 * DAY,
+      lastReviewedAt: now - reviewedDaysAgo * DAY,
+      fsrsState: {
+        due: new Date(now + dueIn).toISOString(),
+        stability: 3,
+        difficulty: 8,
+        elapsed_days: reviewedDaysAgo,
+        scheduled_days: reviewedDaysAgo,
+        learning_steps: 0,
+        reps: 30,
+        lapses,
+        state: 2,
+        last_review: new Date(now - reviewedDaysAgo * DAY).toISOString(),
+      },
+    };
+  };
+
+  // Puts these cards in (the others of the word not due) and starts again in Review.
+  async function makeDue(...cards) {
+    const types = cards.map((each) => each.type);
+    const rest = ['writing', 'tone'].filter((type) => !types.includes(type)).map((type) => card(type, { dueIn: 30 * DAY }));
+    await inDatabase(`for (const card of ${JSON.stringify([...cards, ...rest])}) { stores.cards.put(card); }`);
+    await reloadApp(page);
+    await tap(page, 'review-tab');
+  }
+
+  // A review graded Again, `daysAgo` days ago, with what a tone card saves.
+  const putMiss = (type, daysAgo, extra = {}) =>
+    inDatabase(`stores.reviews.put(${JSON.stringify({
+      id: `miss-${type}-${daysAgo}`,
+      cardId: `大小|da4xiao3#${type}`,
+      wordId: '大小|da4xiao3',
+      type,
+      time: Date.now() - daysAgo * DAY,
+      grade: 1,
+      ...extra,
+    })});`);
+
+  const writable = `document.getElementById('stroke-count').textContent.startsWith('1/') && !document.getElementById('writing-area').hasAttribute('data-busy')`;
+
+  // Writes 大小 with both characters missed (too many wrong strokes first).
+  async function missBoth() {
+    await waitUntil(page, writable, 'the writing card', 10000);
+    const area = await writingArea(page);
+    for (const [index, char] of ['大', '小'].entries()) {
+      if (index === 1) {
+        await waitUntil(page, `!document.getElementById('verdict-row').hidden`, 'the verdicts');
+        await tap(page, 'skip-button');
+        await waitUntil(page, writable, char);
+      }
+      for (let count = 0; count < 3; count++) {
+        await drawStroke(page, area, [[512, 850], [512, 400], [512, -50]]);
+      }
+      for (const median of loadStrokeData(char).medians) {
+        await drawStroke(page, area, median);
+      }
+    }
+  }
+
+  // Traces the character asked for: its strokes, once.
+  async function trace(char) {
+    await waitUntil(page, `document.getElementById('status').textContent === 'Trace ${char} once'`, `tracing ${char}`);
+    await waitUntil(page, `!document.getElementById('writing-area').hasAttribute('data-busy')`, 'the quiz ready');
+    const area = await writingArea(page);
+    for (const median of loadStrokeData(char).medians) {
+      await drawStroke(page, area, median);
+    }
+  }
+
+  const grades = `!document.getElementById('grade-row').hidden && document.getElementById('trace-row').hidden`;
+  const suggested = () => page.evaluate(`document.querySelector('#grade-row .grade.primary')?.firstChild.textContent`);
+
+  before(async () => {
+    app = await startApp();
+    browsers = await startBrowsers(app.url, 1);
+    await browsers.use(async (thePage) => {
+      page = thePage;
+    });
+    await inDatabase(`
+      stores.words.put({ id: '大小|da4xiao3', traditional: '大小', simplified: '大小', pinyin: 'da4xiao3', definition: 'size', order: 0, addedAt: 1, learnedAt: 1 });
+      stores.settings.put({ key: 'enabledTypes', value: ['writing', 'tone'] });
+      stores.settings.put({ key: 'strokeCountInReview', value: true });
+    `);
+  });
+
+  after(async () => {
+    const errors = browsers?.errors() ?? [];
+    browsers?.close();
+    await app?.close();
+    assert.deepEqual(errors, [], 'the page threw errors');
+  });
+
+  it('traces a missed leech character by character before the grades, saying why the first time', async () => {
+    await makeDue(card('writing'));
+    await missBoth();
+    // Tracing instead of the grades, and the first time a pop-up says why.
+    await waitUntil(page, `document.getElementById('trace-dialog').open`, 'the pop-up');
+    assert.match(await textOf(page, 'trace-explain-text'), /^You have forgotten 大小 7 times, so it's a leech/);
+    await tap(page, 'trace-dialog-trace');
+    assert.equal(await isShown(page, 'trace-row'), true);
+    assert.equal(await isShown(page, 'grade-row'), false);
+    // 大 has no tip: Make Me a Hanzi's line, over the reading and meaning.
+    // (A no-break space before Chinese in English text, lang.js: hence ".".)
+    await waitUntil(page, `/One way to see it: A man.人 with outstretched arms/.test(document.getElementById('trace-tip').textContent)`, "大's line");
+    // The reading stays as its first line: the line fits beside it.
+    assert.equal(await textOf(page, '#trace-tip .pinyin'), 'dàxiǎo');
+    await trace('大');
+    // 小 has a tip, marked as written by an AI model.
+    await waitUntil(page, `/A hook.亅/.test(document.getElementById('trace-tip').textContent)`, "小's tip");
+    assert.match(await textOf(page, '#trace-tip .note-badge'), /AI/);
+    await trace('小');
+    // Done: the grades as they were, the reading and meaning back.
+    await waitUntil(page, grades, 'the grades after tracing');
+    assert.equal(await suggested(), 'Again');
+    assert.equal(await page.evaluate(`document.getElementById('trace-tip').hidden`), true);
+    assert.equal(await page.evaluate(`document.getElementById('prompt-meaning').classList.contains('ghost')`), false);
+    // Tracing saved nothing: only the grade is saved.
+    assert.equal((await all('reviews')).length, 0);
+    await page.evaluate(`[...document.querySelectorAll('#grade-row .grade')].find((button) => button.firstChild.textContent === 'Again').click()`);
+    let reviews = [];
+    for (let attempt = 0; attempt < 50 && reviews.length === 0; attempt++) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      reviews = await all('reviews');
+    }
+    assert.equal(reviews.length, 1);
+    assert.deepEqual(reviews[0].passedPerChar, [false, false]);
+  });
+
+  it('skips tracing, and no pop-up a second time', async () => {
+    await makeDue(card('writing'));
+    await missBoth();
+    await waitUntil(page, `!document.getElementById('trace-row').hidden`, 'tracing');
+    assert.equal(await page.evaluate(`document.getElementById('trace-dialog').open`), false);
+    await tap(page, 'skip-trace-button');
+    await waitUntil(page, grades, 'the grades');
+    assert.equal(await suggested(), 'Again');
+  });
+
+  it('turns tracing off from the pop-up, and then does not trace', async () => {
+    await inDatabase(`stores.settings.put({ key: 'leechTraceExplained', value: false });`);
+    await makeDue(card('writing'));
+    await missBoth();
+    await waitUntil(page, `document.getElementById('trace-dialog').open`, 'the pop-up');
+    await tap(page, 'trace-dialog-off');
+    await waitUntil(page, grades, 'the grades');
+    const setting = (await all('settings')).find((each) => each.key === 'traceLeeches');
+    assert.equal(setting?.value, false);
+    // The next time: straight to the grades.
+    await makeDue(card('writing'));
+    await missBoth();
+    await waitUntil(page, `!document.getElementById('grade-row').hidden`, 'the grades');
+    assert.equal(await isShown(page, 'trace-row'), false);
+    // Back on, in Settings › Daily study.
+    await tap(page, 'settings-button');
+    await page.evaluate(`document.getElementById('trace-leeches-checkbox').click()`);
+    await tap(page, 'settings-close');
+    // A setting is saved before it takes effect (tests/browser/CLAUDE.md).
+    let on = false;
+    for (let attempt = 0; attempt < 50 && !on; attempt++) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      on = (await all('settings')).find((each) => each.key === 'traceLeeches')?.value === true;
+    }
+    assert.equal(on, true);
+  });
+
+  it('does not trace a card that is no leech', async () => {
+    await makeDue(card('writing', { lapses: 2 }));
+    await missBoth();
+    await waitUntil(page, `!document.getElementById('grade-row').hidden`, 'the grades');
+    assert.equal(await isShown(page, 'trace-row'), false);
+    assert.equal(await page.evaluate(`document.getElementById('leech-tag').hidden`), true);
+  });
+
+  it('says when a tone leech is given the same wrong tone as last time', async () => {
+    // Forgotten 10 days ago with 小 answered xiáo.
+    await putMiss('tone', 10, { givenTones: [4, 2], passedPerChar: [true, false] });
+    await makeDue(card('tone'));
+    await waitUntil(page, `!document.getElementById('tone-buttons').hidden`, 'the tone card', 10000);
+    await page.evaluate(`document.querySelector('#tone-buttons [data-tone="4"]').click()`);
+    // The next tone button goes on to 小 and answers it (settings.browser.js).
+    await waitUntil(page, `/Right/.test(document.getElementById('status').textContent)`, '大 right');
+    await page.evaluate(`document.querySelector('#tone-buttons [data-tone="2"]').click()`);
+    await waitUntil(page, `document.getElementById('status').textContent.startsWith('Not xiáo.')`, 'the wrong tone on its syllable');
+    assert.equal(await textOf(page, '#card-face .tone-repeat'), 'You said xiáo last time too.');
+  });
+
+  it('shows "Tamed ✓" on the answer that tames a leech, and counts it above the leeches', async () => {
+    // Last forgotten 10 days ago, right since: this right answer tames it.
+    await putMiss('tone', 10, { givenTones: [4, 2], passedPerChar: [true, false] });
+    await inDatabase(`
+      stores.reviews.getAll().onsuccess = (event) => {
+        for (const review of event.target.result.filter((each) => each.cardId.endsWith('#tone') && !each.id.startsWith('miss-'))) {
+          stores.reviews.delete(review.id);
+        }
+      };
+    `);
+    await makeDue(card('tone', { reviewedDaysAgo: 5 }));
+    await waitUntil(page, `!document.getElementById('tone-buttons').hidden`, 'the tone card', 10000);
+    await page.evaluate(`document.querySelector('#tone-buttons [data-tone="4"]').click()`);
+    // The next tone button goes on to 小 and answers it (settings.browser.js).
+    await waitUntil(page, `/Right/.test(document.getElementById('status').textContent)`, '大 right');
+    await page.evaluate(`document.querySelector('#tone-buttons [data-tone="3"]').click()`);
+    await waitUntil(page, `!document.getElementById('grade-row').hidden`, 'the grades');
+    await waitUntil(page, `document.getElementById('leech-tag').textContent === 'Tamed ✓' && !document.getElementById('leech-tag').hidden`, '"Tamed ✓"');
+    assert.ok(await page.evaluate(`document.getElementById('leech-tag').classList.contains('tamed')`));
+    await page.evaluate(`[...document.querySelectorAll('#grade-row .grade')].find((button) => button.firstChild.textContent === 'Good').click()`);
+    // Words: the tone card is no longer listed, and counts as tamed lately.
+    await waitUntil(page, `document.getElementById('grade-row').hidden`, 'graded');
+    await reloadApp(page);
+    await tap(page, 'words-tab');
+    await choose(page, 'word-filter', 'leeches');
+    await waitUntil(page, `/Tamed in the last 30 days: 1\\./.test(document.getElementById('leech-tamed-line').textContent)`, 'the tamed line');
+    assert.match(await textOf(page, 'leech-tamed-line'), /A leech is tamed when you get it right a week or more after you last forgot it\.$/);
+    assert.doesNotMatch(await textOf(page, 'word-list'), /tones/);
+  });
+});

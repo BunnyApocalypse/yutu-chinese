@@ -211,6 +211,13 @@ export function createWordFlow(elements) {
   let practicing = false;
   let quiz = null;
 
+  // Tracing a leech's missed characters once the word is finished (trace();
+  // review.js; the owner, 2026-12-01): each is practiced in turn over its
+  // outline, its next stroke shown, which changes nothing, as practicing
+  // does. null when not tracing; otherwise { queue, onChar, onDone }: the
+  // positions still to trace, and what to tell Review.
+  let tracing = null;
+
   // What the current mode wants; see start().
   let options = {};
 
@@ -342,6 +349,10 @@ export function createWordFlow(elements) {
   // written character goes where a tap on the area goes: to the next one
   // still to write, while there is one (goOn).
   function canSkip() {
+    // Tracing goes through its characters by itself (trace()).
+    if (tracing) {
+      return false;
+    }
     if (finishedPerChar[position]) {
       return !wordFinished() || position < chars.length - 1;
     }
@@ -367,7 +378,44 @@ export function createWordFlow(elements) {
   }
 
   function canGoBack() {
-    return backTarget() !== -1 || canGoBackACard();
+    return !tracing && (backTarget() !== -1 || canGoBackACard());
+  }
+
+  // Traces the next missed character (see tracing): practiced over its
+  // outline, its next stroke shown. Hidden again when tracing ends, since
+  // in Review the outline starts hidden (endTracing).
+  function traceNext() {
+    const index = tracing.queue.shift();
+    position = index;
+    charDone = false;
+    practicing = true;
+    setOutlineVisible(true);
+    tracing.onChar?.(chars[index]);
+    showCurrentCharacter();
+  }
+
+  // Tracing is over: every character traced, or "Skip tracing" (stopTracing).
+  // The character on screen is shown printed, in its verdict's color, as
+  // after the word was written; Review brings back the grades (onDone).
+  function endTracing() {
+    if (!tracing) {
+      return;
+    }
+    const { onDone } = tracing;
+    tracing = null;
+    setOutlineVisible(false);
+    quiz.setDemoStrokes(Boolean(options.demoStrokes));
+    if (!charDone) {
+      charDone = true;
+      taps.mark();
+      quiz.reveal().then(() => quiz.showVerdict(passedPerChar[position]));
+    }
+    hideProgress();
+    // Back to what it said once the word was written.
+    statusElement.textContent =
+      chars.length > 1 ? wordDoneStatus() : options.hideMistakes ? '' : describeMistakes(mistakesPerChar[0]);
+    showArrows();
+    onDone?.();
   }
 
   function showArrows() {
@@ -392,6 +440,11 @@ export function createWordFlow(elements) {
     strokeCountElement.hidden = Boolean(options.hideStrokeCount);
     const mistakes = carriedMistakes + currentMistakes;
     const status = !started && mistakes === 0 ? t('write.firstStroke') : mistakesShown(mistakes);
+    // While tracing, what to do: "Trace 家 once" (short, as below).
+    if (tracing) {
+      statusElement.textContent = t('write.trace', { char: chars[position] });
+      return;
+    }
     // While practicing, the line says so, so that it is not taken for the
     // card's own result; short, or on a small phone it wraps beside the
     // boxes and moves the writing area down.
@@ -490,7 +543,11 @@ export function createWordFlow(elements) {
         // or a key (goOn), as after a real one.
         showArrows();
         renderVerdictButtons();
-        if (wordFinished()) {
+        if (tracing) {
+          // The next missed character, or the end of tracing. Not from
+          // inside the quiz's own callback (docs/pitfalls.md, Hanzi Writer).
+          setTimeout(() => (tracing?.queue.length > 0 ? traceNext() : endTracing()));
+        } else if (wordFinished()) {
           options.onPracticeDone?.();
         }
         // The printed character keeps the color of the verdict that stands.
@@ -555,15 +612,21 @@ export function createWordFlow(elements) {
       return;
     }
     if (chars.length > 1) {
-      statusElement.textContent = options.hideMistakes
-        ? t('write.wordDoneAlone')
-        : t('write.wordDone', { status: describeMistakes(sum(mistakesPerChar), true) });
+      statusElement.textContent = wordDoneStatus();
     }
     if (options.continueLabel) {
       nextButton.textContent = options.continueLabel;
       nextButton.hidden = false;
     }
     options.onWordDone?.(wordResult());
+  }
+
+  // The status line once a word of several characters is finished: "Word
+  // done · 4 mistakes".
+  function wordDoneStatus() {
+    return options.hideMistakes
+      ? t('write.wordDoneAlone')
+      : t('write.wordDone', { status: describeMistakes(sum(mistakesPerChar), true) });
   }
 
   // The skip button: move past the current character and count it as passed.
@@ -706,7 +769,7 @@ export function createWordFlow(elements) {
 
   async function showCurrentCharacter() {
     carriedMistakes = 0;
-    quiz.setDemoStrokes(Boolean(options.demoStrokes));
+    quiz.setDemoStrokes(Boolean(options.demoStrokes || tracing));
     return quiz.showCharacter(chars[position], options.script, options.rawInput !== false);
   }
 
@@ -925,6 +988,7 @@ export function createWordFlow(elements) {
 
       options = newOptions;
       practicing = false;
+      tracing = null;
       charDone = false;
       verdictRow.hidden = true;
       // Tells the browser which regional font to use for the characters in
@@ -974,6 +1038,39 @@ export function createWordFlow(elements) {
         startOver();
       }
     },
+
+    // Traces characters of the finished word, one after another, over their
+    // outline with each next stroke shown: as practice, which changes
+    // nothing (a leech's missed characters, review.js). Returns false if
+    // the word isn't finished or there is nothing to trace.
+    //   indexes: the positions of the characters, in order
+    //   onChar(char): a character's tracing begins
+    //   onDone(): all are traced, or stopTracing was called
+    trace(indexes, { onChar, onDone } = {}) {
+      const queue = indexes.filter((index) => index >= 0 && index < chars.length);
+      if (!wordFinished() || queue.length === 0) {
+        return false;
+      }
+      tracing = { queue, onChar, onDone };
+      traceNext();
+      return true;
+    },
+
+    // Ends tracing before every character is traced ("Skip tracing").
+    stopTracing: endTracing,
+
+    // Forgets tracing without touching the writing area or telling Review:
+    // the card was graded meanwhile, or another came up.
+    dropTracing() {
+      if (tracing) {
+        tracing = null;
+        quiz.setDemoStrokes(Boolean(options.demoStrokes));
+        setOutlineVisible(false);
+      }
+    },
+
+    // Whether characters are being traced (trace).
+    isTracing: () => tracing !== null,
 
     // Rebuilds the writing area at a size that fits the screen now, and starts
     // the current character over. Used after the screen is rotated.

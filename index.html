@@ -173,6 +173,9 @@
         </div>
         <p id="prompt-meaning" class="meaning"></p>
         <p id="prompt-pinyin" class="pinyin" hidden></p>
+        <!-- Tracing a leech's missed character: its way to remember it, over
+             the reading and the meaning (review.js). -->
+        <div id="trace-tip" class="trace-tip" hidden></div>
         <!-- The lesson for a new word: what this step asks for (review.js). -->
         <div class="lesson-row">
           <p id="lesson-note" class="hint" hidden></p>
@@ -584,6 +587,8 @@
             <button id="leech-list-button" class="small" type="button" data-t="decks.leechListButton"></button>
             <button id="leech-prompt-button" class="small" type="button" data-t="decks.leechPromptButton"></button>
           </div>
+          <!-- Above the leeches: how many were tamed lately, and what taming is (wordsPanel.js). -->
+          <p id="leech-tamed-line" class="note" hidden></p>
           <p id="word-list-note" class="note"></p>
           <ul id="word-list" class="word-list"></ul>
           <!-- On the Words tab, while searching: the dictionary's words that
@@ -715,6 +720,11 @@
 
         <!-- Review mode: the four grades, shown once the word is written. Filled in by review.js. -->
         <div id="grade-row" class="grade-row" hidden></div>
+        <!-- Tracing a leech's missed characters before the grades (review.js):
+             the one way past it, in the grades' place. -->
+        <div id="trace-row" class="buttons trace-row" hidden>
+          <button id="skip-trace-button" class="link-button" type="button" data-t="review.skipTracing"></button>
+        </div>
         <!-- Between the characters of a word in Review: the verdict on the one
              just written, "✕ 姓 missed" and "✓ 姓 right", in the grades' place
              (wordFlow.js). -->
@@ -1086,6 +1096,20 @@
       </dialog>
 
       <!-- Syncing failing too long (syncLateMessage.js): since when and why. -->
+      <!-- The first time a leech's missed character is traced: why, and a way
+           to switch it off (review.js, explainTracingOnce). -->
+      <dialog id="trace-dialog" class="settings-panel">
+        <h2 data-t="trace.title"></h2>
+        <p id="trace-explain-text"></p>
+        <p data-t="trace.tamed"></p>
+        <div class="buttons">
+          <button id="trace-dialog-trace" class="small primary" type="button" data-t="trace.traceIt"></button>
+          <button id="trace-dialog-off" class="small" type="button" data-t="trace.turnOff"></button>
+        </div>
+        <p class="hint" data-t="trace.inSettings"></p>
+        <button data-same-as="trace-dialog-trace" class="dialog-close" type="button" data-t-aria-label="common.close" data-t-title="common.close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18" /></svg></button>
+      </dialog>
+
       <dialog id="sync-late-dialog" class="settings-panel">
         <h2 data-t="syncLate.title"></h2>
         <p id="sync-late-detail"></p>
@@ -1786,6 +1810,11 @@
           </select>
           <span class="hint" data-t="settings.leechActionHint"></span>
         </label>
+
+        <div class="setting">
+          <label><input id="trace-leeches-checkbox" type="checkbox" /> <span data-t="settings.traceLeeches"></span></label>
+          <p class="hint" data-t="settings.traceLeechesHint"></p>
+        </div>
 
         <div class="setting">
           <label><input id="streaks-checkbox" type="checkbox" /> <span data-t="settings.streaks"></span></label>

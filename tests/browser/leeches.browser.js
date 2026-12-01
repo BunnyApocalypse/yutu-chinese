@@ -136,7 +136,9 @@ describe('leeches', { concurrency: false }, () => {
     // No leeches yet.
     await choose(page, 'word-filter', 'leeches');
     await waitUntil(page, rows(0));
-    assert.match(await textOf(page, 'word-list-note'), /^No leeches here: no card has been forgotten 6 times/);
+    assert.match(await textOf(page, 'word-list-note'), /^No leeches here\. A card becomes one when it has been forgotten 6 times, until you tame it\./);
+    // Above the list, what taming is (and, once some are, how many lately).
+    assert.equal(await textOf(page, 'leech-tamed-line'), 'A leech is tamed when you get it right a week or more after you last forgot it.');
     assert.equal(await isShown(page, 'leech-export'), false);
 
     await putForgottenCard(page);

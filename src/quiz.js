@@ -1664,6 +1664,8 @@ export function createQuiz(target, size, handlers) {
       writing = false;
       completed = true;
       writer.cancelQuiz();
+      // The next stroke shown over and over (showDemo) goes with the quiz.
+      demoLayer.replaceChildren();
       await setPrintedColor(() => referenceColor(true));
       writer.showCharacter();
     },

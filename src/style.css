@@ -555,6 +555,59 @@ dialog.side-menu::backdrop {
   margin: 0;
 }
 
+/* Tracing a leech's missed character (review.js, leechHelp.js): its way to
+   remember it, laid over the room of the reading and the meaning, from
+   under the card's top line, so that nothing moves; placed and sized by
+   showTraceTip. The reading stays as its first line where there is room. */
+.review-header {
+  position: relative;
+}
+
+.trace-tip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  overflow: hidden;
+}
+
+.trace-tip[hidden] {
+  display: none;
+}
+
+.trace-tip-text {
+  font-size: var(--size-body);
+  /* Measured by showTraceTip to count the lines there is room for. */
+  line-height: 1.4;
+  /* Cut with "…" after the lines there is room for (--trace-lines, set by
+     showTraceTip). */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--trace-lines);
+  line-clamp: var(--trace-lines);
+  overflow: hidden;
+}
+
+.trace-tip-text .trace-char {
+  font-size: 1.3em;
+  font-weight: 700;
+}
+
+.trace-tip-text .trace-part {
+  padding: 0 var(--space-tiny);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+
+.trace-tip-text .note-badge {
+  height: auto;
+  cursor: default;
+}
+
 .counts {
   font-size: var(--size-small);
   color: var(--muted);
@@ -703,6 +756,11 @@ main.focused:not(.learning) .type-row:has(> .deck-tag:not([hidden])) > :not(.dec
   text-transform: uppercase;
   color: var(--danger);
   text-decoration: underline;
+}
+
+/* The same tag on the answer that tames a leech: "Tamed ✓" (review.js). */
+.leech-tag.tamed {
+  color: var(--success-text);
 }
 
 .type-row #listen-button {
@@ -2254,6 +2312,12 @@ button.slot {
 
 .face-pinyin.missed {
   color: var(--danger);
+}
+
+/* "You said jià last time too." under it, on a leech (toneFlow.js). */
+.tone-repeat {
+  margin: var(--space-small) 0 0;
+  font-size: var(--size-body);
 }
 
 /* The same ✓ or ✕ as on the judged boxes (below), after the syllable shown

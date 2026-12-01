@@ -81,6 +81,46 @@ export function lastMisses(reviews) {
   return last;
 }
 
+// For a leech's tone card (review.js, toneFlow.js): whether a wrong tone
+// repeats the one given when the card was last forgotten. In the owner's
+// history 20 of the 27 tone cards missed twice in the app gave the same
+// wrong answer (2026-12-01): a tone learned wrong more than forgotten.
+//
+// lastMiss: the review that last graded the card Again (with givenTones and
+//           passedPerChar, as saved for a tone card), or null
+// Returns a function (position, tone) → true if this wrong tone repeats it.
+export function sameWrongTones(lastMiss) {
+  const given = lastMiss?.givenTones;
+  const passed = lastMiss?.passedPerChar;
+  if (!Array.isArray(given) || !Array.isArray(passed)) {
+    return () => false;
+  }
+  return (position, tone) => passed[position] === false && given[position] === tone;
+}
+
+// How many of `cards` were tamed at or after `since` and are tamed still:
+// leeches whose first right answer a week or more after their last miss was
+// then. For the line above the Words tab's leeches (wordsPanel.js).
+//
+// reviews: whole review records, or the few fields lastMisses takes
+export function tamedSince(cards, reviews, threshold, since) {
+  const misses = lastMisses(reviews);
+  // Each card's first right answer far enough after its last miss.
+  const tamedAt = new Map();
+  for (const review of reviews) {
+    const miss = misses.get(review.cardId);
+    if (review.grade === AGAIN || review.markedKnown || miss === undefined || !tamedBy(miss, review.time)) {
+      continue;
+    }
+    if (review.time < (tamedAt.get(review.cardId) ?? Infinity)) {
+      tamedAt.set(review.cardId, review.time);
+    }
+  }
+  return cards.filter(
+    (card) => lapsesOf(card) >= threshold && lastMissOf(card, misses) !== null && (tamedAt.get(card.id) ?? -Infinity) >= since,
+  ).length;
+}
+
 // When a card was last forgotten, from lastMisses; null if it never was
 // since it began (a card started over begins afresh: its misses before that
 // don't count).

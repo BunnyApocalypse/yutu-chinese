@@ -21,20 +21,18 @@ import { t } from './text.js';
 import { closeOnTapBeside } from './dialogs.js';
 import { readingsFor, describeReading } from './tones.js';
 import { parseNotes, noteFor, sentenceWords } from './notes.js';
-import { parseCharacters, structureOf, soundClue } from './characters.js';
-import { parseTips } from './characterTips.js';
+import { structureOf, soundClue } from './characters.js';
+import { loadTips, loadCharacters } from './characterAids.js';
 import { deckTree, readyMadeDeck, isReadyMadeGroup } from './decks.js';
 import { fillDeckSelect } from './decksPanel.js';
 import { deckButtonFor } from './deckChooser.js';
 import { speak } from './speech.js';
 import { isRadical } from './radicals.js';
 import { isSentence, sentenceId } from './sentences.js';
-// "?url" makes Vite hand us each file's address instead of its contents.
-import charactersUrl from '../data/makemeahanzi/dictionary.txt?url';
 
-// Every notes file there is: { path: address }.
+// Every notes file there is: { path: address }. ("?url" makes Vite hand us
+// each file's address instead of its contents.)
 const NOTE_URLS = import.meta.glob('../data/notes/*.tsv', { query: '?url', import: 'default', eager: true });
-const TIP_URLS = import.meta.glob('../data/character-tips/*.tsv', { query: '?url', import: 'default', eager: true });
 
 const byId = (id) => document.getElementById(id);
 const isHan = (char) => /\p{Script=Han}/u.test(char);
@@ -138,7 +136,6 @@ export function createWordPage({
   // The big files, fetched once. A file that cannot be fetched is left out:
   // the page then simply has less on it.
   let notesPromise = null;
-  let charactersPromise = null;
   function loadNotes() {
     notesPromise =
       notesPromise ||
@@ -151,31 +148,8 @@ export function createWordPage({
       ).then((texts) => parseNotes(texts.join('\n')));
     return notesPromise;
   }
-  let tipsPromise = null;
-  function loadTips() {
-    tipsPromise =
-      tipsPromise ||
-      Promise.all(
-        Object.values(TIP_URLS).map((url) =>
-          fetch(url)
-            .then((response) => response.text())
-            .catch(() => ''),
-        ),
-      ).then((texts) => parseTips(texts.join('\n')));
-    return tipsPromise;
-  }
-  function loadCharacters() {
-    charactersPromise =
-      charactersPromise ||
-      fetch(charactersUrl)
-        .then((response) => response.text())
-        .then(parseCharacters)
-        .catch(() => {
-          charactersPromise = null;
-          return new Map();
-        });
-    return charactersPromise;
-  }
+  // The tips and Make Me a Hanzi's characters: loadTips and loadCharacters,
+  // shared with tracing a leech (characterAids.js).
 
   // The pages gone through to get to this one, for the Back button. Each is
   // what open() or openText() was given.

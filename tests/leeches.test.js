@@ -8,6 +8,8 @@ import assert from 'node:assert/strict';
 import {
   isLeech,
   isLeechAnswered,
+  tamedSince,
+  sameWrongTones,
   lastMisses,
   lastMissOf,
   lapsesOf,
@@ -129,6 +131,47 @@ test('tamed leeches are left out of the list', () => {
   assert.deepEqual(findLeeches([love], [tamed, wild], reviews, 6).map((leech) => leech.card.id), [wild.id]);
   // Without the reviews, both are listed.
   assert.equal(findLeeches([love], [tamed, wild], [], 6).length, 2);
+});
+
+test('counts the leeches tamed since a time, and tamed still', () => {
+  const start = new Date('2026-11-01T09:00:00').getTime();
+  const tamedLately = card(love, 'meaning', 9);
+  const tamedLongAgo = card(love, 'tone', 8);
+  const wildAgain = card(study, 'writing', 7);
+  const fewLapses = card(study, 'meaning', 2);
+  const review = (cardId, days, grade) => ({ cardId, time: start + days * DAY, grade });
+  const reviews = [
+    // Missed, right 3 days later (not yet), then 10 days later: tamed on day 10.
+    review(tamedLately.id, 0, AGAIN),
+    review(tamedLately.id, 3, GOOD),
+    review(tamedLately.id, 10, GOOD),
+    // Tamed on day -40, long before.
+    review(tamedLongAgo.id, -50, AGAIN),
+    review(tamedLongAgo.id, -40, GOOD),
+    // Tamed on day 8, then forgotten again on day 20: not tamed now.
+    review(wildAgain.id, 0, AGAIN),
+    review(wildAgain.id, 8, GOOD),
+    review(wildAgain.id, 20, AGAIN),
+    // Not a leech at all.
+    review(fewLapses.id, 0, AGAIN),
+    review(fewLapses.id, 9, GOOD),
+  ];
+  const cards = [tamedLately, tamedLongAgo, wildAgain, fewLapses];
+  assert.equal(tamedSince(cards, reviews, 6, start), 1);
+  assert.equal(tamedSince(cards, reviews, 6, start - 60 * DAY), 2);
+  assert.equal(tamedSince(cards, [], 6, start), 0);
+});
+
+test('a tone leech knows when a wrong tone repeats its last miss', () => {
+  // 國家 answered guó jià when it was last forgotten: 家's 4th tone wrong.
+  const repeats = sameWrongTones({ givenTones: [2, 4], passedPerChar: [true, false] });
+  assert.equal(repeats(1, 4), true);
+  assert.equal(repeats(1, 3), false);
+  // 國 was right then: answering 2 again is no repeated mistake.
+  assert.equal(repeats(0, 2), false);
+  // No miss known, or one saved without tones: nothing repeats.
+  assert.equal(sameWrongTones(null)(1, 4), false);
+  assert.equal(sameWrongTones({ passedPerChar: [false] })(0, 4), false);
 });
 
 test('the leeches can be taken elsewhere as a list and as a prompt', () => {

@@ -418,6 +418,16 @@ export function createToneFlow(elements) {
       showReading(writtenSyllables(current.answers.map((answer) => answer.syllable), chars)[position]),
     );
     cardFace.replaceChildren(faceWord(chars[position]), shownSyllable);
+    // A leech answered with the same wrong tone as when it was last
+    // forgotten: said under the right reading, inside the face, where there
+    // is room (the status line beside the boxes would wrap and move the
+    // card; the owner, 2026-12-01).
+    if (!passed && !practicing && current.repeatsLastMiss?.(position, tone)) {
+      const repeat = document.createElement('p');
+      repeat.className = 'tone-repeat';
+      fillMixed(repeat, t('tone.sameAsLast', { syllable: showReading(expected.syllable.slice(0, -1) + tone) }), current.script);
+      cardFace.append(repeat);
+    }
 
     // The last character: the result at once, which waits for a tap.
     if (passed && position === chars.length - 1) {
@@ -557,6 +567,9 @@ export function createToneFlow(elements) {
     //   onContinue(): the card was tapped after that
     //   backToCard(): optional; the ‹ arrow on the first character goes
     //            back to the card before (Review)
+    //   repeatsLastMiss(position, tone): optional; true if this wrong tone
+    //            is the one given when the card was last forgotten (a
+    //            leech, review.js), which the card then says
     start(options) {
         current = options;
       held = null;

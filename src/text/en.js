@@ -100,11 +100,14 @@ export default {
   'settings.leechAfter': 'A card is a leech after',
   'settings.leechInput': 'Times forgotten before a card is a leech',
   'settings.leechHint':
-    'times forgotten. A leech is a card you keep getting wrong. Words, in the menu, can list your leeches, so you can do something about them.',
+    'times forgotten. A leech is a card you keep getting wrong; it is tamed once you get it right a week or more after you last forgot it. Words, in the menu, can list your leeches, so you can do something about them.',
   'settings.leechAction': 'When a card becomes a leech',
   'settings.leechActionFlag': 'Point it out',
   'settings.leechActionSuspend': 'Suspend it',
   'settings.leechActionHint': "A suspended card no longer comes up in Review, until you resume it, on the word's page.",
+  'settings.traceLeeches': "Trace a leech's missed characters",
+  'settings.traceLeechesHint':
+    'When you miss a character of a writing card that is a leech, you trace it once over its outline, with a way to remember it, before grading. Nothing about the card changes.',
   'settings.streaks': 'Count a streak of days studied',
   'settings.streaksHint': 'A pop-up the first time each day that you have studied enough, and a line at the end of Review.',
   // The streak's goal is one sentence with two number boxes in it, in three pieces.
@@ -641,6 +644,29 @@ export default {
   'review.gradedSince': 'Graded again since, so this grade stays.',
   // Beside the kind of card on a leech (a card forgotten many times); short
   'review.leechTag': 'Leech',
+  // The same place, on the answer that tames a leech (right a week or more after it was last forgotten); short
+  'review.tamedTag': 'Tamed ✓',
+  // Tracing a leech's missed character, in the grades' place
+  'review.skipTracing': 'Skip tracing',
+  // The first time a leech is traced: a pop-up saying why, with a way to switch it off
+  'trace.title': 'Tracing a leech',
+  'trace.explain': {
+    one: "You have forgotten {word} {count} time, so it's a leech: a card that keeps slipping away. Tracing it once, with a way to remember it, helps it stick.",
+    other: "You have forgotten {word} {count} times, so it's a leech: a card that keeps slipping away. Tracing it once, with a way to remember it, helps it stick.",
+  },
+  'trace.tamed': "It's tamed once you get it right a week or more after you last forgot it.",
+  'trace.traceIt': 'Trace it',
+  'trace.turnOff': 'Turn tracing off',
+  'trace.inSettings': 'You can switch tracing off or on again in Settings › Daily study.',
+  // Above the writing area while tracing, for a character with no tip: its parts as Make Me a Hanzi gives them, "[木] meaning (wood) · [交] jiāo sound: 校 xiào rhymes with it"; the part's box comes before each
+  'trace.meaningPart': 'meaning',
+  'trace.meaningPartHint': 'meaning ({hint})',
+  'trace.soundPart': 'sound',
+  'trace.sound.same': '{partReading} sound: {character} is read the same',
+  'trace.sound.tone': '{partReading} sound: {character} {reading} differs only in its tone',
+  'trace.sound.rhyme': '{partReading} sound: {character} {reading} rhymes with it',
+  'trace.sound.close': '{partReading} sound, a hint: {character} is {reading}',
+  'trace.sound.changed': '{partReading} once the sound: {character} is now {reading}',
   'review.leech': {
     one: 'Leech: you have forgotten this card {count} time. Words, in the menu, lists your leeches.',
     other: 'Leech: you have forgotten this card {count} times. Words, in the menu, lists your leeches.',
@@ -803,6 +829,8 @@ export default {
   'write.backToCharacter': 'Go back to the character before',
   'write.firstStroke': 'Write the first stroke',
   'write.practice': 'Practice',
+  // The status line while tracing a leech's missed character; short, beside the boxes
+  'write.trace': 'Trace {char} once',
   'write.practiceStatus': 'Practice · {status}',
   'write.watch': 'Watch the stroke order…',
   'write.skipped': 'Skipped',
@@ -831,7 +859,10 @@ export default {
   'tone.youAnswered': 'You answered {answer}.',
   'tone.variant': 'You answered {answer}: accepted as a regional or neutral-tone variant of {listed}.',
   'tone.right': 'Right. Tap to continue.',
+  // {tone}: the character's syllable with the wrong tone, "jià"
   'tone.not': 'Not {tone}. Tap to continue.',
+  // On a leech answered with the same wrong tone as when it was last forgotten, under the right reading
+  'tone.sameAsLast': 'You said {syllable} last time too.',
   'tone.notRecognized': 'Mark not recognized. Try again, or use the buttons.',
 
   // Meaning and pinyin cards (recallCard.js), cards looked back at (pastCard.js)
@@ -992,9 +1023,15 @@ export default {
   'words.pinyin': 'Pinyin',
   'words.showingFirst': 'Showing the first {shown} of {count}. Search to narrow them down.',
   'words.noLeeches': {
-    one: 'No leeches here: no card has been forgotten {count} time. (The number is in Settings.)',
-    other: 'No leeches here: no card has been forgotten {count} times. (The number is in Settings.)',
+    one: 'No leeches here. A card becomes one when it has been forgotten {count} time, until you tame it. (The number is in Settings.)',
+    other: 'No leeches here. A card becomes one when it has been forgotten {count} times, until you tame it. (The number is in Settings.)',
   },
+  // Above the list of leeches: only when some were tamed, then always the next line
+  'words.tamedRecently': {
+    one: 'Tamed in the last {days} days: {count}.',
+    other: 'Tamed in the last {days} days: {count}.',
+  },
+  'words.tamedMeans': 'A leech is tamed when you get it right a week or more after you last forgot it.',
   'words.noSuspended': 'No suspended cards here.',
   'words.studiedSimplified': 'Studied simplified forms',
   'words.studiedTraditional': 'Studied traditional forms',

@@ -171,6 +171,8 @@ document.addEventListener('click', (event) => {
   }
 });
 closeOnTapBeside(byId('credits-dialog'));
+// The first time a leech is traced (review.js): beside it is "Trace it".
+closeOnTapBeside(byId('trace-dialog'));
 
 // "Send feedback", in the menu and under Help in Settings, and "What's new",
 // shown by itself at start-up after an update (startUp below) and under Help.
@@ -1102,6 +1104,7 @@ async function startUp() {
       handwritingSelect: byId('handwriting-select'),
       themeRadios: [...document.querySelectorAll('input[name="settings-theme"]')],
       lessonsCheckbox: byId('lessons-checkbox'),
+      traceLeechesCheckbox: byId('trace-leeches-checkbox'),
       strokeCountCheckbox: byId('stroke-count-checkbox'),
       mistakeCountCheckbox: byId('mistake-count-checkbox'),
       fontSelect: byId('font-select'),
@@ -1146,6 +1149,14 @@ async function startUp() {
       pinyinElement: byId('prompt-pinyin'),
       pinyinButton: byId('pinyin-button'),
       gradeRow: byId('grade-row'),
+      traceRow: byId('trace-row'),
+      skipTraceButton: byId('skip-trace-button'),
+      traceTip: byId('trace-tip'),
+      traceDialog: byId('trace-dialog'),
+      traceExplainText: byId('trace-explain-text'),
+      traceDialogTrace: byId('trace-dialog-trace'),
+      traceDialogOff: byId('trace-dialog-off'),
+      showText: (title, text) => tell(title, text),
       verdictRow: byId('verdict-row'),
       practiceAgainButton: byId('practice-again-button'),
       editWordButton: byId('edit-word-button'),
