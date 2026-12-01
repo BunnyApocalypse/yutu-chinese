@@ -22,32 +22,55 @@ import { showReading } from './readingStyle.js';
 import { fillMixed, langFor } from './lang.js';
 import { t } from './text.js';
 
-// What helps remember `char`, written in `script`:
+// What helps remember `char`, written in `script`: what the character
+// means on its own, first (meaning, definition), then a way to remember it
+// (kind and the rest):
 //   { kind: 'tip', text }: its tip (with where it really came from first,
 //                          if told, as on the word's page)
 //   { kind: 'parts', structure, clue }: Make Me a Hanzi's line
-//   null: nothing to say (a character Make Me a Hanzi doesn't know, or
-//         one with no parts and no gloss)
+//   { kind: null }: no way to remember it, the meaning alone
+//   meaning: the character's first sense in Make Me a Hanzi's dictionary
+//            ("to honor, to respect, to venerate" for 尊), or ''
+//   definition: all its senses ("to respect, to honor; respectfully"), for
+//            the pop-up of a line cut short
+// null if there is nothing at all to say (a character Make Me a Hanzi
+// doesn't know).
+//
+// The meaning: the owner, 2026-12-01, with 尊敬 ("One way to see it: A hand
+// making an offering of wine" makes sense once you know 尊 means "to honor,
+// respect, venerate"). Only the first sense, up to the first ";": typically
+// 16 letters, 42 at most for 99 in 100 characters, 71 for the longest;
+// the whole definition is in the pop-up.
 export async function traceAidFor(char) {
   const [tips, characters] = await Promise.all([loadTips(), loadCharacters()]);
+  const definition = (characters.get(char)?.definition || '').trim();
+  const meaning = definition.split(';')[0].trim();
   const tip = tips.get(char);
   if (tip) {
-    return { kind: 'tip', text: [tip.origin, tip.tip].filter(Boolean).join(' ') };
+    return { kind: 'tip', text: [tip.origin, tip.tip].filter(Boolean).join(' '), meaning, definition };
   }
   const structure = structureOf(characters, char);
-  if (!structure) {
-    return null;
+  const clue = structure ? soundClue(characters, char) : null;
+  const meaningPart = structure?.parts.find(({ role }) => role === 'meaning')?.part;
+  const soundPart = structure?.parts.find(({ role }) => role === 'sound')?.part;
+  if (structure?.kind === 'sound-meaning' && (meaningPart || soundPart)) {
+    return { kind: 'parts', structure, clue, meaningPart, soundPart, meaning, definition };
   }
-  const clue = soundClue(characters, char);
-  const meaningPart = structure.parts.find(({ role }) => role === 'meaning')?.part;
-  const soundPart = structure.parts.find(({ role }) => role === 'sound')?.part;
-  if (structure.kind === 'sound-meaning' && (meaningPart || soundPart)) {
-    return { kind: 'parts', structure, clue, meaningPart, soundPart };
+  if ((structure?.kind === 'meaning' && structure.hint) || structure?.kind === 'picture') {
+    return { kind: 'parts', structure, clue: null, meaning, definition };
   }
-  if ((structure.kind === 'meaning' && structure.hint) || structure.kind === 'picture') {
-    return { kind: 'parts', structure, clue: null };
-  }
-  return null;
+  return meaning ? { kind: null, meaning, definition } : null;
+}
+
+// The reading of the character at `index` of a word, from the word's own
+// reading as shown (numbered, "zun1jing4"): its syllable there, or null
+// where the syllables don't match the characters one for one (a sentence,
+// a radical). From the word rather than the dictionary, so that a Taiwan
+// reading stays one.
+export function syllableAt(numbered, chars, index) {
+  // The first of several listed readings ("bu4shi4, bu2shi4").
+  const syllables = (numbered || '').split(',')[0].match(/[a-zA-ZüÜ:]+[1-5]/g) || [];
+  return syllables.length === chars.length ? syllables[index] : null;
 }
 
 // A part of a character in its box ("[木]").
@@ -75,13 +98,44 @@ const SOUND_TEXTS = {
 };
 
 // Fills `element` with what traceAidFor found for `char`: the character in
-// bold, then the tip (with the AI box) or Make Me a Hanzi's line.
-export function fillTraceAid(element, aid, char, script) {
+// bold, its reading (shown as the learner reads, or null) and meaning on a
+// line of their own, "尊 zūn to honor, to respect, to venerate"; then, from
+// the next line, the tip (with the AI box) or Make Me a Hanzi's line, in a
+// span of its own (.trace-how). Option A of three drafts (the owner,
+// 2026-12-01; local/leech-mockups/meaning-*). Without a meaning, the
+// character in bold begins the tip's line, as before.
+export function fillTraceAid(element, aid, char, script, reading = null) {
   const bold = document.createElement('span');
   bold.className = 'trace-char';
   bold.lang = langFor(script);
   bold.textContent = char;
-  const pieces = [bold, ' '];
+  const head = [bold, ' '];
+  if (aid.meaning) {
+    head.length = 1;
+    if (reading) {
+      const sound = document.createElement('span');
+      sound.className = 'trace-reading';
+      sound.textContent = reading;
+      head.push('  ', sound);
+    }
+    // Marked, as a definition may name a character ("variant of 尊").
+    head.push('  ', mixedSpan(aid.meaning, script));
+    if (aid.kind) {
+      head.push(document.createElement('br'));
+    }
+  }
+  const how = document.createElement('span');
+  how.className = 'trace-how';
+  fillHow(how, aid, char, script);
+  element.replaceChildren(...head, ...(aid.kind ? [how] : []));
+}
+
+// The way to remember `char` (fillTraceAid), into `element`.
+function fillHow(element, aid, char, script) {
+  const pieces = [];
+  if (aid.kind === null) {
+    return;
+  }
   if (aid.kind === 'tip') {
     // Written by an AI model and checked by no one: the dashed box, as on
     // the word's page (trustBadge in wordPage.js). Before the text, so that

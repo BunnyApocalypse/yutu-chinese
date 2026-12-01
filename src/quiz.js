@@ -1563,6 +1563,50 @@ export function createQuiz(target, size, handlers) {
     });
   }
 
+  // Takes `data` as the stroke data of `newChar` and hands it to Hanzi
+  // Writer (made the first time): for showCharacter and showWritten.
+  async function useData(newChar, script, useRawInput, data) {
+    char = newChar;
+    charScript = script;
+    rawInput = useRawInput;
+    baseData = data;
+    loadedData = data;
+    charData = data;
+    sequence = data.strokes.map((stroke, index) => index);
+    grassTops = grassTopsOf(data);
+    grassJoined = [];
+    frame = NO_FRAME;
+    framedData = data;
+    acceptedStrokes = [];
+    extent = extentOf(data);
+
+    if (!writer) {
+      writer = HanziWriter.create(target, char, {
+        width: size,
+        height: size,
+        padding,
+        showCharacter: false,
+        showOutline: false,
+        strokeColor: INVISIBLE,
+        outlineColor: themeColor('--outline'),
+        // Same color and width as the kept strokes, so a stroke doesn't
+        // visibly change at the moment it is accepted.
+        drawingColor: ink(),
+        drawingWidth: penWidth,
+        highlightColor: themeColor('--success'),
+        strokeHighlightSpeed: HINT_SPEED,
+        strokeAnimationSpeed: STROKE_ANIMATION_SPEED,
+        delayBetweenStrokes: PAUSE_BETWEEN_STROKES_MS,
+        // Tells Hanzi Writer to use our own data instead of fetching from
+        // its CDN. We always load a character before asking Hanzi Writer to
+        // show it, so the data it wants is the data we just loaded.
+        charDataLoader: (requestedChar, onLoad) => onLoad(charData),
+      });
+    } else {
+      await giveWriter(data);
+    }
+  }
+
   return {
     // Switches to a character and starts quizzing it. `script` is
     // 'traditional' or 'simplified' and decides which form is drawn.
@@ -1583,47 +1627,42 @@ export function createQuiz(target, size, handlers) {
       if (!data) {
         return false;
       }
-      char = newChar;
-      charScript = script;
-      rawInput = useRawInput;
-      baseData = data;
-      loadedData = data;
-      charData = data;
-      sequence = data.strokes.map((stroke, index) => index);
-      grassTops = grassTopsOf(data);
-      grassJoined = [];
-      frame = NO_FRAME;
-      framedData = data;
-      acceptedStrokes = [];
-      extent = extentOf(data);
-
-      if (!writer) {
-        writer = HanziWriter.create(target, char, {
-          width: size,
-          height: size,
-          padding,
-          showCharacter: false,
-          showOutline: false,
-          strokeColor: INVISIBLE,
-          outlineColor: themeColor('--outline'),
-          // Same color and width as the kept strokes, so a stroke doesn't
-          // visibly change at the moment it is accepted.
-          drawingColor: ink(),
-          drawingWidth: penWidth,
-          highlightColor: themeColor('--success'),
-          strokeHighlightSpeed: HINT_SPEED,
-          strokeAnimationSpeed: STROKE_ANIMATION_SPEED,
-          delayBetweenStrokes: PAUSE_BETWEEN_STROKES_MS,
-          // Tells Hanzi Writer to use our own data instead of fetching from
-          // its CDN. We always load a character before asking Hanzi Writer to
-          // show it, so the data it wants is the data we just loaded.
-          charDataLoader: (requestedChar, onLoad) => onLoad(charData),
-        });
-      } else {
-        await giveWriter(data);
-      }
-
+      await useData(newChar, script, useRawInput, data);
       await start();
+      return true;
+    },
+
+    // Shows a character as it was when finished, without quizzing it: the
+    // printed character in its verdict's color (as showVerdict takes it),
+    // with `picture`, a copy of your strokes on it (drawing()), on top. For
+    // going back to a character of a word already finished in Review (the
+    // owner, 2026-12-01: the arrow back gave an empty box and no grades).
+    // Writing it again is restart(). Returns as showCharacter does.
+    async showWritten(newChar, script, useRawInput, picture, passed) {
+      blank();
+      const asked = ++charsAsked;
+      const data = await loadCharData(newChar, script);
+      if (asked !== charsAsked) {
+        return null;
+      }
+      if (!data) {
+        return false;
+      }
+      await useData(newChar, script, useRawInput, data);
+      blanked = false;
+      completed = true;
+      target.append(demoLayer, drawnLayer);
+      // The copy's strokes, made to keep their width again as on the area
+      // (drawing() took that away for showing them small).
+      const strokes = picture?.querySelector('.drawn-strokes')?.cloneNode(true);
+      if (strokes) {
+        for (const path of strokes.querySelectorAll('path')) {
+          path.setAttribute('vector-effect', 'non-scaling-stroke');
+        }
+        drawnLayer.replaceChildren(...strokes.childNodes);
+      }
+      await setPrintedColor(() => referenceColor(passed));
+      writer.showCharacter();
       return true;
     },
 

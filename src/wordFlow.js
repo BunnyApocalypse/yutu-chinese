@@ -393,7 +393,7 @@ export function createWordFlow(elements) {
     practicing = true;
     tracing.number += 1;
     setOutlineVisible(true);
-    tracing.onChar?.(chars[index]);
+    tracing.onChar?.(chars[index], index);
     tracing.onCount?.(tracing.number, tracing.total);
     showCurrentCharacter();
   }
@@ -714,6 +714,10 @@ export function createWordFlow(elements) {
   // - a skipped one is written after all: the skip's verdict is forgotten,
   //   the mistakes made on it before it was skipped are kept.
   function goTo(index) {
+    if (showsWritten(index)) {
+      showWritten(index);
+      return;
+    }
     if (!finishedPerChar[position]) {
       mistakesPerChar[position] = carriedMistakes + currentMistakes;
       hintPerChar[position] = Boolean(hintPerChar[position]) || quiz.hintShownNow();
@@ -739,6 +743,45 @@ export function createWordFlow(elements) {
     const soFar = practicing ? 0 : mistakesPerChar[index] || 0;
     showCurrentCharacter();
     carriedMistakes = soFar;
+  }
+
+  // Once the word is finished in Review (practiceWhenDone), the arrows to a
+  // character written show it as it was written, its grades staying under
+  // it, rather than starting it over as practice (the owner, 2026-12-01:
+  // back after tracing a leech gave an empty "Practice" box with no grades,
+  // "like a liminal space"; they chose this from four ways). "Practice
+  // again" or a swipe up writes it again (startOver). Not for one skipped,
+  // which is written after all, as before.
+  function showsWritten(index) {
+    return (
+      Boolean(options.practiceWhenDone) &&
+      wordFinished() &&
+      Boolean(finishedPerChar[index]) &&
+      !skippedPerChar[index] &&
+      drawingPerChar[index] !== undefined
+    );
+  }
+
+  function showWritten(index) {
+    const wasPracticing = practicing;
+    position = index;
+    practicing = false;
+    charDone = true;
+    taps.mark();
+    if (options.hideOutline && outlineVisible) {
+      setOutlineVisible(false);
+    }
+    hideProgress();
+    statusElement.textContent =
+      chars.length > 1 ? wordDoneStatus() : options.hideMistakes ? '' : describeMistakes(mistakesPerChar[0]);
+    renderWordRow();
+    const verdict = passedPerChar[index] && retriesPerChar[index] > 0 ? 'retried' : passedPerChar[index];
+    quiz.showWritten(chars[index], options.script, options.rawInput !== false, drawingPerChar[index], verdict);
+    // Practicing another character meanwhile: its grades come back, as
+    // when the practice is written (Review's donePracticing).
+    if (wasPracticing) {
+      options.onPracticeDone?.();
+    }
   }
 
   backButton.addEventListener('click', goBack);
@@ -1077,7 +1120,8 @@ export function createWordFlow(elements) {
     // nothing (a leech's missed characters, review.js). Returns false if
     // the word isn't finished or there is nothing to trace.
     //   indexes: the positions of the characters, in order
-    //   onChar(char): a character's tracing begins
+    //   onChar(char, index): a character's tracing begins (index: its place
+    //                  among the word's characters with stroke data)
     //   onCount(number, total): which of how many is traced now (changes
     //                  when one is marked right meanwhile)
     //   onDone(): all are traced, or stopTracing was called

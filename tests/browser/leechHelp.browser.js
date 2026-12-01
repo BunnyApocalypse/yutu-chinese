@@ -170,8 +170,11 @@ describe('help with a leech', { concurrency: false }, () => {
     // 大 has no tip: Make Me a Hanzi's line, over the reading and meaning.
     // (A no-break space before Chinese in English text, lang.js: hence ".".)
     await waitUntil(page, `/One way to see it: A man.人 with outstretched arms/.test(document.getElementById('trace-tip').textContent)`, "大's line");
-    // The reading stays as its first line: the line fits beside it.
-    assert.equal(await textOf(page, '#trace-tip .pinyin'), 'dàxiǎo');
+    // First 大's own reading and meaning, the word's reading making way
+    // (the owner, 2026-12-01, with 尊敬): the first sense only.
+    assert.equal(await textOf(page, '#trace-tip .trace-reading'), 'dà');
+    assert.match(await page.evaluate(`document.getElementById('trace-tip').textContent`), /^大.+dà.+big, great, vast, high, deep.*One way to see it/);
+    assert.equal(await page.evaluate(`document.querySelector('#trace-tip .pinyin')`), null);
     // The area framed, "Leech · trace 1 of 2" on its edge.
     assert.equal(await page.evaluate(`document.getElementById('study-area').classList.contains('tracing')`), true);
     assert.equal(await textOf(page, 'trace-label'), 'Leech · trace 1 of 2');
@@ -180,6 +183,9 @@ describe('help with a leech', { concurrency: false }, () => {
     // 小 has a tip, marked as written by an AI model.
     await waitUntil(page, `/A hook.亅/.test(document.getElementById('trace-tip').textContent)`, "小's tip");
     assert.match(await textOf(page, '#trace-tip .note-badge'), /AI/);
+    // 小's reading is the second syllable of the word's; its first sense only.
+    assert.equal(await textOf(page, '#trace-tip .trace-reading'), 'xiǎo');
+    assert.match(await page.evaluate(`document.getElementById('trace-tip').textContent`), /small, tiny, insignificant/);
     assert.equal(await textOf(page, 'trace-label'), 'Leech · trace 2 of 2');
     await trace('小');
     // Done: the grades as they were, the reading and meaning back.
@@ -237,17 +243,32 @@ describe('help with a leech', { concurrency: false }, () => {
     assert.equal(await unavailable('back-button'), true, '‹ while tracing 小');
     assert.equal(await unavailable('skip-button'), true, '› while tracing 小');
     await trace('小');
-    // After tracing, ‹ goes back to 大 to practice it, and › on again, and
-    // the grades are as they were.
+    // After tracing, ‹ shows 大 as it was written, the grades staying (the
+    // owner: back gave an empty "Practice" box with no grades), and › 小.
     await waitUntil(page, grades, 'the grades after tracing');
     assert.equal(await unavailable('back-button'), false, '‹ after tracing');
     await tap(page, 'back-button');
     await waitUntil(page, `document.querySelector('#word-row .slot.current')?.textContent === '大'`, 'back on 大');
-    await waitUntil(page, `!document.getElementById('skip-button').classList.contains('unavailable')`, '› on 大');
+    await waitUntil(page, `document.querySelectorAll('#writing-area .drawn-strokes path').length > 0`, "大's strokes as written");
+    assert.equal(await page.evaluate(grades), true, 'the grades on 大');
+    assert.equal(await textOf(page, 'status'), 'Word done · 6 mistakes');
+    assert.equal(await textOf(page, 'practice-again-button'), 'Practice again');
+    assert.equal(await unavailable('skip-button'), false, '› on 大');
     await tap(page, 'skip-button');
     await waitUntil(page, `document.querySelector('#word-row .slot.current')?.textContent === '小'`, 'on to 小');
+    assert.equal(await page.evaluate(grades), true, 'the grades on 小');
+    // "Practice again" on 大 puts the grades away; ‹ then brings them back.
+    await tap(page, 'back-button');
+    await waitUntil(page, `document.querySelector('#word-row .slot.current')?.textContent === '大'`, 'back on 大 again');
+    await tap(page, 'practice-again-button');
+    await waitUntil(page, `document.getElementById('status').textContent === 'Practice'`, 'practicing 大');
+    assert.equal(await isShown(page, 'grade-row'), false);
+    await tap(page, 'skip-button');
+    await waitUntil(page, grades, 'the grades back on 小');
     assert.equal(await page.evaluate(`document.getElementById('study-area').classList.contains('tracing')`), false);
-    assert.equal(await isShown(page, 'trace-row'), false);
+    // A tap on the area goes on with the suggested grade, as before.
+    await page.evaluate(`['pointerdown', 'pointerup'].forEach((type) => document.getElementById('writing-area').dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true })))`);
+    await waitUntil(page, `document.getElementById('grade-row').hidden`, 'graded');
   });
 
   it('takes a character written right after all out of tracing', async () => {

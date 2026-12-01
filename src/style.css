@@ -594,6 +594,15 @@ dialog.side-menu::backdrop {
 .trace-tip-text .trace-char {
   font-size: 1.3em;
   font-weight: 700;
+  /* Bigger, but not making its line taller: placeTraceAid counts lines of
+     the text's own height, and a taller first line left the last one half
+     shown on a small phone (2026-12-01). */
+  line-height: 1;
+}
+
+/* The character's own reading, before its meaning (fillTraceAid). */
+.trace-tip-text .trace-reading {
+  color: var(--muted);
 }
 
 .trace-tip-text .trace-part {

@@ -530,9 +530,15 @@ describe('learning new words', { concurrency: false }, () => {
     await waitUntil(page, `!document.getElementById('grade-row').hidden`, 'the grades');
     const suggested = `document.querySelector('#grade-row button.primary').firstChild.textContent`;
     assert.equal(await page.evaluate(suggested), 'Good');
-    // Once the word is done, back again: practice, the tools in the grades'
-    // place; "Done practicing" brings the grades back unchanged.
+    // Once the word is done, back again: 小 as written, the grades staying
+    // (the owner, 2026-12-01: an empty "Practice" box there was "like a
+    // liminal space"). "Practice again" practices it, the tools in the
+    // grades' place; "Done practicing" brings the grades back unchanged.
     await tap(page, 'back-button');
+    await waitUntil(page, `document.querySelectorAll('#writing-area .drawn-strokes path').length > 0`, "小's strokes as written");
+    assert.equal(await isShown(page, 'grade-row'), true);
+    assert.equal(await textOf(page, 'status'), 'Word done · 1 mistake');
+    await tap(page, 'practice-again-button');
     await waitForFirstStroke();
     assert.equal(await textOf(page, 'status'), 'Practice');
     assert.equal(await isShown(page, 'grade-row'), false);

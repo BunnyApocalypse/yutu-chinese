@@ -22,7 +22,7 @@ import {
   setSetting,
   getReviewsOfWord,
 } from './db.js';
-import { traceAidFor, fillTraceAid } from './leechHelp.js';
+import { traceAidFor, fillTraceAid, syllableAt } from './leechHelp.js';
 import { gradeOptions, gradeButtons, gradeFor, retrievability, AGAIN, GOOD } from './scheduler.js';
 import { deckWithInside, isInDecks, dailyGoal, startingLevel } from './decks.js';
 import { createDeckChooser } from './deckChooser.js';
@@ -45,7 +45,7 @@ import {
 import { toneAnswers, readingsFor, describeReading } from './tones.js';
 import { scriptFor, scriptFlagFor } from './words.js';
 import { fillMixed, fillReading, langFor } from './lang.js';
-import { readingStyle } from './readingStyle.js';
+import { readingStyle, showReading } from './readingStyle.js';
 import { meaningWithoutChinese } from './dictionary.js';
 
 // Marks where Chinese was left out of a meaning until the box takes its
@@ -559,8 +559,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     );
     const shown = current;
     const started = flows.writing.trace(missed, {
-      onChar: (char) => {
-        showTraceAid(char, shown);
+      onChar: (char, index) => {
+        showTraceAid(char, shown, index);
         showTracedRight(char, shown);
       },
       onCount: (number, total) => {
@@ -635,11 +635,13 @@ export function createReview(elements, flows, settings, editWord, showWord, note
 
   // The way to remember the character traced, laid over the room of the
   // reading and the meaning, from under the card's top line, so that
-  // nothing moves (style.css, .trace-tip). The reading stays as its first
-  // line where the tip fits beside it (the owner, 2026-12-01); a tip too long
-  // even without it is cut, and a tap shows it all.
-  let traceAidShown = null; // { char, aid, script } while shown
-  async function showTraceAid(char, shown) {
+  // nothing moves (style.css, .trace-tip). First the character's own reading
+  // and meaning ("尊 zūn to honor, to respect, to venerate"; fillTraceAid);
+  // where there is no meaning, the word's reading stays as the first line
+  // if the tip fits beside it (the owner, 2026-12-01). Too long, it is cut,
+  // and a tap shows it all, with the character's whole definition.
+  let traceAidShown = null; // { char, aid, script, reading } while shown
+  async function showTraceAid(char, shown, index) {
     const aid = await traceAidFor(char);
     if (current !== shown || !flows.writing.isTracing()) {
       return;
@@ -648,7 +650,11 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       hideTraceAid();
       return;
     }
-    traceAidShown = { char, aid, script: cardScript(shown.word) };
+    const script = cardScript(shown.word);
+    // The character's syllable in the word's reading, where they match.
+    const chars = Array.from(shown.word[script]).filter((each) => each.trim() !== '');
+    const syllable = chars[index] === char ? syllableAt(readingOf(shown.word).primary, chars, index) : null;
+    traceAidShown = { char, aid, script, reading: syllable ? showReading(syllable) : null };
     placeTraceAid();
   }
 
@@ -656,10 +662,10 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (!traceAidShown) {
       return;
     }
-    const { char, aid, script } = traceAidShown;
+    const { char, aid, script, reading: charReading } = traceAidShown;
     const text = document.createElement('p');
     text.className = 'trace-tip-text';
-    fillTraceAid(text, aid, char, script);
+    fillTraceAid(text, aid, char, script, charReading);
     // The room: from under the card's top line to the bottom of the meaning
     // and the reading, whichever is lower.
     traceTip.hidden = false;
@@ -678,8 +684,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     text.style.setProperty('--trace-lines', 'none');
     const lineHeight = parseFloat(getComputedStyle(text).lineHeight);
     const needed = Math.round(text.getBoundingClientRect().height / lineHeight);
+    // The word's reading above, where the character's own isn't given.
     let reading = null;
-    if (!pinyinElement.hidden && pinyinElement.textContent !== '') {
+    if (!aid.meaning && !pinyinElement.hidden && pinyinElement.textContent !== '') {
       reading = pinyinElement.cloneNode(true);
       reading.removeAttribute('id');
       // From the second character traced on, the reading line is already
@@ -703,11 +710,18 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       text.tabIndex = 0;
       text.setAttribute('role', 'button');
       text.setAttribute('aria-description', t('common.showsAll'));
-      text.addEventListener('click', () => showText(char, text.textContent));
+      // In full: the character's reading and whole definition on a line,
+      // the way to remember it on the next.
+      const full = aid.meaning
+        ? [[charReading, aid.definition].filter(Boolean).join(' '), text.querySelector('.trace-how')?.textContent ?? '']
+            .filter(Boolean)
+            .join('\n')
+        : text.textContent;
+      text.addEventListener('click', () => showText(char, full));
       text.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
-          showText(char, text.textContent);
+          showText(char, full);
         }
       });
     }
