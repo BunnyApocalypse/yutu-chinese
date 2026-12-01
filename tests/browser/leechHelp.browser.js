@@ -184,7 +184,9 @@ describe('help with a leech', { concurrency: false }, () => {
     assert.equal(await page.evaluate(`document.getElementById('prompt-meaning').classList.contains('ghost')`), false);
     // Tracing saved nothing: only the grade is saved.
     assert.equal((await all('reviews')).length, 0);
-    await page.evaluate(`[...document.querySelectorAll('#grade-row .grade')].find((button) => button.firstChild.textContent === 'Again').click()`);
+    // A tap on the area goes on with the suggestion, as before tracing (it
+    // was refused once, the trace being taken for "Practice again").
+    await page.evaluate(`['pointerdown', 'pointerup'].forEach((type) => document.getElementById('writing-area').dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true })))`);
     let reviews = [];
     for (let attempt = 0; attempt < 50 && reviews.length === 0; attempt++) {
       await new Promise((resolve) => setTimeout(resolve, 100));

@@ -403,6 +403,10 @@ export function createWordFlow(elements) {
     }
     const { onDone } = tracing;
     tracing = null;
+    // As once the word was written: a tap on the area (or Enter) goes on
+    // with the suggested grade again. Left as practice, canGoOn would
+    // refuse the tap, as it does after "Practice again".
+    practicing = false;
     setOutlineVisible(false);
     quiz.setDemoStrokes(Boolean(options.demoStrokes));
     if (!charDone) {
