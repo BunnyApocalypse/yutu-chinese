@@ -631,6 +631,9 @@ export default {
   'review.leechTag': 'Sanguisuga',
   'review.tamedTag': 'Domata ✓',
   'review.skipTracing': 'Salta il ricalco',
+  'review.traceCount': 'Sanguisuga · ricalco {number} di {total}',
+  'review.traceWhy': 'Ricalcare ciò che hai sbagliato aiuta a fissare una sanguisuga.',
+  'review.tracedRight': 'Ho scritto bene {char}',
   'trace.title': 'Ricalcare una sanguisuga',
   'trace.explain': {
     one: 'Hai dimenticato {word} {count} volta: è una sanguisuga, una carta che continua a sfuggirti. Ricalcarla una volta, con un modo per ricordarla, aiuta a fissarla.',

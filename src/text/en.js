@@ -648,6 +648,12 @@ export default {
   'review.tamedTag': 'Tamed ✓',
   // Tracing a leech's missed character, in the grades' place
   'review.skipTracing': 'Skip tracing',
+  // Set into the writing area's top edge while a leech's missed characters are traced
+  'review.traceCount': 'Leech · trace {number} of {total}',
+  // Under the writing area while tracing, above its buttons
+  'review.traceWhy': 'Tracing what you missed helps a leech stick.',
+  // While tracing: the character was written right, only judged missed (after a ✓)
+  'review.tracedRight': 'I wrote {char} right',
   // The first time a leech is traced: a pop-up saying why, with a way to switch it off
   'trace.title': 'Tracing a leech',
   'trace.explain': {

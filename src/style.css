@@ -2061,6 +2061,66 @@ button.slot {
   -webkit-user-select: none;
 }
 
+/* Tracing a leech's missed characters (review.js, showTracingFrame): the
+   area framed in the leech's red, "Leech · trace 1 of 2" set into its top
+   edge on the page's color, so it reads as a gap in the frame. The frame's
+   width stays 2px, so nothing moves. */
+.study-area.tracing .writing-area {
+  border-color: var(--danger);
+}
+
+.trace-label {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  padding: 0 var(--space-small);
+  /* Above the frame's line the page, below it the area: no box shows. */
+  background: linear-gradient(var(--bg) 50%, var(--surface) 50%);
+  color: var(--danger);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.trace-label[hidden] {
+  display: none;
+}
+
+/* Fast, so the switch from the word as written isn't sudden but nothing is
+   waited on (the owner, 2026-12-01). */
+@media (prefers-reduced-motion: no-preference) {
+  .study-area.tracing .writing-area {
+    animation: trace-frame-in 0.25s ease-out;
+  }
+
+  .trace-label {
+    animation: trace-label-in 0.25s ease-out;
+  }
+}
+
+@keyframes trace-frame-in {
+  from {
+    border-color: var(--border);
+    opacity: 0.5;
+  }
+}
+
+@keyframes trace-label-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Above "I wrote 大 right" and "Skip tracing", a line of its own. */
+.trace-why {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+}
+
 /* Stands in for the writing area on tone, pinyin and meaning cards, at the
    same size. wordFlow.js sets --area-size when it sizes the writing area. */
 /* A row that keeps its room but is not to be seen (see showPartsFor in

@@ -684,6 +684,8 @@
           <!-- Beside the writing area: go back to a character skipped by accident, and skip the current character. -->
           <button id="back-button" class="side-arrow" type="button" data-t-aria-label="study.goBackToThe" data-t-title="study.goBackToThe"><svg class="side-arrow-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19" /></svg></button>
           <svg id="writing-area" class="writing-area"></svg>
+          <!-- Set into the area's top edge while a leech is traced (review.js). -->
+          <span id="trace-label" class="trace-label" hidden></span>
           <button id="skip-button" class="side-arrow" type="button" data-t-aria-label="study.skipThisCharacter" data-t-title="study.skipThisCharacterCounts"><svg class="side-arrow-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19" /></svg></button>
           <!-- Once a card is answered, "About this word" at the bottom of the
                writing area; on the other kinds it is moved into the card's
@@ -723,6 +725,8 @@
         <!-- Tracing a leech's missed characters before the grades (review.js):
              the one way past it, in the grades' place. -->
         <div id="trace-row" class="buttons trace-row" hidden>
+          <p class="trace-why" data-t="review.traceWhy"></p>
+          <button id="traced-right-button" type="button"></button>
           <button id="skip-trace-button" class="link-button" type="button" data-t="review.skipTracing"></button>
         </div>
         <!-- Between the characters of a word in Review: the verdict on the one

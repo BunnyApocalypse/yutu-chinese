@@ -172,13 +172,20 @@ describe('help with a leech', { concurrency: false }, () => {
     await waitUntil(page, `/One way to see it: A man.人 with outstretched arms/.test(document.getElementById('trace-tip').textContent)`, "大's line");
     // The reading stays as its first line: the line fits beside it.
     assert.equal(await textOf(page, '#trace-tip .pinyin'), 'dàxiǎo');
+    // The area framed, "Leech · trace 1 of 2" on its edge.
+    assert.equal(await page.evaluate(`document.getElementById('study-area').classList.contains('tracing')`), true);
+    assert.equal(await textOf(page, 'trace-label'), 'Leech · trace 1 of 2');
+    assert.equal(await textOf(page, 'traced-right-button'), '✓ I wrote 大 right');
     await trace('大');
     // 小 has a tip, marked as written by an AI model.
     await waitUntil(page, `/A hook.亅/.test(document.getElementById('trace-tip').textContent)`, "小's tip");
     assert.match(await textOf(page, '#trace-tip .note-badge'), /AI/);
+    assert.equal(await textOf(page, 'trace-label'), 'Leech · trace 2 of 2');
     await trace('小');
     // Done: the grades as they were, the reading and meaning back.
     await waitUntil(page, grades, 'the grades after tracing');
+    assert.equal(await page.evaluate(`document.getElementById('study-area').classList.contains('tracing')`), false);
+    assert.equal(await isShown(page, 'trace-label'), false);
     assert.equal(await suggested(), 'Again');
     assert.equal(await page.evaluate(`document.getElementById('trace-tip').hidden`), true);
     assert.equal(await page.evaluate(`document.getElementById('prompt-meaning').classList.contains('ghost')`), false);
@@ -206,6 +213,25 @@ describe('help with a leech', { concurrency: false }, () => {
     assert.equal(await suggested(), 'Again');
   });
 
+  it('takes a character written right after all out of tracing', async () => {
+    await makeDue(card('writing'));
+    await missBoth();
+    await waitUntil(page, `document.getElementById('status').textContent === 'Trace 大 once'`, 'tracing 大');
+    // 大 was right, only judged missed: on to 小, now the only one.
+    await tap(page, 'traced-right-button');
+    await waitUntil(page, `document.getElementById('status').textContent === 'Trace 小 once'`, 'tracing 小');
+    assert.equal(await textOf(page, 'trace-label'), 'Leech · trace 1 of 1');
+    // The grades and "About this word" still wait for tracing to end.
+    assert.equal(await isShown(page, 'grade-row'), false);
+    assert.equal(await isShown(page, 'card-about-button'), false);
+    assert.equal(await textOf(page, 'traced-right-button'), '✓ I wrote 小 right');
+    assert.equal(await page.evaluate(`document.querySelector('#word-row .slot').classList.contains('passed')`), true);
+    // 小 too: tracing ends, and with both right the card isn't failed.
+    await tap(page, 'traced-right-button');
+    await waitUntil(page, grades, 'the grades');
+    assert.notEqual(await suggested(), 'Again');
+  });
+
   it('turns tracing off from the pop-up, and then does not trace', async () => {
     await inDatabase(`stores.settings.put({ key: 'leechTraceExplained', value: false });`);
     await makeDue(card('writing'));
@@ -213,6 +239,9 @@ describe('help with a leech', { concurrency: false }, () => {
     await waitUntil(page, `document.getElementById('trace-dialog').open`, 'the pop-up');
     await tap(page, 'trace-dialog-off');
     await waitUntil(page, grades, 'the grades');
+    // And they stay: saving the setting once started the word over.
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    assert.equal(await page.evaluate(grades), true);
     const setting = (await all('settings')).find((each) => each.key === 'traceLeeches');
     assert.equal(setting?.value, false);
     // The next time: straight to the grades.

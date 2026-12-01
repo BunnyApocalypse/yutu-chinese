@@ -272,7 +272,10 @@ export async function createSettings(elements, onChange) {
     }
   }
 
-  async function change(key, value) {
+  // quiet: true to save it without telling the screen (onChange), which
+  // would start the card on screen over (review.refresh): for a setting
+  // changed from a card, whose effect begins with the next one.
+  async function change(key, value, { quiet = false } = {}) {
     settings[key] = value;
     // The look changes at once, before the setting is saved.
     if (key === 'theme') {
@@ -288,7 +291,9 @@ export async function createSettings(elements, onChange) {
       setTargetRetention(value);
     }
     await setSetting(key, value);
-    onChange();
+    if (!quiet) {
+      onChange();
+    }
   }
 
   scriptSelect.addEventListener('change', async () => {

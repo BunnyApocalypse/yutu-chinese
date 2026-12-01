@@ -120,7 +120,8 @@ const RECHECK_MS = 15 * 1000;
 // elements: the page elements review controls:
 //   countsElement, typeElement, meaningElement, pinyinElement, pinyinButton,
 //   gradeRow, verdictRow, practiceAgainButton, editWordButton, leechTag, donePanel, doneMessage, studyArea, scriptFlag,
-//   traceRow, skipTraceButton, traceTip (tracing a leech), traceDialog,
+//   traceRow, skipTraceButton, tracedRightButton, traceLabel, traceTip
+//   (tracing a leech), traceDialog,
 //   traceExplainText, traceDialogTrace, traceDialogOff (its first pop-up),
 //   showText(title, text) (a pop-up with a text in full: main.js's tell),
 //   lessonNote, skipLessonButton, lessonNextButton, learnNextButton, addWordsButton,
@@ -158,6 +159,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     gradeRow,
     traceRow,
     skipTraceButton,
+    tracedRightButton,
+    traceLabel,
     traceTip,
     traceDialog,
     traceExplainText,
@@ -551,7 +554,13 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const missed = result.passedPerChar.flatMap((passed, index) => (passed === false ? [index] : []));
     const shown = current;
     const started = flows.writing.trace(missed, {
-      onChar: (char) => showTraceAid(char, shown),
+      onChar: (char) => {
+        showTraceAid(char, shown);
+        showTracedRight(char, shown);
+      },
+      onCount: (number, total) => {
+        traceLabel.textContent = t('review.traceCount', { number, total });
+      },
       onDone: () => {
         if (current === shown) {
           endTracing();
@@ -567,12 +576,39 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     practiceAgainButton.hidden = true;
     cardAboutButton.hidden = true;
     traceRow.hidden = false;
+    showTracingFrame(true);
     explainTracingOnce();
   }
+
+  // The writing area framed in the leech's red, "Leech · trace 1 of 2" set
+  // into its top edge (style.css, .tracing), fading in quickly so the switch
+  // from the word as written isn't sudden (the owner, 2026-12-01, from
+  // pictures: local/leech-mockups/retrace-*).
+  function showTracingFrame(shown) {
+    studyArea.classList.toggle('tracing', shown);
+    traceLabel.hidden = !shown;
+  }
+
+  // "✓ I wrote 大 right": the character traced was written right after all,
+  // only judged missed (messy strokes); it is marked right, as by a tap on
+  // its box, and traced no more. Also the way out for a word of one
+  // character, which has no box.
+  function showTracedRight(char, shown) {
+    const mark = document.createElement('span');
+    mark.className = 'verdict-mark';
+    mark.setAttribute('aria-hidden', 'true');
+    mark.textContent = '✓ ';
+    const text = document.createElement('span');
+    fillMixed(text, t('review.tracedRight', { char }), cardScript(shown.word));
+    tracedRightButton.replaceChildren(mark, text);
+  }
+
+  tracedRightButton.addEventListener('click', () => flows.writing.markTracedRight());
 
   // Tracing is over: the grades as they were offered.
   function endTracing() {
     traceRow.hidden = true;
+    showTracingFrame(false);
     hideTraceAid();
     if (options) {
       gradeRow.hidden = false;
@@ -587,6 +623,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // or another card shown): only what is on screen is put away.
   function dropTracing() {
     traceRow.hidden = true;
+    showTracingFrame(false);
     hideTraceAid();
     flows.writing.dropTracing();
   }
@@ -710,7 +747,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   traceDialogOff.addEventListener('click', async () => {
     traceDialog.close();
     flows.writing.stopTracing();
-    await settings.change('traceLeeches', false);
+    // Quietly: a refresh would start the word just written over (it did,
+    // found 2026-12-01). Settings shows it off when next opened.
+    await settings.change('traceLeeches', false, { quiet: true });
   });
 
   // True if the card on screen, as just answered, is a leech: a tamed one
@@ -1610,6 +1649,11 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       button.append(label, wait);
       button.addEventListener('click', () => grade(value));
       gradeRow.appendChild(button);
+    }
+    // A verdict overruled while a leech is traced: the grades are ready,
+    // but wait until tracing ends (endTracing shows them).
+    if (flows.writing.isTracing()) {
+      return;
     }
     gradeRow.hidden = false;
     editWordButton.hidden = false;

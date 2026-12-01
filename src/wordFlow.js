@@ -214,8 +214,10 @@ export function createWordFlow(elements) {
   // Tracing a leech's missed characters once the word is finished (trace();
   // review.js; the owner, 2026-12-01): each is practiced in turn over its
   // outline, its next stroke shown, which changes nothing, as practicing
-  // does. null when not tracing; otherwise { queue, onChar, onDone }: the
-  // positions still to trace, and what to tell Review.
+  // does. null when not tracing; otherwise { queue, number, total, onChar,
+  // onCount, onDone }: the positions still to trace, which of how many is
+  // on screen ("trace 1 of 2"), and what to tell Review. A character
+  // marked right meanwhile is traced no more (untrace).
   let tracing = null;
 
   // What the current mode wants; see start().
@@ -389,9 +391,34 @@ export function createWordFlow(elements) {
     position = index;
     charDone = false;
     practicing = true;
+    tracing.number += 1;
     setOutlineVisible(true);
     tracing.onChar?.(chars[index]);
+    tracing.onCount?.(tracing.number, tracing.total);
     showCurrentCharacter();
+  }
+
+  // A character marked right while tracing ("I wrote 大 right", or its box):
+  // the one on screen goes on to the next, or ends tracing; one waiting is
+  // taken out. True if the writing area moved on.
+  function untrace(index) {
+    if (index === position && !charDone) {
+      tracing.number -= 1;
+      tracing.total -= 1;
+      if (tracing.queue.length > 0) {
+        traceNext();
+      } else {
+        endTracing();
+      }
+      return true;
+    }
+    const waiting = tracing.queue.indexOf(index);
+    if (waiting !== -1) {
+      tracing.queue.splice(waiting, 1);
+      tracing.total -= 1;
+      tracing.onCount?.(tracing.number, tracing.total);
+    }
+    return false;
   }
 
   // Tracing is over: every character traced, or "Skip tracing" (stopTracing).
@@ -811,9 +838,11 @@ export function createWordFlow(elements) {
   function setVerdict(index, passed) {
     passedPerChar[index] = passed;
     renderWordRow();
+    // Marked right while being traced, or waiting to be: not traced.
+    const movedOn = tracing && passed ? untrace(index) : false;
     // The printed character under the writing is colored to match, if it is
-    // the one on screen.
-    if (index === position) {
+    // the one on screen (while traced, once tracing ends: endTracing).
+    if (index === position && !tracing && !movedOn) {
       quiz.showVerdict(passed);
     }
     if (wordFinished()) {
@@ -1049,19 +1078,32 @@ export function createWordFlow(elements) {
     // the word isn't finished or there is nothing to trace.
     //   indexes: the positions of the characters, in order
     //   onChar(char): a character's tracing begins
+    //   onCount(number, total): which of how many is traced now (changes
+    //                  when one is marked right meanwhile)
     //   onDone(): all are traced, or stopTracing was called
-    trace(indexes, { onChar, onDone } = {}) {
+    trace(indexes, { onChar, onCount, onDone } = {}) {
       const queue = indexes.filter((index) => index >= 0 && index < chars.length);
       if (!wordFinished() || queue.length === 0) {
         return false;
       }
-      tracing = { queue, onChar, onDone };
+      tracing = { queue, number: 0, total: queue.length, onChar, onCount, onDone };
       traceNext();
       return true;
     },
 
     // Ends tracing before every character is traced ("Skip tracing").
     stopTracing: endTracing,
+
+    // The character being traced was written right after all ("I wrote 大
+    // right"): its verdict overruled, as by a tap on its box (setVerdict).
+    markTracedRight() {
+      if (tracing && !charDone) {
+        setVerdict(position, true);
+      }
+    },
+
+    // The character being traced, or null.
+    tracedChar: () => (tracing ? chars[position] : null),
 
     // Forgets tracing without touching the writing area or telling Review:
     // the card was graded meanwhile, or another came up.

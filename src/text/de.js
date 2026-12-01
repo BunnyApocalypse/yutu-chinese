@@ -631,6 +631,9 @@ export default {
   'review.leechTag': 'Problemkarte',
   'review.tamedTag': 'Gezähmt ✓',
   'review.skipTracing': 'Nachfahren überspringen',
+  'review.traceCount': 'Problemkarte · {number} von {total} nachfahren',
+  'review.traceWhy': 'Nachzufahren, was du verfehlt hast, hilft, dass eine Problemkarte hängen bleibt.',
+  'review.tracedRight': '{char} habe ich richtig geschrieben',
   'trace.title': 'Eine Problemkarte nachfahren',
   'trace.explain': {
     one: 'Du hast {word} {count} Mal vergessen, also ist es eine Problemkarte: eine Karte, die dir immer wieder entgleitet. Sie einmal mit einer Merkhilfe nachzufahren, hilft, sie zu behalten.',
