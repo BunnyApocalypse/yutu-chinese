@@ -38,6 +38,7 @@ import {
 } from './session.js';
 import { describeReading } from './tones.js';
 import { scriptFor, scriptFlagFor } from './words.js';
+import { changedFields } from './wordRecord.js';
 import { fillMixed, fillReading, langFor } from './lang.js';
 import { readingStyle, showReading } from './readingStyle.js';
 import { meaningWithoutChinese } from './dictionary.js';
@@ -997,13 +998,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     }
     const after = result.word;
     // The word is read again for every screen (studyData.js) before this.
-    const fields = new Set([...Object.keys(before), ...Object.keys(after || {})]);
-    fields.delete('definition');
-    // When the word was saved is filled in by the database, and always differs.
-    fields.delete('changedAt');
-    // Compared as text, since some fields are lists (`decks`).
-    const same = (field) => JSON.stringify(before[field]) === JSON.stringify(after[field]);
-    const onlyMeaningChanged = after && [...fields].every(same);
+    // (When it was saved always differs, and is not counted: wordRecord.js.)
+    const onlyMeaningChanged = after && changedFields(before, after).every((field) => field === 'definition');
     if (onlyMeaningChanged) {
       // The answer stays up with the corrected meaning, still to be graded.
       current.word = after;

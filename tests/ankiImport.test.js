@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import initSqlJs from 'sql.js';
 
 import { openAnkiFile, readCollection } from '../src/ankiFile.js';
+import { undeclaredFields } from '../src/wordRecord.js';
 import {
   cleanField,
   fieldsInTemplate,
@@ -276,6 +277,8 @@ test("a note that is one of the app's radicals becomes that radical", () => {
   assert.equal(line.definition, 'line (a stroke)');
   assert.ok(plan.words.find((word) => word.id === '氵|radical'));
   assert.ok(plan.words.find((word) => word.id === '水|shui3'));
+  // Every field the words are given is declared (wordRecord.js).
+  assert.deepEqual(plan.words.flatMap(undeclaredFields), []);
   // A radical keeps its Anki schedule on its meaning card only: it has no
   // pinyin or tone card. The word 水 has all three.
   const kinds = (id) => plan.cards.filter((card) => card.wordId === id).map((card) => card.type).sort();
@@ -420,6 +423,7 @@ test("a note that is a sentence becomes one of the app's sentences", () => {
   assert.equal(plan.report.newSentences, 1);
   assert.equal(plan.report.newWords, 0);
   const [sentence] = plan.words;
+  assert.deepEqual(undeclaredFields(sentence), []);
   assert.equal(sentence.id, '我姓王。|sentence');
   assert.equal(sentence.kind, 'sentence');
   assert.deepEqual(sentence.suspended, ['writing']);

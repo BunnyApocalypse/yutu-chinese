@@ -6,25 +6,10 @@
 // plain JavaScript object, found by its key.
 //
 //   words     key: id      { id, traditional, simplified, pinyin, definition,
-//                            order, addedAt, changedAt } and, for some,
-//                          pinyinTaiwan, pinyinAlso, cardScript, learnedAt,
-//                          learnDuration, decks, formerIds, suspended,
-//                          startedOverAt. `learnDuration` is how long the
-//                          word's lesson in Learn took, in milliseconds
-//                          (timing.js; words learned from 2026-10-19).
-//                          `suspended` lists the kinds of card that are not
-//                          to come up (leeches.js); `startedOverAt` has, by
-//                          kind of card, when it was last started over
-//                          (cardManager.js). `importedAt` is when a word
-//                          whose cards came from Anki or Skritter was
-//                          brought over (ankiImport.js, skritterImport.js).
-//                          New words are introduced in the order of `order`,
-//                          lowest first; it may be negative.
-//                          `decks` lists the IDs of the decks the word is in.
-//                          `formerIds` lists the IDs the word had before its
-//                          characters or pinyin were corrected, so that
-//                          another device's records under an old ID can be
-//                          matched to it.
+//                            order, addedAt, changedAt } and, for some, more:
+//                          every field a word record can have is declared,
+//                          with what it means, in wordRecord.js. Sentences
+//                          and radicals are word records too.
 //   cards     key: id      { id, wordId, type, due, firstReviewedAt, fsrsState }
 //                          One per word and card type ('meaning', 'pinyin',
 //                          'tone', 'writing'). The id is "<wordId>#<type>".
@@ -94,9 +79,10 @@
 //                          such as its device ID and the batches taken in.
 //
 // `changedAt` is when a record was last saved (a number, like Date.now()).
-// It is filled in here, by putAll, so that when two devices' data are
-// combined the newer version of a record can be kept. Records saved before
-// 2026-10-13 have none.
+// It is filled in here, by the functions below that save words, settings or
+// decks (stamped), never by their callers, so that when two devices' data
+// are combined the newer version of a record can be kept. Records saved
+// before 2026-10-13 have none.
 //
 // IndexedDB's own interface is built on callbacks and is awkward to use. The
 // functions below wrap it so the rest of the app can simply "await" results.
@@ -125,6 +111,9 @@ export const STORES = ['words', 'cards', 'reviews', 'settings', 'removed', 'deck
 
 // The stores whose records are given a `changedAt` when saved.
 const STAMPED = ['words', 'settings', 'decks'];
+
+// A word, setting or deck with the time it is saved (`changedAt`).
+const stamped = (record, changedAt) => ({ ...record, changedAt });
 
 // The stores whose changes syncing sends to other devices. Cards are not
 // among them: they are worked out from the reviews.
@@ -304,10 +293,10 @@ export async function getAllInParts(storeName, onPart, partSize = 5000) {
 //        It is not sent to other devices either: each makes it for itself.
 export function putAll(storeName, records, { stamp = true } = {}) {
   const changedAt = Date.now();
-  const stamped = stamp && STAMPED.includes(storeName);
+  const stamping = stamp && STAMPED.includes(storeName);
   const keyName = storeName === 'settings' ? 'key' : 'id';
   return changing([storeName], (tx, note) => {
-    const saved = records.map((record) => (stamped ? { ...record, changedAt } : record));
+    const saved = records.map((record) => (stamping ? stamped(record, changedAt) : record));
     for (const record of saved) {
       tx.objectStore(storeName).put(record);
       if (stamp) {
@@ -364,7 +353,7 @@ export function renameWord(oldId, word) {
   return changing(['words', 'cards', 'reviews'], (tx, note) => {
     const words = tx.objectStore('words');
     words.delete(oldId);
-    words.put({ ...word, changedAt: Date.now() });
+    words.put(stamped(word, Date.now()));
     note('words', word.id);
     // getAll() answers later, through onsuccess; the transaction stays open
     // until the work started there is done.
@@ -394,7 +383,7 @@ export function renameWord(oldId, word) {
 // Returns the word as saved.
 export function startCardsOver(word, cardIds) {
   return changing(['words', 'cards'], (tx, note) => {
-    const saved = { ...word, changedAt: Date.now() };
+    const saved = stamped(word, Date.now());
     tx.objectStore('words').put(saved);
     note('words', word.id);
     for (const id of cardIds) {
@@ -410,7 +399,7 @@ export function startCardsOver(word, cardIds) {
 export function saveKnown(entries) {
   const changedAt = Date.now();
   return changing(['words', 'cards', 'reviews'], (tx, note) => {
-    const saved = entries.map(({ word }) => ({ ...word, changedAt }));
+    const saved = entries.map(({ word }) => stamped(word, changedAt));
     for (const [index, { word, cards, reviews }] of entries.entries()) {
       tx.objectStore('words').put(saved[index]);
       note('words', word.id);
@@ -433,11 +422,11 @@ export function saveImport({ words, decks, cards, reviews }) {
   const changedAt = Date.now();
   return changing(['words', 'decks', 'cards', 'reviews'], (tx, note) => {
     for (const deck of decks) {
-      tx.objectStore('decks').put({ ...deck, changedAt });
+      tx.objectStore('decks').put(stamped(deck, changedAt));
       note('decks', deck.id);
     }
     for (const word of words) {
-      tx.objectStore('words').put({ ...word, changedAt });
+      tx.objectStore('words').put(stamped(word, changedAt));
       note('words', word.id);
     }
     for (const card of cards) {
@@ -704,7 +693,7 @@ export async function readEverything() {
 // so a record changed here since then is left as it is, not replaced by one
 // worked out from the older copy (the review of 2026-11-09): one added
 // since, a word, setting or deck saved again (`changedAt`, stamped by
-// putAll), a card graded again (`lastReviewedAt`), a review corrected
+// this file), a card graded again (`lastReviewedAt`), a review corrected
 // (`correctedAt`). That change is newer, and in the outbox to be sent; the
 // next batch from elsewhere touching it combines the two. Compared with
 // the copy read, not with a time, as a record from another device carries

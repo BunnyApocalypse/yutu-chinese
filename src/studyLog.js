@@ -27,6 +27,7 @@ import { CARD_TYPES, cardIdFor, otherScriptCardId, cardIdsOfKind } from './sessi
 import { gradeOptions, AGAIN } from './scheduler.js';
 import { becameLeech, withSuspended } from './leeches.js';
 import { markedKnown, withStartedOver } from './cardManager.js';
+import { withoutBookkeeping } from './wordRecord.js';
 
 // A writing card's verdicts, one per character. A word of one character has
 // no verdict of its own to overrule (its row of slots is not shown): the
@@ -186,8 +187,7 @@ export function createStudyLog({ store, catalog, getSettings, newId, now = () =>
   // Returns the word as saved.
   function suspend(word, type) {
     // `changedAt` is put on again when the word is saved.
-    const { changedAt, ...suspended } = withSuspended(word, type);
-    return store.saveWord(suspended);
+    return store.saveWord(withoutBookkeeping(withSuspended(word, type)));
   }
 
   // One kind of card of a word started over: its cards are removed and the
@@ -195,7 +195,7 @@ export function createStudyLog({ store, catalog, getSettings, newId, now = () =>
   // as the word's page does (cardsPanel.js). Its reviews stay.
   // Returns { word, cardIds }: the word as saved and the cards removed.
   async function startOver(word, type) {
-    const { changedAt, ...startedOver } = withStartedOver(word, type, now());
+    const startedOver = withoutBookkeeping(withStartedOver(word, type, now()));
     const cardIds = cardIdsOfKind(word, type);
     return { word: await store.startCardsOver(startedOver, cardIds), cardIds };
   }

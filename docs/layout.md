@@ -30,6 +30,7 @@
 - `src/session.js`: plain calculation, no page or database: which card is next (`planSession`), card IDs (`cardIdFor` and the helpers beside it), the suggested grade for writing (`suggestGrade`, `judgeChar`), the 4:00 day boundary, the daily new-word limit, the hold between cards of one word.
 - `src/cardCatalog.js`: the card catalog: which cards a word can have, for Review, the lesson and the Progress tab alike (`docs/cards.md`, "The card catalog"); tested in `tests/cardCatalog.test.js`.
 - `src/studyLog.js`: the study log: what is saved when the learner answers (a grade, a correction, a word known or learned, forms learned, a leech suspended, a card started over), through a small store, handing back what was saved (`docs/cards.md`, "The card catalog"); tested in `tests/studyLog.test.js`.
+- `src/wordRecord.js`: every field of a word record declared once (form, kept, bookkeeping) with its rule for combining devices; what editing carries over, comparing without `changedAt` (`docs/merging.md`); tested in `tests/wordRecord.test.js`.
 - `src/studyData.js`: the study data: the one copy of the words, cards and decks in memory, which every screen reads; told of changes by whoever saves, and telling the screens (`docs/cards.md`, "The card catalog"); tested in `tests/studyData.test.js`.
 - `src/db.js`: small promise wrapper around IndexedDB. The store layout is documented at the top of the file.
 - `src/decks.js`: the plain calculation behind decks: the tree, which words are in a deck, a deck's daily goal, the decks of the ready-made lists.

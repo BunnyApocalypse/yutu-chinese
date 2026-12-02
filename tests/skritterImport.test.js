@@ -6,6 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
+import { undeclaredFields } from '../src/wordRecord.js';
 import {
   readSkritterExport,
   describeSkritter,
@@ -146,6 +147,8 @@ test('every card studied keeps its history and is due when Skritter said', () =>
   assert.ok(reviews.every((review) => review.fromSkritter && review.id.startsWith('skritter-')));
   // Words with cards from Skritter learn the rest a few a day.
   assert.ok(words.every((word) => word.importedAt === NOW));
+  // Every field the words are given is declared (wordRecord.js).
+  assert.deepEqual(words.flatMap(undeclaredFields), []);
 });
 
 test('the same file gives the same reviews, so importing it twice adds nothing', () => {

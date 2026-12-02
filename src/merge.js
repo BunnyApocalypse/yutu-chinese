@@ -20,9 +20,9 @@
 //             The marks themselves are all kept.
 //   settings  The one saved later is kept, setting by setting; those that
 //             belong to the device stay as they are on this device.
-//   A word's `learnedAt` is the earlier of the two sides' (with that side's
-//   `learnDuration`), and each time in its `startedOverAt` the later,
-//   whichever record is kept.
+//   A word's study state (`learnedAt`, `startedOverAt` and the like) is
+//   combined from both sides whichever record is kept, field by field, as
+//   src/wordRecord.js declares.
 //   cards     Not combined, but worked out afresh from the combined reviews
 //             (replay in scheduler.js), unless one side already has every
 //             review of the card, each as kept: then its card is kept as
@@ -36,6 +36,7 @@ import { replay } from './scheduler.js';
 import { cardIdFor } from './session.js';
 import { countedFrom } from './cardManager.js';
 import { t } from './text.js';
+import { combineVersions } from './wordRecord.js';
 
 // Settings that say something about the device, not about the learner.
 // Syncing leaves them out too (syncBatch.js). The learner's own choices in
@@ -160,30 +161,12 @@ function underCurrentId(record, currentId) {
 
 // Combines the words of both sides. Returns them by ID.
 function mergeWords(mine, theirs, currentId, removedAt) {
-  // When each word was learned, under its current ID: the earliest known on
-  // either side, whichever record is kept, with how long that lesson took:
-  // { learnedAt, learnDuration }.
-  const learned = new Map();
-  const formerIds = new Map();
-  // When each kind of card of a word was last started over, on either side:
-  // the later time, whichever record is kept.
-  const startedOverAt = new Map();
-  // When its forms in the other script were learned (otherScript.js): the
-  // earliest, as for learnedAt.
-  const formsLearnedAt = new Map();
+  // Every version of each word, under its current ID, this device's first:
+  // their study state is combined whichever record is kept (combineVersions
+  // in wordRecord.js says how, field by field).
+  const versions = new Map();
   for (const word of [...mine, ...theirs]) {
-    const id = currentId(word.id);
-    if (word.formsLearnedAt !== undefined && word.formsLearnedAt < (formsLearnedAt.get(id) ?? Infinity)) {
-      formsLearnedAt.set(id, word.formsLearnedAt);
-    }
-    if (word.learnedAt !== undefined && word.learnedAt < (learned.get(id)?.learnedAt ?? Infinity)) {
-      learned.set(id, { learnedAt: word.learnedAt, learnDuration: word.learnDuration });
-    }
-    for (const [type, time] of Object.entries(word.startedOverAt || {})) {
-      const known = startedOverAt.get(id) || {};
-      startedOverAt.set(id, { ...known, [type]: Math.max(time, known[type] ?? -1) });
-    }
-    formerIds.set(id, [...(formerIds.get(id) || []), ...(word.formerIds || [])]);
+    addTo(versions, currentId(word.id), word);
   }
 
   // A record still under an ID that was corrected elsewhere is an old copy:
@@ -196,25 +179,7 @@ function mergeWords(mine, theirs, currentId, removedAt) {
       words.delete(id);
       continue;
     }
-    const merged = { ...word };
-    if (learned.has(id)) {
-      merged.learnedAt = learned.get(id).learnedAt;
-      delete merged.learnDuration;
-      if (learned.get(id).learnDuration !== undefined) {
-        merged.learnDuration = learned.get(id).learnDuration;
-      }
-    }
-    if (startedOverAt.has(id)) {
-      merged.startedOverAt = startedOverAt.get(id);
-    }
-    if (formsLearnedAt.has(id)) {
-      merged.formsLearnedAt = formsLearnedAt.get(id);
-    }
-    const former = [...new Set(formerIds.get(id))].filter((formerId) => formerId !== id);
-    if (former.length > 0) {
-      merged.formerIds = former;
-    }
-    words.set(id, merged);
+    words.set(id, combineVersions(word, versions.get(id)));
   }
   return words;
 }

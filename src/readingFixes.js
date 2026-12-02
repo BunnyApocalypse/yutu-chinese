@@ -13,6 +13,7 @@
 
 import { proposeMeaning, MEANING_DETAILS } from './dictionary.js';
 import { withFormerId } from './words.js';
+import { withoutBookkeeping } from './wordRecord.js';
 import { isSentence } from './sentences.js';
 
 // The corrections file, as text, read into [{ list, simplified, wrong, right }].
@@ -72,10 +73,9 @@ export function correctedWord(word, fix, entries, detail) {
   const proposedFromWrong = wrong ? MEANING_DETAILS.map((each) => proposeMeaning(wrong.meanings, each)) : [];
   const definition =
     right && proposedFromWrong.includes(word.definition) ? proposeMeaning(right.meanings, detail) : word.definition;
-  const corrected = { ...word, pinyin: fix.right, id: `${word.traditional}|${fix.right}`, definition };
   // A record read from the database carries the time it was saved; the new
   // one is stamped when it is saved (renameWord).
-  delete corrected.changedAt;
+  const corrected = withoutBookkeeping({ ...word, pinyin: fix.right, id: `${word.traditional}|${fix.right}`, definition });
   return withFormerId(corrected, word);
 }
 
@@ -150,7 +150,6 @@ export function correctedForm(word, fix, entries, detail) {
   const proposedFromWrong = wrong ? MEANING_DETAILS.map((each) => proposeMeaning(wrong.meanings, each)) : [];
   const definition =
     right && proposedFromWrong.includes(word.definition) ? proposeMeaning(right.meanings, detail) : word.definition;
-  const corrected = { ...word, traditional: fix.right, id: `${fix.right}|${word.pinyin}`, definition };
-  delete corrected.changedAt;
+  const corrected = withoutBookkeeping({ ...word, traditional: fix.right, id: `${fix.right}|${word.pinyin}`, definition });
   return withFormerId(corrected, word);
 }

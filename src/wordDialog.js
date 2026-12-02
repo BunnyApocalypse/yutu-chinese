@@ -4,12 +4,12 @@
 // Moved here from wordsPanel.js on 2026-10-17, when it was split by screen;
 // the two share the word that is open.
 //
-// The panel rebuilds the word from its form, so what is not in the form is
-// carried over by hand (see the submit handler): decks, formerIds, learnedAt,
-// learnDuration, suspended, startedOverAt, importedAt, formsLearnedAt
-// (CLAUDE.md).
+// The panel rebuilds the word from its form; what is not in the form (its
+// study state and history) is carried over from the word as stored
+// (keptOnEdit; which fields those are is declared in wordRecord.js).
 
 import { putAll, removeWord, renameWord } from './db.js';
+import { keptOnEdit, withoutBookkeeping } from './wordRecord.js';
 import { wordId } from './wordList.js';
 import { showReading } from './readingStyle.js';
 import { fillMixed } from './lang.js';
@@ -222,9 +222,10 @@ export function createWordDialog(shared) {
         dialogNote.textContent = t('sentence.needsDeck');
         return;
       }
-      const { changedAt, suspended: wasSuspended, cloze: oldCloze, ...kept } = openWord;
+      // Its study state carried over; which cards are suspended is changed
+      // on the word's page, not here.
       const sentence = {
-        ...kept,
+        ...keptOnEdit(openWord),
         id: sentenceId(traditional),
         traditional,
         simplified,
@@ -237,10 +238,6 @@ export function createWordDialog(shared) {
           script === 'traditional'
             ? { traditional: cloze.own, simplified: cloze.other }
             : { traditional: cloze.other, simplified: cloze.own };
-      }
-      // Which cards are suspended is changed on the word's page, not here.
-      if (wasSuspended) {
-        sentence.suspended = wasSuspended;
       }
       if (sentence.id === openWord.id) {
         await putAll('words', [sentence]);
@@ -269,9 +266,9 @@ export function createWordDialog(shared) {
         dialogNote.textContent = t('edit.radicalNeedsDeck');
         return;
       }
-      const { changedAt, ...kept } = openWord;
+      // Only its meaning and decks can be changed (no boxes for the rest).
       const radical = {
-        ...kept,
+        ...withoutBookkeeping(openWord),
         definition,
         decks: decksAfter(),
       };
@@ -295,12 +292,13 @@ export function createWordDialog(shared) {
       dialogNote.textContent = checked.problem;
       return;
     }
-    // Start from the tidied word, so a Taiwan reading that was cleared is gone.
+    // Start from the tidied word, so a Taiwan reading that was cleared is
+    // gone, with its study state carried over (keptOnEdit). Which cards are
+    // suspended is changed on the word's page, not here.
     const saved = {
       ...checked.word,
       id: wordId(checked.word),
-      order: openWord.order,
-      addedAt: openWord.addedAt,
+      ...keptOnEdit(openWord),
     };
     if (decksAfter().length === 0) {
       byId('edit-decks-row').open = true;
@@ -318,28 +316,6 @@ export function createWordDialog(shared) {
         fillMixed(dialogNote, t('edit.noStrokeData', { chars: missing.join(' ') }), script);
         return;
       }
-    }
-    if (openWord.formerIds) {
-      saved.formerIds = openWord.formerIds;
-    }
-    if (openWord.learnedAt !== undefined) {
-      saved.learnedAt = openWord.learnedAt;
-    }
-    if (openWord.learnDuration !== undefined) {
-      saved.learnDuration = openWord.learnDuration;
-    }
-    if (openWord.startedOverAt) {
-      saved.startedOverAt = openWord.startedOverAt;
-    }
-    if (openWord.importedAt !== undefined) {
-      saved.importedAt = openWord.importedAt;
-    }
-    if (openWord.formsLearnedAt !== undefined) {
-      saved.formsLearnedAt = openWord.formsLearnedAt;
-    }
-    // Which cards are suspended is changed on the word's page, not here.
-    if (openWord.suspended) {
-      saved.suspended = openWord.suspended;
     }
     if (saved.id === openWord.id) {
       await putAll('words', [saved]);

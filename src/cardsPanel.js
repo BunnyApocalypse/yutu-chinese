@@ -6,6 +6,7 @@
 import { putAll, removeWords, startCardsOver, saveKnown, randomId } from './db.js';
 import { CARD_TYPES, allCardIds, cardIdsOfKind, formatInterval } from './session.js';
 import { cardsOfWord, withStartedOver, markedKnown } from './cardManager.js';
+import { withoutBookkeeping } from './wordRecord.js';
 import { fillDeckSelect } from './decksPanel.js';
 import { deckButtonFor } from './deckChooser.js';
 import { withDeck, withoutDecks, deckWithInside, readyMadeDeck } from './decks.js';
@@ -159,7 +160,7 @@ export function createCardsPanel({
   // Suspends one kind of card of the open word, or resumes it, at once. A
   // word's writing cards in both scripts go together (leeches.js).
   async function setSuspended(type, on) {
-    const { changedAt, suspended = [], ...rest } = openWord;
+    const { suspended = [], ...rest } = withoutBookkeeping(openWord);
     const kinds = on ? [...new Set([...suspended, type])] : suspended.filter((kind) => kind !== type);
     await putAll('words', [kinds.length > 0 ? { ...rest, suspended: kinds } : rest]);
     await afterWordChange();
