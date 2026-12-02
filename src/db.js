@@ -295,7 +295,8 @@ export async function getAllInParts(storeName, onPart, partSize = 5000) {
 }
 
 // Saves records, replacing any that have the same key. Words, settings and
-// decks are marked with the time (`changedAt`).
+// decks are marked with the time (`changedAt`). Returns the records as
+// saved, with that time on them.
 //
 // stamp: false leaves `changedAt` as it is, for a change the app makes by
 //        itself to bring old records up to date. Such a change must not make
@@ -306,12 +307,14 @@ export function putAll(storeName, records, { stamp = true } = {}) {
   const stamped = stamp && STAMPED.includes(storeName);
   const keyName = storeName === 'settings' ? 'key' : 'id';
   return changing([storeName], (tx, note) => {
-    for (const record of records) {
-      tx.objectStore(storeName).put(stamped ? { ...record, changedAt } : record);
+    const saved = records.map((record) => (stamped ? { ...record, changedAt } : record));
+    for (const record of saved) {
+      tx.objectStore(storeName).put(record);
       if (stamp) {
         note(storeName, record[keyName]);
       }
     }
+    return saved;
   });
 }
 
@@ -388,24 +391,28 @@ export function renameWord(oldId, word) {
 
 // Starts cards over: removes them and saves their word, which carries the
 // time (see withStartedOver in cardManager.js), together. Their reviews stay.
+// Returns the word as saved.
 export function startCardsOver(word, cardIds) {
   return changing(['words', 'cards'], (tx, note) => {
-    tx.objectStore('words').put({ ...word, changedAt: Date.now() });
+    const saved = { ...word, changedAt: Date.now() };
+    tx.objectStore('words').put(saved);
     note('words', word.id);
     for (const id of cardIds) {
       tx.objectStore('cards').delete(id);
     }
+    return saved;
   });
 }
 
 // Saves words marked as known with the cards and reviews that go with it
 // (see markedKnown in cardManager.js), all together.
-// entries: [{ word, cards, reviews }]
+// entries: [{ word, cards, reviews }]. Returns the words as saved.
 export function saveKnown(entries) {
   const changedAt = Date.now();
   return changing(['words', 'cards', 'reviews'], (tx, note) => {
-    for (const { word, cards, reviews } of entries) {
-      tx.objectStore('words').put({ ...word, changedAt });
+    const saved = entries.map(({ word }) => ({ ...word, changedAt }));
+    for (const [index, { word, cards, reviews }] of entries.entries()) {
+      tx.objectStore('words').put(saved[index]);
       note('words', word.id);
       for (const card of cards) {
         tx.objectStore('cards').put(card);
@@ -415,6 +422,7 @@ export function saveKnown(entries) {
         note('reviews', review.id);
       }
     }
+    return saved;
   });
 }
 

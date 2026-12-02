@@ -31,12 +31,9 @@ import {
   suggestGrade,
   judgeChar,
   formatInterval,
-  cardIdFor,
-  otherScriptCardId,
   nextToLearn,
   heldForGapWord,
   CARD_TYPES,
-  cardIdsOfKind,
   startOfStudyDay,
   practiceCards,
 } from './session.js';
@@ -66,11 +63,9 @@ import {
   lastMisses,
   lastMissOf,
   lapsesOf,
-  withSuspended,
-  becameLeech,
 } from './leeches.js';
 import { speak } from './speech.js';
-import { markedKnown, withStartedOver } from './cardManager.js';
+import { createStudyLog } from './studyLog.js';
 import { ask } from './confirm.js';
 import { isSentence, sentenceWriting, learnedWhenAdded, shortForm } from './sentences.js';
 import { isRadical } from './radicals.js';
@@ -222,6 +217,19 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   let loading = Promise.resolve();
   // Which cards a word can have, how it reads, the script it is studied in.
   const { readingOf, toneAnswersOf, hasCardType, otherCardsOf } = catalog;
+  // What is saved when the learner answers (studyLog.js), saved here in the
+  // database. Each call hands back what was saved, for the copy held here.
+  const log = createStudyLog({
+    store: {
+      saveReview,
+      saveKnown,
+      saveWord: (word) => putAll('words', [word]).then(([saved]) => saved),
+      startCardsOver,
+    },
+    catalog,
+    getSettings: () => settings,
+    newId: randomId,
+  });
   // The cards Review plans: the catalog's, the own cards only of words in
   // the decks ticked (studiedCardType, below).
   const reviewCatalog = { ...catalog, hasCardType: (word, type) => studiedCardType(word, type) };
@@ -1055,23 +1063,22 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     noticeElement.hidden = text === '';
   }
 
-  // Suspends one kind of card of a word, here and in the database.
-  async function suspend(word, type) {
-    // `changedAt` is put on by the database when the word is saved.
-    const { changedAt, ...suspended } = withSuspended(word, type);
-    await putAll('words', [suspended]);
-    words = words.map((entry) => (entry.id === word.id ? suspended : entry));
+  // A word as the study log saved it, in place of the one held under its ID.
+  function keepWord(saved) {
+    words = words.map((entry) => (entry.id === saved.id ? saved : entry));
   }
 
-  // Starts one kind of card of a word over, here and in the database: the
-  // card is removed and the word notes when (see withStartedOver), in both
-  // scripts for a writing card, as the word's page does (cardsPanel.js).
+  // Suspends one kind of card of a word, here and in the database.
+  async function suspend(word, type) {
+    keepWord(await log.suspend(word, type));
+  }
+
+  // Starts one kind of card of a word over, here and in the database (see
+  // startOver in studyLog.js).
   async function startOver(word, type) {
-    const { changedAt, ...startedOver } = withStartedOver(word, type, Date.now());
-    const ids = cardIdsOfKind(word, type);
-    await startCardsOver(startedOver, ids);
-    words = words.map((entry) => (entry.id === word.id ? startedOver : entry));
-    for (const id of ids) {
+    const { word: saved, cardIds } = await log.startOver(word, type);
+    keepWord(saved);
+    for (const id of cardIds) {
       cards.delete(id);
     }
   }
@@ -1104,41 +1111,20 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     options = null;
     const duration = stopwatch.stop();
     const { word, type, card } = current;
-    const time = finishedAt.getTime();
-    // A word of one character has no verdict of its own to overrule (its
-    // row of slots is not shown): the grade is the verdict, Again for
-    // missed and the others for passed.
-    if (type === 'writing' && answerDetails?.passedPerChar?.length === 1) {
-      answerDetails = { ...answerDetails, passedPerChar: [value !== AGAIN] };
-    }
-
-    const newCard = {
-      // Writing cards are kept per script (see cardIdFor); a card in the
-      // other script has an ID of its own (otherScriptCardId).
-      id: current.other ? otherScriptCardId(word, type, current.script) : cardIdFor(word, type, scriptFor(word, settings)),
-      wordId: word.id,
+    // Saved, with the card suspended if it became a leech (studyLog.js).
+    const { card: newCard, review, suspended } = await log.record({
+      word,
       type,
-      due: chosen.due,
-      firstReviewedAt: card ? card.firstReviewedAt : time,
-      lastReviewedAt: time,
-      fsrsState: chosen.fsrsState,
-    };
-    const review = {
-      id: randomId(),
-      cardId: newCard.id,
-      wordId: word.id,
-      type,
-      time,
+      card,
+      other: Boolean(current.other),
+      script: current.script,
       grade: value,
+      outcome: chosen,
       suggestedGrade: suggested,
-      script: cardScript(current.word),
-      log: chosen.log,
-      // What was answered; the fields depend on the kind of card.
-      ...answerDetails,
-      // How long it took, in milliseconds (timing.js).
-      ...(duration !== null && { duration }),
-    };
-    await saveReview(newCard, review);
+      time: finishedAt.getTime(),
+      duration,
+      details: answerDetails,
+    });
     if (sitting) {
       sitting.done += 1;
     }
@@ -1155,9 +1141,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       drawings: type === 'writing' ? flows.writing.drawings() : null,
       withSentence: Boolean(current.withSentence),
     });
-    // Forgotten once too often: with that setting, the card is suspended.
-    if (settings.leechAction === 'suspend' && becameLeech(card, newCard, settings.leechLapses)) {
-      await suspend(word, type);
+    // Forgotten once too often: with that setting, the card was suspended.
+    if (suspended) {
+      keepWord(suspended);
       // Said above the next card, until that one is graded.
       showNotice(
         t('review.suspendedLeechNow', {
@@ -1393,22 +1379,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // Saves the review again with grade `value` (and these verdicts on a
   // writing card), and the card as that grade would have left it.
   async function correct(entry, value, passedPerChar, extra = {}) {
-    const time = entry.review.time;
-    const chosen = gradeOptions(entry.cardBefore ? entry.cardBefore.fsrsState : null, new Date(time))[value];
-    // A word of one character: the grade is its verdict (as in grade()).
-    const verdicts = entry.type === 'writing' && passedPerChar?.length === 1 ? [value !== AGAIN] : passedPerChar;
-    const card = { ...entry.card, due: chosen.due, fsrsState: chosen.fsrsState };
-    // `correctedAt` tells this copy from the first, which syncing may already
-    // have sent to another device (merge.js).
-    const review = {
-      ...entry.review,
-      grade: value,
-      log: chosen.log,
-      ...(verdicts && { passedPerChar: verdicts }),
-      ...extra,
-      correctedAt: Date.now(),
-    };
-    await saveReview(card, review);
+    const { card, review } = await log.correct(entry, value, passedPerChar, extra);
     cards.set(card.id, card);
     entry.card = card;
     entry.review = review;
@@ -2374,27 +2345,20 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const { steps, index } = lesson;
     // Skipping isn't studying: the time so far is not kept.
     stopwatch.stop();
-    const known = markedKnown(
-      word,
-      [...cards.values()],
-      CARD_TYPES.filter((type) => hasCardType(word, type)),
-      scriptFor(word, settings),
-      Date.now(),
-      randomId,
-    );
+    let known = log.known(word, [...cards.values()]);
     if (learning) {
       // In Learn it can be taken back for a moment ("Undo" on the pill,
       // below): it is saved only once the pill goes away (commitKnown).
       // One skipped before is final now.
       commitKnown();
     } else {
-      await saveKnown([known]);
+      known = await log.saveKnown(known);
       noteReviews(known.reviews);
     }
     for (const card of known.cards) {
       cards.set(card.id, card);
     }
-    words = words.map((entry) => (entry.id === word.id ? known.word : entry));
+    keepWord(known.word);
     stopFlows();
     endLesson();
     if (learning) {
@@ -2633,7 +2597,13 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       clearTimeout(pillTimer);
       learnedPill.hidden = true;
     }
-    return saveKnown([pending.known]).then(() => noteReviews(pending.known.reviews));
+    return log.saveKnown(pending.known).then((saved) => {
+      noteReviews(saved.reviews);
+      // The word held is the one saved, unless it has changed since.
+      if (words.some((entry) => entry === pending.known.word)) {
+        keepWord(saved.word);
+      }
+    });
   }
 
   // Leaving the app may be the end of it: the choice is saved at once.
@@ -2756,9 +2726,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   async function finishLearning() {
     // How long the lesson took, in milliseconds (timing.js).
     const learnDuration = stopwatch.stop();
-    const learned = { ...current.word, learnedAt: Date.now(), ...(learnDuration !== null && { learnDuration }) };
-    await putAll('words', [learned]);
-    words = words.map((word) => (word.id === learned.id ? learned : word));
+    const learned = await log.learned(current.word, learnDuration);
+    keepWord(learned);
     justLearned = learned;
     batch?.ids.push(learned.id);
     showNext();
@@ -3397,26 +3366,13 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   async function finishForm(known) {
     const { item } = formsLesson;
     const word = words.find((entry) => entry.id === item.word.id) ?? item.word;
-    const now = Date.now();
     stopwatch.stop();
-    let saved;
-    if (known) {
-      const other = otherCardsOf({ ...word, formsLearnedAt: now });
-      const result = markedKnown(word, [...cards.values()], other?.types ?? [], other?.script, now, randomId, {
-        idOf: otherScriptCardId,
-        mark: 'formsLearnedAt',
-      });
-      await saveKnown([result]);
-      for (const card of result.cards) {
-        cards.set(card.id, card);
-      }
-      noteReviews(result.reviews);
-      saved = result.word;
-    } else {
-      saved = { ...word, formsLearnedAt: now };
-      await putAll('words', [saved]);
+    const { word: saved, cards: newCards, reviews } = await log.formsLearned(word, [...cards.values()], known);
+    for (const card of newCards) {
+      cards.set(card.id, card);
     }
-    words = words.map((entry) => (entry.id === saved.id ? saved : entry));
+    noteReviews(reviews);
+    keepWord(saved);
     formsBatch?.items.push({ ...item, word: saved });
     endFormsLesson();
     showNextForm();

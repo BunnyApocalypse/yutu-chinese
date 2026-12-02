@@ -29,6 +29,7 @@
 - `src/scheduler.js`: the only file that imports `ts-fsrs`. `gradeOptions(fsrsState, now)` returns what each of the four grades would do to a card.
 - `src/session.js`: plain calculation, no page or database: which card is next (`planSession`), card IDs (`cardIdFor` and the helpers beside it), the suggested grade for writing (`suggestGrade`, `judgeChar`), the 4:00 day boundary, the daily new-word limit, the hold between cards of one word.
 - `src/cardCatalog.js`: the card catalog: which cards a word can have, for Review, the lesson and the Progress tab alike (`docs/cards.md`, "The card catalog"); tested in `tests/cardCatalog.test.js`.
+- `src/studyLog.js`: the study log: what is saved when the learner answers (a grade, a correction, a word known or learned, forms learned, a leech suspended, a card started over), through a small store, handing back what was saved (`docs/cards.md`, "The card catalog"); tested in `tests/studyLog.test.js`.
 - `src/db.js`: small promise wrapper around IndexedDB. The store layout is documented at the top of the file.
 - `src/decks.js`: the plain calculation behind decks: the tree, which words are in a deck, a deck's daily goal, the decks of the ready-made lists.
 - `src/decksPanel.js`: the decks in the Decks tab: the front page and a deck's page (the line saying where you are, the decks inside, adding one) and Deck settings (rename, move, daily goal, delete). Set up by `src/wordsPanel.js`. Also `fillDeckSelect`, which the other lists of decks to choose from are filled with.
