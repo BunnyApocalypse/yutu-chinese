@@ -1053,6 +1053,12 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
         cameFromWord = null;
         cardsPanel.stopSelecting();
       }
+      // A tip the first time each tab is opened (tips.js). Before the decks
+      // are drawn, which asks for the tip about deck rows: the tab's own
+      // comes first.
+      if (newView) {
+        document.dispatchEvent(new CustomEvent('screen-shown', { detail: newView }));
+      }
       // Coming to the Decks tab always shows the front page, with the decks,
       // and never opens one by itself (the owner, 2026-10-14: having
       // "Chinese 中文" open to begin with misled new learners, above all
@@ -1063,10 +1069,6 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
         decksPanel.stopEditing();
         renderDecks(); // at once, from what was read before; again below
         showView();
-      }
-      // A tip the first time each tab is opened (tips.js).
-      if (newView) {
-        document.dispatchEvent(new CustomEvent('screen-shown', { detail: newView }));
       }
       applySettings();
       await data.settled();

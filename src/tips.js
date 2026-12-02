@@ -35,7 +35,8 @@ import { t } from './text.js';
 // enough without it, with the animations), and the Words tab's, "Tap a word
 // for its page. Free practice tries any card without it counting." (a word
 // is what anyone would tap; Free practice is for the pass over the looks).
-// `text` is the key of the tip's text (src/text/en.js).
+// `text` is the key of the tip's text (src/text/en.js); `after`, a tip shown
+// first if it has not been seen.
 const TIPS = {
   // The first time the grades are offered (review.js), in Review or at a
   // lesson's graded step.
@@ -76,10 +77,14 @@ const TIPS = {
   // The first deck's ›, the first time decks are listed (decksPanel.js):
   // a tap on the row starts studying, so the way to a deck's words is not
   // what it was (2026-10-16).
+  // After the Decks tab's own tip (`after`), which is asked for first if it
+  // hasn't been seen: the rows are drawn whenever the decks change, also
+  // before the tab is opened.
   deckRows: {
     text: 'tips.decks',
     target: '#deck-list .deck-open',
     side: 'below',
+    after: 'decks',
   },
   // The first level's Add button (or the one Add of a list whose levels are
   // ticked), once the list has loaded.
@@ -229,6 +234,10 @@ export function createTips() {
   }
 
   function ask(key) {
+    const after = TIPS[key]?.after;
+    if (after && !seen.has(after)) {
+      ask(after);
+    }
     if (on && TIPS[key] && !seen.has(key) && current !== key && !waiting.includes(key)) {
       waiting.push(key);
       next();
