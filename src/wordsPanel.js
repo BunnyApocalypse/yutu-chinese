@@ -156,7 +156,7 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
         ...data.words().filter((word) => word.learnedAt !== undefined).map((word) => word.id),
       ]);
     }
-    return isStudied(id);
+    return studiedWordIds.has(id);
   }
 
   // The deck whose page is open, or null on the front page (also if the

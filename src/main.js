@@ -1222,9 +1222,9 @@ async function startUp() {
     studyData,
   );
 
-  // The words and cards, read once for every screen (with the catalog's
-  // tone table, which Review needs to plan a card).
-  await Promise.all([catalog.load(), studyData.reload()]);
+  // The words and cards, read once for every screen. (Review loads the
+  // catalog's tone table when told of them: it needs it to plan a card.)
+  await studyData.reload();
 
   // The introduction, the first time the app is opened on a device. It adds
   // the level chosen to start with and ends in Learn; with none, it ends in
