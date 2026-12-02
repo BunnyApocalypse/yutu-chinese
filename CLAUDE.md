@@ -130,3 +130,17 @@ Each area's file in `docs/` (index `docs/README.md`) has the names in the code, 
 - **The owner studies in the app for good** (2026-10-26), with their Skritter history imported (`exports/`, git-ignored; `docs/skritter.md`).
 - **Tried by the owner:** sentences (liked, 2026-11-04), leeches (2026-11-06), syncing between their devices (2026-11-09), combining backups between real devices (works, 2026-11-12).
 - `tests/words.tsv` has 109 test words; the app itself starts with none.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues on `BunnyApocalypse/yutu-chinese` (`gh` CLI); public, so nothing about testers or from Skritter. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: decisions live in the `docs/` area files (no `docs/adr/`), with an optional root `GLOSSARY.md`. See `docs/agents/domain.md`.

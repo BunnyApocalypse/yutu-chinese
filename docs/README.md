@@ -24,6 +24,6 @@ CLAUDE.md keeps the rules and points here. Each file has what an area does now, 
 | `goals.md` | Long-term goals, sharing the app, translations |
 | `history.md` | The latest handover, the roadmap, the testing sessions |
 
-Also: `alpha/` (what testers were given), `../tests/browser/CLAUDE.md` (browser tests), `../data/notes/CLAUDE.md` (writing learning notes).
+Also: `alpha/` (what testers were given), `agents/` (where the engineering skills keep issues, triage labels and domain docs), `../tests/browser/CLAUDE.md` (browser tests), `../data/notes/CLAUDE.md` (writing learning notes).
 
 **Keeping these up to date:** when something is built or changed, write the decision into its area's file: what it does, the names in the code, the owner's choice with its date. Say what is true now, not how it came about; git has that. Replace what a change makes untrue rather than adding "since…" after it.
