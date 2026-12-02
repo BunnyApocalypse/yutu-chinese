@@ -384,7 +384,7 @@ test('card types that are switched off never appear', () => {
   assert.equal(plan.next.type, 'meaning');
   assert.equal(plan.next.word.id, 'w0');
   // A word that can't have a kind of card skips it.
-  const noMeaning = { ...options, hasCardType: (word, type) => type !== 'meaning' };
+  const noMeaning = { ...options, catalog: { hasCardType: (word, type) => type !== 'meaning' } };
   assert.equal(planSession(makeWords(2), cards, now, noMeaning).next.type, 'writing');
 });
 
@@ -476,7 +476,7 @@ test("a word's cards in the other script come after its own, marked with their s
     ]),
   );
   const otherCardsOf = (word) => (word === STUDY ? { script: 'simplified', types: ['meaning', 'pinyin'] } : null);
-  const options = { ...ALL_TYPES, scriptOf: () => 'traditional', otherCardsOf };
+  const options = { ...ALL_TYPES, catalog: { scriptOf: () => 'traditional', otherCardsOf } };
   const plan = planSession([STUDY], cards, now, options);
   assert.deepEqual(
     [plan.next.word, plan.next.type, plan.next.card, plan.next.script, plan.next.other],
@@ -494,9 +494,9 @@ test("a word's cards in the other script come after its own, marked with their s
   const due = planSession([STUDY], cards, now + 2 * DAY, options);
   assert.deepEqual([due.next.type, due.next.other, due.dueCount], ['pinyin', true, 1]);
   // Without otherCardsOf, as before.
-  assert.equal(planSession([STUDY], cards, now + 2 * DAY, { ...ALL_TYPES, scriptOf: () => 'traditional' }).next, null);
+  assert.equal(planSession([STUDY], cards, now + 2 * DAY, { ...ALL_TYPES, catalog: { scriptOf: () => 'traditional' } }).next, null);
   // Practice at the end of Review has them too, marked the same way.
-  const practice = practiceCards([STUDY], cards, now, { which: 'today', scriptOf: () => 'traditional', otherCardsOf });
+  const practice = practiceCards([STUDY], cards, now, { which: 'today', catalog: { scriptOf: () => 'traditional', otherCardsOf } });
   assert.deepEqual(
     practice.map((entry) => [entry.type, entry.other ?? false, entry.script ?? null]),
     [['meaning', true, 'simplified'], ['pinyin', true, 'simplified']],
@@ -518,8 +518,8 @@ test('after switching script, writing is learned again and the rest carries over
     ),
   );
   const words = [STUDY, BOOK, HELLO, TREE];
-  const inSimplified = { ...ALL_TYPES, scriptOf: () => 'simplified' };
-  const inTraditional = { ...ALL_TYPES, scriptOf: () => 'traditional' };
+  const inSimplified = { ...ALL_TYPES, catalog: { scriptOf: () => 'simplified' } };
+  const inTraditional = { ...ALL_TYPES, catalog: { scriptOf: () => 'traditional' } };
 
   // In simplified nothing is due. (樹 has not been learned at all; that is
   // for the Learn tab.)
@@ -557,7 +557,7 @@ test('a word can be studied in a script of its own', () => {
     [cardIdFor(STUDY, 'writing', 'simplified'), { due: now - MINUTE, firstReviewedAt: now - DAY, lastReviewedAt: now - DAY }],
   ]);
   const scriptOf = (word) => (word === STUDY ? 'simplified' : 'traditional');
-  const plan = planSession([STUDY, BOOK], cards, now, { ...WRITING_ONLY, scriptOf });
+  const plan = planSession([STUDY, BOOK], cards, now, { ...WRITING_ONLY, catalog: { scriptOf } });
   assert.equal(plan.next.card, cards.get(cardIdFor(STUDY, 'writing', 'simplified')));
 });
 
@@ -860,6 +860,6 @@ test('practice at the end of Review: today\'s cards, missed first, or all, the m
   const today = practiceCards(words, cards, now, { ...options, which: 'today', missedToday: new Set([cardId('w1', 'meaning')]) });
   assert.deepEqual(names(today), ['w1 meaning', 'w0 writing', 'w1 writing']);
   // w3 has no cards; a kind switched off or suspended is left out.
-  const all = practiceCards(words, cards, now, { ...options, which: 'all', hasCardType: (word, type) => type === 'writing' });
+  const all = practiceCards(words, cards, now, { ...options, which: 'all', catalog: { hasCardType: (word, type) => type === 'writing' } });
   assert.deepEqual(names(all), ['w1 writing', 'w2 writing', 'w0 writing']);
 });

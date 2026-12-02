@@ -50,9 +50,11 @@ test('cards are counted by kind and stage, only those a word can have', () => {
   ]);
   const stages = cardStages([you, learn], cards, {
     types: ['meaning', 'tone', 'writing'],
-    // 學 can't have a tone card here, say.
-    hasCardType: (each, type) => !(each === learn && type === 'tone'),
-    scriptOf: () => 'simplified',
+    catalog: {
+      // 學 can't have a tone card here, say.
+      hasCardType: (each, type) => !(each === learn && type === 'tone'),
+      scriptOf: () => 'simplified',
+    },
   });
   assert.deepEqual(
     stages.rows.map((row) => [row.type, row.counts, row.total]),
@@ -66,9 +68,11 @@ test('cards are counted by kind and stage, only those a word can have', () => {
   // 學's forms in traditional learned: its meaning card there counts too, new.
   const withOther = cardStages([you, learn], cards, {
     types: ['meaning'],
-    hasCardType: () => true,
-    scriptOf: () => 'simplified',
-    otherCardsOf: (each) => (each === learn ? { script: 'traditional', types: ['meaning'] } : null),
+    catalog: {
+      hasCardType: () => true,
+      scriptOf: () => 'simplified',
+      otherCardsOf: (each) => (each === learn ? { script: 'traditional', types: ['meaning'] } : null),
+    },
   });
   assert.deepEqual(withOther.rows[0].counts, { new: 2, learning: 0, young: 0, mature: 1 });
 });

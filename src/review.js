@@ -33,16 +33,14 @@ import {
   formatInterval,
   cardIdFor,
   otherScriptCardId,
-  lessonSteps,
-  sentenceLessonSteps,
   nextToLearn,
   heldForGapWord,
   CARD_TYPES,
-  allCardIds,
+  cardIdsOfKind,
   startOfStudyDay,
   practiceCards,
 } from './session.js';
-import { toneAnswers, readingsFor, describeReading } from './tones.js';
+import { describeReading } from './tones.js';
 import { scriptFor, scriptFlagFor } from './words.js';
 import { fillMixed, fillReading, langFor } from './lang.js';
 import { readingStyle, showReading } from './readingStyle.js';
@@ -68,15 +66,14 @@ import {
   lastMisses,
   lastMissOf,
   lapsesOf,
-  isSuspended,
   withSuspended,
   becameLeech,
 } from './leeches.js';
 import { speak } from './speech.js';
 import { markedKnown, withStartedOver } from './cardManager.js';
 import { ask } from './confirm.js';
-import { isSentence, sentenceCardTypes, sentenceWriting, learnedWhenAdded, shortForm } from './sentences.js';
-import { isRadical, RADICAL_CARD_TYPES } from './radicals.js';
+import { isSentence, sentenceWriting, learnedWhenAdded, shortForm } from './sentences.js';
+import { isRadical } from './radicals.js';
 import { cardTip } from './cardTip.js';
 import { studyByDay, streakAt, streakLine, studyDayKey } from './streak.js';
 import { createStopwatch } from './timing.js';
@@ -142,13 +139,15 @@ const RECHECK_MS = 15 * 1000;
 //   whose words can be tapped (see cardTip.js)
 // streakScreen: the pop-up for a day that counts for the streak
 //   (streakScreen.js)
+// catalog: which cards a word can have, its reading and tone answers
+//   (cardCatalog.js); told here of words found to have no stroke data
 //
 // The deck studied is chosen with `deckButton`, at the top of Review and
 // Learn, or `deckTag` on the card's top line in Review, which open the
 // panel of decks (see "Studying one deck" and deckChooser.js).
 //
 // Returns { load, activate, deactivate, practice, refresh }.
-export function createReview(elements, flows, settings, editWord, showWord, noteOf, tappableText, streakScreen) {
+export function createReview(elements, flows, settings, editWord, showWord, noteOf, tappableText, streakScreen, catalog) {
   const {
     deckButton,
     deckTag,
@@ -219,14 +218,13 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // The times of reviews saved while the reviews are being read, which the
   // reading may have missed; null when no reading is under way.
   let savedWhileReading = null;
-  // The tone table (see data/cedict/README.md), loaded at startup. Supplies
-  // Taiwan readings and tone variants.
-  let toneTable = null;
   // The reading of words and cards that is under way or was last done (see load).
   let loading = Promise.resolve();
-  // Words whose characters turned out to have no stroke data. They can't have
-  // a writing card; left out for this session.
-  const unwritable = new Set();
+  // Which cards a word can have, how it reads, the script it is studied in.
+  const { readingOf, toneAnswersOf, hasCardType, otherCardsOf } = catalog;
+  // The cards Review plans: the catalog's, the own cards only of words in
+  // the decks ticked (studiedCardType, below).
+  const reviewCatalog = { ...catalog, hasCardType: (word, type) => studiedCardType(word, type) };
 
   // True while Review or Learn is the mode on screen, and which of the two:
   // 'review' shows the cards of learned words that are due; 'learn' teaches
@@ -374,25 +372,6 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   function stopFlows() {
     flows.tone.stop();
     flows.recall.stop();
-  }
-
-  // Which reading of a word to show and expect, going by the pronunciation setting.
-  function readingOf(word) {
-    return readingsFor(word, settings.pronunciation, toneTable);
-  }
-
-  // The tone answers for a word, or null if it can't have a tone card. The
-  // tone table is keyed by traditional characters, whatever script is shown.
-  function toneAnswersOf(word) {
-    const reading = readingOf(word);
-    return toneAnswers(
-      Array.from(word.traditional),
-      reading.primary,
-      reading.other,
-      toneTable,
-      settings.pronunciation !== 'mainlandOnly',
-      word.pinyinAlso,
-    );
   }
 
   // A word's reading keeps to one line above the writing area, which would
@@ -1089,7 +1068,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // scripts for a writing card, as the word's page does (cardsPanel.js).
   async function startOver(word, type) {
     const { changedAt, ...startedOver } = withStartedOver(word, type, Date.now());
-    const ids = allCardIds(word).filter((id) => id.startsWith(`${word.id}#${type}`));
+    const ids = cardIdsOfKind(word, type);
     await startCardsOver(startedOver, ids);
     words = words.map((entry) => (entry.id === word.id ? startedOver : entry));
     for (const id of ids) {
@@ -2076,25 +2055,16 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     lessonNextButton.hidden = true;
   }
 
-  // The steps for the word on screen. A sentence has steps of its own: its
-  // word to fill in is written only when its writing card asks for that
-  // word and the word can be written.
+  // The steps for the word on screen (`current` set first), written in the
+  // script of the card up (lessonStepsFor in cardCatalog.js).
   function stepsFor(word, newWord) {
-    if (isSentence(word)) {
-      return sentenceLessonSteps({
-        canWriteGap:
-          hasCardType(word, 'writing') &&
-          settings.sentenceWriting === 'word' &&
-          Boolean(word.cloze) &&
-          !unwritable.has(word.id),
-      });
-    }
-    return lessonSteps({
-      newWord,
-      toneCardsOn: settings.enabledTypes.includes('tone'),
-      canHaveToneCard: toneAnswersOf(word) !== null,
-      canBeWritten: settings.enabledTypes.includes('writing') && !unwritable.has(word.id),
-    });
+    return catalog.lessonStepsFor(word, { newWord, script: cardScript(word) });
+  }
+
+  // The word on screen turned out to have no stroke data in the script it
+  // was to be written in: it can't have a writing card there (cardCatalog.js).
+  function noStrokeData(word) {
+    catalog.markUnwritable(word, cardScript(word));
   }
 
   // Shows the lesson's current step. Returns false if the word turns out to
@@ -2343,7 +2313,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     }
     lesson.index = toIndex;
     if ((await showLessonStep()) === false && current === shown) {
-      unwritable.add(current.word.id);
+      noStrokeData(current.word);
       showNext();
     }
   }
@@ -2707,7 +2677,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     showScriptFlag(word);
     const shown = current;
     if ((await showLessonStep()) === false && current === shown) {
-      unwritable.add(word.id);
+      noStrokeData(word);
       startNextWord();
     }
   }
@@ -2782,22 +2752,6 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     document.dispatchEvent(new CustomEvent('screen-shown', { detail: 'learned' }));
   }
 
-  // True if the word's writing was taught in the Learn tab, so that its new
-  // writing card in Review needs no lesson: the word was learned there
-  // (`learnedAt`), and its writing card is not one to learn again in the
-  // other script, which has a card of its own already studied. (A word learned
-  // in one script and switched to the other before its writing card was ever
-  // reviewed gets no lesson either; rare enough to leave.)
-  function taughtInLearn(word) {
-    if (word.learnedAt === undefined) {
-      return false;
-    }
-    const script = scriptFor(word, settings);
-    const otherScript = script === 'traditional' ? 'simplified' : 'traditional';
-    const otherId = cardIdFor(word, 'writing', otherScript);
-    return otherId === cardIdFor(word, 'writing', script) || !cards.has(otherId);
-  }
-
   // The word on screen has been through its lesson: mark it as learned.
   async function finishLearning() {
     // How long the lesson took, in milliseconds (timing.js).
@@ -2845,8 +2799,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       // Every kind: hasCardType says which are switched on, since
       // sentences have settings of their own.
       enabledTypes: CARD_TYPES,
-      hasCardType,
-      scriptOf: (word) => scriptFor(word, settings),
+      catalog: { hasCardType, scriptOf: catalog.scriptOf },
     });
     return { learnedToday: plan.learnedToday, waiting: plan.waitingCount };
   }
@@ -2913,7 +2866,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const shown = current;
     if ((await showLessonStep()) === false && current === shown) {
       // No stroke data after all: the lesson starts again without writing.
-      unwritable.add(word.id);
+      noStrokeData(word);
       startNextWord();
     }
   }
@@ -2958,7 +2911,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const shown = current;
     if ((await showLessonStep()) === false && current === shown) {
       // No stroke data after all: the lesson starts again without writing.
-      unwritable.add(word.id);
+      noStrokeData(word);
       startRepeat();
     }
   }
@@ -3146,9 +3099,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const plan = planSession(words, cards, Date.now(), {
       newWordsPerDay: settings.newWordsPerDay,
       enabledTypes: CARD_TYPES,
-      hasCardType,
-      scriptOf: (word) => scriptFor(word, settings),
-      otherCardsOf,
+      catalog,
     });
     // Each word's cards count in each of its decks and the decks those are
     // inside, once each.
@@ -3626,9 +3577,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const plan = planSession(all, cards, Date.now(), {
       newWordsPerDay: goalForToday(),
       enabledTypes: CARD_TYPES,
-      hasCardType: () => false,
-      scriptOf: (word) => scriptFor(word, settings),
-      otherCardsOf,
+      // The cards in the other script only.
+      catalog: { ...catalog, hasCardType: () => false },
     });
     const other = otherScriptName();
     return {
@@ -3648,36 +3598,6 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // own everywhere else.
   function cardScript(word) {
     return current?.other && current.word.id === word.id ? current.script : scriptFor(word, settings);
-  }
-
-  // A word's cards in the other script, for planSession: { script, types },
-  // or null. Only for a word whose forms were learned (`formsLearnedAt`,
-  // otherScript.js), with the setting on; the kinds are the setting's. None
-  // for a word written alike, or differing only by a variant (么 → 幺).
-  function otherCardsOf(word) {
-    if (
-      settings.otherScript === 'off' ||
-      word.formsLearnedAt === undefined ||
-      differingPairs(word).length === 0 ||
-      isSentence(word) ||
-      isRadical(word)
-    ) {
-      return null;
-    }
-    const script = scriptFor(word, settings) === 'traditional' ? 'simplified' : 'traditional';
-    const types = CARD_TYPES.filter((type) => settings.otherScriptTypes.includes(type)).filter((type) => {
-      if (isSuspended(word, type)) {
-        return false;
-      }
-      if (type === 'writing') {
-        return !unwritable.has(word.id);
-      }
-      if (type === 'tone') {
-        return toneAnswersOf(word) !== null;
-      }
-      return true;
-    });
-    return { script, types };
   }
 
   // The word's page's fold-out with its forms (pageForms in formsFlow.js):
@@ -3702,30 +3622,6 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     formsState(); // the learner's own pairs added to the table
     const changes = changesOfWord(word, loaded.table.changesOf).filter(needsLearning);
     return { script: viewOf(word).other, parts: pageForms(word, changes, formsContext(word)) };
-  }
-
-  function hasCardType(word, type) {
-    // A suspended card does not come up (see leeches.js).
-    if (isSuspended(word, type)) {
-      return false;
-    }
-    // Which kinds are switched on: sentences have settings of their own.
-    const wanted = isSentence(word) ? sentenceCardTypes(settings) : settings.enabledTypes;
-    if (!wanted.includes(type)) {
-      return false;
-    }
-    // A radical with no reading has meaning and writing cards only.
-    if (isRadical(word) && !RADICAL_CARD_TYPES.includes(type)) {
-      return false;
-    }
-    if (type === 'writing') {
-      return !unwritable.has(word.id);
-    }
-    if (type === 'tone') {
-      // The pinyin must have one syllable per character.
-      return toneAnswersOf(word) !== null;
-    }
-    return true;
   }
 
   // When the next card comes, for the summary at the end of Review.
@@ -3907,9 +3803,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       which,
       missedToday,
       retrievability: (card) => retrievability(card.fsrsState, now),
-      hasCardType: studiedCardType,
-      scriptOf: (word) => scriptFor(word, settings),
-      otherCardsOf,
+      catalog: reviewCatalog,
     });
   }
 
@@ -3918,9 +3812,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     return (
       practiceCards(studyWords(), cards, Date.now(), {
         which: 'today',
-        hasCardType: studiedCardType,
-        scriptOf: (word) => scriptFor(word, settings),
-        otherCardsOf,
+        catalog: reviewCatalog,
       }).length > 0
     );
   }
@@ -3980,7 +3872,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     showRoundLabel();
     if (current.type === 'writing') {
       if ((await showWritingCard()) === false) {
-        unwritable.add(current.word.id);
+        noStrokeData(current.word);
         round.done += 1;
         showNext();
       }
@@ -4089,9 +3981,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       // Every kind: hasCardType says which are switched on, since
       // sentences have settings of their own.
       enabledTypes: CARD_TYPES,
-      hasCardType: studiedCardType,
-      scriptOf: (word) => scriptFor(word, settings),
-      otherCardsOf,
+      catalog: reviewCatalog,
     });
     const total = plan.dueCount + plan.newCardCount;
     // The chooser's count of cards in the other script, kept up to date.
@@ -4223,7 +4113,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
         return; // showNext was called again meanwhile
       }
       if (!writable) {
-        unwritable.add(word.id);
+        catalog.markUnwritable(word, script);
         showNext();
         return;
       }
@@ -4249,7 +4139,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       // was just taught in the Learn tab.
       // (Not a sentence: tracing its characters would teach little.)
       // A writing card in the other script is new writing too.
-      if (settings.lessons && !current.card && !isSentence(current.word) && (current.other || !taughtInLearn(current.word))) {
+      if (settings.lessons && !current.card && !isSentence(current.word) && (current.other || !catalog.taughtInLearn(current.word, cards))) {
         lesson = { steps: stepsFor(current.word, false), index: 0 };
       }
       const shown = current;
@@ -4257,7 +4147,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       // (null, or `current` changed: another card came up while this one's
       // stroke data loaded, and it is shown instead.)
       if (started === false && current === shown) {
-        unwritable.add(current.word.id);
+        noStrokeData(current.word);
         showNext();
       }
     } else if (current.type === 'tone') {
@@ -4282,23 +4172,17 @@ export function createReview(elements, flows, settings, editWord, showWord, note
         // read would bring the word back unlearned.
         await commitKnown();
         // Everything is read first and put in place together, so that nothing
-        // sees new words beside old cards.
-        // import() fetches the tone table as its own file, so it doesn't
-        // make the main program bigger. If it can't be loaded, tones are
-        // judged against the word list alone.
-        const [newWords, newCards, newDecks, table] = await Promise.all([
+        // sees new words beside old cards. The catalog's tone table is
+        // loaded with them the first time (cardCatalog.js).
+        const [newWords, newCards, newDecks] = await Promise.all([
           held ? held.words : getAll('words'),
           held ? held.cards : getAll('cards'),
           held ? held.decks : getAll('decks'),
-          import('../data/cedict/tones.json').then(
-            (module) => module.default,
-            () => null,
-          ),
+          catalog.load(),
         ]);
         words = newWords;
         decks = newDecks;
         showDeckChoice();
-        toneTable = table;
         cards.clear();
         for (const card of newCards) {
           cards.set(card.id, card);
@@ -4450,13 +4334,6 @@ export function createReview(elements, flows, settings, editWord, showWord, note
 
     // Free practice of a tone, pinyin or meaning card. Call deactivate() first.
     practice,
-
-    // True if a word can have this kind of card now (the Progress tab).
-    hasCardType,
-
-    // A word's cards in the other script, { script, types } or null (the
-    // Progress tab).
-    otherCardsOf,
 
     // A word's forms in the other script for its page: { script, parts }
     // (parts null when it has no change to show), or null.

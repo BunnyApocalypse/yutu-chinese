@@ -684,7 +684,7 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
   }
 
   // True for a word with cards in the other script (as otherCardsOf in
-  // review.js decides, without the kinds of card).
+  // cardCatalog.js decides, without the setting and the kinds of card).
   function readsOtherScript(word) {
     return (
       word.formsLearnedAt !== undefined &&

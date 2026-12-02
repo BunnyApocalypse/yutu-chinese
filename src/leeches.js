@@ -19,7 +19,7 @@
 // What to do about a leech (a mnemonic, a better meaning, practice) is the
 // learner's business, which is what the exports below are for.
 
-import { cardIdFor, lastReviewOf } from './session.js';
+import { cardIdFor, lastReviewOf, scriptOfCardId } from './session.js';
 import { AGAIN } from './scheduler.js';
 import { t, formatList } from './text.js';
 
@@ -186,16 +186,13 @@ export function becameLeech(cardBefore, cardAfter, threshold) {
   return lapsesOf(cardAfter) > lapsesOf(cardBefore) && isLeech(cardAfter, threshold);
 }
 
-// The script a card is written in, going by its ID (see cardIdFor).
-const scriptOfCard = (card) => (card.id.endsWith('#simplified') ? 'simplified' : 'traditional');
-
 // For a writing card: the character of the word that was missed most often,
 // from the verdicts its reviews recorded.
 //
 // Returns { char, missed, of } (missed in `missed` of `of` reviews), or null
 // if no character was ever missed or the reviews do not say.
 function mostMissedCharacter(word, card, reviews) {
-  const script = scriptOfCard(card);
+  const script = scriptOfCardId(card.id);
   const chars = Array.from(word[script]);
   const missed = chars.map(() => 0);
   let counted = 0;
@@ -243,9 +240,9 @@ export function findLeeches(words, cards, reviews, threshold) {
         word,
         card,
         lapses: lapsesOf(card),
-        script: writing ? scriptOfCard(card) : null,
+        script: writing ? scriptOfCardId(card.id) : null,
         missedChar:
-          writing && Array.from(word[scriptOfCard(card)]).length > 1
+          writing && Array.from(word[scriptOfCardId(card.id)]).length > 1
             ? mostMissedCharacter(word, card, reviews)
             : null,
       };

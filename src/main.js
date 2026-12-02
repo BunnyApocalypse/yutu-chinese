@@ -40,6 +40,7 @@ import { createFeedback } from './feedback.js';
 import { createWhatsNew } from './whatsNew.js';
 import { createStreakScreen, loadStreakShown } from './streakScreen.js';
 import { createProgressPanel } from './progressPanel.js';
+import { createCardCatalog } from './cardCatalog.js';
 import { setUpTesterSettings } from './testerSettings.js';
 import { createSyncControl } from './syncControl.js';
 import { createSyncPanel } from './syncPanel.js';
@@ -607,13 +608,16 @@ decksTab.addEventListener('click', () => setMode('decks'));
 wordsTab.addEventListener('click', () => setMode('words'));
 progressTab.addEventListener('click', () => setMode('progress'));
 
-// The Progress tab (progressPanel.js). Review knows which cards a word can
-// have (kinds switched off, suspended cards), so it is asked.
+// Which cards a word can have (kinds switched off, suspended cards, words
+// with no stroke data), for Review and the Progress tab alike
+// (cardCatalog.js). Review loads its tone table with the words.
+const catalog = createCardCatalog({ getSettings: () => settings });
+
+// The Progress tab (progressPanel.js).
 const progressPanel = createProgressPanel({
   panel: progressPanelElement,
   getSettings: () => settings,
-  hasCardType: (word, type) => review.hasCardType(word, type),
-  otherCardsOf: (word) => review.otherCardsOf(word),
+  catalog,
 });
 
 wordForm.addEventListener('submit', (event) => {
@@ -1200,6 +1204,7 @@ async function startUp() {
     (word) => wordsPanel.noteOf(word),
     (element, text, script) => wordsPanel.tappableText(element, text, script),
     createStreakScreen(() => settings.change('streaks', false)),
+    catalog,
   );
 
   await review.load();

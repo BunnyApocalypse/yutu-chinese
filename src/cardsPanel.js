@@ -4,7 +4,7 @@
 // cardManager.js; wordsPanel.js sets it up and owns the list of words.
 
 import { putAll, removeWords, startCardsOver, saveKnown, randomId } from './db.js';
-import { CARD_TYPES, allCardIds, formatInterval } from './session.js';
+import { CARD_TYPES, allCardIds, cardIdsOfKind, formatInterval } from './session.js';
 import { cardsOfWord, withStartedOver, markedKnown } from './cardManager.js';
 import { fillDeckSelect } from './decksPanel.js';
 import { deckButtonFor } from './deckChooser.js';
@@ -22,9 +22,6 @@ const START_OVER_QUESTIONS = {
   writing: 'cards.startOverQuestionWriting',
 };
 const SCRIPT_NAMES = { traditional: 'cards.traditional', simplified: 'cards.simplified' };
-
-// The cards of one kind of a word, in both scripts.
-const cardIdsOfKind = (word, type) => allCardIds(word).filter((id) => id.startsWith(`${word.id}#${type}`));
 
 // Sets up the fold-out and the bar.
 //

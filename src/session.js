@@ -79,6 +79,24 @@ export function allCardIds(word) {
   ];
 }
 
+// The IDs of a word's cards of one kind, in both scripts and in the other
+// script ("Also read"): what Start over acts on.
+export function cardIdsOfKind(word, type) {
+  return allCardIds(word).filter((id) => id.startsWith(cardId(word.id, type)));
+}
+
+// The script a writing card is in, going by its ID (see cardIdFor).
+export function scriptOfCardId(id) {
+  return id.endsWith('#simplified') ? 'simplified' : 'traditional';
+}
+
+// The lowest and highest IDs a word's cards can have, for reading all of them
+// from the database at once (an IDBKeyRange in db.js): every card ID is the
+// word's ID, '#' and more. '￿' sorts after any character in an ID.
+export function cardIdBounds(wordId) {
+  return [`${wordId}#`, `${wordId}#￿`];
+}
+
 // The study day starts at 4:00 in the morning rather than midnight (as in
 // Anki), so a late-night session still counts toward the same day.
 const DAY_START_HOUR = 4;
@@ -155,10 +173,14 @@ export function nextToLearn(words, cards) {
 //                   per day (see below). For new words it is only a goal,
 //                   which the Learn tab shows; nothing here enforces it.
 //   enabledTypes:   the card types switched on, e.g. ['meaning', 'writing']
-//   hasCardType(word, type): optional; return false for a word that can't
-//                   have that kind of card
-//   scriptOf(word): optional; the script the word is studied in,
-//                   'traditional' (the default) or 'simplified'
+//   catalog:        optional; which cards a word can have (cardCatalog.js),
+//                   any of:
+//     hasCardType(word, type): false for a word that can't have that kind
+//                   of card (default: every kind)
+//     scriptOf(word): the script the word is studied in, 'traditional' (the
+//                   default) or 'simplified'
+//     otherCardsOf(word): its cards in the other script, { script, types },
+//                   or null (the default)
 //
 // A card that was learned in the other script only (see PER_SCRIPT_TYPES) is
 // learned again in this one, as if new: after someone who studied simplified
@@ -235,13 +257,8 @@ export function relatedWords(words) {
 }
 
 export function planSession(words, cards, now, options) {
-  const {
-    newWordsPerDay,
-    enabledTypes,
-    hasCardType = () => true,
-    scriptOf = () => 'traditional',
-    otherCardsOf = () => null,
-  } = options;
+  const { newWordsPerDay, enabledTypes, catalog = {} } = options;
+  const { hasCardType = () => true, scriptOf = () => 'traditional', otherCardsOf = () => null } = catalog;
   const dayStart = startOfStudyDay(now);
   // A study day is not always 24 hours (summer time), so the next one's
   // start is found from a moment well inside it.
@@ -468,18 +485,12 @@ export function planSession(words, cards, now, options) {
 //          missedToday:    a Set of the IDs of cards graded Again today
 //          retrievability(card): the chance, 0 to 1, that the card is still
 //                          remembered now (scheduler.js)
-//          hasCardType, scriptOf: as for planSession
+//          catalog:        as for planSession
 //
 // Returns [{ word, type, card }], in the order to practice them.
 export function practiceCards(words, cards, now, options) {
-  const {
-    which,
-    missedToday = new Set(),
-    retrievability = () => 1,
-    hasCardType = () => true,
-    scriptOf = () => 'traditional',
-    otherCardsOf = () => null,
-  } = options;
+  const { which, missedToday = new Set(), retrievability = () => 1, catalog = {} } = options;
+  const { hasCardType = () => true, scriptOf = () => 'traditional', otherCardsOf = () => null } = catalog;
   const dayStart = startOfStudyDay(now);
   const found = [];
   for (const word of words) {

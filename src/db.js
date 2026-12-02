@@ -102,6 +102,7 @@
 // functions below wrap it so the rest of the app can simply "await" results.
 
 import { t } from './text.js';
+import { cardIdBounds } from './session.js';
 
 // The app is published twice at one site: a stable copy, and under test/ a
 // copy that gets every change first. A browser keeps one set of databases
@@ -370,7 +371,7 @@ export function renameWord(oldId, word) {
     // owner's 186,000 reviews, the edit panel standing still meanwhile
     // (2026-11-10).
     const cards = tx.objectStore('cards');
-    cards.getAll(IDBKeyRange.bound(`${oldId}#`, `${oldId}#￿`)).onsuccess = (event) => {
+    cards.getAll(IDBKeyRange.bound(...cardIdBounds(oldId))).onsuccess = (event) => {
       for (const card of event.target.result.filter((entry) => entry.wordId === oldId)) {
         cards.delete(card.id);
         cards.put({ ...card, id: renamed(card.id), wordId: word.id });
@@ -656,7 +657,7 @@ export async function readSlice(wordIds, shared = null) {
   const requests = await transaction(['reviews', 'cards'], 'readonly', (tx) =>
     [...wordIds].map((wordId) => ({
       reviews: tx.objectStore('reviews').index('wordId').getAll(wordId),
-      cards: tx.objectStore('cards').getAll(IDBKeyRange.bound(`${wordId}#`, `${wordId}#\uffff`)),
+      cards: tx.objectStore('cards').getAll(IDBKeyRange.bound(...cardIdBounds(wordId))),
     })),
   );
   slice.reviews = requests.flatMap((request) => request.reviews.result);

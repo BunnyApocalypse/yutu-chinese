@@ -56,15 +56,17 @@ export function cardStage(card) {
 // leaves out suspended cards, kinds switched off, a tone card for pinyin
 // that doesn't fit). The writing card counted is the one in the word's
 // script.
-//   types:       the kinds to count, in order
-//   hasCardType: (word, type) → true if the word can have that card
-//   scriptOf:    (word) → 'traditional' or 'simplified'
+//   types:   the kinds to count, in order
+//   catalog: which cards a word can have (cardCatalog.js):
+//     hasCardType: (word, type) → true if the word can have that card
+//     scriptOf:    (word) → 'traditional' or 'simplified'
+//     otherCardsOf(word): optional; the word's cards in the other script,
+//                  { script, types } or null: counted in their kind's row
+//                  too ("Also read simplified", otherScript.js)
 // Returns { rows: [{ type, counts, total }], all: { counts, total } },
 // counts being { new, learning, young, mature }.
-// otherCardsOf(word): the word's cards in the other script, as for
-// planSession ({ script, types } or null, review.js): counted in their
-// kind's row too ("Also read simplified", otherScript.js).
-export function cardStages(words, cards, { types, hasCardType, scriptOf, otherCardsOf = () => null }) {
+export function cardStages(words, cards, { types, catalog }) {
+  const { hasCardType, scriptOf, otherCardsOf = () => null } = catalog;
   const empty = () => Object.fromEntries(STAGES.map((stage) => [stage, 0]));
   const all = empty();
   const rows = types.map((type) => {

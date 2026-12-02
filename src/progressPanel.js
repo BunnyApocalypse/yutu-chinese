@@ -166,10 +166,8 @@ function placeAcross(element, count, event) {
 
 // panel:        the tab's <section>
 // getSettings:  () → the settings object (settings.js)
-// hasCardType:  (word, type) → true if the word can have that card (review.js)
-// otherCardsOf: (word) → its cards in the other script, { script, types } or
-//               null (review.js)
-export function createProgressPanel({ panel, getSettings, hasCardType, otherCardsOf }) {
+// catalog:      which cards a word can have (cardCatalog.js)
+export function createProgressPanel({ panel, getSettings, catalog }) {
   const parts = {
     today: panel.querySelector('#progress-today'),
     stages: panel.querySelector('#progress-stages'),
@@ -283,12 +281,7 @@ export function createProgressPanel({ panel, getSettings, hasCardType, otherCard
   function drawStages() {
     const { settings } = data;
     const types = CARD_TYPES.filter((type) => settings.enabledTypes.includes(type));
-    const stages = cardStages(data.words, data.cards, {
-      types,
-      hasCardType,
-      scriptOf: (word) => scriptFor(word, settings),
-      otherCardsOf,
-    });
+    const stages = cardStages(data.words, data.cards, { types, catalog });
     const row = (name, counts, total, className = '') => {
       const line = make('div', `stage-row ${className}`);
       line.append(make('span', '', name), stageBar(counts), make('span', 'stage-total', String(total)));
