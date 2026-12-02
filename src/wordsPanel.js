@@ -6,7 +6,7 @@
 // What is typed is checked by the plain-calculation code in words.js; this
 // file is the page side, and saves the results in the database.
 
-import { getAll, getSome, putAll, getReviewsOfWord } from './db.js';
+import { getAll, putAll, getReviewsOfWord } from './db.js';
 import { formatPinyin, wordId } from './wordList.js';
 import {
   deckTree,
@@ -59,7 +59,6 @@ import {
   splitIntoWords,
 } from './dictionary.js';
 import { isSentence } from './sentences.js';
-import { allCardIds } from './session.js';
 import { isRadical } from './radicals.js';
 import { differingPairs } from './otherScript.js';
 import { t } from './text.js';
@@ -70,11 +69,9 @@ const MAX_ROWS = 200;
 
 const byId = (id) => document.getElementById(id);
 
-// onChange({ words, cards, decks }): called after the word list has
-//           changed, with everything as just read, for the rest of the app;
-//           or onChange({ word, oldId, cards }) after one word was saved in
-//           its pop-up panel: that word, its ID before (the same if not
-//           changed) and its cards, everything else as it was
+// data: the words, cards and decks (studyData.js), read from here and told
+//           after this panel has saved anything (afterChange,
+//           afterWordChange), which tells the rest of the app
 // getSettings: returns the current settings (see settings.js). A function,
 //           because the settings are only read after this panel is set up.
 //
@@ -101,7 +98,7 @@ const byId = (id) => document.getElementById(id);
 // Returns { show(view), edit(word), showWord(word) }; call show() whenever
 // one of the two tabs is opened ('decks' or 'words') or a setting has
 // changed (without a view: the one that was showing).
-export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord, canPractice, setMode, getMode, repeatLesson, formsOnPage) {
+export function createWordsPanel(data, getSettings, studyDeck, practiceWord, canPractice, setMode, getMode, repeatLesson, formsOnPage) {
 
 
   const countElement = byId('word-count');
@@ -122,9 +119,8 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
   // The deck whose words the Words tab lists; '' for all of them.
   let listDeckId = '';
 
-  let words = [];
-  let decks = [];
-  let cards = [];
+  // The words, cards and decks are read from `data` (studyData.js), the one
+  // copy the whole app holds.
   // The reviews, read only once the leeches are listed (see renderList);
   // null until then, and again after anything changes.
   let reviews = null;
@@ -138,8 +134,9 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
   // The ID of the deck whose page is open; null on the front page, and
   // undefined until the tab is first shown (see show()).
   let openDeckId;
-  // The IDs of the words that have been learned.
-  let studiedWordIds = new Set();
+  // The IDs of the words that have been learned; null until asked for
+  // again after a change (isStudied).
+  let studiedWordIds = null;
 
   // The dictionary and the ready-made lists, fetched once (dictionaryLoader.js).
   // When the dictionary or the usual readings arrive, the add form's
@@ -150,69 +147,29 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
   const likeliestEntry = dictionaryLoader.likeliestEntry;
   const getDictionary = dictionaryLoader.get;
 
-  // Whether load() has run: before, there is nothing to bring up to date.
-  let loaded = false;
-
-  // Reads one word and its cards afresh, in place of what is held: Review
-  // and Learn change them (a grade, the word learned) without this tab
-  // reading anything. For a word's page opened from there, which used to
-  // read everything first: about 0.4 s of the 0.85 s About took on a tablet
-  // with the owner's 9,000 cards (2026-11-06). The lists are new ones, since
-  // Review holds the ones it was handed (afterChange).
-  // oldId: the word's ID before it was saved, if its pop-up panel changed
-  // it (renameWord): what was held under it goes.
-  //
-  // Returns { word, cards } as read; null if everything was read instead
-  // (nothing had been yet).
-  async function loadWord(word, oldId = word.id) {
-    if (!loaded) {
-      await load();
-      return null;
+  // Whether a word has been learned: once it has been through the Learn
+  // tab, or has a card (see isLearned in session.js).
+  function isStudied(id) {
+    if (!studiedWordIds) {
+      studiedWordIds = new Set([
+        ...data.cardList().map((card) => card.wordId),
+        ...data.words().filter((word) => word.learnedAt !== undefined).map((word) => word.id),
+      ]);
     }
-    const [[stored], fresh] = await Promise.all([getSome('words', [word.id]), getSome('cards', allCardIds(word))]);
-    // In list order: "Learn this word next" changes it.
-    words = words
-      .filter((entry) => entry.id !== oldId || stored)
-      .map((entry) => (entry.id === oldId && stored ? stored : entry))
-      .sort((a, b) => a.order - b.order);
-    cards = [...cards.filter((card) => card.wordId !== word.id && card.wordId !== oldId), ...fresh];
-    if (oldId !== word.id) {
-      studiedWordIds.delete(oldId);
-      // Its reviews were filed under the new ID (the leeches' list reads them).
-      reviews = null;
-    }
-    if (fresh.length > 0 || stored?.learnedAt !== undefined) {
-      studiedWordIds.add(word.id);
-    }
-    return { word: stored, cards: fresh };
-  }
-
-  async function load() {
-    const [allWords, allDecks, allCards] = await Promise.all([getAll('words'), getAll('decks'), getAll('cards')]);
-    words = allWords.sort((a, b) => a.order - b.order);
-    decks = allDecks;
-    cards = allCards;
-    loaded = true;
-    reviews = null;
-    // A word is learned once it has been through the Learn tab, or has a card
-    // (see isLearned in session.js).
-    studiedWordIds = new Set([
-      ...cards.map((card) => card.wordId),
-      ...words.filter((word) => word.learnedAt !== undefined).map((word) => word.id),
-    ]);
+    return isStudied(id);
   }
 
   // The deck whose page is open, or null on the front page (also if the
   // deck has since been deleted).
   function openDeck() {
-    return decks.find((deck) => deck.id === openDeckId) || null;
+    return data.decks().find((deck) => deck.id === openDeckId) || null;
   }
 
   // The deck whose words are listed: on the Words tab the one chosen there
   // (null for all words); on the Decks tab, where the list is out of view,
   // the deck whose page is open.
   function listDeck() {
-    return view === 'words' ? decks.find((deck) => deck.id === listDeckId) || null : openDeck();
+    return view === 'words' ? data.decks().find((deck) => deck.id === listDeckId) || null : openDeck();
   }
 
   // Shows the parts that belong to the tab that is open.
@@ -237,8 +194,8 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
       byId('my-decks-section').hidden = readyMade;
       byId('ready-decks-section').hidden = !readyMade;
     }
-    fillDeckSelect(listDeckSelect, decks, [{ value: '', label: t('words.allDecks') }], { keep: listDeckId });
-    listDeckSelect.value = decks.some((deck) => deck.id === listDeckId) ? listDeckId : '';
+    fillDeckSelect(listDeckSelect, data.decks(), [{ value: '', label: t('words.allDecks') }], { keep: listDeckId });
+    listDeckSelect.value = data.decks().some((deck) => deck.id === listDeckId) ? listDeckId : '';
   }
   listDeckSelect.addEventListener('change', () => {
     listDeckId = listDeckSelect.value;
@@ -271,10 +228,10 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
   // The decks themselves (decksPanel.js). It saves its own changes and then
   // calls afterChange, like everything else here.
   const decksPanel = createDecksPanel({
-    getWords: () => words,
-    getDecks: () => decks,
-    getCards: () => cards,
-    isLearned: (word) => studiedWordIds.has(word.id),
+    getWords: () => data.words(),
+    getDecks: () => data.decks(),
+    getCards: () => data.cardList(),
+    isLearned: (word) => isStudied(word.id),
     getOpenDeck: openDeck,
     open: openDeckPage,
     study: studyDeck,
@@ -301,15 +258,15 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
       renderList();
       window.scrollTo(0, from.scrollY);
     }
-    wordPage.open(words.find((entry) => entry.id === from.word.id) || from.word);
+    wordPage.open(data.words().find((entry) => entry.id === from.word.id) || from.word);
   }
 
   // Managing cards (cardsPanel.js): the "Cards" fold-out of a word's panel
   // and the bar for several words at once.
   const cardsPanel = createCardsPanel({
-    getWords: () => words,
-    getCards: () => cards,
-    getDecks: () => decks,
+    getWords: () => data.words(),
+    getCards: () => data.cardList(),
+    getDecks: () => data.decks(),
     getSettings,
     // Only the word's own: there can be very many reviews (db.js).
     getReviewsOf: (word) => getReviewsOfWord(word.id),
@@ -324,9 +281,9 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
 
   // A word's pop-up panel, and its cards on its page (wordDialog.js).
   const wordDialog = createWordDialog({
-    words: () => words,
-    decks: () => decks,
-    isLearned: (id) => studiedWordIds.has(id),
+    words: () => data.words(),
+    decks: () => data.decks(),
+    isLearned: (id) => isStudied(id),
     getSettings,
     asksFor: () => asksFor(),
     charactersOf: (word) => charactersOf(word),
@@ -339,8 +296,8 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
   // The page of a word (wordPage.js): what a tap on a word in the list
   // opens. Its Edit button leads to the pop-up panel for changing the word.
   const wordPage = createWordPage({
-    getWords: () => words,
-    getDecks: () => decks,
+    getWords: () => data.words(),
+    getDecks: () => data.decks(),
     getSettings,
     lookUp: async (text) => {
       await loadDictionary();
@@ -361,8 +318,8 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
       const dictionary = getDictionary();
       return dictionary ? likeliestEntry(lookUp(dictionary, text), text) : null;
     },
-    edit: (word) => wordDialog.open(words.find((entry) => entry.id === word.id) || word),
-    remove: (word) => wordDialog.remove(words.find((entry) => entry.id === word.id) || word),
+    edit: (word) => wordDialog.open(data.words().find((entry) => entry.id === word.id) || word),
+    remove: (word) => wordDialog.remove(data.words().find((entry) => entry.id === word.id) || word),
     // Shown as added once it is saved, while the rest of the app reads it
     // afresh behind the page (2026-11-06: waiting for that took seconds on a
     // tablet). Added by hand: main.js may then offer to add them by itself,
@@ -376,13 +333,13 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
     },
     addEntry: (entry, deckId) => addEntry(entry, deckId),
     learnNow: (id, deckId) => learnNow(id, deckId),
-    isLearned: (word) => studiedWordIds.has(word.id),
+    isLearned: (word) => isStudied(word.id),
     // Read afresh first: a page can lead on to another of your words.
     showCards: async (word) => {
       cardsPanel.clear();
       showForms(word); // not waited for: the cards come at once
-      await loadWord(word);
-      return wordDialog.showCardsOnPage(words.find((entry) => entry.id === word.id) || word);
+      await data.settled();
+      return wordDialog.showCardsOnPage(data.words().find((entry) => entry.id === word.id) || word);
     },
     // "Practice" on a word's page: Free practice with that word (main.js).
     practice: (word) => practiceWord(word),
@@ -391,7 +348,7 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
     // inside it), else the first deck the word is in.
     learnWordNow: (word) => {
       const deck = listDeck();
-      const inList = deck && isInDecks(word, deckWithInside(decks, deck.id));
+      const inList = deck && isInDecks(word, deckWithInside(data.decks(), deck.id));
       return learnNow(word.id, inList ? deck.id : (word.decks || [])[0] || '');
     },
     canPractice,
@@ -409,27 +366,27 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
     // one whose page is open on the Decks tab), else the deck the app
     // starts with, else the first there is.
     defaultDeckId: () =>
-      (listDeck() || decks.find((deck) => deck.id === DEFAULT_DECK.id) || deckTree(decks)[0]?.deck || {}).id,
+      (listDeck() || data.decks().find((deck) => deck.id === DEFAULT_DECK.id) || deckTree(data.decks())[0]?.deck || {}).id,
   });
 
   // Adding a list of words, and the ready-made decks (addListForm.js,
   // readyDecks.js).
   const listForm = createListForm(
-    { words: () => words, getSettings, openDeck: () => openDeck(), afterChange: () => afterChange() },
+    { words: () => data.words(), getSettings, openDeck: () => openDeck(), afterChange: () => afterChange() },
     dictionaryLoader,
   );
-  const readyDecks = createReadyDecks({ words: () => words, getSettings, afterChange: () => afterChange() }, dictionaryLoader);
+  const readyDecks = createReadyDecks({ words: () => data.words(), getSettings, afterChange: () => afterChange() }, dictionaryLoader);
   // Importing from Anki and Skritter (ankiImportForm.js,
   // skritterImportForm.js), under the decks.
-  const importShared = { words: () => words, decks: () => decks, cards: () => cards, getSettings, afterChange: () => afterChange() };
+  const importShared = { words: () => data.words(), decks: () => data.decks(), cards: () => data.cardList(), getSettings, afterChange: () => afterChange() };
   createAnkiImport(importShared, dictionaryLoader);
   createSkritterImport(importShared, dictionaryLoader);
 
   // Adding one word (addWordForm.js).
   const addWordForm = createAddWordForm(
     {
-      words: () => words,
-      isLearned: (id) => studiedWordIds.has(id),
+      words: () => data.words(),
+      isLearned: (id) => isStudied(id),
       getSettings,
       asksFor: () => asksFor(),
       charactersOf: (word) => charactersOf(word),
@@ -444,7 +401,7 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
 
   // Adding a sentence (addSentenceForm.js).
   const sentenceForm = createSentenceForm({
-    words: () => words,
+    words: () => data.words(),
     getSettings,
     openDeck: () => openDeck(),
     afterChange: () => afterChange(),
@@ -479,7 +436,7 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
     // (A deck without words has it as its main button already.)
     const deck = openDeck();
     byId('add-to-deck-button').hidden =
-      !deck || !words.some((word) => isInDecks(word, deckWithInside(decks, deck.id)));
+      !deck || !data.words().some((word) => isInDecks(word, deckWithInside(data.decks(), deck.id)));
     byId('word-list-title').textContent = t(listDeck() ? 'words.inThisDeck' : 'decks.wordListTitle');
   }
 
@@ -547,49 +504,45 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
   });
   byId('ready-decks-button').addEventListener('click', () => showSection(true));
 
-  // Reads the list afresh, shows it, and tells the rest of the app. One at a
-  // time: a sentence added from a word's page is shown as added before this
-  // is done (addSentence below), so another change can come meanwhile.
-  let changing = Promise.resolve();
+  // Reads everything afresh (studyData.js), which shows it here and tells
+  // the rest of the app. One change at a time: a sentence added from a
+  // word's page is shown as added before this is done (addSentence below),
+  // so another change can come meanwhile.
   function afterChange() {
-    return refreshAfter(async () => {
-      await load();
-      return null;
-    });
+    return data.reload();
   }
 
   // The same after one word was saved in its pop-up panel (wordDialog.js):
-  // only that word and its cards are read again (loadWord), under its old
-  // ID too if that changed, and only they are handed on. Reading everything
-  // took about 1.6 s of the 1.8 s a Save took at tablet speed with the
-  // owner's 9,400 cards (2026-11-10). What this tab holds of other words may
-  // be older than what Review has (a grade since), so it is never handed on
-  // from here.
+  // only that word and its cards are read again, under its old ID too if
+  // that changed. Reading everything took about 1.6 s of the 1.8 s a Save
+  // took at tablet speed with the owner's 9,400 cards (2026-11-10).
   function afterWordChange(word, oldId = word.id) {
-    return refreshAfter(() => loadWord(word, oldId), oldId);
+    return data.reloadWord(word, oldId);
   }
 
-  // Reads with `read`, then shows and hands on what was read: everything, or
-  // one word ({ word, cards }, which `read` returns) with its ID before.
-  function refreshAfter(read, oldId = null) {
-    changing = changing
-      .catch(() => {}) // a refresh that failed doesn't stop the next
-      .then(async () => {
-        const one = await read();
-        // The lists only while their screen is shown (a word's page over it
-        // counts): from elsewhere, such as About in Review, they are drawn
-        // when the tab is next opened (show). Drawing them behind another
-        // screen took about a third of a second on a tablet (2026-11-06).
-        if (!byId('words-panel').hidden) {
-          renderDecks();
-          renderList();
-        }
-        // The bar's deck chooser, for a deck added or renamed meanwhile.
-        cardsPanel.refresh();
-        await onChange(one?.word ? { word: one.word, oldId, cards: one.cards } : { words, cards, decks });
-      });
-    return changing;
-  }
+  // Words, cards or decks changed, here or elsewhere (a grade in Review, a
+  // sync): what is worked out from them is worked out again when next asked
+  // for, and the lists are drawn again.
+  data.onChange((notice) => {
+    studiedWordIds = null;
+    // The leeches' list reads the reviews again: a grade added one, a word
+    // renamed filed its reviews under its new ID.
+    reviews = null;
+    // What Review and Learn save is drawn when the tab is next opened.
+    if (notice.kept) {
+      return;
+    }
+    // The lists only while their screen is shown (a word's page over it
+    // counts): from elsewhere, such as About in Review, they are drawn
+    // when the tab is next opened (show). Drawing them behind another
+    // screen took about a third of a second on a tablet (2026-11-06).
+    if (!byId('words-panel').hidden) {
+      renderDecks();
+      renderList();
+    }
+    // The bar's deck chooser, for a deck added or renamed meanwhile.
+    cardsPanel.refresh();
+  });
 
   // The word's characters in the script being learned: "學習" or, with both
   // scripts, "學習 · 学习".
@@ -701,11 +654,11 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
     // front page: all words.
     const deck = listDeck();
     byId('word-list-title').textContent = t(deck ? 'words.inThisDeck' : 'decks.wordListTitle');
-    const inside = deck ? deckWithInside(decks, deck.id) : null;
-    const listed = inside ? words.filter((word) => isInDecks(word, inside)) : words;
+    const inside = deck ? deckWithInside(data.decks(), deck.id) : null;
+    const listed = inside ? data.words().filter((word) => isInDecks(word, inside)) : data.words();
     const searched = listed.filter((word) => matchesSearch(word, searchInput.value));
     countElement.textContent = listed.length;
-    const nameOf = new Map(decks.map((entry) => [entry.id, entry.name]));
+    const nameOf = new Map(data.decks().map((entry) => [entry.id, entry.name]));
 
     // With "Leeches" chosen, only the words with a card that keeps being
     // forgotten are listed, the most forgotten first, each with what is
@@ -726,7 +679,7 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
       });
     }
     const { leechLapses } = getSettings();
-    shownLeeches = onlyLeeches && !leechesWaiting ? findLeeches(searched, cards, reviews, leechLapses) : [];
+    shownLeeches = onlyLeeches && !leechesWaiting ? findLeeches(searched, data.cardList(), reviews, leechLapses) : [];
     const leechesOf = new Map();
     for (const leech of shownLeeches) {
       leechesOf.set(leech.word.id, [...(leechesOf.get(leech.word.id) || []), leech]);
@@ -743,7 +696,7 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
     // The order: as the words are learned, by which has a card due soonest
     // (words with no card studied last), or by which was forgotten most.
     const cardsOf = new Map();
-    for (const card of sortSelect.value === '' ? [] : cards) {
+    for (const card of sortSelect.value === '' ? [] : data.cardList()) {
       cardsOf.set(card.wordId, [...(cardsOf.get(card.wordId) || []), card]);
     }
     const nextDue = (word) => Math.min(Infinity, ...(cardsOf.get(word.id) || []).map((card) => card.due));
@@ -764,7 +717,7 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
     if (!tamedLine.hidden) {
       const ids = new Set(searched.map((word) => word.id));
       const since = Date.now() - TAMED_LINE_DAYS * 24 * 60 * 60 * 1000;
-      const tamed = tamedSince(cards.filter((card) => ids.has(card.wordId)), reviews, leechLapses, since);
+      const tamed = tamedSince(data.cardList().filter((card) => ids.has(card.wordId)), reviews, leechLapses, since);
       tamedLine.textContent =
         (tamed > 0 ? `${t('words.tamedRecently', { count: tamed, days: TAMED_LINE_DAYS })} ` : '') +
         t('words.tamedMeans', { days: TAMED_AFTER_DAYS });
@@ -822,7 +775,7 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
         deck && !word.decks.includes(deck.id)
           ? t('words.inDeck', { deck: nameOf.get(word.decks.find((id) => inside.has(id))) })
           : '';
-      const waiting = studiedWordIds.has(word.id) ? '' : t('words.waiting');
+      const waiting = isStudied(word.id) ? '' : t('words.waiting');
       // A sentence or a radical says so: a sentence beginning with a word in
       // the list read as that word added twice (tester 2, 2026-10-17; the
       // owner, 2026-10-18).
@@ -933,7 +886,7 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
         dictionaryList.replaceChildren();
         return;
       }
-      const have = new Set(words.map((word) => word.id));
+      const have = new Set(data.words().map((word) => word.id));
       const seen = new Set();
       dictionaryFound = [
         ...(/\p{Script=Han}/u.test(typed) ? lookUpByCharacters(dictionary, typed, readyListWords) : []),
@@ -992,8 +945,8 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
     if (checked.problem) {
       return 'already there';
     }
-    const { toAdd } = newWordRecords([checked.word], words, Date.now());
-    const existing = toAdd.length === 0 ? words.find((word) => word.id === wordId(checked.word)) : null;
+    const { toAdd } = newWordRecords([checked.word], data.words(), Date.now());
+    const existing = toAdd.length === 0 ? data.words().find((word) => word.id === wordId(checked.word)) : null;
     if (existing && existing.decks.includes(deckId)) {
       return 'already there';
     }
@@ -1042,9 +995,9 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
   // was added to. Offered in the panel for adding and on the word's page
   // after adding it from the dictionary (wordPage.js).
   async function learnNow(wordIdToLearn, deckId) {
-    const word = words.find((entry) => entry.id === wordIdToLearn);
+    const word = data.words().find((entry) => entry.id === wordIdToLearn);
     if (word) {
-      await putAll('words', [{ ...word, order: orderForStudyingNext(words) }]);
+      await putAll('words', [{ ...word, order: orderForStudyingNext(data.words()) }]);
       await afterChange();
     }
     studyDeck(deckId, 'learn');
@@ -1064,9 +1017,9 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
     //   word:    the word record as it is now; null if it was removed
     async edit(word) {
       applySettings();
-      await load();
+      await data.settled();
       renderDecks();
-      return wordDialog.edit(words.find((entry) => entry.id === word.id) || word);
+      return wordDialog.edit(data.words().find((entry) => entry.id === word.id) || word);
     },
 
     // Opens a word's page from elsewhere in the app (Review's "About this
@@ -1075,9 +1028,9 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
     // card in that script).
     async showWord(word, thisCard = null, { formsOpen = false } = {}) {
       applySettings();
-      await loadWord(word);
+      await data.settled();
       formsOpenNext = formsOpen;
-      wordPage.open(words.find((entry) => entry.id === word.id) || word, thisCard);
+      wordPage.open(data.words().find((entry) => entry.id === word.id) || word, thisCard);
     },
 
     // keepPlace: coming back from practicing a word (main.js), to the deck
@@ -1116,7 +1069,7 @@ export function createWordsPanel(onChange, getSettings, studyDeck, practiceWord,
         document.dispatchEvent(new CustomEvent('screen-shown', { detail: newView }));
       }
       applySettings();
-      await load();
+      await data.settled();
       renderDecks();
       showView();
       renderList();

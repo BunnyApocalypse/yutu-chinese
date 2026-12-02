@@ -51,8 +51,9 @@ export function createCardCatalog({ getSettings, loadToneTable = importToneTable
   // Word ID → the scripts it turned out to have no stroke data in.
   const unwritable = new Map();
 
-  // Loads the tone table, if it isn't loaded yet. Review waits for it with
-  // the words (load in review.js); a failed load is tried again next time.
+  // Loads the tone table, if it isn't loaded yet. main.js loads it with
+  // the words at startup, and Review waits for it after each change of
+  // them; a failed load is tried again next time.
   async function load() {
     if (toneTable === null) {
       toneTable = await loadToneTable().catch(() => null);

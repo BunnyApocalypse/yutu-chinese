@@ -167,7 +167,8 @@ function placeAcross(element, count, event) {
 // panel:        the tab's <section>
 // getSettings:  () → the settings object (settings.js)
 // catalog:      which cards a word can have (cardCatalog.js)
-export function createProgressPanel({ panel, getSettings, catalog }) {
+// studyData:    the words and cards held in memory (studyData.js)
+export function createProgressPanel({ panel, getSettings, catalog, studyData }) {
   const parts = {
     today: panel.querySelector('#progress-today'),
     stages: panel.querySelector('#progress-stages'),
@@ -221,12 +222,15 @@ export function createProgressPanel({ panel, getSettings, catalog }) {
   async function show() {
     panel.hidden = false;
     panel.classList.add('loading');
-    const [words, cardList, reviews] = await Promise.all([getAll('words'), getAll('cards'), getAll('reviews')]);
+    // The words and cards as held in memory (studyData.js); only the
+    // reviews are read here.
+    const [reviews] = await Promise.all([getAll('reviews'), studyData.settled()]);
+    const words = studyData.words();
     const settings = getSettings();
     const study = studyByDay(reviews, words);
     data = {
       words,
-      cards: new Map(cardList.map((card) => [card.id, card])),
+      cards: studyData.cards(),
       reviews,
       settings,
       study,

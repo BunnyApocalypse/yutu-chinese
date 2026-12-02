@@ -1,7 +1,7 @@
 // Entry point: sets up the page, the three tabs (Review, Free practice and
 // Words), settings and backups.
 
-import { getAll, putAll, getSetting, setSetting, removeWord, removeDecks, renameWord, getReviewsOfWord, isOutboxOn, IMPORT_UNFINISHED, onOutboxChange } from './db.js';
+import { getAll, getSome, putAll, getSetting, setSetting, removeWord, removeDecks, renameWord, getReviewsOfWord, isOutboxOn, IMPORT_UNFINISHED, onOutboxChange } from './db.js';
 import { allCardIds } from './session.js';
 import { OLD_BUILT_IN_WORD_IDS } from './oldBuiltInWords.js';
 import { createWordFlow } from './wordFlow.js';
@@ -41,6 +41,7 @@ import { createWhatsNew } from './whatsNew.js';
 import { createStreakScreen, loadStreakShown } from './streakScreen.js';
 import { createProgressPanel } from './progressPanel.js';
 import { createCardCatalog } from './cardCatalog.js';
+import { createStudyData } from './studyData.js';
 import { setUpTesterSettings } from './testerSettings.js';
 import { createSyncControl } from './syncControl.js';
 import { createSyncPanel } from './syncPanel.js';
@@ -209,23 +210,45 @@ new MutationObserver(() => {
 
 let mode = 'review';
 
-// The words in the database, for Free practice to look up what was typed.
-let wordList = [];
-// Whether the suggestions under its text box are behind wordList.
+// The words, cards and decks held in memory, the one copy every screen reads
+// (studyData.js): read here from the database. It is read at startup (start,
+// below), and again whenever something saved has changed them: the Decks
+// tab, a sync.
+const studyData = createStudyData({
+  store: {
+    async readAll() {
+      const [words, cards, decks] = await Promise.all([getAll('words'), getAll('cards'), getAll('decks')]);
+      return { words, cards, decks };
+    },
+    async readWord(word) {
+      const [[stored], cards] = await Promise.all([getSome('words', [word.id]), getSome('cards', allCardIds(word))]);
+      return { word: stored, cards };
+    },
+  },
+});
+
+// Whether the suggestions under Free practice's text box are behind the words.
 let suggestionsStale = true;
 
-// Reads the words from the database, for Free practice's text box to
-// suggest. `words`: as the Decks tab has just read them, used instead of
-// reading them again.
-async function loadWordList(words = null) {
-  wordList = words || (await getAll('words'));
-  showBackupStatus();
+// The suggestions are made again when next used, at once if the box is in
+// use (it gets no new "focus" to fill them).
+function suggestionsChanged() {
   suggestionsStale = true;
-  // (In use already, it gets no new "focus" to fill them.)
   if (document.activeElement === wordInput) {
     fillSuggestions();
   }
 }
+
+// After the words changed elsewhere than in Review (which changes only how
+// far they are learned): Free practice's suggestions, and the backup advice,
+// which looks at whether there are words.
+studyData.onChange((notice) => {
+  if (notice.kept) {
+    return;
+  }
+  showBackupStatus();
+  suggestionsChanged();
+});
 
 // The suggestions under Free practice's text box: every word, made when the
 // box is used, not after each change (2026-11-06: rebuilding them every time
@@ -236,7 +259,7 @@ function fillSuggestions() {
   }
   suggestionsStale = false;
   byId('word-suggestions').replaceChildren(
-    ...wordList.map((word) => {
+    ...studyData.words().map((word) => {
       const option = document.createElement('option');
       option.value = word[scriptFor(word, settings)];
       return option;
@@ -245,21 +268,11 @@ function fillSuggestions() {
 }
 wordInput.addEventListener('focus', fillSuggestions);
 
-// The Decks tab. After it changes anything, Review and Free practice read
-// the words afresh. Its "Review this deck" and "Learn new words" buttons
-// choose the deck and open that tab.
+// The Decks tab. What it saves reaches Review and Free practice through
+// studyData. Its "Review this deck" and "Learn new words" buttons choose the
+// deck and open that tab.
 const wordsPanel = createWordsPanel(
-  // What the Decks tab has just read is handed on, not read again. One word
-  // saved in its pop-up panel: only it and its cards change here too.
-  async (held) => {
-    if (held.word) {
-      await review.wordChanged(held.word, held.oldId, held.cards);
-      await loadWordList([...wordList.filter((word) => word.id !== held.oldId && word.id !== held.word.id), held.word]);
-      return;
-    }
-    await review.load(held);
-    await loadWordList(held.words);
-  },
+  studyData,
   () => settings,
   async (deckId, newMode) => {
     // Review's decks are ticked in a list: "Review this deck" ticks this
@@ -303,7 +316,7 @@ function startFreePractice() {
   review.deactivate();
 
   // Either script may be typed.
-  const word = wordList.find((entry) => entry.traditional === text || entry.simplified === text);
+  const word = studyData.words().find((entry) => entry.traditional === text || entry.simplified === text);
 
   if (type === 'writing') {
     // Writing works for any characters, in the word list or not, and what
@@ -610,7 +623,7 @@ progressTab.addEventListener('click', () => setMode('progress'));
 
 // Which cards a word can have (kinds switched off, suspended cards, words
 // with no stroke data), for Review and the Progress tab alike
-// (cardCatalog.js). Review loads its tone table with the words.
+// (cardCatalog.js). Its tone table is loaded with the words at startup.
 const catalog = createCardCatalog({ getSettings: () => settings });
 
 // The Progress tab (progressPanel.js).
@@ -618,6 +631,7 @@ const progressPanel = createProgressPanel({
   panel: progressPanelElement,
   getSettings: () => settings,
   catalog,
+  studyData,
 });
 
 wordForm.addEventListener('submit', (event) => {
@@ -645,7 +659,7 @@ function sizeForFont() {
 
 function onSettingsChange() {
   sizeForFont();
-  loadWordList(); // the suggestions are in the script being learned
+  suggestionsChanged(); // the suggestions are in the script being learned
   if (mode === 'decks' || mode === 'words') {
     wordsPanel.show();
   } else if (mode === 'review' || mode === 'learn' || mode === 'lesson') {
@@ -733,7 +747,7 @@ async function showBackupStatus() {
   const syncing = syncStatus.on;
   const late = syncIsLate(syncStatus, Date.now());
   let due = false;
-  if (!off && !syncing && wordList.length > 0) {
+  if (!off && !syncing && studyData.words().length > 0) {
     if (last !== null) {
       due = Date.now() - last > BACKUP_DUE_AFTER_MS;
     } else {
@@ -1205,11 +1219,12 @@ async function startUp() {
     (element, text, script) => wordsPanel.tappableText(element, text, script),
     createStreakScreen(() => settings.change('streaks', false)),
     catalog,
+    studyData,
   );
 
-  await review.load();
-
-  await loadWordList();
+  // The words and cards, read once for every screen (with the catalog's
+  // tone table, which Review needs to plan a card).
+  await Promise.all([catalog.load(), studyData.reload()]);
 
   // The introduction, the first time the app is opened on a device. It adds
   // the level chosen to start with and ends in Learn; with none, it ends in
@@ -1228,9 +1243,9 @@ async function startUp() {
         byId('tips-checkbox').checked = tips.on;
       }
       await loadStreakShown();
-      await review.load();
+      // Read again for every screen: Review, the Decks tab, Free practice.
+      await studyData.reload();
       await review.showSynced();
-      await loadWordList();
     },
     onStatus: (status) => {
       syncPanel?.show(status);
@@ -1290,7 +1305,7 @@ async function startUp() {
   welcome = createWelcome({
     settings,
     keepData,
-    hasWords: () => wordList.length > 0,
+    hasWords: () => studyData.words().length > 0,
     sync: {
       available: Boolean(await syncControl.server()),
       control: syncControl,
@@ -1320,7 +1335,7 @@ async function startUp() {
           // The Decks tab's Ready-made section says so when it is opened.
         }
       }
-      if (wordList.length === 0) {
+      if (studyData.words().length === 0) {
         await setMode('decks');
       }
     },
@@ -1391,7 +1406,7 @@ async function startUp() {
       return;
     }
     // (The words were read afresh before this was sent.)
-    const sentences = wordList.filter(isSentence);
+    const sentences = studyData.words().filter(isSentence);
     if (sentences.length < SENTENCES_BEFORE_OFFER || !(await tips.firstTime('exampleSentences'))) {
       return;
     }

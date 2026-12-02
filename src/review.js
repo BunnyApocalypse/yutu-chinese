@@ -10,7 +10,6 @@
 // saving.
 
 import {
-  getAll,
   getAllInParts,
   countAll,
   putAll,
@@ -141,8 +140,11 @@ const RECHECK_MS = 15 * 1000;
 // Learn, or `deckTag` on the card's top line in Review, which open the
 // panel of decks (see "Studying one deck" and deckChooser.js).
 //
-// Returns { load, activate, deactivate, practice, refresh }.
-export function createReview(elements, flows, settings, editWord, showWord, noteOf, tappableText, streakScreen, catalog) {
+// data: the words, cards and decks (studyData.js), read from and told of
+// changes
+//
+// Returns { activate, deactivate, practice, refresh, ... }.
+export function createReview(elements, flows, settings, editWord, showWord, noteOf, tappableText, streakScreen, catalog, data) {
   const {
     deckButton,
     deckTag,
@@ -195,10 +197,12 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     learnFormsButton,
   } = elements;
 
-  let words = [];
-  let decks = [];
-  // Card ID → card, for every card that has been studied.
-  const cards = new Map();
+  // The words, cards and decks are read from `data` (studyData.js), the one
+  // copy the whole app holds: data.words(), data.decks(), and data.cards(),
+  // card ID → card for every card that has been studied. What the study log
+  // saves is put there (data.keep); what changes elsewhere is told here
+  // (data.onChange, below).
+  //
   // When each review was made and of which card, for the streak (streak.js):
   // { id, cardId, wordId, time, markedKnown, grade }, the rest of each review
   // left out.
@@ -213,8 +217,6 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // The times of reviews saved while the reviews are being read, which the
   // reading may have missed; null when no reading is under way.
   let savedWhileReading = null;
-  // The reading of words and cards that is under way or was last done (see load).
-  let loading = Promise.resolve();
   // Which cards a word can have, how it reads, the script it is studied in.
   const { readingOf, toneAnswersOf, hasCardType, otherCardsOf } = catalog;
   // What is saved when the learner answers (studyLog.js), saved here in the
@@ -994,7 +996,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       return;
     }
     const after = result.word;
-    // The Decks tab has had Review read the words and cards afresh (load()).
+    // The word is read again for every screen (studyData.js) before this.
     const fields = new Set([...Object.keys(before), ...Object.keys(after || {})]);
     fields.delete('definition');
     // When the word was saved is filled in by the database, and always differs.
@@ -1018,7 +1020,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     }
   });
 
-  // After the words are read afresh (load): a word removed or renamed while
+  // After the words are read afresh (studyData.js): a word removed or renamed while
   // Review or Learn was open, from a word's page (About, then Edit, then
   // Remove), is forgotten here too. Its card on screen is left for the next
   // one, as after "Edit word" above; it leaves today's words in Learn, the
@@ -1027,7 +1029,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // card being one of those graded or the one set aside, Review goes on to
   // the next card too, rather than keep track of where it was.
   function forgetGoneWords() {
-    const present = new Set(words.map((word) => word.id));
+    const present = new Set(data.words().map((word) => word.id));
     const pastGone = graded.some((entry) => !present.has(entry.word.id)) || (left && !present.has(left.card.current.word.id));
     graded = graded.filter((entry) => present.has(entry.word.id));
     if (round) {
@@ -1065,7 +1067,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
 
   // A word as the study log saved it, in place of the one held under its ID.
   function keepWord(saved) {
-    words = words.map((entry) => (entry.id === saved.id ? saved : entry));
+    data.keep({ words: [saved] });
   }
 
   // Suspends one kind of card of a word, here and in the database.
@@ -1077,10 +1079,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // startOver in studyLog.js).
   async function startOver(word, type) {
     const { word: saved, cardIds } = await log.startOver(word, type);
-    keepWord(saved);
-    for (const id of cardIds) {
-      cards.delete(id);
-    }
+    data.keep({ words: [saved], goneCardIds: cardIds });
   }
 
   // Saves the review with the chosen grade and moves on.
@@ -1128,7 +1127,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (sitting) {
       sitting.done += 1;
     }
-    cards.set(newCard.id, newCard);
+    data.keep({ cards: [newCard] });
     noteReviews([review]);
     remember({
       word,
@@ -1372,15 +1371,15 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // A review can be corrected while it is still the card's latest, and the
   // word is still there.
   function canCorrect(entry) {
-    const stored = cards.get(entry.card.id);
-    return Boolean(stored) && stored.lastReviewedAt === entry.review.time && words.some((word) => word.id === entry.word.id);
+    const stored = data.cards().get(entry.card.id);
+    return Boolean(stored) && stored.lastReviewedAt === entry.review.time && data.words().some((word) => word.id === entry.word.id);
   }
 
   // Saves the review again with grade `value` (and these verdicts on a
   // writing card), and the card as that grade would have left it.
   async function correct(entry, value, passedPerChar, extra = {}) {
     const { card, review } = await log.correct(entry, value, passedPerChar, extra);
-    cards.set(card.id, card);
+    data.keep({ cards: [card] });
     entry.card = card;
     entry.review = review;
     // The times held have the new grade too (they are not read again).
@@ -1486,7 +1485,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // Reads the reviews again only if some were saved that are not counted
   // here: by an import, combining backups or "I know this word" elsewhere.
   // Reviews are never deleted, so then there are more of them than are held.
-  // load() runs after every change on the Decks tab, and reading the
+  // The words are read again after every change on the Decks tab (studyData.js), and reading the
   // owner's 185,000 each time made adding a sentence take seconds on a
   // tablet, more with each one added (2026-11-06).
   //
@@ -1529,7 +1528,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // reviews after every grade took a moment the card couldn't be used in,
   // with years of history (the owner's 186,000 from Skritter, 2026-10-24).
   // Only today's reviews and words are counted each time. Counted afresh
-  // when the reviews are read again (load(), after an import or combining
+  // when the reviews are read again (after an import or combining
   // backups), the only way the days before today can change.
   let studyBefore = null; // { day, reviews, days }
 
@@ -1542,13 +1541,13 @@ export function createReview(elements, flows, settings, editWord, showWord, note
         reviews: reviewTimes,
         days: studyByDay(
           reviewTimes.filter((review) => review.time < dayStart),
-          words.filter((word) => word.learnedAt < dayStart),
+          data.words().filter((word) => word.learnedAt < dayStart),
         ),
       };
     }
     const today = studyByDay(
       reviewTimes.filter((review) => review.time >= dayStart),
-      words.filter((word) => word.learnedAt >= dayStart),
+      data.words().filter((word) => word.learnedAt >= dayStart),
     );
     return streakAt(new Map([...studyBefore.days, ...today]), now, streakGoal());
   }
@@ -1915,7 +1914,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // the learner's words is written with the same characters, which is when
   // it is needed: the reading would otherwise help recall the meaning.
   function hasSameCharacters(word, script) {
-    return words.some((other) => other.id !== word.id && other[script] === word[script]);
+    return data.words().some((other) => other.id !== word.id && other[script] === word[script]);
   }
 
   // Puts the word's learning tip on the card's face once its note is there,
@@ -2345,7 +2344,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const { steps, index } = lesson;
     // Skipping isn't studying: the time so far is not kept.
     stopwatch.stop();
-    let known = log.known(word, [...cards.values()]);
+    let known = log.known(word, data.cardList());
     if (learning) {
       // In Learn it can be taken back for a moment ("Undo" on the pill,
       // below): it is saved only once the pill goes away (commitKnown).
@@ -2355,10 +2354,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       known = await log.saveKnown(known);
       noteReviews(known.reviews);
     }
-    for (const card of known.cards) {
-      cards.set(card.id, card);
-    }
-    keepWord(known.word);
+    // In Learn, held before it is saved: Undo takes it back (undoKnown).
+    data.keep({ words: [known.word], cards: known.cards });
     stopFlows();
     endLesson();
     if (learning) {
@@ -2441,7 +2438,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
 
   // The words of the sitting learned so far.
   function batchWords() {
-    return batch ? batch.ids.map((id) => words.find((word) => word.id === id)).filter(Boolean) : [];
+    return batch ? batch.ids.map((id) => data.words().find((word) => word.id === id)).filter(Boolean) : [];
   }
 
   // The top line in Learn: today's words in small boxes, learned (green),
@@ -2600,7 +2597,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     return log.saveKnown(pending.known).then((saved) => {
       noteReviews(saved.reviews);
       // The word held is the one saved, unless it has changed since.
-      if (words.some((entry) => entry === pending.known.word)) {
+      if (data.words().some((entry) => entry === pending.known.word)) {
         keepWord(saved.word);
       }
     });
@@ -2625,10 +2622,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     clearTimeout(pillTimer);
     learnedPill.hidden = true;
     const { known, word } = pending;
-    words = words.map((entry) => (entry.id === word.id ? word : entry));
-    for (const card of known.cards) {
-      cards.delete(card.id);
-    }
+    data.keep({ words: [word], goneCardIds: known.cards.map((card) => card.id) });
     // The next word is put away unlearned; its time is not kept.
     stopwatch.stop();
     stopFlows();
@@ -2747,7 +2741,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   function deckForSentence(word) {
     const own = word.decks || [];
     const deck = studyDeck();
-    const inside = deck ? deckWithInside(decks, deck.id) : new Set();
+    const inside = deck ? deckWithInside(data.decks(), deck.id) : new Set();
     return own.find((deckId) => inside.has(deckId)) ?? own[0] ?? null;
   }
 
@@ -2758,12 +2752,12 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // word in its gap to be learned first (heldForGapWord).
   function learnWords() {
     const all = studyWords();
-    const held = heldForGapWord(all, cards);
+    const held = heldForGapWord(all, data.cards());
     return all.filter((word) => !learnedWhenAdded(word) && !held.has(word.id));
   }
 
   function learnCounts() {
-    const plan = planSession(learnWords(), cards, Date.now(), {
+    const plan = planSession(learnWords(), data.cards(), Date.now(), {
       newWordsPerDay: goalForToday(),
       // Every kind: hasCardType says which are switched on, since
       // sentences have settings of their own.
@@ -2779,7 +2773,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // owner, 2026-10-19: someone who skipped the introduction is led from
   // here rather than left on an empty screen). main.js handles the taps.
   function offerAdding(on) {
-    const start = on && words.length === 0 ? startingLevel(settings) : null;
+    const start = on && data.words().length === 0 ? startingLevel(settings) : null;
     addWordsButton.hidden = !on;
     addWordsButton.textContent = t(start ? 'review.addMyOwnWords' : 'review.addWordsButton');
     // One main button on a screen.
@@ -2816,7 +2810,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   async function startNextWord() {
     const learned = justLearned;
     justLearned = null;
-    const word = nextToLearn(learnWords(), cards);
+    const word = nextToLearn(learnWords(), data.cards());
     if (!word) {
       showNextToLearn();
       return;
@@ -2869,7 +2863,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   let repeatedWord = null;
 
   async function startRepeat() {
-    const word = words.find((entry) => entry.id === repeatedWord.id) || repeatedWord;
+    const word = data.words().find((entry) => entry.id === repeatedWord.id) || repeatedWord;
     current = { word, type: 'writing', card: null, learning: true, repeating: true };
     setFocus(true);
     lesson = { steps: stepsFor(word, true), index: 0 };
@@ -2912,13 +2906,13 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       showSummary(learnedToday, waiting, goal);
     } else if (waiting === 0) {
       showLearnMessage(
-        words.length === 0
+        data.words().length === 0
           ? t('review.noWordsYet')
           : studyDeck()
             ? t('review.noneWaitingInDeck')
             : t('review.noneWaiting'),
         false,
-        words.length === 0 || !studyDeck(),
+        data.words().length === 0 || !studyDeck(),
       );
     } else if (batch.size === 0) {
       // Nothing for today, with no word learned here today to list: a goal
@@ -2935,7 +2929,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // The deck chosen at the top of Learn, or null for all words (also if the
   // deck chosen has since been deleted).
   function studyDeck() {
-    return decks.find((deck) => deck.id === settings.studyDeck) || null;
+    return data.decks().find((deck) => deck.id === settings.studyDeck) || null;
   }
 
   // What Review has, ticked at the top of it (the owner, 2026-11-10: as
@@ -2949,15 +2943,15 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   let reviewChoiceKept = null;
   function reviewChoice() {
     const key = `${settings.reviewDecks.join('\n')}|${otherOffered}|${settings.otherScript}`;
-    if (reviewChoiceKept?.key !== key || reviewChoiceKept.decks !== decks) {
-      const ticked = decks.filter((deck) => settings.reviewDecks.includes(deck.id));
-      const ids = new Set(ticked.flatMap((deck) => [...deckWithInside(decks, deck.id)]));
+    if (reviewChoiceKept?.key !== key || reviewChoiceKept.decks !== data.decks()) {
+      const ticked = data.decks().filter((deck) => settings.reviewDecks.includes(deck.id));
+      const ids = new Set(ticked.flatMap((deck) => [...deckWithInside(data.decks(), deck.id)]));
       const choice = {
         ids: ticked.length > 0 ? ids : null,
         other: otherOffered && settings.otherScript !== 'off' && settings.reviewDecks.includes(OTHER_CARDS_CHOICE),
         deck: ticked.length === 1 ? ticked[0] : null,
       };
-      reviewChoiceKept = { key, decks, choice };
+      reviewChoiceKept = { key, decks: data.decks(), choice };
     }
     return reviewChoiceKept.choice;
   }
@@ -2974,8 +2968,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
         ? reviewChoice().other
           ? null
           : reviewChoice().ids
-        : studyDeck() && deckWithInside(decks, studyDeck().id);
-    return ids ? words.filter((word) => isInDecks(word, ids)) : words;
+        : studyDeck() && deckWithInside(data.decks(), studyDeck().id);
+    return ids ? data.words().filter((word) => isInDecks(word, ids)) : data.words();
   }
 
   // The goal for new words a day: the deck's own, or the one in Settings
@@ -2998,16 +2992,16 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const chosen =
       mode === 'review'
         ? settings.reviewDecks.filter((id) =>
-            id === OTHER_CARDS_CHOICE ? otherOffered : decks.some((deck) => deck.id === id),
+            id === OTHER_CARDS_CHOICE ? otherOffered : data.decks().some((deck) => deck.id === id),
           )
         : learningForms && entry
           ? FORMS_CHOICE
           : studyDeck()
             ? settings.studyDeck
             : '';
-    deckChooser.show(decks, chosen, settings.script, entry);
-    deckButton.hidden = decks.length < 2 && !entry;
-    deckTag.hidden = decks.length < 2 && !entry;
+    deckChooser.show(data.decks(), chosen, settings.script, entry);
+    deckButton.hidden = data.decks().length < 2 && !entry;
+    deckTag.hidden = data.decks().length < 2 && !entry;
     // (Empty otherwise, or it would be read as part of the deck's name.)
     const han = deckTag.querySelector('.deck-tag-han');
     const onForms = chosen === FORMS_CHOICE;
@@ -3065,16 +3059,16 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (mode !== 'review') {
       return null;
     }
-    const plan = planSession(words, cards, Date.now(), {
+    const plan = planSession(data.words(), data.cards(), Date.now(), {
       newWordsPerDay: settings.newWordsPerDay,
       enabledTypes: CARD_TYPES,
       catalog,
     });
     // Each word's cards count in each of its decks and the decks those are
     // inside, once each.
-    const parentOf = new Map(decks.map((deck) => [deck.id, deck.parentId]));
+    const parentOf = new Map(data.decks().map((deck) => [deck.id, deck.parentId]));
     const byDeck = new Map();
-    for (const word of words) {
+    for (const word of data.words()) {
       const count = plan.cardsByWord.get(word.id);
       if (!count) {
         continue;
@@ -3090,7 +3084,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       }
     }
     const due = (count) => t('reviewOther.due', { count });
-    return new Map([['', due(plan.dueCount + plan.newCardCount)], ...decks.map((deck) => [deck.id, due(byDeck.get(deck.id) ?? 0)])]);
+    return new Map([['', due(plan.dueCount + plan.newCardCount)], ...data.decks().map((deck) => [deck.id, due(byDeck.get(deck.id) ?? 0)])]);
   }
 
 
@@ -3163,12 +3157,12 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // from before Learn or brought over), sentences and radicals left out.
   function learnedInOrder() {
     const firstSeen = new Map();
-    for (const card of cards.values()) {
+    for (const card of data.cards().values()) {
       if (card.firstReviewedAt < (firstSeen.get(card.wordId) ?? Infinity)) {
         firstSeen.set(card.wordId, card.firstReviewedAt);
       }
     }
-    return words
+    return data.words()
       .filter((word) => !isSentence(word) && !isRadical(word))
       .map((word) => [word, Math.min(word.learnedAt ?? Infinity, firstSeen.get(word.id) ?? Infinity)])
       .filter(([, at]) => at !== Infinity)
@@ -3186,8 +3180,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   let formsMemo = null;
   function formsState() {
     if (
-      formsMemo?.words === words &&
-      formsMemo.cards === cards.size &&
+      formsMemo?.words === data.words() &&
+      formsMemo.cards === data.cards().size &&
       formsMemo.mode === settings.otherScript &&
       formsMemo.script === settings.script
     ) {
@@ -3206,7 +3200,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
         byKey.get(key).push(word);
       }
     }
-    formsMemo = { words, cards: cards.size, mode: settings.otherScript, script: settings.script, items, byKey };
+    formsMemo = { words: data.words(), cards: data.cards().size, mode: settings.otherScript, script: settings.script, items, byKey };
     return formsMemo;
   }
 
@@ -3223,7 +3217,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const key = keyOf(change);
     return whereElse(key, {
       words: formsState().byKey.get(key) ?? [],
-      except: words.find((each) => each.id === word.id) ?? word,
+      except: data.words().find((each) => each.id === word.id) ?? word,
       morePairs: forms.morePairs,
       changesOf: forms.table.changesOf,
     });
@@ -3365,14 +3359,11 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // answered Easy (markedKnown).
   async function finishForm(known) {
     const { item } = formsLesson;
-    const word = words.find((entry) => entry.id === item.word.id) ?? item.word;
+    const word = data.words().find((entry) => entry.id === item.word.id) ?? item.word;
     stopwatch.stop();
-    const { word: saved, cards: newCards, reviews } = await log.formsLearned(word, [...cards.values()], known);
-    for (const card of newCards) {
-      cards.set(card.id, card);
-    }
+    const { word: saved, cards: newCards, reviews } = await log.formsLearned(word, data.cardList(), known);
+    data.keep({ words: [saved], cards: newCards });
     noteReviews(reviews);
-    keepWord(saved);
     formsBatch?.items.push({ ...item, word: saved });
     endFormsLesson();
     showNextForm();
@@ -3526,11 +3517,11 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (mode !== 'review' || settings.otherScript === 'off') {
       return null;
     }
-    const all = words.filter((word) => !isSentence(word));
+    const all = data.words().filter((word) => !isSentence(word));
     if (!all.some((word) => otherCardsOf(word)?.types.length > 0)) {
       return null;
     }
-    const plan = planSession(all, cards, Date.now(), {
+    const plan = planSession(all, data.cards(), Date.now(), {
       newWordsPerDay: goalForToday(),
       enabledTypes: CARD_TYPES,
       // The cards in the other script only.
@@ -3755,7 +3746,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
         .filter((review) => review.time >= dayStart && review.grade === AGAIN && !review.markedKnown)
         .map((review) => review.cardId),
     );
-    return practiceCards(studyWords(), cards, now, {
+    return practiceCards(studyWords(), data.cards(), now, {
       which,
       missedToday,
       retrievability: (card) => retrievability(card.fsrsState, now),
@@ -3766,7 +3757,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // Whether any card was reviewed today, which "Practice again" goes through.
   function reviewedToday() {
     return (
-      practiceCards(studyWords(), cards, Date.now(), {
+      practiceCards(studyWords(), data.cards(), Date.now(), {
         which: 'today',
         catalog: reviewCatalog,
       }).length > 0
@@ -3817,7 +3808,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       return;
     }
     // The card as it is now (it may have been reviewed since practice began).
-    current = { ...entry, card: cards.get(entry.card.id) ?? entry.card };
+    current = { ...entry, card: data.cards().get(entry.card.id) ?? entry.card };
     practicing = true;
     setFocus(true);
     donePanel.hidden = true;
@@ -3932,7 +3923,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     justLearned = null;
     const now = Date.now();
     const studied = studyWords();
-    const plan = planSession(studied, cards, now, {
+    const plan = planSession(studied, data.cards(), now, {
       newWordsPerDay: goalForToday(),
       // Every kind: hasCardType says which are switched on, since
       // sentences have settings of their own.
@@ -4013,7 +4004,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
         plan.waitingCount > 0
           ? ` ${t('review.waitingInLearn', { count: plan.waitingCount })}`
           : '';
-      if (words.length === 0) {
+      if (data.words().length === 0) {
         doneMessage.textContent = t('review.noWordsYet');
       } else if (studied.length === 0) {
         doneMessage.textContent = t('review.deckEmpty');
@@ -4035,19 +4026,19 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       // the way there when words are waiting.
       learnNextButton.textContent = t('review.learnNewWords');
       learnNextButton.hidden = plan.waitingCount === 0;
-      offerForms(mode === 'review' && words.length > 0);
+      offerForms(mode === 'review' && data.words().length > 0);
       lookBackButton.hidden = !(mode === 'review' && graded.length > 0);
       // Practice once the cards are done, when there are cards (see
       // "Practice at the end of Review").
       practiceRoundButton.hidden = !(mode === 'review' && atEnd);
       practiceRoundButton.textContent = t(reviewedToday() ? 'review.practiceAgain' : 'review.practiceMyCards');
-      offerAdding(words.length === 0);
+      offerAdding(data.words().length === 0);
       // The end of Review with words studied, as it comes up (not at each
       // look again): the moment for the message about keeping the words
       // (storageMessage.js).
       const arriving = donePanel.hidden;
       donePanel.hidden = false;
-      if (arriving && words.length > 0 && studied.length > 0 && plan.waitingCount < studied.length) {
+      if (arriving && data.words().length > 0 && studied.length > 0 && plan.waitingCount < studied.length) {
         document.dispatchEvent(new CustomEvent('screen-shown', { detail: 'reviewDone' }));
       }
       // Cards come back after a few minutes, so keep checking.
@@ -4095,7 +4086,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       // was just taught in the Learn tab.
       // (Not a sentence: tracing its characters would teach little.)
       // A writing card in the other script is new writing too.
-      if (settings.lessons && !current.card && !isSentence(current.word) && (current.other || !catalog.taughtInLearn(current.word, cards))) {
+      if (settings.lessons && !current.card && !isSentence(current.word) && (current.other || !catalog.taughtInLearn(current.word, data.cards()))) {
         lesson = { steps: stepsFor(current.word, false), index: 0 };
       }
       const shown = current;
@@ -4113,72 +4104,37 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     }
   }
 
+  // While Review or Learn is being opened (activate), waiting for the
+  // changes asked for to be in place: it shows a card of its own from them.
+  let opening = 0;
+
+  // "I know this word" waiting for Undo is saved before the words are read
+  // again, or what is read would bring the word back unlearned.
+  data.beforeReading(() => commitKnown());
+
+  // Words, cards or decks changed elsewhere (studyData.js): the Decks tab, a
+  // word's pop-up panel, an import, a sync. What the study log saved here
+  // (`kept`) is already in place.
+  data.onChange(async (notice) => {
+    if (notice.kept) {
+      return;
+    }
+    // The catalog's tone table, loaded with the words the first time
+    // (cardCatalog.js); before it, no card can be planned.
+    await catalog.load();
+    showDeckChoice();
+    if (notice.everything) {
+      readReviewsIfChanged(); // not waited for
+    }
+    ensureForms(); // not waited for
+    // A word removed or renamed (gone under its old ID) is forgotten here
+    // too, unless Review is being opened, which chooses its card afresh.
+    if (opening === 0 && (notice.everything || notice.gone.length > 0)) {
+      forgetGoneWords();
+    }
+  });
+
   return {
-    // Reads words and cards from the database: at startup, and again whenever
-    // the Decks tab has changed them. `held`: { words, cards, decks } as the
-    // Decks tab has just read them, used instead of reading them again
-    // (2026-11-06: each part reading everything for itself was half the time
-    // adding a sentence took on a tablet). The records are shared, not
-    // copied: nothing changes them in place.
-    load(held = null) {
-      // Opening Review or Learn meanwhile shows a card of its own.
-      const activated = activations;
-      loading = (async () => {
-        // "I know this word" waiting for Undo is saved first, or what is
-        // read would bring the word back unlearned.
-        await commitKnown();
-        // Everything is read first and put in place together, so that nothing
-        // sees new words beside old cards. The catalog's tone table is
-        // loaded with them the first time (cardCatalog.js).
-        const [newWords, newCards, newDecks] = await Promise.all([
-          held ? held.words : getAll('words'),
-          held ? held.cards : getAll('cards'),
-          held ? held.decks : getAll('decks'),
-          catalog.load(),
-        ]);
-        words = newWords;
-        decks = newDecks;
-        showDeckChoice();
-        cards.clear();
-        for (const card of newCards) {
-          cards.set(card.id, card);
-        }
-        readReviewsIfChanged(); // not waited for
-        ensureForms(); // not waited for either
-        if (activated === activations) {
-          forgetGoneWords();
-        }
-      })();
-      return loading;
-    },
-
-    // One word saved in its pop-up panel (wordsPanel.js, afterWordChange):
-    // it and its cards in place of what is held under its ID before
-    // (`oldId`, the same if unchanged), everything else as it is. The lists
-    // are new ones: the records are shared with the Decks tab.
-    wordChanged(word, oldId, wordCards) {
-      // A word renamed (its ID changed) is gone under its old ID: forgotten
-      // as after load().
-      const activated = activations;
-      loading = loading.then(() => {
-        words = [...words.filter((entry) => entry.id !== oldId && entry.id !== word.id), word];
-        for (const [id, card] of cards) {
-          if (card.wordId === oldId || card.wordId === word.id) {
-            cards.delete(id);
-          }
-        }
-        for (const card of wordCards) {
-          cards.set(card.id, card);
-        }
-        showDeckChoice();
-        ensureForms(); // not waited for
-        if (activated === activations && oldId !== word.id) {
-          forgetGoneWords();
-        }
-      });
-      return loading;
-    },
-
     // Shows Review. If the words are being read afresh just now (a word was
     // changed a moment ago), that is waited for, or the card shown would be
     // chosen from what was there before.
@@ -4211,7 +4167,12 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       }
       // Leaving Review ends practice.
       round = null;
-      await loading;
+      opening += 1;
+      try {
+        await data.settled();
+      } finally {
+        opening -= 1;
+      }
       showDeckChoice(); // the deck studied may have been chosen on its page
       const shown = showNext();
       // Back to studying the same study day, the streak screen not yet seen
@@ -4312,7 +4273,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       return showNext();
     },
 
-    // After a sync brought changes in and load() has read them (main.js):
+    // After a sync brought changes in and the words were read again (main.js):
     // the counts and "How many cards?" are worked out again, if no card is
     // up. A card on screen stays, as the learner may be writing it
     // (docs/sync.md, "Never in the way"); the counts are put away behind it,
