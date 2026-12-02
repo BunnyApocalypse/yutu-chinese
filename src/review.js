@@ -39,13 +39,8 @@ import {
 import { describeReading } from './tones.js';
 import { scriptFor, scriptFlagFor } from './words.js';
 import { changedFields } from './wordRecord.js';
-import { fillMixed, fillReading, langFor } from './lang.js';
+import { fillMixed, fillReading, langFor, fillWithoutChinese as fillMeaning } from './lang.js';
 import { readingStyle, showReading } from './readingStyle.js';
-import { meaningWithoutChinese } from './dictionary.js';
-
-// Marks where Chinese was left out of a meaning until the box takes its
-// place (a character for private use, never in a dictionary's text).
-const GAP_MARK = '\uE000';
 
 // The button that shows the reading on a writing card, named by how readings
 // are shown (readingStyle.js).
@@ -75,10 +70,7 @@ import { createStopwatch } from './timing.js';
 import { showPastCard } from './pastCard.js';
 import { freshTaps } from './freshTap.js';
 import { t, formatDateTime } from './text.js';
-import { formsToLearn, whereElse, differingPairs, changesOfWord } from './otherScript.js';
-import { keyOf, needsLearning } from './scriptKeys.js';
-import { loadForms } from './formsLoader.js';
-import { FORMS_STEPS, changeShown, changedFace, elsewhereFace, readFace, summaryList, answerTip, pageForms } from './formsFlow.js';
+import { FORMS_STEPS, changeShown, changedFace, elsewhereFace, readFace, summaryList, answerTip, formsContext } from './formsFlow.js';
 
 // The same for a sentence, which has two kinds of card (see sentences.js).
 const SENTENCE_LABELS = {
@@ -143,9 +135,11 @@ const RECHECK_MS = 15 * 1000;
 //
 // data: the words, cards and decks (studyData.js), read from and told of
 // changes
+// forms: the learner's forms in the other script (otherScriptForms.js), for
+//   learning them in Learn and the tip under a card in that script
 //
 // Returns { activate, deactivate, practice, refresh, ... }.
-export function createReview(elements, flows, settings, editWord, showWord, noteOf, tappableText, streakScreen, catalog, data) {
+export function createReview(elements, flows, settings, editWord, showWord, noteOf, tappableText, streakScreen, catalog, data, forms) {
   const {
     deckButton,
     deckTag,
@@ -298,33 +292,10 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     meaningElement.replaceChildren(meaning, line);
   }
 
-  // Puts a meaning into `element` without its Chinese, a small gray box
-  // where it was (the owner chose it from pictures, 2026-10-24: "…" was
-  // unclear, and CC-CEDICT itself writes "..." for words left out). The
-  // box holds "…" out of sight, for the panel showing a cut-off meaning in
-  // full, and is named for a screen reader. Chinese kept (a radical's
-  // full form) is marked as Chinese in the word's script.
+  // A meaning without its Chinese (fillWithoutChinese in lang.js), the
+  // Chinese kept marked in the script the word is shown in.
   function fillWithoutChinese(element, word) {
-    const parts = meaningWithoutChinese(word.definition, GAP_MARK).split(GAP_MARK);
-    const script = cardScript(word);
-    const mixed = (text) => {
-      const holder = document.createElement('span');
-      fillMixed(holder, text, script);
-      return [...holder.childNodes];
-    };
-    element.replaceChildren(
-      ...parts.flatMap((text, index) => {
-        if (index === 0) {
-          return mixed(text);
-        }
-        const box = document.createElement('span');
-        box.className = 'chinese-gap';
-        box.textContent = '…';
-        box.setAttribute('role', 'img');
-        box.setAttribute('aria-label', t('review.chineseLeftOut'));
-        return [box, ...mixed(text)];
-      }),
-    );
+    fillMeaning(element, word.definition, cardScript(word));
   }
 
   // The kind of card, above it: "Writing", "Sentence · reading".
@@ -1938,8 +1909,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       if (!still()) {
         return;
       }
-      const changes = loaded ? changesOfWord(word, loaded.table.changesOf).filter(needsLearning) : [];
-      const tip = changes.length > 0 ? answerTip(word, changes, formsContext(word), openAbout) : null;
+      const changes = loaded ? forms.changesToShow(word) : [];
+      const tip = changes.length > 0 ? answerTip(word, changes, formsContextOf(word), openAbout) : null;
       if (!tip) {
         addTip(word, script, still);
         return;
@@ -3107,10 +3078,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // True while Learn shows the forms (chosen in the deck chooser, or from
   // Review's end), until a deck is chosen or Learn is left.
   let learningForms = false;
-  // { table, morePairs } once loaded (formsLoader.js); null until then.
-  let forms = null;
   // True once ensureForms has shown what was waiting for them: the word's
-  // page may load them first, with the setting off (formsOnPage).
+  // page may load them first, with the setting off (forPage in
+  // otherScriptForms.js).
   let formsShown = false;
   // The word on screen: { item, steps, index, shown } (shown: its reading,
   // at the last step).
@@ -3118,27 +3088,21 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // The sitting: { size, items } (items: those learned, in order).
   let formsBatch = null;
 
-  // The script the cards are in and the other one, for a word.
-  function viewOf(word) {
-    const own = scriptFor(word, settings);
-    return { own, other: own === 'traditional' ? 'simplified' : 'traditional' };
-  }
-
   // The other script of the deck as a whole (Settings), for its name.
   function otherScriptName() {
     return settings.script === 'traditional' ? 'simplified' : 'traditional';
   }
 
-  // Loads what the changes are worked out from, once, with the setting on;
-  // then shows what was waiting for it (the counts, the chooser's entry).
+  // Loads what the changes are worked out from, once, with the setting on
+  // (otherScriptForms.js); then shows what was waiting for it (the counts,
+  // the chooser's entry). A promise for the forms, null with the setting off.
   function ensureForms() {
     if (settings.otherScript === 'off') {
       return Promise.resolve(null);
     }
-    return loadForms().then((loaded) => {
+    return forms.load().then(() => {
       const first = !formsShown;
       formsShown = true;
-      forms = loaded;
       if (first) {
         showDeckChoice();
         if (active && current === null && lookingBack === null) {
@@ -3149,100 +3113,21 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     });
   }
 
-  // The learned words, in the order learned (their first review, for words
-  // from before Learn or brought over), sentences and radicals left out.
-  function learnedInOrder() {
-    const firstSeen = new Map();
-    for (const card of data.cards().values()) {
-      if (card.firstReviewedAt < (firstSeen.get(card.wordId) ?? Infinity)) {
-        firstSeen.set(card.wordId, card.firstReviewedAt);
-      }
-    }
-    return data.words()
-      .filter((word) => !isSentence(word) && !isRadical(word))
-      .map((word) => [word, Math.min(word.learnedAt ?? Infinity, firstSeen.get(word.id) ?? Infinity)])
-      .filter(([, at]) => at !== Infinity)
-      .sort((a, b) => a[1] - b[1])
-      .map(([word]) => word);
-  }
-
-  // What is left to learn: [{ word, keys }] (formsToLearn); empty with the
-  // setting off or before the files are loaded. Worked out again only when
-  // the words or cards have changed.
-  // With it, which learned words have each change (`byKey`, key → words in
-  // the order learned), for "where else it changes": looked up, not searched
-  // for (2026-11-09: searching all of the owner's 2,456 words for each change
-  // took 1.7 s a step on a tablet's speed).
-  let formsMemo = null;
-  function formsState() {
-    if (
-      formsMemo?.words === data.words() &&
-      formsMemo.cards === data.cards().size &&
-      formsMemo.mode === settings.otherScript &&
-      formsMemo.script === settings.script
-    ) {
-      return formsMemo;
-    }
-    const learned = learnedInOrder();
-    forms.table.add(learned.flatMap(differingPairs));
-    const items = formsToLearn(learned, { mode: settings.otherScript, changesOf: forms.table.changesOf });
-    const byKey = new Map();
-    for (const word of learned) {
-      for (const change of changesOfWord(word, forms.table.changesOf)) {
-        const key = keyOf(change);
-        if (!byKey.has(key)) {
-          byKey.set(key, []);
-        }
-        byKey.get(key).push(word);
-      }
-    }
-    formsMemo = { words: data.words(), cards: data.cards().size, mode: settings.otherScript, script: settings.script, items, byKey };
-    return formsMemo;
-  }
-
+  // The words with forms still to learn (waiting in otherScriptForms.js).
   function formsWaiting() {
-    if (!forms || settings.otherScript === 'off') {
-      return [];
-    }
-    return formsState().items;
+    return forms.waiting();
   }
 
-  // Where else a change is: the learner's other words with it, then
-  // characters from the lists (whereElse in otherScript.js).
-  function elsewhereOf(change, word) {
-    const key = keyOf(change);
-    return whereElse(key, {
-      words: formsState().byKey.get(key) ?? [],
-      except: data.words().find((each) => each.id === word.id) ?? word,
-      morePairs: forms.morePairs,
-      changesOf: forms.table.changesOf,
-    });
-  }
-
-  // What the steps need to draw a word's card (formsFlow.js).
-  function formsContext(word) {
-    return {
-      table: forms.table,
-      view: viewOf(word),
-      reading: (target, of = word) => fillReading(target, describeReading(readingOf(of)).main),
-      gloss: (target, of) => {
-        fillReading(target, describeReading(readingOf(of)).main);
-        target.append(', ');
-        const meaning = document.createElement('span');
-        fillWithoutChinese(meaning, of);
-        target.append(meaning);
-      },
-      elsewhere: (change) => elsewhereOf(change, word),
-      open: (of) => showWord(of),
-      // Its words tapped for their reading and meaning, as in a note.
-      tappable: tappableText,
-    };
+  // What the steps need to draw a word's card (formsContext in formsFlow.js);
+  // a meaning's Chinese in the script the word is shown in on the card.
+  function formsContextOf(word) {
+    return formsContext(word, forms, { readingOf, scriptOf: cardScript, open: (of) => showWord(of), tappable: tappableText });
   }
 
   // What Learn shows on the forms: the next word's steps, or the end of the
   // sitting, or that there is nothing left.
   async function showNextForm() {
-    if (!forms) {
+    if (!forms.loaded()) {
       showLearnMessage(t('learnForms.loading'), false);
       await ensureForms();
       if (!active || mode !== 'learn' || !learningForms) {
@@ -3269,7 +3154,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     current = { word: item.word, type: 'meaning', card: null, learning: true, forms: true };
     // "Where else it changes" only when there is somewhere else.
     const somewhereElse = item.keys.some((change) => {
-      const found = elsewhereOf(change, item.word);
+      const found = forms.elsewhere(change, item.word);
       return found.words.length > 0 || found.characters.length > 0;
     });
     const steps = FORMS_STEPS.filter((step) => step !== 'elsewhere' || somewhereElse);
@@ -3295,7 +3180,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const { item, steps, index, shown } = formsLesson;
     const step = steps[index];
     const { word } = item;
-    const context = formsContext(word);
+    const context = formsContextOf(word);
     typeElement.textContent = t('learnForms.step', { step: index + 1, steps: steps.length });
     lessonNote.textContent = t(FORM_NOTES[step], { inScript: t(context.view.other === 'simplified' ? 'learnForms.inSimplified' : 'learnForms.inTraditional') });
     lessonNote.hidden = false;
@@ -3379,9 +3264,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     learnStrip.hidden = false;
     typeElement.classList.add('for-screen-readers');
     const shownOf = (item) => {
-      const view = viewOf(item.word);
+      const view = forms.viewOf(item.word);
       return item.keys.length > 0
-        ? changeShown(item.keys[0], item.word, forms.table, view).after
+        ? changeShown(item.keys[0], item.word, forms.table(), view).after
         : item.word[view.other];
     };
     const box = (kind, item) => {
@@ -3390,7 +3275,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       if (item) {
         const text = document.createElement('span');
         text.className = 'chip-word';
-        text.lang = langFor(viewOf(item.word).other);
+        text.lang = langFor(forms.viewOf(item.word).other);
         text.textContent = shownOf(item);
         chip.append(text);
       }
@@ -3439,7 +3324,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       }),
       other,
     );
-    const list = summaryList(formsBatch.items, formsContext(formsBatch.items[0].word));
+    const list = summaryList(formsBatch.items, formsContextOf(formsBatch.items[0].word));
     const next = document.createElement('p');
     next.className = 'done-next';
     next.textContent = t('review.summaryCards');
@@ -3468,7 +3353,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // The chooser's entry for the forms, in Learn while there are some (or
   // they are being learned): { id, label, note, script, title }, or null.
   function formsEntry() {
-    if (mode !== 'learn' || settings.otherScript === 'off' || !forms) {
+    if (mode !== 'learn' || settings.otherScript === 'off' || !forms.loaded()) {
       return null;
     }
     const count = formsWaiting().length;
@@ -3541,30 +3426,6 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // own everywhere else.
   function cardScript(word) {
     return current?.other && current.word.id === word.id ? current.script : scriptFor(word, settings);
-  }
-
-  // The word's page's fold-out with its forms (pageForms in formsFlow.js):
-  // for every word written differently in the two scripts, learned or not
-  // (the owner, 2026-11-09: folded, it hides nothing), for someone using
-  // both ("Both" scripts, or "Also read" on); null for any other.
-  async function formsOnPage(word) {
-    if (
-      (settings.otherScript === 'off' && !settings.bothScripts) ||
-      differingPairs(word).length === 0 ||
-      isSentence(word) ||
-      isRadical(word)
-    ) {
-      return null;
-    }
-    // With "Also read" off the files are loaded all the same, without what
-    // ensureForms does once they are here (the chooser's entry, the counts).
-    const loaded = settings.otherScript === 'off' ? (forms = await loadForms()) : await ensureForms();
-    if (!loaded) {
-      return null;
-    }
-    formsState(); // the learner's own pairs added to the table
-    const changes = changesOfWord(word, loaded.table.changesOf).filter(needsLearning);
-    return { script: viewOf(word).other, parts: pageForms(word, changes, formsContext(word)) };
   }
 
   // When the next card comes, for the summary at the end of Review.
@@ -4200,12 +4061,6 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       return learnCounts().waiting;
     },
 
-    // How many words wait to have their forms in the other script learned
-    // (the menu shows it); 0 with the setting off.
-    formsWaiting() {
-      return formsWaiting().length;
-    },
-
     // Leaves the page ready for Free practice, which uses the writing parts.
     deactivate() {
       lookingBack = null;
@@ -4247,10 +4102,6 @@ export function createReview(elements, flows, settings, editWord, showWord, note
 
     // Free practice of a tone, pinyin or meaning card. Call deactivate() first.
     practice,
-
-    // A word's forms in the other script for its page: { script, parts }
-    // (parts null when it has no change to show), or null.
-    formsOnPage,
 
     // Works out the next card afresh, e.g. after a setting changed.
     refresh() {

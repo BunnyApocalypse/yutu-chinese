@@ -42,6 +42,9 @@ import { createStreakScreen, loadStreakShown } from './streakScreen.js';
 import { createProgressPanel } from './progressPanel.js';
 import { createCardCatalog } from './cardCatalog.js';
 import { createStudyData } from './studyData.js';
+import { createOtherScriptForms } from './otherScriptForms.js';
+import { loadForms } from './formsLoader.js';
+import { formsContext, pageForms } from './formsFlow.js';
 import { setUpTesterSettings } from './testerSettings.js';
 import { createSyncControl } from './syncControl.js';
 import { createSyncPanel } from './syncPanel.js';
@@ -303,8 +306,8 @@ const wordsPanel = createWordsPanel(
   (newMode, options) => setMode(newMode, options),
   () => mode,
   (word) => repeatLesson(word),
-  // A word's forms in the other script, for its page (review.js).
-  (word) => review.formsOnPage(word),
+  // A word's forms in the other script, for its page (formsForPage below).
+  (word) => formsForPage(word),
 );
 
 // Free practice: any kind of card for what is in the text box. Nothing is
@@ -443,7 +446,7 @@ function openMenu() {
   const waiting = review ? review.waitingToLearn() : 0;
   // Words waiting to have their forms in the other script learned are
   // learned in Learn too (docs/cards.md, "Reading the other script").
-  const forms = review ? review.formsWaiting() : 0;
+  const forms = otherScriptForms.waiting().length;
   byId('learn-tab').hidden = waiting === 0 && forms === 0 && mode !== 'learn';
   byId('learn-waiting').textContent = [
     ...(waiting > 0 ? [t('menu.waiting', { count: waiting })] : []),
@@ -625,6 +628,29 @@ progressTab.addEventListener('click', () => setMode('progress'));
 // with no stroke data), for Review and the Progress tab alike
 // (cardCatalog.js). Its tone table is loaded with the words at startup.
 const catalog = createCardCatalog({ getSettings: () => settings });
+
+// The learner's forms in the other script (otherScriptForms.js): which words
+// still have them to learn, and where else each change is. For Learn and
+// Review, the word's page and the menu's count. What they are worked out
+// from is fetched the first time they are needed (formsLoader.js).
+const otherScriptForms = createOtherScriptForms({ data: studyData, getSettings: () => settings, load: loadForms });
+
+// A word's forms in the other script, for its page's fold-out: { script,
+// parts } (parts null when it has no change to show), or null when it has
+// none or the learner doesn't use both scripts (forPage).
+async function formsForPage(word) {
+  const found = await otherScriptForms.forPage(word);
+  if (!found) {
+    return null;
+  }
+  const context = formsContext(word, otherScriptForms, {
+    readingOf: catalog.readingOf,
+    scriptOf: (of) => scriptFor(of, settings),
+    open: (of) => wordsPanel.showWord(of),
+    tappable: (element, text, script) => wordsPanel.tappableText(element, text, script),
+  });
+  return { script: found.script, parts: pageForms(word, found.changes, context) };
+}
 
 // The Progress tab (progressPanel.js).
 const progressPanel = createProgressPanel({
@@ -1220,6 +1246,7 @@ async function startUp() {
     createStreakScreen(() => settings.change('streaks', false)),
     catalog,
     studyData,
+    otherScriptForms,
   );
 
   // The words and cards, read once for every screen. (Review loads the

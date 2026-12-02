@@ -16,11 +16,43 @@
 // change is in.
 
 import { t } from './text.js';
-import { langFor, fillMixed } from './lang.js';
+import { langFor, fillMixed, fillReading, fillWithoutChinese } from './lang.js';
 import { keyOf } from './scriptKeys.js';
 import { differingPairs } from './otherScript.js';
+import { describeReading } from './tones.js';
 
 export const FORMS_STEPS = ['changed', 'elsewhere', 'read'];
+
+// What the faces below need to draw a word's forms, for Learn, Review and
+// the word's page alike:
+//   { table, view, reading, gloss, elsewhere, open, tappable }
+//
+// forms: the learner's forms (otherScriptForms.js), loaded
+// helpers: readingOf(word): its reading (cardCatalog.js)
+//          scriptOf(word): the script a word is shown in, for the Chinese
+//            kept in a meaning
+//          open(word): opens a word's page
+//          tappable(element, text, script): makes the words in it tappable
+//            (tappableText in wordPage.js)
+export function formsContext(word, forms, { readingOf, scriptOf, open, tappable }) {
+  const readingInto = (target, of) => fillReading(target, describeReading(readingOf(of)).main);
+  return {
+    table: forms.table(),
+    view: forms.viewOf(word),
+    reading: (target, of = word) => readingInto(target, of),
+    gloss: (target, of) => {
+      readingInto(target, of);
+      target.append(', ');
+      const meaning = document.createElement('span');
+      fillWithoutChinese(meaning, of.definition, scriptOf(of));
+      target.append(meaning);
+    },
+    elsewhere: (change) => forms.elsewhere(change, word),
+    open,
+    // Its words tapped for their reading and meaning, as in a note.
+    tappable,
+  };
+}
 
 const isCharacter = (text) => [...text].length === 1;
 

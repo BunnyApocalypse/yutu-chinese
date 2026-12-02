@@ -587,7 +587,7 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
 
   // On a word's page, above its cards, the fold-out "简体字 form" (or
   // 繁體字): its forms in the other script as Learn taught them, what
-  // changed and where else (formsOnPage in review.js; the owner,
+  // changed and where else (formsForPage in main.js; the owner,
   // 2026-11-09, chose the word's page and above Cards). Folded, except when
   // the page is opened from a card in that script or from "Studied
   // simplified forms", where it is what was wanted (formsOpenNext).

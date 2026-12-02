@@ -8,6 +8,9 @@
 //   it a phone may show Japanese or mainland shapes for a Taiwan character.
 // Taiwan forms for traditional, mainland forms for simplified (CLAUDE.md).
 
+import { t } from './text.js';
+import { meaningWithoutChinese } from './dictionary.js';
+
 // The `lang` value for text in this script ('traditional' or 'simplified').
 export function langFor(script) {
   return script === 'traditional' ? 'zh-Hant-TW' : 'zh-Hans-CN';
@@ -47,4 +50,36 @@ export function fillMixed(element, text, script) {
 // "ㄒㄩㄝˊ ㄒㄧㄠˋ"), or a line with one in it, its zhuyin marked.
 export function fillReading(element, text) {
   fillMixed(element, text, 'traditional');
+}
+
+// Marks where Chinese was left out of a meaning until the box takes its
+// place (a character for private use, never in a dictionary's text).
+const GAP_MARK = '\uE000';
+
+// Puts a meaning into `element` without its Chinese, a small gray box
+// where it was (the owner chose it from pictures, 2026-10-24: "…" was
+// unclear, and CC-CEDICT itself writes "..." for words left out). The
+// box holds "…" out of sight, for the panel showing a cut-off meaning in
+// full, and is named for a screen reader. Chinese kept (a radical's
+// full form) is marked as Chinese in `script`, the word's as shown.
+export function fillWithoutChinese(element, meaning, script) {
+  const parts = meaningWithoutChinese(meaning, GAP_MARK).split(GAP_MARK);
+  const mixed = (text) => {
+    const holder = document.createElement('span');
+    fillMixed(holder, text, script);
+    return [...holder.childNodes];
+  };
+  element.replaceChildren(
+    ...parts.flatMap((text, index) => {
+      if (index === 0) {
+        return mixed(text);
+      }
+      const box = document.createElement('span');
+      box.className = 'chinese-gap';
+      box.textContent = '…';
+      box.setAttribute('role', 'img');
+      box.setAttribute('aria-label', t('review.chineseLeftOut'));
+      return [box, ...mixed(text)];
+    }),
+  );
 }
