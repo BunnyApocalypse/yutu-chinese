@@ -13,6 +13,27 @@ import { formatDate } from './text.js';
 
 export const CHANGES = [
   {
+    id: '2026-12-02',
+    items: [
+      'Leeches can be tamed: get one right a week or more after you last forgot it, and it says "Tamed ✓" and leaves the list of leeches. The Words tab says how many you tamed lately.',
+      'When you miss a character of a writing leech, you trace it once before grading, with what the character means and a way to remember it. "I wrote 大 right" is there if it was only judged missed. You can turn tracing off in Settings › Daily study.',
+      'A tone leech answered with the same wrong tone as last time now says so, and a wrong tone names its whole syllable: "Not jià".',
+      'Once a word is written in Review, the arrows show each character as you wrote it, with the grades still there. "Practice again" writes it again.',
+    ],
+    it: [
+      'Le sanguisughe si possono domare: rispondi bene a una settimana o più da quando l\'hai dimenticata l\'ultima volta, e dice «Domata ✓» e lascia la lista delle sanguisughe. La scheda Parole dice quante ne hai domate di recente.',
+      'Quando sbagli un carattere di una sanguisuga di scrittura, lo ricalchi una volta prima di dare il voto, con il significato del carattere e un modo per ricordarlo. «Ho scritto bene 大» c\'è se era solo giudicato sbagliato. Puoi disattivare il ricalco in Impostazioni › Studio quotidiano.',
+      'Una sanguisuga di toni con lo stesso tono sbagliato dell\'ultima volta ora te lo dice, e un tono sbagliato nomina l\'intera sillaba: «Non jià».',
+      'Una volta scritta una parola nel Ripasso, le frecce mostrano ogni carattere come l\'hai scritto, con i voti ancora lì. «Esercitati ancora» lo fa riscrivere.',
+    ],
+    de: [
+      'Problemkarten lassen sich zähmen: Beantworte eine richtig, eine Woche oder mehr nachdem du sie zuletzt vergessen hast, und sie zeigt „Gezähmt ✓“ und verlässt die Liste der Problemkarten. Der Reiter Wörter sagt, wie viele du zuletzt gezähmt hast.',
+      'Verfehlst du ein Zeichen einer Problemkarte beim Schreiben, fährst du es vor dem Bewerten einmal nach, mit der Bedeutung des Zeichens und einer Eselsbrücke. „大 habe ich richtig geschrieben“ ist da, falls es nur als verfehlt gewertet wurde. Das Nachfahren lässt sich unter Einstellungen › Tägliches Lernen ausschalten.',
+      'Eine Problemkarte für Töne, beantwortet mit demselben falschen Ton wie beim letzten Mal, sagt das jetzt, und ein falscher Ton nennt die ganze Silbe: „Nicht jià“.',
+      'Ist ein Wort beim Wiederholen geschrieben, zeigen die Pfeile jedes Zeichen so, wie du es geschrieben hast, die Bewertungen bleiben da. „Noch mal üben“ lässt es neu schreiben.',
+    ],
+  },
+  {
     id: '2026-11-23',
     items: [
       'In Learn, "I know this word" can be undone: tap Undo on the line that shows for a few seconds, and the word comes back where it was.',
