@@ -76,6 +76,17 @@ test('a tone card needs one syllable per character', async () => {
   assert.deepEqual(kinds(catalog, odd), ['meaning', 'pinyin', 'writing']);
 });
 
+test('whether a word can have a tone card is kept, and judged again when its reading changes', async () => {
+  const { catalog } = await catalogFor();
+  const word = { ...STUDY };
+  assert.ok(catalog.hasCardType(word, 'tone'));
+  // Changed in place: the kept answer is not used.
+  word.pinyin = 'xue2';
+  assert.equal(catalog.hasCardType(word, 'tone'), false);
+  word.pinyin = 'xue2xi2';
+  assert.ok(catalog.hasCardType(word, 'tone'));
+});
+
 test('with no tone table, tones are judged against the word list alone, and it is loaded again next time', async () => {
   let attempts = 0;
   const catalog = createCardCatalog({

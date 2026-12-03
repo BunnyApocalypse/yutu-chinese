@@ -61,7 +61,26 @@ export function otherScriptCardId(word, type, script) {
 }
 
 // Every card ID a word can have, in both scripts.
+//
+// Worked out once per word and kept (the speed review, 2026-12-03: planning
+// Review rebuilt every word's list at every card, a third of a grade's time
+// on a tablet with 3,000 words). A WeakMap holds each word's list by the
+// word object itself and lets it go when the word is no longer used; the
+// list is made again if the word's ID or forms have changed since. The list
+// is frozen: it is shared, so changing it would change it for everyone.
+const cardIdsKept = new WeakMap();
+
 export function allCardIds(word) {
+  const kept = cardIdsKept.get(word);
+  if (kept && kept.id === word.id && kept.traditional === word.traditional && kept.simplified === word.simplified) {
+    return kept.ids;
+  }
+  const ids = Object.freeze(cardIdsOf(word));
+  cardIdsKept.set(word, { id: word.id, traditional: word.traditional, simplified: word.simplified, ids });
+  return ids;
+}
+
+function cardIdsOf(word) {
   const other = word.traditional === word.simplified
     ? []
     : CARD_TYPES.flatMap((type) => [

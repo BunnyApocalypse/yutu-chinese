@@ -456,6 +456,18 @@ test('only the writing card of a word that differs is kept per script', () => {
   assert.equal(allCardIds(HELLO).length, 4);
 });
 
+test("a word's card IDs are worked out once, and again when its forms change", () => {
+  const word = { ...STUDY };
+  const ids = allCardIds(word);
+  assert.equal(allCardIds(word), ids, 'the same list, kept');
+  assert.ok(Object.isFrozen(ids), 'shared, so it cannot be changed');
+  // A word changed in place gets its new IDs, not the kept ones.
+  word.simplified = word.traditional;
+  assert.equal(allCardIds(word).length, 4);
+  word.id = '學|xue2';
+  assert.ok(allCardIds(word).every((id) => id.startsWith('學|xue2#')));
+});
+
 test('a card in the other script has an ID of its own, but writing is per script anyway', () => {
   assert.equal(otherScriptCardId(STUDY, 'meaning', 'simplified'), '學習|xue2xi2#meaning#in-simplified');
   assert.equal(otherScriptCardId(STUDY, 'pinyin', 'traditional'), '學習|xue2xi2#pinyin#in-traditional');

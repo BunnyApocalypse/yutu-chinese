@@ -85,6 +85,24 @@ export function createCardCatalog({ getSettings, loadToneTable = importToneTable
     );
   }
 
+  // True if the word can have a tone card: toneAnswersOf, kept per word.
+  // Planning Review asks it of every word at every card, and splitting each
+  // reading into syllables again each time took a tenth of a second on a
+  // tablet (the speed review, 2026-12-03). The answer is worked out again if
+  // anything it depends on has changed: the pronunciation setting, the tone
+  // table (read once after startup), or the word's forms and readings.
+  const toneFitKept = new WeakMap();
+  function canHaveToneCard(word) {
+    const inputs = [getSettings().pronunciation, toneTable, word.traditional, word.simplified, word.pinyin, word.pinyinTaiwan, word.pinyinAlso];
+    const kept = toneFitKept.get(word);
+    if (kept && kept.inputs.every((input, index) => input === inputs[index])) {
+      return kept.fits;
+    }
+    const fits = toneAnswersOf(word) !== null;
+    toneFitKept.set(word, { inputs, fits });
+    return fits;
+  }
+
   // The word turned out to have no stroke data in this script (Review found
   // it while loading a writing card or a lesson's writing step).
   function markUnwritable(word, script) {
@@ -114,7 +132,7 @@ export function createCardCatalog({ getSettings, loadToneTable = importToneTable
       return canBeWritten(word, script);
     }
     if (type === 'tone') {
-      return toneAnswersOf(word) !== null;
+      return canHaveToneCard(word);
     }
     return true;
   }
@@ -147,7 +165,7 @@ export function createCardCatalog({ getSettings, loadToneTable = importToneTable
         settings.otherScriptTypes.includes(type) &&
         !isSuspended(word, type) &&
         (type !== 'writing' || canBeWritten(word, script)) &&
-        (type !== 'tone' || toneAnswersOf(word) !== null),
+        (type !== 'tone' || canHaveToneCard(word)),
     );
     return { script, types };
   }

@@ -1484,8 +1484,15 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       return false; // only for a moment, as the app starts
     }
     if (!toneHelpOver) {
-      const toneReviews = reviewTimes.filter((review) => /#tone(#|$)/.test(review.cardId) && !review.markedKnown);
-      toneHelpOver = toneReviews.length >= TONE_HELP_UNTIL;
+      // Counting stops at the number needed: going through every review
+      // took a tenth of a second on a tablet with a long history.
+      let toneReviews = 0;
+      for (const review of reviewTimes) {
+        if (/#tone(#|$)/.test(review.cardId) && !review.markedKnown && ++toneReviews >= TONE_HELP_UNTIL) {
+          break;
+        }
+      }
+      toneHelpOver = toneReviews >= TONE_HELP_UNTIL;
     }
     return !toneHelpOver;
   }
@@ -3398,11 +3405,15 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (mode !== 'review' || settings.otherScript === 'off') {
       return null;
     }
-    const all = data.words().filter((word) => !isSentence(word));
-    if (!all.some((word) => otherCardsOf(word)?.types.length > 0)) {
+    // Only the words with cards in the other script: the others add nothing
+    // to this count, and planning every word took a third of a second at
+    // each card on a tablet (the speed review, 2026-12-03). Sentences are
+    // left out, so no word here holds another back (relatedWords).
+    const withOther = data.words().filter((word) => !isSentence(word) && otherCardsOf(word)?.types.length > 0);
+    if (withOther.length === 0) {
       return null;
     }
-    const plan = planSession(all, data.cards(), Date.now(), {
+    const plan = planSession(withOther, data.cards(), Date.now(), {
       newWordsPerDay: goalForToday(),
       enabledTypes: CARD_TYPES,
       // The cards in the other script only.
