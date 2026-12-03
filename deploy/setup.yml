@@ -5,11 +5,13 @@
 # What it does, in order:
 #   1. an admin account that logs in with the same key as root, and sudo;
 #      then logging in by key only, never as root (tag ssh)
-#   2. every update, then security updates by themselves daily, and a
-#      weekly restart if an update needs one (tag reboot)
+#   2. every update, then security updates by themselves daily, a daily
+#      restart of the sync server, Caddy and SSH if an update replaced
+#      their files, and a weekly restart of the machine if an update needs
+#      one (tag reboot)
 #   3. the firewall: SSH, HTTP and HTTPS only (tag firewall); the log kept
 #      at most 14 days (tag journal)
-#   4. Node, and Caddy from its official COPR repository, updated weekly
+#   4. Node, and Caddy from its official COPR repository, updated daily
 #   5. the sync server's program as a service (tasks/program.yml)
 #   6. Caddy in front of it, with HTTPS (SELinux allowed to let it pass
 #      requests on: tag selinux)
@@ -122,7 +124,36 @@
         enabled: true
         state: started
 
-    - name: A weekly restart if an update needs one
+    # An update replaces a program's files, but the copy already running
+    # keeps the old ones (and their holes) until it is restarted.
+    - name: A daily restart of the sync server, Caddy and SSH if an update replaced their files
+      ansible.builtin.copy:
+        src: templates/yutu-restart-updated.sh
+        dest: /usr/local/bin/yutu-restart-updated
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Its service and timer
+      ansible.builtin.copy:
+        src: "templates/{{ item }}"
+        dest: "/etc/systemd/system/{{ item }}"
+        owner: root
+        group: root
+        mode: "0644"
+      loop:
+        - yutu-restart-updated.service
+        - yutu-restart-updated.timer
+      notify: Reload systemd
+
+    - name: Its timer
+      ansible.builtin.systemd_service:
+        name: yutu-restart-updated.timer
+        enabled: true
+        state: started
+        daemon_reload: true
+
+    - name: A weekly restart of the machine if an update needs one
       ansible.builtin.template:
         src: "{{ item.src }}"
         dest: "/etc/systemd/system/{{ item.dest }}"
@@ -237,7 +268,7 @@
         name: caddy
         state: present
 
-    - name: Caddy's updates, weekly (the daily security updates leave out COPR's)
+    - name: Caddy's updates, daily too (the security updates leave out COPR's)
       ansible.builtin.copy:
         src: "templates/{{ item }}"
         dest: "/etc/systemd/system/{{ item }}"

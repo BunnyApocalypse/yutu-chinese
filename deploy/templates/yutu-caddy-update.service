@@ -1,4 +1,4 @@
-# Caddy's updates, weekly. Caddy comes from its COPR repository, whose
+# Caddy's updates, daily. Caddy comes from its COPR repository, whose
 # updates are not marked "security", so dnf-automatic (security updates
 # only) leaves them out. Restarted only if it was updated. Written by
 # Ansible (deploy/setup.yml).

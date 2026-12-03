@@ -1,0 +1,9 @@
+# Restarts the sync server, Caddy and SSH if an update replaced their files
+# (/usr/local/bin/yutu-restart-updated says how it knows). Written by Ansible
+# (deploy/setup.yml).
+[Unit]
+Description=Restart the sync server, Caddy and SSH if an update replaced their files
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/yutu-restart-updated
