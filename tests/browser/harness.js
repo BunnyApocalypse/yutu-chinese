@@ -345,27 +345,60 @@ function waitInPage(page, condition, limit) {
   })`);
 }
 
-// Loads the page again, as closing and reopening the app would, and waits
-// until the app has started. It comes up in Review.
-export async function reloadApp(page) {
-  // A mark on the page as it is now, which the freshly loaded page won't have.
-  await page.evaluate('window.loadedBefore = true');
-  await page.send('Page.reload');
-  for (let attempt = 0; attempt < 100; attempt++) {
+// The app has started, in Review: a card, the start screen, or "all done".
+export const APP_STARTED = `document.getElementById('card-type').textContent !== '' ||
+  !document.getElementById('done-panel').hidden ||
+  !document.getElementById('review-start').hidden`;
+
+// Waits until the page has loaded again and `condition` (JavaScript text) is
+// true in it. Before the reload, the caller sets `window.loadedBefore = true`
+// on the page, a mark the freshly loaded page won't have.
+//
+// Up to 30 s by the clock (2026-12-03): each file had its own loop of 100
+// tries 100 ms apart, and in a full run, with several files and the writing
+// grid going at once through the dev server, a restart could take longer
+// than those 10 s ("the app did not start again", passing alone). A restart
+// over 10 s is noted in the output, to see how often it happens.
+export async function waitForReload(page, condition = APP_STARTED, limit = 30000) {
+  const start = Date.now();
+  while (Date.now() - start < limit) {
     await sleep(100);
+    let started = false;
     try {
-      const started = await page.evaluate(`!window.loadedBefore && (
-        document.getElementById('card-type').textContent !== '' ||
-        !document.getElementById('done-panel').hidden ||
-        !document.getElementById('review-start').hidden)`);
-      if (started) {
-        return;
-      }
+      started = await page.evaluate(`!window.loadedBefore && document.readyState !== 'loading' && (${condition})`);
     } catch {
       // The page was between two loads; try again.
     }
+    if (started) {
+      const took = Date.now() - start;
+      if (took > 10000) {
+        console.log(`# slow restart: ${(took / 1000).toFixed(1)} s`);
+      }
+      return;
+    }
   }
-  throw new Error('The app did not start again after reloading.');
+  // What the page shows, to tell "never reloaded" (stuck before it, as in a
+  // pop-up or a save that never finished) from "reloaded but not started".
+  const seen = await page
+    .evaluate(`JSON.stringify({
+      reloaded: !window.loadedBefore,
+      readyState: document.readyState,
+      // A dialog's id and the end of its text, where a note such as the
+      // import's "Saving…" is.
+      openDialogs: [...document.querySelectorAll('dialog[open]')].map(
+        (dialog) => dialog.id + ': …' + dialog.textContent.replace(/\\s+/g, ' ').trim().slice(-240)),
+      buttonsOff: [...document.querySelectorAll('dialog[open] button:disabled')].map((button) => button.id),
+    })`)
+    .catch((error) => `(page not reachable: ${error.message})`);
+  throw new Error(`The app did not start again within ${limit / 1000} s (waiting for: ${condition}); the page: ${seen}`);
+}
+
+// Loads the page again, as closing and reopening the app would, and waits
+// until the app has started. It comes up in Review.
+export async function reloadApp(page) {
+  await page.evaluate('window.loadedBefore = true');
+  await page.send('Page.reload');
+  await waitForReload(page);
 }
 
 // Opens the app and switches to Free practice, which starts on its default word.

@@ -6,7 +6,7 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { startApp, startBrowsers, tap, type, textOf, waitUntil, openDeckPage, ANSWER_YES } from './harness.js';
+import { startApp, startBrowsers, tap, type, textOf, waitUntil, waitForReload, openDeckPage, ANSWER_YES } from './harness.js';
 
 // Everything in one store of the app's database, read through a connection
 // of the test's own.
@@ -35,22 +35,7 @@ const chooseFile = (page, text) =>
 const chooseBackup = (page, backup) => chooseFile(page, JSON.stringify(backup));
 
 // Waits until the app has loaded again by itself and started.
-async function waitForRestart(page) {
-  for (let attempt = 0; attempt < 100; attempt++) {
-    await new Promise((resolve) => setTimeout(resolve, 100));
-    try {
-      const started = await page.evaluate(`!window.loadedBefore && (
-        document.getElementById('card-type').textContent !== '' ||
-        !document.getElementById('done-panel').hidden)`);
-      if (started) {
-        return;
-      }
-    } catch {
-      // The page was between two loads; try again.
-    }
-  }
-  throw new Error('The app did not start again.');
-}
+const waitForRestart = (page) => waitForReload(page);
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -263,13 +248,8 @@ describe('importing a backup', { concurrency: false }, () => {
     })`);
     await page.evaluate('window.loadedBefore = true');
     await page.send('Page.reload');
-    let shown = false;
-    for (let attempt = 0; attempt < 100 && !shown; attempt++) {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      // Fails while the page is between two loads; then it is looked at again.
-      shown = await page.evaluate(`!window.loadedBefore && document.getElementById('confirm-dialog').open`).catch(() => false);
-    }
-    assert.ok(shown, 'the message came up');
+    // The message comes up in the page loaded again.
+    await waitForReload(page, `document.getElementById('confirm-dialog').open`);
     assert.equal(await textOf(page, 'confirm-question'), 'The last import did not finish');
     await tap(page, 'confirm-yes');
     await waitForRestart(page);

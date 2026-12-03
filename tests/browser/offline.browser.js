@@ -23,6 +23,7 @@ import {
   addTestWords,
   openDeckPage,
   openSettings,
+  waitForReload,
 } from './harness.js';
 
 // One browser, and the steps in order: each builds on the one before.
@@ -97,14 +98,9 @@ describe('offline use', { concurrency: false }, () => {
     // "Hide these settings" switches it all off and starts the app again.
     await page.evaluate('window.loadedBefore = true');
     await page.evaluate(`setTimeout(() => document.getElementById('tester-settings-hide').click())`);
-    for (let attempt = 0; ; attempt++) {
-      assert.ok(attempt < 100, 'the app did not start again');
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      // Started once startUp() is done (main loses "starting"): the version
-      // line is filled long before the taps on it are listened for.
-      const started = await page.evaluate(`!window.loadedBefore && document.readyState === 'complete' && !document.querySelector('main').classList.contains('starting')`).catch(() => false);
-      if (started) break;
-    }
+    // Started once startUp() is done (main loses "starting"): the version
+    // line is filled long before the taps on it are listened for.
+    await waitForReload(page, `document.readyState === 'complete' && !document.querySelector('main').classList.contains('starting')`);
     assert.equal(await page.evaluate(navHidden), true);
     await waitForOfflineData();
     await openSettings(page, 'settings-help');
@@ -223,15 +219,7 @@ describe('offline use', { concurrency: false }, () => {
 
     await page.evaluate('window.loadedBefore = true');
     await tap(page, 'update-button');
-    let reloaded = false;
-    for (let attempt = 0; attempt < 100 && !reloaded; attempt++) {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      reloaded = await page
-        .evaluate(`!window.loadedBefore && (document.getElementById('card-type').textContent !== '' ||
-          !document.getElementById('done-panel').hidden)`)
-        .catch(() => false);
-    }
-    assert.ok(reloaded, 'the app did not start again');
+    await waitForReload(page);
     assert.equal(await appCaches(), `${before}-next`);
     assert.equal(await page.evaluate(`document.getElementById('update-button').hidden`), true);
   });

@@ -7,25 +7,11 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { startApp, startBrowsers, tap, textOf, openSettings, choose, waitUntil } from './harness.js';
-
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+import { startApp, startBrowsers, tap, textOf, openSettings, choose, waitUntil, waitForReload } from './harness.js';
 
 // Waits until the page has loaded again after the app restarted itself and
 // `condition` (JavaScript text) is true in it.
-async function afterRestart(page, condition) {
-  for (let attempt = 0; attempt < 100; attempt++) {
-    await sleep(100);
-    try {
-      if (await page.evaluate(`!window.loadedBefore && (${condition})`)) {
-        return;
-      }
-    } catch {
-      // The page was between two loads; try again.
-    }
-  }
-  throw new Error(`The app did not start again with: ${condition}`);
-}
+const afterRestart = (page, condition) => waitForReload(page, condition);
 
 describe('the interface text', { concurrency: false }, () => {
   let app;

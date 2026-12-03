@@ -7,7 +7,7 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { startApp, startBrowsers, tap, waitUntil, ANSWER_YES } from './harness.js';
+import { startApp, startBrowsers, tap, waitUntil, waitForReload, ANSWER_YES } from './harness.js';
 
 const NOW = Date.now();
 
@@ -229,14 +229,7 @@ describe('syncing in the database', { concurrency: false }, () => {
       await page.evaluate(`${ANSWER_YES}; window.loadedBefore = true`);
       await tap(page, 'import-replace-button');
       // Saved, then the app loads again by itself.
-      for (let attempt = 0; ; attempt++) {
-        assert.ok(attempt < 200, 'the app did not load again');
-        await new Promise((resolve) => setTimeout(resolve, 100));
-        const loaded = await page.evaluate(`!window.loadedBefore && document.readyState === 'complete'`).catch(() => false);
-        if (loaded) {
-          break;
-        }
-      }
+      await waitForReload(page, `document.readyState === 'complete'`);
       assert.deepEqual(await outboxKeys(), syncOn ? ['everything'] : []);
     });
   }

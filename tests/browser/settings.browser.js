@@ -28,6 +28,7 @@ import {
   openDeckPage,
   useAddForm,
   reloadApp,
+  waitForReload,
   ANSWER_YES,
 } from './harness.js';
 
@@ -665,16 +666,11 @@ describe('settings', { concurrency: false }, () => {
     });
     await page.evaluate('window.loadedBefore = true');
     await page.send('Page.reload');
-    // The page is briefly gone while it loads, so asking it can fail; keep trying.
-    let started = false;
-    for (let attempt = 0; attempt < 100 && !started; attempt++) {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      started = await page
-        .evaluate(`!window.loadedBefore &&
-          document.getElementById('practice-button').classList.contains('selected') &&
-          document.getElementById('stroke-count').textContent.startsWith('1/')`)
-        .catch(() => false);
-    }
-    assert.ok(started, 'Free practice did not open');
+    // Started in Free practice.
+    await waitForReload(
+      page,
+      `document.getElementById('practice-button').classList.contains('selected') &&
+        document.getElementById('stroke-count').textContent.startsWith('1/')`,
+    );
   });
 });
