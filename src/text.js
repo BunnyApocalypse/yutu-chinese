@@ -38,6 +38,7 @@ import en from './text/en.js';
 import it from './text/it.js';
 import de from './text/de.js';
 import { pseudoText } from './text/pseudo.js';
+import { reloadPage } from './backButton.js';
 
 const CHANNEL = typeof __CHANNEL__ === 'undefined' ? '' : __CHANNEL__;
 // Kept in localStorage (the browser's small store of text per site), not the
@@ -218,7 +219,7 @@ export function applyText(root = document) {
 // the app goes back to following the browser's language.
 export function setLanguage(newLanguage) {
   if (saveLanguage(newLanguage)) {
-    location.reload();
+    reloadPage();
   }
 }
 

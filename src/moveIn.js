@@ -22,6 +22,7 @@ import { checkBackup, buildBackup, restoreBackup } from './backup.js';
 import { countAll, getSyncValue, replaceEverything, replaceSyncState, sendEverything } from './db.js';
 import { mergeBackups } from './merge.js';
 import { t, formatNumber, saveLanguage } from './text.js';
+import { reloadPage } from './backButton.js';
 
 // The old address's site (without a path): put in by Vite (vite.config.js).
 /* global __MOVE_FROM__ */
@@ -110,5 +111,5 @@ export async function moveIn(note) {
   }
   // The app starts with the words in place, a moment later so that the line
   // above can be read.
-  setTimeout(() => window.location.reload(), 1500);
+  setTimeout(() => reloadPage(), 1500);
 }

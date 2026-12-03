@@ -30,6 +30,7 @@ import { setRecording, recordedCount, downloadRecording, clearRecording } from '
 import { ask } from './confirm.js';
 import { wordsAtRisk } from './storageAdvice.js';
 import { t, language, setLanguage, formatNumber } from './text.js';
+import { reloadPage } from './backButton.js';
 
 // import.meta.env.DEV is true only under Vite's dev server.
 export const TESTER_SETTINGS_SHOWN = Boolean(__CHANNEL__) || import.meta.env.DEV;
@@ -148,7 +149,7 @@ async function showTesterSettings() {
     if (language === 'pseudo') {
       setLanguage(null); // starts the app again by itself
     } else {
-      location.reload();
+      reloadPage();
     }
   });
 }

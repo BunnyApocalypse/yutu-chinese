@@ -14,6 +14,7 @@ import { scanForCode } from './syncScan.js';
 import { syncIsLate } from './syncTiming.js';
 import { ask } from './confirm.js';
 import { t, formatDateTime } from './text.js';
+import { reloadPage } from './backButton.js';
 
 const byId = (id) => document.getElementById(id);
 
@@ -150,7 +151,7 @@ export async function createSyncPanel(control) {
     // The other devices' words and settings came: the app starts again with
     // them, as after importing a backup (settings are read at start).
     if (result?.changed) {
-      window.location.reload();
+      reloadPage();
     }
   });
 

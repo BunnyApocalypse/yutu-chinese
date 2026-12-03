@@ -7,6 +7,7 @@
 import { getSetting, setSetting } from './db.js';
 import { browserKind, isMobile, storageAdvice } from './storageAdvice.js';
 import { t } from './text.js';
+import { reloadPage } from './backButton.js';
 
 // BASE_URL is the folder the app is served from.
 const BASE = import.meta.env.BASE_URL;
@@ -428,7 +429,7 @@ export async function setUpOffline({ statusElement, keepElement, updateButton, k
   // The new version has taken over: load the page afresh with its files.
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (reloadWanted) {
-      window.location.reload();
+      reloadPage();
     }
   });
 

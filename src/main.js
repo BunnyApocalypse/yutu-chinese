@@ -35,7 +35,7 @@ import readingFixesText from '../data/wordlists/reading-fixes.tsv?raw';
 import formFixesText from '../data/wordlists/form-fixes.tsv?raw';
 import dictionaryUrl from '../data/cedict/dictionary.tsv?url';
 import { closeOnTapBeside } from './dialogs.js';
-import { setUpBackButton } from './backButton.js';
+import { reloadPage, setUpBackButton } from './backButton.js';
 import { createFeedback } from './feedback.js';
 import { createWhatsNew } from './whatsNew.js';
 import { createStreakScreen, loadStreakShown } from './streakScreen.js';
@@ -975,7 +975,7 @@ byId('import-combine-button').addEventListener('click', async () => {
   downloadBackup(await askImportWorker({ type: 'safetyCopy' }), '-before-combining');
   await askImportWorker({ type: 'combine', outboxOn: isOutboxOn() }, showSaving);
   // Start afresh from the combined data.
-  window.location.reload();
+  reloadPage();
 });
 
 byId('import-replace-button').addEventListener('click', async () => {
@@ -990,7 +990,7 @@ byId('import-replace-button').addEventListener('click', async () => {
   startSaving();
   await askImportWorker({ type: 'replace', outboxOn: isOutboxOn() }, showSaving);
   // Start afresh from the restored data.
-  window.location.reload();
+  reloadPage();
 });
 
 // ---- The top bar while scrolling ----

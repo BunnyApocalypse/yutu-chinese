@@ -18,6 +18,7 @@ import { makeCode, readCode } from './syncCode.js';
 import { showCode, copyCode, saveCodeFile, printCode, problemText, codeProblemText, progressText, showSyncLine } from './syncCodeView.js';
 import { scanForCode } from './syncScan.js';
 import { t } from './text.js';
+import { reloadPage } from './backButton.js';
 
 const SHOWN_KEY = __CHANNEL__ ? `sync-invite-shown-${__CHANNEL__}` : 'sync-invite-shown';
 
@@ -158,7 +159,7 @@ export function createSyncInvite(control) {
     // The other devices' words and settings came: the app starts again with
     // them, as after joining in Settings (settings are read at start).
     if (result?.changed) {
-      window.location.reload();
+      reloadPage();
     }
   });
 

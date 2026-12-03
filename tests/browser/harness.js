@@ -43,6 +43,65 @@ const SCREEN = { width: 393, height: 800 };
 
 // ---- Serving the app ----
 
+// VITE_LOG_FILE=path: each test server writes what Vite says (info and up)
+// to that file, one line each with the time in milliseconds and the
+// process, to line up with a test that waited in vain.
+function fileLogger(file) {
+  const write = (level) => (message) =>
+    fs.appendFileSync(file, `${Date.now()} pid ${process.pid} ${level}: ${String(message).replace(/\s+/g, ' ')}\n`);
+  return {
+    hasWarned: false,
+    info: write('info'),
+    warn: write('warn'),
+    warnOnce: write('warn'),
+    error: write('error'),
+    clearScreen() {},
+    hasErrorLogged: () => false,
+  };
+}
+
+// With VITE_LOG_FILE: every request for the page itself (arrived and
+// answered), and any other request answered after more than 2 s.
+function slowRequestLogger(file) {
+  const log = (text) => fs.appendFileSync(file, `${Date.now()} pid ${process.pid} ${text}\n`);
+  return {
+    name: 'slow-request-logger',
+    configureServer(server) {
+      // Requests not yet answered, and every 5 s those older than 5 s.
+      const open = new Map();
+      setInterval(() => {
+        for (const [request, start] of open) {
+          if (Date.now() - start > 5000) {
+            log(`still open after ${Date.now() - start} ms: ${request.method} ${request.url.slice(0, 120)}`);
+          }
+        }
+      }, 5000).unref();
+      server.middlewares.use((request, response, next) => {
+        const start = Date.now();
+        open.set(request, start);
+        response.on('close', () => open.delete(request));
+        // The browser marks a request for a page it is loading.
+        const isPage = request.headers['sec-fetch-dest'] === 'document';
+        if (isPage) {
+          log(`page asked for: ${request.url}`);
+        }
+        response.on('finish', () => {
+          const took = Date.now() - start;
+          if (isPage || took > 2000) {
+            log(`answered in ${took} ms: ${request.url.slice(0, 120)}`);
+          }
+        });
+        response.on('close', () => {
+          if (!response.writableFinished) {
+            log(`closed unanswered after ${Date.now() - start} ms: ${request.url.slice(0, 120)}`);
+          }
+        });
+        next();
+      });
+    },
+  };
+}
+
 // Starts Vite's dev server for the tests alone, on its own port, so it does
 // not matter whether `npm run dev` is running. Returns the address and a
 // function that stops the server.
@@ -51,7 +110,11 @@ export async function startApp() {
     // Only this computer needs to reach it (vite.config.js opens the usual
     // dev server to the LAN for the phone).
     server: { host: '127.0.0.1', port: DEV_PORT },
-    logLevel: 'error',
+    logLevel: process.env.VITE_LOG_FILE ? 'info' : 'error',
+    ...(process.env.VITE_LOG_FILE && {
+      customLogger: fileLogger(process.env.VITE_LOG_FILE),
+      plugins: [slowRequestLogger(process.env.VITE_LOG_FILE)],
+    }),
   });
   await server.listen();
   return { url: server.resolvedUrls.local[0], close: () => server.close() };
@@ -256,6 +319,55 @@ async function launchBrowser() {
   await send('Runtime.enable'); // needed to be told about the page's errors
   // Files the app saves go into the browser's own folder (see above).
   await send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: downloads });
+  // For waitForReload's report when a reload never comes: the last message
+  // each worker sent the page, and when the page began to leave
+  // (beforeunload: a reload was asked for, the next page not yet there).
+  // Run in every page before the app's own code; the app is not changed.
+  await send('Page.enable');
+  // VITE_LOG_FILE: the browser's own account of each page load, to the same file.
+  if (process.env.VITE_LOG_FILE) {
+    const tag = `pid ${process.pid} browser ${path.basename(folder)}`;
+    const note = (text) => fs.appendFileSync(process.env.VITE_LOG_FILE, `${Date.now()} ${tag} ${text}\n`);
+    const documents = new Set();
+    for (const method of ['Page.frameRequestedNavigation', 'Page.frameStartedLoading', 'Page.frameStoppedLoading', 'Page.navigatedWithinDocument', 'Page.frameNavigated', 'Page.lifecycleEvent', 'Page.downloadWillBegin']) {
+      listeners.set(method, [(params) => {
+        if (method === 'Page.lifecycleEvent' && !['init', 'load'].includes(params.name)) return;
+        note(`${method} ${params.reason || ''} ${params.disposition || ''} ${params.name || ''} ${params.url || params.frame?.url || ''}`.slice(0, 250));
+      }]);
+    }
+    listeners.set('Network.requestWillBeSent', [(params) => {
+      if (params.type === 'Document') {
+        documents.add(params.requestId);
+        note(`document request sent: ${params.request.url}`);
+      }
+    }]);
+    for (const method of ['Network.responseReceived', 'Network.loadingFailed', 'Network.loadingFinished', 'Network.requestServedFromCache']) {
+      listeners.set(method, [(params) => {
+        if (documents.has(params.requestId)) {
+          note(`document ${method} ${params.errorText || ''} ${params.canceled ? 'canceled' : ''} ${params.response?.status || ''}`);
+        }
+      }]);
+    }
+    await send('Network.enable');
+    await send('Page.setLifecycleEventsEnabled', { enabled: true });
+  }
+  await send('Page.addScriptToEvaluateOnNewDocument', {
+    source: `(() => {
+      window.__workerSaid = [];
+      const Original = window.Worker;
+      window.Worker = class extends Original {
+        constructor(...args) {
+          super(...args);
+          const entry = { url: String(args[0]).split('/').pop().split('?')[0], last: null };
+          window.__workerSaid.push(entry);
+          this.addEventListener('message', ({ data }) => {
+            entry.last = { type: data && data.type, saved: data && data.saved, at: Date.now() };
+          });
+        }
+      };
+      addEventListener('beforeunload', () => { window.__leavingAt = Date.now(); });
+    })();`,
+  });
   await send('Emulation.setDeviceMetricsOverride', { ...SCREEN, deviceScaleFactor: 1, mobile: true });
   if (THROTTLE > 1) {
     await send('Emulation.setCPUThrottlingRate', { rate: THROTTLE });
@@ -388,6 +500,11 @@ export async function waitForReload(page, condition = APP_STARTED, limit = 30000
       openDialogs: [...document.querySelectorAll('dialog[open]')].map(
         (dialog) => dialog.id + ': …' + dialog.textContent.replace(/\\s+/g, ' ').trim().slice(-240)),
       buttonsOff: [...document.querySelectorAll('dialog[open] button:disabled')].map((button) => button.id),
+      // How many seconds ago: each worker's last message, and the page
+      // beginning to leave (null: it never did).
+      visibility: document.visibilityState,
+      workers: (window.__workerSaid || []).map((w) => w.url + ': ' + (w.last ? w.last.type + (w.last.saved != null ? ' ' + w.last.saved : '') + ' ' + ((Date.now() - w.last.at) / 1000).toFixed(1) + ' s ago' : 'nothing')),
+      leaving: window.__leavingAt ? ((Date.now() - window.__leavingAt) / 1000).toFixed(1) + ' s ago' : null,
     })`)
     .catch((error) => `(page not reachable: ${error.message})`);
   throw new Error(`The app did not start again within ${limit / 1000} s (waiting for: ${condition}); the page: ${seen}`);

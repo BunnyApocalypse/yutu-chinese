@@ -43,6 +43,9 @@ let placed = 0;
 // be the one the step went past (a tap closing one panel and opening another
 // did exactly that).
 let stepping = false;
+// True once reloadPage was called: from then on the history is left alone
+// (see there).
+let reloading = false;
 
 // How many places the page wants: the guard and one for each open panel.
 const wanted = () => (guarded ? open.length + 1 : 0);
@@ -61,7 +64,7 @@ function pushPlaces() {
 function reconcile() {
   // Before the guard, a reloaded page may sit on a place of its own from
   // before the reload; stepping down from it would leave the app.
-  if (stepping || !guarded) {
+  if (stepping || !guarded || reloading) {
     return;
   }
   if (placed < wanted()) {
@@ -73,6 +76,9 @@ function reconcile() {
     // If the step never lands, carry on after a second.
     setTimeout(() => {
       stepping = false;
+      if (reloading) {
+        window.location.reload();
+      }
       reconcile();
     }, 1000);
     window.history.go(steps);
@@ -91,6 +97,12 @@ function closePanel(dialog) {
 
 // Back (or a step the page asked for itself).
 function onBack() {
+  if (reloading) {
+    // A step that was on its way when the reload was asked for has landed.
+    stepping = false;
+    window.location.reload();
+    return;
+  }
   const depth = depthNow();
   if (depth === placed) {
     // The page's own step, landed.
@@ -127,6 +139,27 @@ function onOpenChanged(changes) {
     }
   }
   reconcile();
+}
+
+// Loads the page afresh. Every reload in the app goes through here, never
+// location.reload() itself: in Chromium any change to the history that comes
+// after a reload has started (a step back landing, or a place added with
+// pushState) cancels the reload, and the page stays as it was for good. This
+// file makes such changes a moment after a panel closes (its step back) and
+// 250 ms after the first tap (the guard). Found 2026-12-03 in busy browser
+// test runs: Import backup's Replace standing at "Saving: 19 of 19 records",
+// its first tap's guard added just after a small backup had saved and the
+// reload started. So from here on the history is left alone, and a step
+// already on its way is let land first.
+export function reloadPage() {
+  // A turn later, so that a panel closed just before has been seen
+  // (onOpenChanged) and its step asked for.
+  setTimeout(() => {
+    reloading = true;
+    if (!stepping) {
+      window.location.reload();
+    }
+  }, 0);
 }
 
 export function setUpBackButton() {
