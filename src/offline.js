@@ -23,6 +23,9 @@ const AUDIO_CACHE = 'offline-audio';
 const SAVED_INDEX = 'offline/index.saved.json';
 // A pack that has been unpacked leaves this mark in the store.
 const markFor = (packFile) => `offline/done/${packFile}`;
+// What the store was last cleared out for (see saveOfflineData): the names
+// of the packs and files then listed.
+const TIDIED_FOR = 'offline/tidied.json';
 
 const address = (file) => new URL(file, baseAddress).href;
 
@@ -152,11 +155,19 @@ async function saveOfflineData(report) {
     report({ done, total });
   }
 
-  if (complete) {
-    // Clear out what an earlier version saved and this one no longer has:
-    // marks of packs that were replaced, and an older dictionary.
+  // Clear out what an earlier version saved and this one no longer has:
+  // marks of packs that were replaced, and an older dictionary. Only once
+  // for each list of files, that is after an update: listing the 10,600
+  // files in the store at every start took 0.45 s at tablet speed (the speed
+  // review, 2026-12-03). A pack's name carries a fingerprint of what is in
+  // it, so the names say whether anything changed. The list cleared out for
+  // is kept in the store, so an update whose saving was interrupted is
+  // cleared out once it is finished, at a later start.
+  const listed = JSON.stringify({ packs: index.packs.map((pack) => pack.file), files: index.files });
+  const tidied = await cache.match(address(TIDIED_FOR));
+  if (complete && (!tidied || (await tidied.text()) !== listed)) {
     const current = new Set(
-      [SAVED_INDEX, ...index.files, ...index.packs.map((pack) => markFor(pack.file))].map(address),
+      [SAVED_INDEX, TIDIED_FOR, ...index.files, ...index.packs.map((pack) => markFor(pack.file))].map(address),
     );
     for (const request of await cache.keys()) {
       const isMarkOrBigFile =
@@ -165,6 +176,7 @@ async function saveOfflineData(report) {
         await cache.delete(request);
       }
     }
+    await cache.put(address(TIDIED_FOR), new Response(listed, { headers: { 'Content-Type': 'application/json' } }));
   }
   return complete;
 }

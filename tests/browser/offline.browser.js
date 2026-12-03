@@ -172,6 +172,42 @@ describe('offline use', { concurrency: false }, () => {
     assert.ok(await page.evaluate(`${dataCache}.then((cache) => cache.keys()).then((keys) => keys.length)`) > 1000);
   });
 
+  it('clears out what an earlier version saved only when the list of files changes', { timeout: 120000 }, async () => {
+    // "saved too" shows once the last pack is in, before the clearing out;
+    // the recordings (asked for above) are saved only after it, so the end
+    // of their saving is the end of it.
+    const waitForAllSaved = () =>
+      waitUntil(page, `document.getElementById('offline-status').textContent.includes('All recordings are saved too')`, 'the recordings saved', 60000);
+    const here = (file) => JSON.stringify(new URL(file, app.url).href);
+    const dataCache = `caches.open('offline-data')`;
+    const has = (file) => page.evaluate(`${dataCache}.then((cache) => cache.match(${here(file)})).then((found) => Boolean(found))`);
+    // As an earlier version would have left them: a replaced pack's mark and
+    // an older dictionary.
+    const stale = ['offline/done/offline/pack-00.000000000000.json', 'assets/dictionary-older.tsv'];
+    for (const file of stale) {
+      await page.evaluate(`${dataCache}.then((cache) => cache.put(${here(file)}, new Response('old')))`);
+    }
+    // The same list as when the store was last cleared out: nothing is
+    // looked through (speed fix 4, 2026-12-03).
+    await reloadApp(page);
+    await waitForAllSaved();
+    for (const file of stale) {
+      assert.equal(await has(file), true, file);
+    }
+    // After an update the list is another one.
+    await page.evaluate(`${dataCache}.then((cache) => cache.put(${here('offline/tidied.json')}, new Response('{}')))`);
+    await reloadApp(page);
+    await waitForAllSaved();
+    for (const file of stale) {
+      assert.equal(await has(file), false, file);
+    }
+    const tidiedFor = await page.evaluate(`${dataCache}.then((cache) => cache.match(${here('offline/tidied.json')})).then((found) => found.json())`);
+    assert.ok(tidiedFor.packs.length > 0 && tidiedFor.files.length > 0);
+    // What is still listed stays.
+    assert.equal(await has(`offline/done/${tidiedFor.packs[0]}`), true);
+    assert.equal(await has(tidiedFor.files[0]), true);
+  });
+
   it('offers a new version of the app and switches to it when asked', { timeout: 60000 }, async () => {
     const appCaches = () =>
       page.evaluate(`caches.keys().then((names) => names.filter((name) => name.startsWith('app-')).join(','))`);
