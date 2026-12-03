@@ -84,19 +84,31 @@ export function createAddWordForm(shared, dictionaryLoader) {
     return element;
   };
 
-  // Puts a dictionary entry into the fields, ready to be edited.
   // Puts a dictionary entry's characters into the box or boxes on show.
-  function fillInCharacters(entry) {
+  // With keepTyped, a box the learner typed in is left as it is, as autoFill
+  // does: only an empty box, or one holding what was put there by itself,
+  // is filled (2026-12-03: 幇 typed with 帮, then "Cards in" traditional,
+  // was turned into 幫, the entry chosen by itself for 帮).
+  function fillInCharacters(entry, { keepTyped = false } = {}) {
+    const put = (field, value) => {
+      if (!keepTyped) {
+        field.value = value;
+      } else if (field.value === '' || field.value === autoValues.get(field)) {
+        field.value = value;
+        autoValues.set(field, value);
+      }
+    };
     const asked = scriptAsked();
     if (asked) {
       // The other script is worked out when the word is added (completeForms).
-      addFields[asked].value = entry[asked];
+      put(addFields[asked], entry[asked]);
     } else {
-      addFields.traditional.value = entry.traditional;
-      addFields.simplified.value = entry.simplified === entry.traditional ? '' : entry.simplified;
+      put(addFields.traditional, entry.traditional);
+      put(addFields.simplified, entry.simplified === entry.traditional ? '' : entry.simplified);
     }
   }
 
+  // Puts a dictionary entry into the fields, ready to be edited.
   function fillIn(entry) {
     const asks = shared.asksFor();
     filledEntry = entry;
@@ -285,11 +297,12 @@ export function createAddWordForm(shared, dictionaryLoader) {
 
   // Choosing a script for the word leaves only that script's box. What was
   // typed in the other box goes with it; characters that came from a
-  // dictionary entry are put back in the script now asked for.
+  // dictionary entry are put back in the script now asked for (a tapped
+  // entry's always; one chosen by itself only where nothing was typed).
   addFields.cardScript.addEventListener('change', () => {
     shared.applySettings();
     if (filledEntry) {
-      fillInCharacters(filledEntry);
+      fillInCharacters(filledEntry, { keepTyped: !entryTapped });
     }
     showSuggestions();
   });
