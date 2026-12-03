@@ -65,7 +65,7 @@ import { ask } from './confirm.js';
 import { isSentence, sentenceWriting, learnedWhenAdded, shortForm } from './sentences.js';
 import { isRadical } from './radicals.js';
 import { cardTip } from './cardTip.js';
-import { studyByDay, streakAt, streakLine, studyDayKey } from './streak.js';
+import { studyByDay, studyDays, streakAt, streakLine, studyDayKey } from './streak.js';
 import { createStopwatch } from './timing.js';
 import { showPastCard } from './pastCard.js';
 import { freshTaps } from './freshTap.js';
@@ -198,9 +198,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // saves is put there (data.keep); what changes elsewhere is told here
   // (data.onChange, below).
   //
-  // When each review was made and of which card, for the streak (streak.js):
-  // { id, cardId, wordId, time, markedKnown, grade }, the rest of each review
-  // left out.
+  // When each review was made and of which card, for the streak (streak.js)
+  // and the Progress tab (heldReviews, below): { id, cardId, wordId, time,
+  // markedKnown, grade, duration }, the rest of each review left out.
   let reviewTimes = [];
   // The reviews are read after the first card is up (readReviews), since
   // choosing a card doesn't need them and the owner has 186,000: reading
@@ -212,6 +212,12 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // The times of reviews saved while the reviews are being read, which the
   // reading may have missed; null when no reading is under way.
   let savedWhileReading = null;
+  // The reviews grouped by study day as they were last read (readReviews),
+  // so the first count after startup has only today's left to do: going
+  // through all of them at once was a 1.3 s block at tablet speed (the
+  // speed review, 2026-12-03). Used only on the study day it was read, when
+  // the reviews held are still those read: { day, reviews, days }.
+  let readDays = null;
   // Which cards a word can have, how it reads, the script it is studied in.
   const { readingOf, toneAnswersOf, hasCardType, otherCardsOf } = catalog;
   // What is saved when the learner answers (studyLog.js), saved here in the
@@ -1416,8 +1422,17 @@ export function createReview(elements, flows, settings, editWord, showWord, note
 
   // ---- Streaks (streak.js) ----
 
-  // (The grade is kept for practice, which takes cards missed today first.)
-  const reviewTime = ({ id, cardId, wordId, time, markedKnown, grade }) => ({ id, cardId, wordId, time, markedKnown, grade });
+  // (The grade is kept for practice, which takes cards missed today first,
+  // and the duration for the Progress tab's time studied.)
+  const reviewTime = ({ id, cardId, wordId, time, markedKnown, grade, duration }) => ({
+    id,
+    cardId,
+    wordId,
+    time,
+    markedKnown,
+    grade,
+    duration,
+  });
 
   // Adds reviews just saved to those counted.
   function noteReviews(reviews) {
@@ -1433,10 +1448,13 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     savedWhileReading = saved;
     reviewsReading = (async () => {
       const times = [];
+      // Grouped by study day as they are read, for the streak (readDays).
+      const days = studyDays();
+      const day = studyDayKey(Date.now());
       await getAllInParts('reviews', (part) => {
-        for (const review of part) {
-          times.push(reviewTime(review));
-        }
+        const partTimes = part.map(reviewTime);
+        times.push(...partTimes);
+        days.add(partTimes);
       });
       if (savedWhileReading !== saved) {
         return; // a newer reading has begun
@@ -1444,6 +1462,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       // There are only ever a few saved meanwhile, so looking for each is quick.
       const missed = saved.filter((time) => !times.some((read) => read.id === time.id));
       reviewTimes = [...times, ...missed];
+      readDays = { day, reviews: reviewTimes, days };
       savedWhileReading = null;
       reviewsRead = true;
     })();
@@ -1510,14 +1529,18 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const day = studyDayKey(now);
     const dayStart = startOfStudyDay(now);
     if (studyBefore?.day !== day || studyBefore.reviews !== reviewTimes) {
-      studyBefore = {
-        day,
-        reviews: reviewTimes,
-        days: studyByDay(
+      const wordsBefore = data.words().filter((word) => word.learnedAt < dayStart);
+      let days;
+      if (readDays?.day === day && readDays.reviews === reviewTimes) {
+        // Every review before today was there when they were read today.
+        days = new Map([...readDays.days.byDay(wordsBefore)].filter(([key]) => key < day));
+      } else {
+        days = studyByDay(
           reviewTimes.filter((review) => review.time < dayStart),
-          data.words().filter((word) => word.learnedAt < dayStart),
-        ),
-      };
+          wordsBefore,
+        );
+      }
+      studyBefore = { day, reviews: reviewTimes, days };
     }
     const today = studyByDay(
       reviewTimes.filter((review) => review.time >= dayStart),
@@ -4003,6 +4026,17 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   });
 
   return {
+    // The reviews held here (reviewTimes), for the Progress tab
+    // (progressPanel.js), read again first if some were saved that are not
+    // held (readReviewsIfChanged); waits for the reading after startup.
+    // Reading the owner's 190,000 again each time the tab opened took 3.4 s
+    // at tablet speed (the speed review, 2026-12-03). Not to be changed.
+    async heldReviews() {
+      readReviewsIfChanged();
+      await reviewsChecked;
+      return reviewTimes;
+    },
+
     // Shows Review. If the words are being read afresh just now (a word was
     // changed a moment ago), that is waited for, or the card shown would be
     // chosen from what was there before.

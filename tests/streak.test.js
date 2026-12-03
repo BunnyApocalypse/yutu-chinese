@@ -6,7 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { studyDayKey, previousDayKey, nextDayKey, studyByDay, dayCounts, streakAt, streakLine } from '../src/streak.js';
+import { studyDayKey, previousDayKey, nextDayKey, studyByDay, studyDays, dayCounts, streakAt, streakLine } from '../src/streak.js';
 
 const goal = { cards: 10, words: 2 };
 const at = (text) => new Date(text).getTime();
@@ -84,4 +84,25 @@ test('a new start says how long the last run was', () => {
   const streak = streakAt(studyByDay(reviews, []), at('2026-10-19T12:00:00'), goal);
   assert.deepEqual([streak.current, streak.best, streak.lastRun], [1, 3, 3]);
   assert.equal(streakLine(streak, goal), 'Streak: 1 day in a row. Your best: 3 days.');
+});
+
+test('reviews grouped a part at a time give the same days as all at once', () => {
+  const reviews = [
+    ...reviewsAt('2026-10-18T10:00:00', 4, 'a'),
+    ...reviewsAt('2026-10-19T03:00:00', 3, 'a'), // still the 18th: the same cards
+    ...reviewsAt('2026-10-19T10:00:00', 12, 'b'),
+    { cardId: 'k#meaning', wordId: 'k', time: at('2026-10-19T11:00:00'), markedKnown: true },
+  ];
+  const words = [
+    { id: 'k', learnedAt: at('2026-10-19T11:00:00') },
+    { id: 'l', learnedAt: at('2026-10-19T12:00:00') },
+  ];
+  const days = studyDays();
+  days.add(reviews.slice(0, 5));
+  days.add(reviews.slice(5, 9));
+  days.add(reviews.slice(9));
+  const inParts = days.byDay(words);
+  assert.deepEqual([...inParts], [...studyByDay(reviews, words)]);
+  assert.deepEqual(inParts.get('2026-10-18'), { cards: 4, words: 0 });
+  assert.deepEqual(inParts.get('2026-10-19'), { cards: 12, words: 1 });
 });

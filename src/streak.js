@@ -32,6 +32,29 @@ export function studyDayKey(time) {
   return `${start.getFullYear()}-${pad(start.getMonth() + 1)}-${pad(start.getDate())}`;
 }
 
+// studyDayKey for many times at once: a function time → day name that
+// remembers what it found. Building a date for each of the owner's 190,000
+// reviews, three times over, took about 5 s on the Progress tab at tablet
+// speed (the speed review, 2026-12-03). Every time zone's offset from UTC,
+// and every change of it (summer time), is a whole number of quarter hours,
+// so a study day, which starts at 4:00 local time, always starts at a
+// quarter hour: all the times within one quarter hour have the same day,
+// worked out once. A new function for each count, so a learner who travels
+// to another time zone is not given the days of the old one.
+const QUARTER_HOUR = 15 * 60 * 1000;
+export function studyDayKeys() {
+  const known = new Map(); // quarter hours since 1970 → day name
+  return (time) => {
+    const quarter = Math.floor(time / QUARTER_HOUR);
+    let key = known.get(quarter);
+    if (key === undefined) {
+      key = studyDayKey(quarter * QUARTER_HOUR);
+      known.set(quarter, key);
+    }
+    return key;
+  };
+}
+
 // The name of the study day before. (new Date(year, month, day) copes with
 // the first of a month: day 0 is the last day of the month before.)
 export function previousDayKey(key) {
@@ -52,35 +75,55 @@ export function nextDayKey(key) {
 // reviews: { cardId, wordId, time, markedKnown } (other fields are ignored)
 // words:   the words, for their `learnedAt`
 export function studyByDay(reviews, words) {
-  const cards = new Map();
-  const learned = new Map();
+  const days = studyDays();
+  days.add(reviews);
+  return days.byDay(words);
+}
+
+// studyByDay with the reviews given a part at a time: Review groups them by
+// day as it reads them (review.js), in the pauses reading already has, so
+// the first streak after startup doesn't have to go through them all at
+// once (a block of 1.3 s at tablet speed with the owner's 190,000, which a
+// tap had to wait for: the speed review, 2026-12-03).
+//   add(reviews): groups more reviews
+//   byDay(words): day name → { cards, words }, as studyByDay
+export function studyDays() {
+  const dayOf = studyDayKeys();
+  const cards = new Map(); // day name → Set of card IDs
   // "wordId|time" of every word marked as known, to leave its learnedAt out.
   const markedKnown = new Set();
-  for (const review of reviews) {
-    if (review.markedKnown) {
-      markedKnown.add(`${review.wordId}|${review.time}`);
-      continue;
-    }
-    const key = studyDayKey(review.time);
-    if (!cards.has(key)) {
-      cards.set(key, new Set());
-    }
-    cards.get(key).add(review.cardId);
-  }
-  for (const word of words) {
-    // A sentence counts once learned in Learn, not one ready for Review as
-    // it was added (learnedWhenAdded; the owner, 2026-11-22).
-    if (word.learnedAt === undefined || markedKnown.has(`${word.id}|${word.learnedAt}`) || learnedWhenAdded(word)) {
-      continue;
-    }
-    const key = studyDayKey(word.learnedAt);
-    learned.set(key, (learned.get(key) || 0) + 1);
-  }
-  const days = new Map();
-  for (const key of new Set([...cards.keys(), ...learned.keys()])) {
-    days.set(key, { cards: cards.get(key)?.size || 0, words: learned.get(key) || 0 });
-  }
-  return days;
+  return {
+    add(reviews) {
+      for (const review of reviews) {
+        if (review.markedKnown) {
+          markedKnown.add(`${review.wordId}|${review.time}`);
+          continue;
+        }
+        const key = dayOf(review.time);
+        if (!cards.has(key)) {
+          cards.set(key, new Set());
+        }
+        cards.get(key).add(review.cardId);
+      }
+    },
+    byDay(words) {
+      const learned = new Map();
+      for (const word of words) {
+        // A sentence counts once learned in Learn, not one ready for Review as
+        // it was added (learnedWhenAdded; the owner, 2026-11-22).
+        if (word.learnedAt === undefined || markedKnown.has(`${word.id}|${word.learnedAt}`) || learnedWhenAdded(word)) {
+          continue;
+        }
+        const key = dayOf(word.learnedAt);
+        learned.set(key, (learned.get(key) || 0) + 1);
+      }
+      const days = new Map();
+      for (const key of new Set([...cards.keys(), ...learned.keys()])) {
+        days.set(key, { cards: cards.get(key)?.size || 0, words: learned.get(key) || 0 });
+      }
+      return days;
+    },
+  };
 }
 
 // True if a day's study is enough for the streak.

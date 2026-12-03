@@ -658,6 +658,9 @@ const progressPanel = createProgressPanel({
   getSettings: () => settings,
   catalog,
   studyData,
+  // Review holds every review after startup (review.js); it is made a little
+  // later, below, so until then they are read from the database.
+  heldReviews: () => (review ? review.heldReviews() : getAll('reviews')),
 });
 
 wordForm.addEventListener('submit', (event) => {

@@ -132,6 +132,7 @@
 - `tests/cardManager.test.js`, `tests/browser/cards.browser.js`: managing cards, as a calculation and in the app.
 - `tests/browser/startup.browser.js`: opening the app: "Loading…", and the first card before the reviews are read.
 - `tests/streak.test.js`, `tests/browser/streak.browser.js`: which days count and the streak, as a calculation and in the app.
+- `tests/studyDayKeys.test.js`: a study day found once per quarter hour is always the right one, in time zones with half and quarter hours and across summer time.
 - `tests/progress.test.js`, `tests/browser/progress.browser.js`: the Progress tab's numbers, as a calculation and in the app.
 - `tests/leeches.test.js`, `tests/browser/leeches.browser.js`: leeches and suspending, as a calculation and in the app.
 - `tests/browser/tabs.browser.js`: what the Decks tab and the Words tab each show; `wordPage.browser.js`, `sentences.browser.js`, `sound.browser.js`: the word page, sentences, and hearing a word.

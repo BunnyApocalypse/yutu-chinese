@@ -118,6 +118,25 @@ test('today: cards, words, time, and how many answers were right', () => {
   assert.deepEqual(todayStats(reviews, words, now), { cards: 2, words: 1, time: 40000, reviews: 3, right: 2 });
 });
 
+test('today counts only today: not yesterday, not a later time from another clock, not a word marked as known', () => {
+  const now = at('2026-10-19T20:00:00');
+  const known = at('2026-10-19T14:00:00');
+  const reviews = [
+    { cardId: 'a#meaning', wordId: 'a', time: at('2026-10-19T04:00:00'), grade: 3, duration: 1000 },
+    // Before 4:00 today: yesterday's study day.
+    { cardId: 'b#meaning', wordId: 'b', time: at('2026-10-19T03:59:00'), grade: 3, duration: 2000 },
+    // Tomorrow's study day (another device's clock ahead).
+    { cardId: 'c#meaning', wordId: 'c', time: at('2026-10-20T05:00:00'), grade: 1, duration: 4000 },
+    { cardId: 'k#meaning', wordId: 'k', time: known, grade: 3, markedKnown: true },
+  ];
+  const words = [
+    { id: 'k', learnedAt: known },
+    { id: 'y', learnedAt: at('2026-10-19T03:00:00'), learnDuration: 8000 },
+    { id: 'n' },
+  ];
+  assert.deepEqual(todayStats(reviews, words, now), { cards: 1, words: 0, time: 1000, reviews: 1, right: 1 });
+});
+
 test('a range is its days up to today; "all" starts on the first day studied', () => {
   const now = at('2026-10-19T20:00:00');
   const month = rangeDays('month', now);

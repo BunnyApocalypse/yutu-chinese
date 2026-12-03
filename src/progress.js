@@ -16,8 +16,8 @@
 //   switch (off at first) counts 們 and 们 as two.
 
 import { AGAIN } from './scheduler.js';
-import { studyByDay, studyDayKey, previousDayKey } from './streak.js';
-import { cardIdFor, otherScriptCardId } from './session.js';
+import { studyByDay, studyDayKey, studyDayKeys, previousDayKey } from './streak.js';
+import { cardIdFor, otherScriptCardId, startOfStudyDay } from './session.js';
 import { isSentence } from './sentences.js';
 import { isRadical } from './radicals.js';
 
@@ -119,10 +119,11 @@ export function learnedAtOf(word, firstReviews) {
 // the day the word was learned (timing.js). Reviews from before 2026-10-19
 // have no duration and count nothing.
 export function timeByDay(reviews, words) {
+  const dayOf = studyDayKeys();
   const days = new Map();
   const add = (time, ms) => {
     if (ms > 0) {
-      const key = studyDayKey(time);
+      const key = dayOf(time);
       days.set(key, (days.get(key) || 0) + ms);
     }
   };
@@ -141,14 +142,21 @@ export function timeByDay(reviews, words) {
 // words as the streak counts them (different cards reviewed, words learned
 // in Learn); reviews: how many answers were graded, right: how many of them
 // were not "Again". Marking a word as known counts for nothing.
+// Only today's reviews and words are counted: working out the day of every
+// review ever, to count today's, took about 2 s at tablet speed with the
+// owner's history (the speed review, 2026-12-03).
 export function todayStats(reviews, words, now) {
   const today = studyDayKey(now);
-  const study = studyByDay(reviews, words).get(today) || { cards: 0, words: 0 };
-  const graded = reviews.filter((review) => !review.markedKnown && studyDayKey(review.time) === today);
+  const dayStart = startOfStudyDay(now);
+  const isToday = (time) => time >= dayStart && studyDayKey(time) === today;
+  const todays = reviews.filter((review) => isToday(review.time));
+  const learnedToday = words.filter((word) => word.learnedAt !== undefined && isToday(word.learnedAt));
+  const study = studyByDay(todays, learnedToday).get(today) || { cards: 0, words: 0 };
+  const graded = todays.filter((review) => !review.markedKnown);
   return {
     cards: study.cards,
     words: study.words,
-    time: timeByDay(reviews, words).get(today) || 0,
+    time: timeByDay(todays, learnedToday).get(today) || 0,
     reviews: graded.length,
     right: graded.filter((review) => review.grade !== AGAIN).length,
   };

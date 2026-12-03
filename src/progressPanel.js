@@ -13,7 +13,7 @@
 // to begin with, and the arrow keys (or a swipe up or down) move it. The
 // squares, bars and lines themselves are hidden from it.
 
-import { getAll, getSetting, setSetting } from './db.js';
+import { getSetting, setSetting } from './db.js';
 import {
   RANGES,
   STAGES,
@@ -168,7 +168,9 @@ function placeAcross(element, count, event) {
 // getSettings:  () → the settings object (settings.js)
 // catalog:      which cards a word can have (cardCatalog.js)
 // studyData:    the words and cards held in memory (studyData.js)
-export function createProgressPanel({ panel, getSettings, catalog, studyData }) {
+// heldReviews:  () → a promise of every review, as Review holds them
+//               (review.js), never changed here
+export function createProgressPanel({ panel, getSettings, catalog, studyData, heldReviews }) {
   const parts = {
     today: panel.querySelector('#progress-today'),
     stages: panel.querySelector('#progress-stages'),
@@ -222,20 +224,21 @@ export function createProgressPanel({ panel, getSettings, catalog, studyData }) 
   async function show() {
     panel.hidden = false;
     panel.classList.add('loading');
-    // The words and cards as held in memory (studyData.js); only the
-    // reviews are read here.
-    const [reviews] = await Promise.all([getAll('reviews'), studyData.settled()]);
+    // The words and cards as held in memory (studyData.js), and the reviews
+    // as Review holds them: nothing is read from the database here.
+    const [reviews] = await Promise.all([heldReviews(), studyData.settled()]);
     const words = studyData.words();
     const settings = getSettings();
     const study = studyByDay(reviews, words);
+    const now = Date.now();
     data = {
       words,
       cards: studyData.cards(),
-      reviews,
+      today: todayStats(reviews, words, now),
       settings,
       study,
       time: timeByDay(reviews, words),
-      now: Date.now(),
+      now,
       firstKey: [...study.keys()].sort()[0] ?? null,
     };
     parts.apart.checked = await getSetting('charactersApart', false);
@@ -247,7 +250,7 @@ export function createProgressPanel({ panel, getSettings, catalog, studyData }) 
   }
 
   function drawToday() {
-    const today = todayStats(data.reviews, data.words, data.now);
+    const { today } = data;
     const tiles = [
       [formatNumber(today.cards), t('progress.cardsReviewed', { count: today.cards })],
       [formatNumber(today.words), t('progress.wordsLearned', { count: today.words })],
