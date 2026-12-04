@@ -23,6 +23,7 @@ import { readingsFor, describeReading } from './tones.js';
 import { parseNotes, noteFor, sentenceWords } from './notes.js';
 import { structureOf, soundClue } from './characters.js';
 import { loadTips, loadCharacters } from './characterAids.js';
+import { wordLinkFor, wordTipFor, fillWordLink } from './leechHelp.js';
 import { deckTree, readyMadeDeck, isReadyMadeGroup } from './decks.js';
 import { fillDeckSelect } from './decksPanel.js';
 import { deckButtonFor } from './deckChooser.js';
@@ -547,7 +548,9 @@ export function createWordPage({
   // How each character is built, and a way to remember it. `chars`: the
   // characters to show, written in `script` (for marking them as Chinese,
   // lang.js); `tips`: from parseTips.
-  function showCharacters(characters, tips, chars, single, script) {
+  // `wordTip`: for a word of several characters with a word tip
+  // (data/word-tips/), { link, tip } from wordLinkFor and wordTipFor; else null.
+  function showCharacters(characters, tips, chars, single, script, wordTip = null) {
     // Text with Chinese in it, its Chinese marked.
     const mixed = (tag, className, text) => {
       const made = element(tag, className);
@@ -556,7 +559,23 @@ export function createWordPage({
     };
     const section = element('section', 'page-section');
     section.append(element('h3', '', t(single ? 'page.howBuilt' : 'page.characters')));
-    let any = false;
+    // A way to remember which characters make up the word, before each
+    // character's own (the owner, 2026-12-04): the characters' meanings in
+    // one line, as Review shows them for a leech of the word, and the tip
+    // under it. Only on a word that has a tip.
+    if (wordTip) {
+      const box = element('div', 'character-tip word-tip');
+      const [badge, explanation] = trustBadge(t('page.noteBadgeAi'), t('page.noteUncheckedLabel'), t('page.wordTipUnchecked'), 'unchecked');
+      const heading = element('p', 'character-tip-heading');
+      heading.append(element('strong', '', t('page.rememberIt')), badge);
+      const link = element('p', 'word-tip-link');
+      fillWordLink(link, wordTip.link, script, { showSyllable: (syllable) => showReading(syllable) });
+      const text = element('p', 'character-tip-text');
+      fillMixed(text, wordTip.tip, script);
+      box.append(heading, explanation, link, text);
+      section.append(box);
+    }
+    let any = Boolean(wordTip);
     for (const char of chars) {
       const structure = structureOf(characters, char);
       if (!structure) {
@@ -729,7 +748,19 @@ export function createWordPage({
       parts.push(showNote(note, forms, script));
     }
     const [characters, tips] = await Promise.all([loadCharacters(), loadTips()]);
-    const built = showCharacters(characters, tips, chars, chars.length === 1 && Array.from(forms.own).length === 1, script);
+    // The word's tip, for a word of several characters (wordTips.js): looked
+    // up by the word's ID, whether one of yours or the dictionary's.
+    const ownChars = Array.from(forms.own);
+    const idForTip = word ? word.id : shown.entries?.[0] ? wordId(shown.entries[0]) : null;
+    let wordTip = null;
+    if (idForTip && ownChars.length > 1 && ownChars.every(isHan)) {
+      const tip = await wordTipFor(idForTip, ownChars);
+      if (tip) {
+        const numbered = word ? readingsFor(word, settings.pronunciation, null).primary : shown.entries[0].pinyin;
+        wordTip = { link: await wordLinkFor(ownChars, numbered, lookUp), tip };
+      }
+    }
+    const built = showCharacters(characters, tips, chars, chars.length === 1 && Array.from(forms.own).length === 1, script, wordTip);
     if (built) {
       parts.push(built);
     }

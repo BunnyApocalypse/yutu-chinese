@@ -1446,6 +1446,7 @@ export default {
   'page.sound.changed': '{part} {partReading} once gave the sound, which has changed since: {character} is now {reading}.',
   'page.rememberIt': 'How to remember it:',
   'page.tipUnchecked': 'Written by an AI model as a way to remember the character, not as its history (except a first sentence on where it came from, which was found in Wiktionary). It has not been checked by a person and may be wrong.',
+  'page.wordTipUnchecked': 'Written by an AI model as a way to remember which characters make up the word, not as their history. It has not been checked by a person and may be wrong.',
   'page.oneWayToSee': 'One way to see it: {hint}.',
   'page.pictureHint': 'Seen as a picture: {hint}.',
   'page.picture': 'Seen as a picture.',

@@ -1404,6 +1404,7 @@ export default {
   'page.sound.changed': '{part} {partReading} un tempo dava il suono, che poi è cambiato: {character} oggi si legge {reading}.',
   'page.rememberIt': 'Come ricordarlo:',
   'page.tipUnchecked': 'Scritto da un modello di IA come modo per ricordare il carattere, non come la sua storia (tranne una prima frase sulla sua origine, trovata in Wiktionary). Non è stato controllato da una persona e può essere sbagliato.',
+  'page.wordTipUnchecked': 'Scritto da un modello di IA come modo per ricordare quali caratteri formano la parola, non come la loro storia. Non è stato controllato da una persona e può essere sbagliato.',
   'page.oneWayToSee': 'Un modo di vederlo: {hint}.',
   'page.pictureHint': "Visto come un'immagine: {hint}.",
   'page.picture': "Visto come un'immagine.",

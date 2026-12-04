@@ -1405,6 +1405,7 @@ export default {
   'page.sound.changed': '{part} {partReading} gab einst den Klang an, der sich seitdem verändert hat: {character} wird heute {reading} gelesen.',
   'page.rememberIt': 'So merkst du es dir:',
   'page.tipUnchecked': 'Von einem KI-Modell geschrieben, als Hilfe, sich das Zeichen zu merken, nicht als seine Geschichte (außer einem ersten Satz über seine Herkunft, der in Wiktionary steht). Kein Mensch hat es geprüft; es kann falsch sein.',
+  'page.wordTipUnchecked': 'Von einem KI-Modell geschrieben, als Hilfe, sich zu merken, aus welchen Zeichen das Wort besteht, nicht als ihre Geschichte. Kein Mensch hat es geprüft; es kann falsch sein.',
   'page.oneWayToSee': 'Eine Sichtweise: {hint}.',
   'page.pictureHint': 'Als Bild gesehen: {hint}.',
   'page.picture': 'Als Bild gesehen.',

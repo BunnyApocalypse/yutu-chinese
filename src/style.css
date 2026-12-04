@@ -4280,6 +4280,22 @@ button.part.sound .part-role {
   margin: 0;
 }
 
+/* A word's tip on its page (showCharacters in wordPage.js): the characters'
+   meanings in one line, as in Review's link, each character bold and a
+   little bigger, its reading muted. */
+.word-tip-link {
+  margin: var(--space-tiny) 0;
+}
+
+.word-tip-link .trace-char {
+  font-size: 1.3em;
+  font-weight: 700;
+}
+
+.word-tip-link .trace-reading {
+  color: var(--muted);
+}
+
 /* The AI box beside "How to remember it" sits on the heading's line. */
 .character-tip-heading .note-badge {
   height: 24px;
