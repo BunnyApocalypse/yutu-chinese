@@ -93,13 +93,14 @@
 - `src/wordList.js`: parses the four-column TSV word list format (same as Skritter's export) and converts numbered pinyin to tone marks.
 - `tests/words.tsv`: 109 common words, hand-written, for the tests only. The app itself starts with no words. Browser tests that need words add it through the Decks tab (`addTestWords` in the harness).
 - `src/charData.js`: the only place stroke data is loaded from. `loadCharData(char, script)` returns `null` when a character has no data. For `'traditional'` it uses the Taiwan set where that has the character and the big set otherwise; for `'simplified'` only the big set.
+- `src/backwardStrokes.js`: the few big-set strokes stored the wrong way round (獻 鬳 讞 哌 豱 裒), turned round as they are loaded. Plain calculation.
 - `src/shortcuts.js`: recognizes handwriting shortcuts (two textbook strokes written as one). Plain calculation, no page or Hanzi Writer.
 - `src/standardOrders.js`: the few characters whose second stroke order (the mainland standard's) is listed by hand, `withListedOrder` (`docs/writing.md`, "Two accepted stroke orders"). Plain calculation.
 - `src/gestures.js`: tells a long hold or a swipe up on the writing area from a stroke (acted on in `src/quiz.js`). Plain calculation.
 - `src/strokeMatch.js`: judges whether a drawn stroke fits a given textbook stroke, and keeps track of two stroke orders. Plain calculation.
 - `src/innerBox.js`: the box at the top of 骨 written in either order or as two strokes: finds it in a character's stroke data and builds the second forms for it. Plain calculation.
 - `src/frame.js`: works out where and how big a character is being written and moves stroke data there. Plain calculation.
-- `src/lines.js`: shared helpers for lines of points (length, resampling, shape, distance).
+- `src/lines.js`: shared helpers for lines of points (length, resampling, shape, distance; `filledIn`, the middle lines as handed to Hanzi Writer).
 - `src/style.css`: styles, phone-first.
 - `scripts/copy-char-data.js`: fills the two git-ignored stroke data folders, naming files by Unicode number (`學.json` becomes `5b78.json`): `public/char-data/` from `node_modules/hanzi-writer-data/` (about 9,500 characters) and `public/char-data-tw/` from `data/animcjk/graphicsZhHant.txt` (1,013 characters, plus an `index.json` listing them and recording `TAIWAN_SET_VERSION`; raise that number whenever the script changes what it writes, or existing copies will not be regenerated).
 - `scripts/strokeOrder.js`: finds a character's second stroke order by comparing the two data sets. Used by the copy script.

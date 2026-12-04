@@ -27,7 +27,7 @@ import {
   NO_FRAME,
   MIN_SCALE,
 } from './frame.js';
-import { toPoints, resample, averageDistance } from './lines.js';
+import { toPoints, resample, averageDistance, filledIn } from './lines.js';
 import { themeColor } from './theme.js';
 import * as rawInputLog from './rawInputLog.js';
 import { describeSwipe, HOLD_MS, HOLD_STILLNESS_PX, isSwipeUp, risesSteeply } from './gestures.js';
@@ -1599,8 +1599,11 @@ export function createQuiz(target, size, handlers) {
         delayBetweenStrokes: PAUSE_BETWEEN_STROKES_MS,
         // Tells Hanzi Writer to use our own data instead of fetching from
         // its CDN. We always load a character before asking Hanzi Writer to
-        // show it, so the data it wants is the data we just loaded.
-        charDataLoader: (requestedChar, onLoad) => onLoad(charData),
+        // show it, so the data it wants is the data we just loaded. Its
+        // middle lines get points filled in (filledIn in lines.js: Hanzi
+        // Writer measures distance to their points, not to the line); the
+        // lines look the same, and the app's own checks keep charData as it is.
+        charDataLoader: (requestedChar, onLoad) => onLoad({ ...charData, medians: charData.medians.map((median) => filledIn(median)) }),
       });
     } else {
       await giveWriter(data);
