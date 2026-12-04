@@ -13,6 +13,30 @@ import { formatDate } from './text.js';
 
 export const CHANGES = [
   {
+    id: '2026-12-04',
+    items: [
+      'The Words tab now says why each writing leech keeps slipping: one character, its characters, or the word itself, when you write its characters well in other words.',
+      'In Review, a leech that slips as a whole word shows the word\'s meaning, then what each of its characters means in this word, and for many words a tip for remembering which characters make it up.',
+      'Grading: the short 丨 of 木 in 相 is judged as kindly as the other strokes, and the ノ in 獻 no longer has to be written upward.',
+      'The app is quicker: the next card comes sooner after a grade, and the Progress tab opens much faster.',
+      'Replacing everything with a backup no longer stays at "Saving: 19 of 19" in some browsers, and "Cards in" on the Add form no longer changes characters you typed.',
+    ],
+    it: [
+      'La scheda Parole ora dice perché ogni sanguisuga di scrittura continua a sfuggire: un carattere, i suoi caratteri, o la parola stessa, quando scrivi bene i suoi caratteri in altre parole.',
+      'Nel Ripasso, una sanguisuga che sfugge come parola intera mostra il significato della parola, poi cosa vuol dire ciascun carattere in questa parola, e per molte parole un consiglio per ricordare quali caratteri la formano.',
+      'Valutazione: il breve 丨 di 木 in 相 è giudicato con la stessa indulgenza degli altri tratti, e la ノ di 獻 non va più scritta verso l\'alto.',
+      'L\'app è più veloce: la carta successiva arriva prima dopo un voto, e la scheda Progressi si apre molto più in fretta.',
+      'Sostituire tutto con un backup non si ferma più a «Salvataggio: 19 di 19» in alcuni browser, e «Carte in» nel modulo per aggiungere non cambia più i caratteri che hai scritto.',
+    ],
+    de: [
+      'Der Reiter Wörter sagt jetzt, warum jede Problemkarte beim Schreiben immer wieder entgleitet: ein Zeichen, seine Zeichen oder das Wort selbst, wenn du seine Zeichen in anderen Wörtern gut schreibst.',
+      'Beim Wiederholen zeigt eine Problemkarte, die als ganzes Wort entgleitet, die Bedeutung des Wortes, dann was jedes seiner Zeichen in diesem Wort bedeutet, und bei vielen Wörtern einen Tipp, wie man sich merkt, welche Zeichen es bilden.',
+      'Bewertung: Der kurze 丨 von 木 in 相 wird so nachsichtig bewertet wie die anderen Striche, und der ノ in 獻 muss nicht mehr nach oben geschrieben werden.',
+      'Die App ist schneller: Die nächste Karte kommt nach einer Bewertung früher, und der Reiter Fortschritt öffnet sich viel schneller.',
+      'Alles durch eine Sicherung ersetzen bleibt in manchen Browsern nicht mehr bei „Speichern: 19 von 19“ stehen, und „Karten in“ im Formular zum Hinzufügen ändert keine selbst getippten Zeichen mehr.',
+    ],
+  },
+  {
     id: '2026-12-02',
     items: [
       'Leeches can be tamed: get one right a week or more after you last forgot it, and it says "Tamed ✓" and leaves the list of leeches. The Words tab says how many you tamed lately.',
