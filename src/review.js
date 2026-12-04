@@ -21,7 +21,7 @@ import {
   setSetting,
   getReviewsOfWord,
 } from './db.js';
-import { traceAidFor, fillTraceAid, syllableAt, wordLinkFor, wordTipFor, fillWordLink, traceHowSpan } from './leechHelp.js';
+import { traceAidFor, fillTraceAid, syllableAt, wordLinkFor, wordTipFor, fillWordLink, traceHowSpan, wordMeaningLine } from './leechHelp.js';
 import { gradeOptions, gradeButtons, gradeFor, retrievability, AGAIN, GOOD } from './scheduler.js';
 import { deckWithInside, isInDecks, dailyGoal, startingLevel } from './decks.js';
 import { createDeckChooser } from './deckChooser.js';
@@ -688,7 +688,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const text = document.createElement('p');
     text.className = 'trace-tip-text';
     if (link) {
-      fillWordLink(text, link.parts, script, { current: link.current, how: link.how, showSyllable: showReading });
+      fillWordLink(text, link.parts, script, { current: link.current, how: link.how, meaning: link.meaning, showSyllable: showReading });
     } else {
       fillTraceAid(text, aid, char, script, charReading);
     }
@@ -801,7 +801,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       script,
       aid: null,
       reading: null,
-      link: { parts, current: tracing?.index ?? null, how: tracing ? tracing.how : tip },
+      link: { parts, current: tracing?.index ?? null, how: tracing ? tracing.how : tip, meaning: wordMeaningLine(shown.word.definition) },
     };
     placeTraceAid();
   }

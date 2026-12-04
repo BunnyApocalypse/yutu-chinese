@@ -174,7 +174,7 @@ describe('help with a leech', { concurrency: false }, () => {
     // 大 has no tip: Make Me a Hanzi's line. (A no-break space before
     // Chinese in English text, lang.js: hence ".".)
     await waitUntil(page, `/One way to see it: A man.人 with outstretched arms/.test(document.getElementById('trace-tip').textContent)`, "大's line");
-    assert.match(await page.evaluate(`document.getElementById('trace-tip').textContent`), /^大\s*dà\s*big\s*·\s*小\s*xiǎo\s*small\s*One way to see it/);
+    assert.match(await page.evaluate(`document.getElementById('trace-tip').textContent`), /^size\s*大\s*dà\s*big\s*·\s*小\s*xiǎo\s*small\s*One way to see it/);
     assert.match(await textOf(page, '#trace-tip .link-part.current'), /^大/);
     assert.equal(await page.evaluate(`document.querySelector('#trace-tip .pinyin')`), null);
     // The area framed, "Leech · trace 1 of 2" on its edge.
@@ -436,7 +436,7 @@ describe('help with a leech', { concurrency: false }, () => {
     await waitUntil(page, `!document.getElementById('grade-row').hidden`, 'the grades');
     assert.equal(await isShown(page, 'trace-row'), false);
     assert.equal(await page.evaluate(`document.getElementById('study-area').classList.contains('tracing')`), false);
-    await waitUntil(page, `/^大\\s*dà\\s*big\\s*·\\s*小\\s*xiǎo\\s*small$/.test(document.getElementById('trace-tip').textContent.trim())`, 'the link');
+    await waitUntil(page, `/^size\\s*大\\s*dà\\s*big\\s*·\\s*小\\s*xiǎo\\s*small$/.test(document.getElementById('trace-tip').textContent.trim())`, 'the link');
     assert.equal(await suggested(), 'Again');
     // Graded, the next card has no link.
     await page.evaluate(`[...document.querySelectorAll('#grade-row .grade')].find((button) => button.firstChild.textContent === 'Again').click()`);

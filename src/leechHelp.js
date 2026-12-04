@@ -231,8 +231,25 @@ export async function wordTipFor(id, chars) {
 // Then, from the next line, `how`: a span (the traced character's way to
 // remember it, traceHowSpan), or the word's tip as text, with the AI box;
 // or nothing.
-export function fillWordLink(element, link, script, { current = null, how = null, showSyllable = (syllable) => syllable } = {}) {
+// The word's own meaning, bold on a line of its own above the link (the
+// owner, 2026-12-04, draft B: the link took the meaning's place, so the word's
+// meaning was nowhere on the screen): its first two senses.
+export function wordMeaningLine(definition) {
+  return (definition || '')
+    .split(';')
+    .map((sense) => sense.trim())
+    .filter(Boolean)
+    .slice(0, 2)
+    .join('; ');
+}
+
+export function fillWordLink(element, link, script, { current = null, how = null, meaning = '', showSyllable = (syllable) => syllable } = {}) {
   const pieces = [];
+  if (meaning) {
+    const line = mixedSpan(meaning, script);
+    line.classList.add('link-meaning');
+    pieces.push(line, document.createElement('br'));
+  }
   link.forEach(({ char, reading, meaning }, index) => {
     if (index > 0) {
       pieces.push(' · ');

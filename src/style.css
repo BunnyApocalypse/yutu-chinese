@@ -611,6 +611,15 @@ dialog.side-menu::backdrop {
   color: var(--danger);
 }
 
+/* The word's own meaning, on its own line above the link (the owner,
+   2026-12-04, draft B). A little bigger without a taller line, as
+   .trace-char, so placeTraceAid's count of lines holds. */
+.trace-tip-text .link-meaning {
+  font-size: 1.1em;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .trace-tip-text .trace-part {
   padding: 0 var(--space-tiny);
   border: 1px solid var(--border);
