@@ -160,6 +160,262 @@ export function lastMissOf(card, misses) {
   return time !== undefined && time >= (card.firstReviewedAt ?? -Infinity) ? time : null;
 }
 
+// ---- What makes a writing leech: a character, or the word ----
+//
+// A word's writing card can keep being forgotten for three reasons (the
+// owner, 2026-12-04): one of its characters is hard, each of them is, or
+// the word itself is: its characters are written well in other words, but
+// which ones make up this word doesn't come back. The card alone can't tell
+// these apart; the learner's other words can, since the reviews made in the
+// app say which character of a word was missed (passedPerChar). Measured on
+// the owner's backup of 2026-12-04 (414 writing leeches): 49 one character,
+// 24 both, 44 the word, 44 one of each, 66 words of one character, the
+// rest not yet known (docs/cards.md).
+//
+// The causes:
+//   'character':  one character missed, and it slips in other words too
+//   'characters': two or more missed, each slipping in other words too
+//   'word':       the characters missed are written well in other words
+//   'mixed':      some missed slip elsewhere, others are written well there
+//   'unclear':    not known (a character in no other word, or too few
+//                 reviews to say)
+// Like the leech itself, the cause is worked out from reviews and cards,
+// so nothing is stored and every device agrees.
+
+// How many reviews of a character, or of a card, say enough to judge it.
+const ENOUGH_REVIEWS = 3;
+// A character missed in this share of its reviews in other words or more
+// slips there too.
+const WEAK_SHARE = 0.25;
+// A card forgotten this often or less, with enough reviews, is known well.
+const WELL_KNOWN_LAPSES = 2;
+
+// A character in a script, as a key: stroke data and forms differ by script.
+const charKey = (script, char) => `${script}|${char}`;
+
+// The characters of a word as written in a script, without spaces.
+export const charsOf = (word, script) => Array.from(word?.[script] || '').filter((char) => char.trim() !== '');
+
+// Each character's results in the writing reviews made in the app (the
+// only ones that say which character was missed), card by card: a Map from
+// charKey to a Map from card ID to { missed, of }.
+//
+// reviews: whole review records, or the few fields Review keeps (with
+//          passedPerChar for a writing review); others are passed over
+// wordOf:  gives the word of an ID (or undefined)
+export function charResults(reviews, wordOf) {
+  const results = new Map();
+  for (const review of reviews) {
+    const passed = review.passedPerChar;
+    if (!Array.isArray(passed) || review.markedKnown || !review.cardId?.includes('#writing')) {
+      continue;
+    }
+    const script = scriptOfCardId(review.cardId);
+    const chars = charsOf(wordOf(review.wordId), script);
+    // A review of the word when it was written differently says nothing.
+    if (chars.length !== passed.length) {
+      continue;
+    }
+    chars.forEach((char, position) => {
+      const key = charKey(script, char);
+      if (!results.has(key)) {
+        results.set(key, new Map());
+      }
+      const byCard = results.get(key);
+      const result = byCard.get(review.cardId) || { missed: 0, of: 0 };
+      result.of += 1;
+      result.missed += passed[position] === false ? 1 : 0;
+      byCard.set(review.cardId, result);
+    });
+  }
+  return results;
+}
+
+// How a character does in the learner's other words: 'weak', 'fine',
+// 'alone' (in no other word studied) or 'unknown'.
+//
+// char, script: the character and the script it is written in
+// cardId:       the leech's card, left out
+// results:      charResults
+// others:       the other writing cards with this character in this script,
+//               as [{ card, leech, single }]: leech true if that card is a
+//               leech now, single true for the character's own card (a
+//               word of one character)
+//
+// It slips there if its own card is a leech, if another leech missed it in
+// the app, or if it was missed in a quarter or more of its reviews in other
+// words. It is written well if it was missed less often than that, or if a
+// word with it is known well: no leech, 3 reviews or more, forgotten twice
+// at most (Skritter's whole-word reviews say that much: the word can't be
+// written without the character).
+export function howCharDoes(char, script, cardId, results, others) {
+  const leeches = new Set(others.filter(({ leech }) => leech).map(({ card }) => card.id));
+  let missed = 0;
+  let of = 0;
+  let missedByLeech = false;
+  for (const [otherId, result] of results.get(charKey(script, char)) || []) {
+    if (otherId === cardId) {
+      continue;
+    }
+    missed += result.missed;
+    of += result.of;
+    missedByLeech ||= leeches.has(otherId) && result.missed > 0;
+  }
+  if (others.some(({ single, leech }) => single && leech) || missedByLeech || (of >= ENOUGH_REVIEWS && missed / of >= WEAK_SHARE)) {
+    return 'weak';
+  }
+  const knownWell = ({ card, leech }) =>
+    !leech && (card.fsrsState?.reps || 0) >= ENOUGH_REVIEWS && lapsesOf(card) <= WELL_KNOWN_LAPSES;
+  if (of >= ENOUGH_REVIEWS || others.some(knownWell)) {
+    return 'fine';
+  }
+  return others.length === 0 ? 'alone' : 'unknown';
+}
+
+// The cause of a writing leech of several characters (above).
+//
+// missedHere: for each character, true if it was ever missed on this card
+//             (its reviews, and the answer just given); null if none of
+//             the card's reviews says (Skritter's and Anki's don't): then
+//             every character is judged
+// elsewhere:  for each character, howCharDoes
+export function leechCause(missedHere, elsewhere) {
+  const judged = elsewhere.filter((_, position) => (missedHere ? missedHere[position] : true));
+  const weak = judged.filter((how) => how === 'weak').length;
+  if (judged.length > 0 && judged.every((how) => how === 'fine')) {
+    return 'word';
+  }
+  if (judged.length > 0 && weak === judged.length) {
+    return weak > 1 ? 'characters' : 'character';
+  }
+  if (!missedHere) {
+    // Not known which character this card misses: one known to slip
+    // elsewhere is the likeliest.
+    return weak > 0 ? 'character' : 'unclear';
+  }
+  if (judged.some((how) => how === 'alone' || how === 'unknown')) {
+    return 'unclear';
+  }
+  return judged.length > 0 ? 'mixed' : 'unclear';
+}
+
+// For each character of a card, true if any review of it says it was
+// missed; null if none says (as pastMissedChars, by position).
+function missedOnCard(card, reviews, length) {
+  const missed = pastMissedChars(card, reviews, length);
+  return missed ? Array.from({ length }, (_, position) => missed.has(position)) : null;
+}
+
+// The other writing cards with each character, for howCharDoes: a Map from
+// charKey to [{ card, leech, single }], for the characters in `wanted` (a
+// Set of charKeys), or all if null.
+//
+// isLeechCard: gives true for a card that is a leech now
+export function cardsWithChars(cards, wordOf, isLeechCard, wanted = null) {
+  const found = new Map();
+  for (const card of cards) {
+    if (card.type !== 'writing') {
+      continue;
+    }
+    const script = scriptOfCardId(card.id);
+    const chars = charsOf(wordOf(card.wordId), script);
+    for (const char of new Set(chars)) {
+      const key = charKey(script, char);
+      if (wanted && !wanted.has(key)) {
+        continue;
+      }
+      if (!found.has(key)) {
+        found.set(key, []);
+      }
+      found.get(key).push({ card, leech: isLeechCard(card), single: chars.length === 1 });
+    }
+  }
+  return found;
+}
+
+// The cause of one writing leech, from everything at hand.
+//
+// chars:      the card's characters (charsOf)
+// missedHere: as leechCause
+// results:    charResults; withChars: cardsWithChars
+export function causeOf(card, chars, missedHere, results, withChars) {
+  if (chars.length < 2) {
+    return 'character';
+  }
+  const script = scriptOfCardId(card.id);
+  const elsewhere = chars.map((char) =>
+    howCharDoes(
+      char,
+      script,
+      card.id,
+      results,
+      (withChars.get(charKey(script, char)) || []).filter((other) => other.card.id !== card.id),
+    ),
+  );
+  return leechCause(missedHere, elsewhere);
+}
+
+// The cause of a writing leech just answered (review.js): as causeOf, with
+// the characters missed on the card being those missed now or in its
+// earlier reviews. Null where the answer's verdicts are not one per
+// character of the card (a sentence asks only for its gap).
+//
+// passedPerChar: this answer's verdicts
+// pastMissed:    pastMissedChars (a Set of positions), or null
+// results:       charResults of the reviews held
+// cards:         every card; wordOf: gives the word of an ID
+// isLeechCard:   gives true for a card that is a leech now
+export function causeOfAnswer(card, word, passedPerChar, pastMissed, results, cards, wordOf, isLeechCard) {
+  const script = scriptOfCardId(card.id);
+  const chars = charsOf(word, script);
+  if (chars.length !== passedPerChar.length) {
+    return null;
+  }
+  const wanted = new Set(chars.map((char) => charKey(script, char)));
+  const withChars = cardsWithChars(cards, wordOf, isLeechCard, wanted);
+  const missedHere = chars.map((_, position) => passedPerChar[position] === false || Boolean(pastMissed?.has(position)));
+  return causeOf(card, chars, missedHere, results, withChars);
+}
+
+// Each character's results (charResults), worked out once for each list of
+// reviews and of words.
+const resultsKept = new WeakMap();
+function charResultsKept(reviews, words) {
+  const kept = resultsKept.get(reviews);
+  if (kept?.words === words) {
+    return kept.results;
+  }
+  const wordOf = new Map(words.map((word) => [word.id, word]));
+  const results = charResults(reviews, (id) => wordOf.get(id));
+  resultsKept.set(reviews, { words, results });
+  return results;
+}
+
+// The cause of each writing leech in a list (findLeeches): a Map from card
+// ID to the cause.
+//
+// words:       every word
+// isLeechCard: gives true for any card that is a leech now; by default,
+//              the cards of `leeches`
+export function causesOfLeeches(leeches, words, cards, reviews, isLeechCard = null) {
+  const wordOf = new Map(words.map((word) => [word.id, word]));
+  const getWord = (id) => wordOf.get(id);
+  const leechIds = new Set(leeches.map(({ card }) => card.id));
+  const results = charResultsKept(reviews, words);
+  const writingLeeches = leeches.filter(({ card }) => card.type === 'writing');
+  const wanted = new Set(
+    writingLeeches.flatMap(({ word, script }) => charsOf(word, script).map((char) => charKey(script, char))),
+  );
+  const withChars = cardsWithChars(cards, getWord, isLeechCard || ((card) => leechIds.has(card.id)), wanted);
+  const { byCard } = groupedReviews(reviews);
+  const causes = new Map();
+  for (const { card, word, script } of writingLeeches) {
+    const chars = charsOf(word, script);
+    causes.set(card.id, causeOf(card, chars, missedOnCard(card, byCard.get(card.id) || [], chars.length), results, withChars));
+  }
+  return causes;
+}
+
 // ---- Suspended cards ----
 //
 // A word's `suspended` field lists the kinds of card ('meaning', 'writing')
@@ -215,6 +471,30 @@ function mostMissedCharacter(word, card, reviews) {
   return most > 0 ? { char: chars[missed.indexOf(most)], missed: most, of: counted } : null;
 }
 
+// The reviews grouped by word and by card, worked out once for each list of
+// reviews (the Words tab keeps the same list until it reads them again).
+// Each leech once looked through every review: 4 seconds for the owner's
+// 191,000 on a computer (2026-12-04).
+const grouped = new WeakMap();
+function groupedReviews(reviews) {
+  if (!grouped.has(reviews)) {
+    const byWord = new Map();
+    const byCard = new Map();
+    for (const review of reviews) {
+      if (!byWord.has(review.wordId)) {
+        byWord.set(review.wordId, []);
+      }
+      if (!byCard.has(review.cardId)) {
+        byCard.set(review.cardId, []);
+      }
+      byWord.get(review.wordId).push(review);
+      byCard.get(review.cardId).push(review);
+    }
+    grouped.set(reviews, { byWord, byCard });
+  }
+  return grouped.get(reviews);
+}
+
 // The leeches among `cards`.
 //
 // words:     word records
@@ -223,16 +503,23 @@ function mostMissedCharacter(word, card, reviews) {
 //            here) and which character of a writing card is missed; an
 //            empty list leaves both out
 // threshold: how many lapses make a leech
+// allWords:  every word, when `words` are only some (a search): the cause
+//            of a writing leech looks at the learner's other words
 //
-// Returns [{ word, card, lapses, script, missedChar }], most forgotten first:
+// Returns [{ word, card, lapses, script, missedChar, cause }], most
+// forgotten first:
 //   script:     for a writing card, the script it is written in; else null
 //   missedChar: for a writing card of several characters, see
 //               mostMissedCharacter; else null
-export function findLeeches(words, cards, reviews, threshold) {
+//   cause:      for a writing card, see leechCause ('character' for a word
+//               of one character); else null
+export function findLeeches(words, cards, reviews, threshold, allWords = words) {
   const wordOf = new Map(words.map((word) => [word.id, word]));
   const misses = lastMisses(reviews);
-  return cards
-    .filter((card) => isLeech(card, threshold, lastMissOf(card, misses)) && wordOf.has(card.wordId))
+  const isLeechCard = (card) => isLeech(card, threshold, lastMissOf(card, misses));
+  const { byWord } = groupedReviews(reviews);
+  const leeches = cards
+    .filter((card) => isLeechCard(card) && wordOf.has(card.wordId))
     .map((card) => {
       const word = wordOf.get(card.wordId);
       const writing = card.type === 'writing';
@@ -243,11 +530,19 @@ export function findLeeches(words, cards, reviews, threshold) {
         script: writing ? scriptOfCardId(card.id) : null,
         missedChar:
           writing && Array.from(word[scriptOfCardId(card.id)]).length > 1
-            ? mostMissedCharacter(word, card, reviews)
+            ? mostMissedCharacter(word, card, byWord.get(word.id) || [])
             : null,
+        cause: null,
       };
     })
     .sort((a, b) => b.lapses - a.lapses || a.word.order - b.word.order);
+  if (reviews.length > 0) {
+    const causes = causesOfLeeches(leeches, allWords, cards, reviews, isLeechCard);
+    for (const leech of leeches) {
+      leech.cause = causes.get(leech.card.id) ?? null;
+    }
+  }
+  return leeches;
 }
 
 // What a card asks, in a few words.
@@ -259,12 +554,34 @@ const KIND_KEYS = {
 };
 const kind = (type) => t(KIND_KEYS[type]);
 
-// "writing · forgotten 7 times · 習 missed 5 of 9 times · suspended"
+// Why a writing leech keeps being forgotten, in a few words ("the word, not
+// its characters"); '' where that is not known.
+const CAUSE_KEYS = {
+  character: 'leech.cause.character',
+  characters: 'leech.cause.characters',
+  word: 'leech.cause.word',
+  mixed: 'leech.cause.mixed',
+};
+const causeText = (cause) => (CAUSE_KEYS[cause] ? t(CAUSE_KEYS[cause]) : '');
+
+// The same, in the request to an AI model.
+const PROMPT_CAUSE_KEYS = {
+  character: 'leech.promptCause.character',
+  characters: 'leech.promptCause.characters',
+  word: 'leech.promptCause.word',
+  mixed: 'leech.promptCause.mixed',
+};
+
+// "writing · forgotten 7 times · 習 missed 5 of 9 times · one character ·
+// suspended"; the cause only for a word of several characters (one of one
+// character is its character).
 export function describeLeech(leech) {
   const { missedChar } = leech;
+  const cause = leech.word && charsOf(leech.word, leech.script).length > 1 ? causeText(leech.cause) : '';
   return (
     t('leech.forgotten', { kind: kind(leech.card.type), count: leech.lapses }) +
     (missedChar ? ` · ${t('leech.missedChar', { char: missedChar.char, missed: missedChar.missed, count: missedChar.of })}` : '') +
+    (cause ? ` · ${cause}` : '') +
     (isSuspended(leech.word, leech.card.type) ? ` · ${t('leech.suspended')}` : '')
   );
 }
@@ -295,6 +612,7 @@ export function leechList(leeches, scriptOf, formatPinyin) {
       kind(leech.card.type),
       leech.lapses,
       leech.missedChar ? leech.missedChar.char : '',
+      charsOf(leech.word, leech.script || scriptOf(leech.word)).length > 1 ? causeText(leech.cause) : '',
     ].join('\t'),
   );
   return [t('leech.listCaptions'), ...lines].join('\n') + '\n';
@@ -313,11 +631,16 @@ export function leechPrompt(leeches, scriptOf, formatPinyin) {
   const lines = [...byWord.values()].map((group) => {
     const [{ word }] = group;
     const trouble = group
-      .map((leech) =>
-        leech.missedChar
+      .map((leech) => {
+        const trouble = leech.missedChar
           ? t('leech.promptTroubleChar', { kind: kind(leech.card.type), count: leech.lapses, char: leech.missedChar.char })
-          : t('leech.promptTrouble', { kind: kind(leech.card.type), count: leech.lapses }),
-      )
+          : t('leech.promptTrouble', { kind: kind(leech.card.type), count: leech.lapses });
+        // Why, for a writing card of several characters, where known.
+        const several = leech.card.type === 'writing' && charsOf(leech.word, leech.script).length > 1;
+        return several && PROMPT_CAUSE_KEYS[leech.cause]
+          ? t('leech.promptWithCause', { trouble, cause: t(PROMPT_CAUSE_KEYS[leech.cause]) })
+          : trouble;
+      })
       .join('; ');
     return t('leech.promptWord', {
       word: charactersOf(group[0], scriptOf),

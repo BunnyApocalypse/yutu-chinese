@@ -874,10 +874,19 @@ export default {
   'leech.kindWriting': 'scrittura',
   'leech.forgotten': { one: '{kind} · dimenticata {count} volta', other: '{kind} · dimenticata {count} volte' },
   'leech.missedChar': { one: '{char} sbagliato {missed} volta su {count}', other: '{char} sbagliato {missed} volte su {count}' },
+  'leech.cause.character': 'un carattere',
+  'leech.cause.characters': 'i suoi caratteri',
+  'leech.cause.word': 'la parola, non i suoi caratteri',
+  'leech.cause.mixed': 'un carattere e la parola',
+  'leech.promptWithCause': '{trouble}: {cause}',
+  'leech.promptCause.character': 'quel carattere mi sfugge anche in altre parole',
+  'leech.promptCause.characters': 'i suoi caratteri mi sfuggono anche in altre parole',
+  'leech.promptCause.word': 'so scrivere i suoi caratteri in altre parole, ma dimentico che formano questa parola',
+  'leech.promptCause.mixed': 'uno dei suoi caratteri mi sfugge anche altrove, e la parola non mi torna in mente intera',
   'leech.suspended': 'sospesa',
   'leech.suspendedKinds': 'sospese: {kinds}',
   // The list for a spreadsheet: its line of captions, with tabs between them
-  'leech.listCaptions': 'parola\tpinyin\tsignificato\tcarta\tvolte dimenticata\tcarattere sbagliato più spesso',
+  'leech.listCaptions': 'parola\tpinyin\tsignificato\tcarta\tvolte dimenticata\tcarattere sbagliato più spesso\tcausa',
   // The request to an AI model
   'leech.promptTrouble': { one: '{kind} (dimenticata {count} volta)', other: '{kind} (dimenticata {count} volte)' },
   'leech.promptTroubleChar': {
@@ -888,7 +897,7 @@ export default {
   'leech.promptStart':
     'Sto imparando il cinese con le flashcard, e queste sono le parole che continuo a dimenticare. Per ognuna ti dico cosa dimentico: il significato, il pinyin, i toni o come si scrive.',
   'leech.promptAsk':
-    'Per ogni parola, per favore dammi:\n1. Una scomposizione di ogni carattere nei suoi componenti, con ciò che ogni componente significa o come suona. Dimmi quando una spiegazione tradizionale è incerta o inventata; non inventare etimologie.\n2. Una regola mnemonica breve e vivida, mirata a ciò che dimentico: una storia che colleghi i componenti per la scrittura, un legame sonoro per pinyin e toni, un\'immagine per il significato.\n3. Una breve frase di esempio con pinyin e traduzione in italiano.\n4. Se la parola si confonde facilmente con una parola o un carattere simile, nominalo e spiega come distinguerli.\n\nLimita ogni parola a poche righe.',
+    'Per ogni parola, per favore dammi:\n1. Una scomposizione di ogni carattere nei suoi componenti, con ciò che ogni componente significa o come suona. Dimmi quando una spiegazione tradizionale è incerta o inventata; non inventare etimologie.\n2. Una regola mnemonica breve e vivida, mirata a ciò che dimentico: una storia che colleghi i componenti per la scrittura, un legame sonoro per pinyin e toni, un\'immagine per il significato.\n3. Una breve frase di esempio con pinyin e traduzione in italiano.\n4. Se la parola si confonde facilmente con una parola o un carattere simile, nominalo e spiega come distinguerli.\n5. Quando dico che so scrivere i caratteri di una parola in altre parole ma dimentico che formano questa parola: una regola mnemonica che colleghi i significati dei caratteri al significato della parola, invece della scomposizione di ciascun carattere.\n\nLimita ogni parola a poche righe.',
 
   // Settings › For testing: how a swipe up measured (gestures.js)
   'testing.swipeRise': 'salita {rise}% (≥ {min}%) {mark}',
@@ -1316,6 +1325,7 @@ export default {
   'credits.learningTipsAndExample': "<b>Consigli di studio e frasi d'esempio:</b> scritti per questa app da un modello di IA (Claude di Anthropic), con l'aiuto di <a href=\"https://en.wiktionary.org\" target=\"_blank\" rel=\"noopener\">Wiktionary</a> per le origini dei caratteri. Creative Commons Attribution-ShareAlike 4.0. Nessun madrelingua li ha controllati riga per riga: potrebbero essere sbagliati. Alcuni sono stati letti da un madrelingua, o hanno avuto ciò che dicono dei loro caratteri controllato su Wiktionary, Make Me a Hanzi e CC-CEDICT, e quelli sulle dinastie cinesi hanno avuto la loro storia controllata su <a href=\"https://en.wikipedia.org\" target=\"_blank\" rel=\"noopener\">Wikipedia</a>: il riquadro accanto a un consiglio dice quale.",
   'credits.taiwanReadings': "<b>Letture di Taiwan nei consigli di studio:</b> controllate sul dizionario del Ministero dell'Istruzione di Taiwan, il <a href=\"https://dict.revised.moe.edu.tw\" target=\"_blank\" rel=\"noopener\"><span lang=\"zh-Hant-TW\">重編國語辭典修訂本</span></a>. Un consiglio può dire come si legge una parola a Taiwan; non si usa nessuna parte del testo del dizionario.",
   'credits.characterTips': "<b>«Come ricordarlo» per i caratteri:</b> scritti per questa app da un modello di IA (Claude di Anthropic) a partire dalle parti in Make Me a Hanzi, con <a href=\"https://en.wiktionary.org\" target=\"_blank\" rel=\"noopener\">Wiktionary</a> per l'origine di un carattere. Creative Commons Attribuzione-Condividi allo stesso modo 4.0. Nessuno li ha controllati: potrebbero essere sbagliati.",
+  'credits.wordTips': '<b>Suggerimenti per ricordare quali caratteri formano una parola</b> (mostrati nel Ripasso per una parola che continua a sfuggire anche se i suoi caratteri no): scritti per questa app da un modello di IA (Claude di Anthropic) a partire dai significati dei caratteri in CC-CEDICT e Make Me a Hanzi. Creative Commons Attribuzione-Condividi allo stesso modo 4.0. Nessuna persona li ha controllati: possono essere sbagliati.',
   'credits.hskWordListsFrom': '<b>Liste di parole HSK:</b> da <a href="https://github.com/ivankra/hsk30" target="_blank" rel="noopener">ivankra/hsk30</a> e <a href="https://github.com/glxxyz/hskhsk.com" target="_blank" rel="noopener">glxxyz/hskhsk.com</a>. MIT License. Il loro raggruppamento in temi è stato fatto per questa app da modelli di IA. MIT License.',
   'credits.tocflWordListThe': "<b>Lista di parole TOCFL:</b> la <span lang=\"zh-Hant-TW\">華語八千詞表</span> pubblicata dallo Steering Committee for the Test of Proficiency-Huayu di Taiwan. Il comitato non dichiara alcuna licenza per essa.",
   'credits.radicalsThe214Kangxi': "<b>Radicali:</b> i 214 radicali Kangxi come elencati dall'Unicode Consortium (CJKRadicals.txt, Unicode License), ordinati per frequenza, da Make Me a Hanzi; i loro significati sono stati scritti per questa app. MIT License.",

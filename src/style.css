@@ -605,6 +605,12 @@ dialog.side-menu::backdrop {
   color: var(--muted);
 }
 
+/* A leech's link (fillWordLink): the character being traced in the leech's
+   red, as the frame around the writing area. */
+.trace-tip-text .link-part.current .trace-char {
+  color: var(--danger);
+}
+
 .trace-tip-text .trace-part {
   padding: 0 var(--space-tiny);
   border: 1px solid var(--border);

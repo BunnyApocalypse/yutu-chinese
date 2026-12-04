@@ -21,7 +21,7 @@ import {
   setSetting,
   getReviewsOfWord,
 } from './db.js';
-import { traceAidFor, fillTraceAid, syllableAt } from './leechHelp.js';
+import { traceAidFor, fillTraceAid, syllableAt, wordLinkFor, wordTipFor, fillWordLink, traceHowSpan } from './leechHelp.js';
 import { gradeOptions, gradeButtons, gradeFor, retrievability, AGAIN, GOOD } from './scheduler.js';
 import { deckWithInside, isInDecks, dailyGoal, startingLevel } from './decks.js';
 import { createDeckChooser } from './deckChooser.js';
@@ -58,6 +58,9 @@ import {
   lastMisses,
   lastMissOf,
   lapsesOf,
+  charsOf,
+  charResults,
+  causeOfAnswer,
 } from './leeches.js';
 import { speak } from './speech.js';
 import { createStudyLog } from './studyLog.js';
@@ -190,6 +193,10 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     cardFace,
     toneButtonRow,
     learnFormsButton,
+    // Gives a promise for a text's dictionary entries (lookUp in
+    // dictionary.js), fetching the dictionary the first time: for the
+    // meanings in a leech's link (leechHelp.js).
+    lookUp = async () => [],
   } = elements;
 
   // The words, cards and decks are read from `data` (studyData.js), the one
@@ -499,6 +506,31 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     return lastMissOf(card, misses.byCard);
   }
 
+  // What makes the writing leech just answered a leech (leechCause in
+  // leeches.js): 'character', 'characters', 'word', 'mixed' or 'unclear';
+  // null until the reviews are first read (then it is traced as one
+  // character's, as before), or for a sentence. Each character's results
+  // are worked out from the reviews held once, and again when they change.
+  let heldResults = null; // { from, count, results }
+  function causeOfCurrent(passedPerChar) {
+    if (!reviewsRead || !current?.card) {
+      return null;
+    }
+    if (heldResults?.from !== reviewTimes || heldResults.count !== reviewTimes.length) {
+      heldResults = { from: reviewTimes, count: reviewTimes.length, results: charResults(reviewTimes, (id) => data.word(id)) };
+    }
+    return causeOfAnswer(
+      current.card,
+      current.word,
+      passedPerChar,
+      pastMissed,
+      heldResults.results,
+      data.cardList(),
+      (id) => data.word(id),
+      (card) => isLeech(card, settings.leechLapses, lastMissOfCard(card)),
+    );
+  }
+
   // ---- Tracing a leech's missed characters (leechHelp.js) ----
   //
   // A writing card that is a leech, answered with characters missed: before
@@ -519,12 +551,22 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (!isLeechAnswered(current.card, settings.leechLapses, lastMissOfCard(current.card), false, finishedAt.getTime())) {
       return;
     }
+    const shown = current;
+    // Not one character's alone: the meanings of all its characters at once,
+    // with the word's tip (the owner, 2026-12-04); a leech of the word is
+    // not traced, since its characters are written well elsewhere.
+    const cause = causeOfCurrent(result.passedPerChar);
+    if (cause !== null && cause !== 'character') {
+      showWordLink(shown);
+      if (cause === 'word') {
+        return;
+      }
+    }
     // Missed now, and missed before where the card's reviews say
     // (pastMissedChars): the characters that make it a leech.
     const missed = result.passedPerChar.flatMap((passed, index) =>
       passed === false && (pastMissed === null || pastMissed.has(index)) ? [index] : [],
     );
-    const shown = current;
     const started = flows.writing.trace(missed, {
       onChar: (char, index) => {
         showTraceAid(char, shown, index);
@@ -581,7 +623,12 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   function endTracing() {
     traceRow.hidden = true;
     showTracingFrame(false);
-    hideTraceAid();
+    if (wordLink?.shown === current) {
+      wordLink.tracing = null;
+      placeWordLink();
+    } else {
+      hideTraceAid();
+    }
     if (options) {
       gradeRow.hidden = false;
       practiceAgainButton.hidden = false;
@@ -596,6 +643,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   function dropTracing() {
     traceRow.hidden = true;
     showTracingFrame(false);
+    wordLink = null;
     hideTraceAid();
     flows.writing.dropTracing();
   }
@@ -613,11 +661,17 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (current !== shown || !flows.writing.isTracing()) {
       return;
     }
+    const script = cardScript(shown.word);
+    // A word with its link: the link, this character marked in it.
+    if (wordLink?.shown === shown) {
+      wordLink.tracing = { index, how: traceHowSpan(aid, char, script) };
+      placeWordLink();
+      return;
+    }
     if (!aid) {
       hideTraceAid();
       return;
     }
-    const script = cardScript(shown.word);
     // The character's syllable in the word's reading, where they match.
     const chars = Array.from(shown.word[script]).filter((each) => each.trim() !== '');
     const syllable = chars[index] === char ? syllableAt(readingOf(shown.word).primary, chars, index) : null;
@@ -629,10 +683,14 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (!traceAidShown) {
       return;
     }
-    const { char, aid, script, reading: charReading } = traceAidShown;
+    const { char, aid, script, reading: charReading, link } = traceAidShown;
     const text = document.createElement('p');
     text.className = 'trace-tip-text';
-    fillTraceAid(text, aid, char, script, charReading);
+    if (link) {
+      fillWordLink(text, link.parts, script, { current: link.current, how: link.how, showSyllable: showReading });
+    } else {
+      fillTraceAid(text, aid, char, script, charReading);
+    }
     // The room: from under the card's top line to the bottom of the meaning
     // and the reading, whichever is lower.
     traceTip.hidden = false;
@@ -653,7 +711,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const needed = Math.round(text.getBoundingClientRect().height / lineHeight);
     // The word's reading above, where the character's own isn't given.
     let reading = null;
-    if (!aid.meaning && !pinyinElement.hidden && pinyinElement.textContent !== '') {
+    if (!link && !aid.meaning && !pinyinElement.hidden && pinyinElement.textContent !== '') {
       reading = pinyinElement.cloneNode(true);
       reading.removeAttribute('id');
       // From the second character traced on, the reading line is already
@@ -679,11 +737,18 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       text.setAttribute('aria-description', t('common.showsAll'));
       // In full: the character's reading and whole definition on a line,
       // the way to remember it on the next.
-      const full = aid.meaning
-        ? [[charReading, aid.definition].filter(Boolean).join(' '), text.querySelector('.trace-how')?.textContent ?? '']
+      const full = link
+        ? [
+            [...text.querySelectorAll('.link-part')].map((part) => part.textContent).join(' · '),
+            text.querySelector('.trace-how')?.textContent ?? '',
+          ]
             .filter(Boolean)
             .join('\n')
-        : text.textContent;
+        : aid.meaning
+          ? [[charReading, aid.definition].filter(Boolean).join(' '), text.querySelector('.trace-how')?.textContent ?? '']
+              .filter(Boolean)
+              .join('\n')
+          : text.textContent;
       text.addEventListener('click', () => showText(char, full));
       text.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
@@ -698,6 +763,47 @@ export function createReview(elements, flows, settings, editWord, showWord, note
 
   // Placed again when the screen turns or the window changes size.
   window.addEventListener('resize', () => requestAnimationFrame(placeTraceAid));
+
+  // The word's link (leechHelp.js), for a writing leech that is not one
+  // character's alone: its characters' readings and meanings side by side,
+  // in the same place as a traced character's aid. While a character is
+  // traced, that character is marked and its way to remember it is under
+  // the link; otherwise, before and after tracing, or for a leech of the
+  // word, the word's tip, where it has one. It stays with the grades until
+  // the next card (dropTracing). The meanings come from the dictionary,
+  // fetched the first time (a moment, once).
+  let wordLink = null; // { shown, parts, tip, tracing: { index, how } or null }
+  async function showWordLink(shown) {
+    wordLink = { shown, parts: null, tip: null, tracing: null };
+    const script = cardScript(shown.word);
+    const chars = charsOf(shown.word, script);
+    const [parts, tip] = await Promise.all([
+      wordLinkFor(chars, readingOf(shown.word).primary, lookUp),
+      wordTipFor(shown.word.id, chars),
+    ]);
+    if (wordLink?.shown !== shown || current !== shown) {
+      return;
+    }
+    wordLink.parts = parts;
+    wordLink.tip = tip;
+    placeWordLink();
+  }
+
+  function placeWordLink() {
+    if (!wordLink?.parts) {
+      return;
+    }
+    const { shown, parts, tip, tracing } = wordLink;
+    const script = cardScript(shown.word);
+    traceAidShown = {
+      char: shown.word[script],
+      script,
+      aid: null,
+      reading: null,
+      link: { parts, current: tracing?.index ?? null, how: tracing ? tracing.how : tip },
+    };
+    placeTraceAid();
+  }
 
   function hideTraceAid() {
     if (!traceAidShown && traceTip.hidden) {
@@ -1360,6 +1466,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (held !== -1) {
       reviewTimes[held] = reviewTime(review);
       misses = null; // a grade changed: when cards were last forgotten may too
+      heldResults = null; // and which character was missed
     }
   }
 
@@ -1423,8 +1530,11 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // ---- Streaks (streak.js) ----
 
   // (The grade is kept for practice, which takes cards missed today first,
-  // and the duration for the Progress tab's time studied.)
-  const reviewTime = ({ id, cardId, wordId, time, markedKnown, grade, duration }) => ({
+  // the duration for the Progress tab's time studied, and a writing
+  // review's verdicts made in the app, which say which character was
+  // missed, for a leech's cause: about 3,600 short lists in the owner's
+  // 191,000 reviews, 2026-12-04.)
+  const reviewTime = ({ id, cardId, wordId, type, time, markedKnown, grade, duration, passedPerChar }) => ({
     id,
     cardId,
     wordId,
@@ -1432,6 +1542,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     markedKnown,
     grade,
     duration,
+    ...(type === 'writing' && Array.isArray(passedPerChar) ? { passedPerChar } : {}),
   });
 
   // Adds reviews just saved to those counted.

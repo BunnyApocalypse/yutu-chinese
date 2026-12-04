@@ -907,10 +907,23 @@ export default {
   'leech.kindWriting': 'writing',
   'leech.forgotten': { one: '{kind} · forgotten {count} time', other: '{kind} · forgotten {count} times' },
   'leech.missedChar': { one: '{char} missed {missed} of {count} time', other: '{char} missed {missed} of {count} times' },
+  // Why a writing card keeps being forgotten (leechCause in leeches.js):
+  // one of its characters, each of them, the word (its characters are
+  // written well in other words), or one of each
+  'leech.cause.character': 'one character',
+  'leech.cause.characters': 'its characters',
+  'leech.cause.word': 'the word, not its characters',
+  'leech.cause.mixed': 'a character and the word',
+  // The same in the request to an AI model, after what is forgotten
+  'leech.promptWithCause': '{trouble}: {cause}',
+  'leech.promptCause.character': 'that character slips in other words too',
+  'leech.promptCause.characters': 'its characters slip in other words too',
+  'leech.promptCause.word': 'I can write its characters in other words but forget that they make this word',
+  'leech.promptCause.mixed': "one of its characters slips elsewhere too, and the word doesn't come back as a whole",
   'leech.suspended': 'suspended',
   'leech.suspendedKinds': 'suspended: {kinds}',
   // The list for a spreadsheet: its line of captions, with tabs between them
-  'leech.listCaptions': 'word\tpinyin\tmeaning\tcard\ttimes forgotten\tcharacter missed most',
+  'leech.listCaptions': 'word\tpinyin\tmeaning\tcard\ttimes forgotten\tcharacter missed most\tcause',
   // The request to an AI model
   'leech.promptTrouble': { one: '{kind} (forgotten {count} time)', other: '{kind} (forgotten {count} times)' },
   'leech.promptTroubleChar': {
@@ -921,7 +934,7 @@ export default {
   'leech.promptStart':
     'I am learning Chinese with flashcards, and these are the words I keep forgetting. For each one I say what I forget: its meaning, its pinyin, its tones, or how to write it.',
   'leech.promptAsk':
-    'For each word, please give me:\n1. A breakdown of each character into its components, with what each component means or sounds like. Say so when a traditional explanation is uncertain or made up; do not invent etymology.\n2. A short, vivid mnemonic aimed at the thing I forget: a story linking the components for writing, a sound link for pinyin and tones, an image for meaning.\n3. One short example sentence with pinyin and an English translation.\n4. If the word is easily confused with a similar word or character, name it and say how to tell them apart.\n\nKeep each word to a few lines.',
+    'For each word, please give me:\n1. A breakdown of each character into its components, with what each component means or sounds like. Say so when a traditional explanation is uncertain or made up; do not invent etymology.\n2. A short, vivid mnemonic aimed at the thing I forget: a story linking the components for writing, a sound link for pinyin and tones, an image for meaning.\n3. One short example sentence with pinyin and an English translation.\n4. If the word is easily confused with a similar word or character, name it and say how to tell them apart.\n5. Where I say I can write a word\'s characters in other words but forget that they make this word: a mnemonic linking the characters\' meanings to the word\'s meaning, rather than a breakdown of each character.\n\nKeep each word to a few lines.',
 
   // Settings › For testing: how a swipe up measured (gestures.js)
   'testing.swipeRise': 'rise {rise}% (≥ {min}%) {mark}',
@@ -1353,6 +1366,7 @@ export default {
   'credits.learningTipsAndExample': '<b>Learning tips and example sentences:</b> written for this app by an AI model (Anthropic\'s Claude), drawing on <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> for the origins of characters. Creative Commons Attribution-ShareAlike 4.0. No fluent speaker has checked them line by line: they may be wrong. Some have been read by a native speaker, or had what they say about their characters checked against Wiktionary, Make Me a Hanzi and CC-CEDICT, and those on Chinese dynasties had their history checked against <a href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a>: the box beside a tip says which.',
   'credits.taiwanReadings': '<b>Taiwan readings in learning tips:</b> checked against Taiwan\'s Ministry of Education dictionary, the <a href="https://dict.revised.moe.edu.tw" target="_blank" rel="noopener"><span lang="zh-Hant-TW">重編國語辭典修訂本</span></a>. A tip may say how a word is read in Taiwan; none of the dictionary\'s text is used.',
   'credits.characterTips': '<b>“How to remember it” for characters:</b> written for this app by an AI model (Anthropic\'s Claude) from the parts in Make Me a Hanzi, with <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> for where a character came from. Creative Commons Attribution-ShareAlike 4.0. No person has checked them: they may be wrong.',
+  'credits.wordTips': '<b>Tips for remembering which characters make up a word</b> (shown in Review for a word that keeps slipping away though its characters don\'t): written for this app by an AI model (Anthropic\'s Claude) from the characters\' meanings in CC-CEDICT and Make Me a Hanzi. Creative Commons Attribution-ShareAlike 4.0. No person has checked them: they may be wrong.',
   'credits.hskWordListsFrom': '<b>HSK word lists:</b> from <a href="https://github.com/ivankra/hsk30" target="_blank" rel="noopener">ivankra/hsk30</a> and <a href="https://github.com/glxxyz/hskhsk.com" target="_blank" rel="noopener">glxxyz/hskhsk.com</a>. MIT License. Their grouping into themes was made for this app by AI models. MIT License.',
   'credits.tocflWordListThe': '<b>TOCFL word list:</b> the <span lang="zh-Hant-TW">華語八千詞表</span> published by Taiwan\'s Steering Committee for the Test of Proficiency-Huayu. The committee states no license for it.',
   'credits.radicalsThe214Kangxi': '<b>Radicals:</b> the 214 Kangxi radicals as listed by the Unicode Consortium (CJKRadicals.txt, Unicode License), ranked by how often they occur, from Make Me a Hanzi; their meanings were written for this app. MIT License.',

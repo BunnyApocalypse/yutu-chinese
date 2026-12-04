@@ -874,10 +874,19 @@ export default {
   'leech.kindWriting': 'Schreiben',
   'leech.forgotten': { one: '{kind} · {count} Mal vergessen', other: '{kind} · {count} Mal vergessen' },
   'leech.missedChar': { one: '{char} {missed} von {count} Mal verfehlt', other: '{char} {missed} von {count} Mal verfehlt' },
+  'leech.cause.character': 'ein Zeichen',
+  'leech.cause.characters': 'seine Zeichen',
+  'leech.cause.word': 'das Wort, nicht seine Zeichen',
+  'leech.cause.mixed': 'ein Zeichen und das Wort',
+  'leech.promptWithCause': '{trouble}: {cause}',
+  'leech.promptCause.character': 'dieses Zeichen entgleitet mir auch in anderen Wörtern',
+  'leech.promptCause.characters': 'seine Zeichen entgleiten mir auch in anderen Wörtern',
+  'leech.promptCause.word': 'ich kann seine Zeichen in anderen Wörtern schreiben, vergesse aber, dass sie dieses Wort bilden',
+  'leech.promptCause.mixed': 'eines seiner Zeichen entgleitet mir auch anderswo, und das Wort fällt mir nicht als Ganzes ein',
   'leech.suspended': 'ausgesetzt',
   'leech.suspendedKinds': 'ausgesetzt: {kinds}',
   // The list for a spreadsheet: its line of captions, with tabs between them
-  'leech.listCaptions': 'Wort\tPinyin\tBedeutung\tKarte\tMal vergessen\tam häufigsten verfehltes Zeichen',
+  'leech.listCaptions': 'Wort\tPinyin\tBedeutung\tKarte\tMal vergessen\tam häufigsten verfehltes Zeichen\tUrsache',
   // The request to an AI model
   'leech.promptTrouble': { one: '{kind} ({count} Mal vergessen)', other: '{kind} ({count} Mal vergessen)' },
   'leech.promptTroubleChar': {
@@ -888,7 +897,7 @@ export default {
   'leech.promptStart':
     'Ich lerne Chinesisch mit Karteikarten, und das sind die Wörter, die ich immer wieder vergesse. Zu jedem sage ich, was ich vergesse: die Bedeutung, das Pinyin, die Töne oder wie man es schreibt.',
   'leech.promptAsk':
-    'Bitte gib mir zu jedem Wort:\n1. Eine Zerlegung jedes Zeichens in seine Bestandteile, mit der Bedeutung oder dem Klang jedes Bestandteils. Sag dazu, wenn eine traditionelle Erklärung unsicher oder erfunden ist; erfinde keine Etymologie.\n2. Eine kurze, bildhafte Eselsbrücke für das, was ich vergesse: eine Geschichte, die die Bestandteile verbindet, für das Schreiben; eine Klangverbindung für Pinyin und Töne; ein Bild für die Bedeutung.\n3. Einen kurzen Beispielsatz mit Pinyin und deutscher Übersetzung.\n4. Falls das Wort leicht mit einem ähnlichen Wort oder Zeichen verwechselt wird, nenne es und sag, woran man sie unterscheidet.\n\nHalte dich pro Wort an wenige Zeilen.',
+    'Bitte gib mir zu jedem Wort:\n1. Eine Zerlegung jedes Zeichens in seine Bestandteile, mit der Bedeutung oder dem Klang jedes Bestandteils. Sag dazu, wenn eine traditionelle Erklärung unsicher oder erfunden ist; erfinde keine Etymologie.\n2. Eine kurze, bildhafte Eselsbrücke für das, was ich vergesse: eine Geschichte, die die Bestandteile verbindet, für das Schreiben; eine Klangverbindung für Pinyin und Töne; ein Bild für die Bedeutung.\n3. Einen kurzen Beispielsatz mit Pinyin und deutscher Übersetzung.\n4. Falls das Wort leicht mit einem ähnlichen Wort oder Zeichen verwechselt wird, nenne es und sag, woran man sie unterscheidet.\n5. Wo ich sage, dass ich die Zeichen eines Wortes in anderen Wörtern schreiben kann, aber vergesse, dass sie dieses Wort bilden: eine Eselsbrücke, die die Bedeutungen der Zeichen mit der Bedeutung des Wortes verbindet, statt einer Zerlegung jedes Zeichens.\n\nHalte dich pro Wort an wenige Zeilen.',
 
   // Settings › For testing: how a swipe up measured (gestures.js)
   'testing.swipeRise': 'Anstieg {rise} % (≥ {min} %) {mark}',
@@ -1317,6 +1326,7 @@ export default {
   'credits.learningTipsAndExample': '<b>Lerntipps und Beispielsätze:</b> für diese App von einem KI-Modell (Claude von Anthropic) geschrieben, mit <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> als Quelle für die Herkunft der Zeichen. Creative Commons Attribution-ShareAlike 4.0. Kein Muttersprachler hat sie Zeile für Zeile geprüft: Sie können Fehler enthalten. Einige wurden von einer Person mit Chinesisch als Muttersprache gelesen oder ihre Angaben zu den Zeichen mit Wiktionary, Make Me a Hanzi und CC-CEDICT abgeglichen, und bei denen zu chinesischen Dynastien wurde die Geschichte mit <a href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a> abgeglichen: Das Kästchen neben einem Tipp zeigt, was davon.',
   'credits.taiwanReadings': '<b>Taiwanische Lesungen in den Lerntipps:</b> geprüft am Wörterbuch des taiwanischen Bildungsministeriums, dem <a href="https://dict.revised.moe.edu.tw" target="_blank" rel="noopener"><span lang="zh-Hant-TW">重編國語辭典修訂本</span></a>. Ein Tipp kann sagen, wie ein Wort in Taiwan gelesen wird; vom Text des Wörterbuchs wird nichts übernommen.',
   'credits.characterTips': '<b>„So merkst du es dir“ für Zeichen:</b> für diese App von einem KI-Modell (Claude von Anthropic) aus den Teilen in Make Me a Hanzi geschrieben, mit <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> für die Herkunft eines Zeichens. Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0. Niemand hat sie geprüft: Sie können falsch sein.',
+  'credits.wordTips': '<b>Tipps, um sich zu merken, welche Zeichen ein Wort bilden</b> (im Wiederholen gezeigt für ein Wort, das immer wieder entgleitet, obwohl seine Zeichen es nicht tun): für diese App von einem KI-Modell (Claude von Anthropic) aus den Bedeutungen der Zeichen in CC-CEDICT und Make Me a Hanzi geschrieben. Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0. Niemand hat sie geprüft: Sie können falsch sein.',
   'credits.hskWordListsFrom': '<b>HSK-Wortlisten:</b> von <a href="https://github.com/ivankra/hsk30" target="_blank" rel="noopener">ivankra/hsk30</a> und <a href="https://github.com/glxxyz/hskhsk.com" target="_blank" rel="noopener">glxxyz/hskhsk.com</a>. MIT License. Ihre Einteilung in Themen wurde für diese App von KI-Modellen erstellt. MIT License.',
   'credits.tocflWordListThe': '<b>TOCFL-Wortliste:</b> die <span lang="zh-Hant-TW">華語八千詞表</span>, veröffentlicht vom Steering Committee for the Test of Proficiency-Huayu in Taiwan. Das Komitee nennt keine Lizenz dafür.',
   'credits.radicalsThe214Kangxi': '<b>Radikale:</b> die 214 Kangxi-Radikale, wie sie das Unicode Consortium auflistet (CJKRadicals.txt, Unicode License), nach Häufigkeit geordnet, aus Make Me a Hanzi; ihre Bedeutungen wurden für diese App geschrieben. MIT License.',

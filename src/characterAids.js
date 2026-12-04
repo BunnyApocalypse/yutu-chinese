@@ -9,13 +9,31 @@
 
 import { parseCharacters } from './characters.js';
 import { parseTips } from './characterTips.js';
+import { parseWordTips } from './wordTips.js';
 // "?url" makes Vite hand us each file's address instead of its contents.
 import charactersUrl from '../data/makemeahanzi/dictionary.txt?url';
 
 const TIP_URLS = import.meta.glob('../data/character-tips/*.tsv', { query: '?url', import: 'default', eager: true });
+const WORD_TIP_URLS = import.meta.glob('../data/word-tips/*.tsv', { query: '?url', import: 'default', eager: true });
 
 let tipsPromise = null;
+let wordTipsPromise = null;
 let charactersPromise = null;
+
+// The word tips (wordTips.js), as parseWordTips gives them: for a leech of
+// the word rather than of a character (leechHelp.js).
+export function loadWordTips() {
+  wordTipsPromise =
+    wordTipsPromise ||
+    Promise.all(
+      Object.values(WORD_TIP_URLS).map((url) =>
+        fetch(url)
+          .then((response) => response.text())
+          .catch(() => ''),
+      ),
+    ).then((texts) => parseWordTips(texts.join('\n')));
+  return wordTipsPromise;
+}
 
 // The tips, as parseTips gives them.
 export function loadTips() {

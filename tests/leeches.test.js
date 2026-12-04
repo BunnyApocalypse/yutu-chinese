@@ -18,6 +18,11 @@ import {
   describeLeech,
   leechList,
   leechPrompt,
+  charResults,
+  howCharDoes,
+  leechCause,
+  causesOfLeeches,
+  causeOfAnswer,
 } from '../src/leeches.js';
 import { gradeOptions, AGAIN, GOOD } from '../src/scheduler.js';
 import { formatPinyin } from '../src/wordList.js';
@@ -181,16 +186,29 @@ test('the leeches can be taken elsewhere as a list and as a prompt', () => {
   // the script the word is shown in.
   assert.equal(
     leechList(leeches, traditional, formatPinyin),
-    'word\tpinyin\tmeaning\tcard\ttimes forgotten\tcharacter missed most\n' +
-      '学习\txuéxí\tto study; to learn\twriting\t8\t\n' +
-      '愛\tài\tto love\ttones\t7\t\n' +
-      '愛\tài\tto love\tmeaning\t6\t\n',
+    'word\tpinyin\tmeaning\tcard\ttimes forgotten\tcharacter missed most\tcause\n' +
+      '学习\txuéxí\tto study; to learn\twriting\t8\t\t\n' +
+      '愛\tài\tto love\ttones\t7\t\t\n' +
+      '愛\tài\tto love\tmeaning\t6\t\t\n',
   );
   const prompt = leechPrompt(leeches, traditional, formatPinyin);
   // One line per word, with everything forgotten about it.
   assert.match(prompt, /^- 学习 \(xuéxí\): to study; to learn\. I keep forgetting: writing \(forgotten 8 times\)\.$/m);
   assert.match(prompt, /^- 愛 \(ài\): to love\. I keep forgetting: tones \(forgotten 7 times\); meaning \(forgotten 6 times\)\.$/m);
   assert.match(prompt, /mnemonic/);
+
+  // Why a writing leech of several characters is forgotten, where known.
+  const [writing] = leeches;
+  writing.cause = 'word';
+  assert.equal(describeLeech(writing), 'writing · forgotten 8 times · the word, not its characters');
+  assert.match(leechList([writing], traditional, formatPinyin), /\twriting\t8\t\tthe word, not its characters\n$/);
+  assert.match(
+    leechPrompt([writing], traditional, formatPinyin),
+    /I keep forgetting: writing \(forgotten 8 times\): I can write its characters in other words but forget that they make this word\./,
+  );
+  // Not known: nothing said.
+  writing.cause = 'unclear';
+  assert.equal(describeLeech(writing), 'writing · forgotten 8 times');
 });
 
 test("a writing leech's characters missed before: only those are traced", () => {
@@ -209,4 +227,118 @@ test("a writing leech's characters missed before: only those are traced", () => 
   assert.equal(pastMissedChars(writing, [review([false, true], { markedKnown: true })], 2), null);
   assert.equal(pastMissedChars(writing, [review([false, true, true])], 2), null);
   assert.equal(pastMissedChars(writing, [], 2), null);
+});
+
+// ---- What makes a writing leech: a character, or the word ----
+
+// Words of the learner's: 學習 is the leech; 學校 and 練習 hold its characters.
+const school = { id: '學校|xue2xiao4', traditional: '學校', simplified: '学校', pinyin: 'xue2xiao4' };
+const practice = { id: '練習|lian4xi2', traditional: '練習', simplified: '练习', pinyin: 'lian4xi2' };
+const learn = { id: '學|xue2', traditional: '學', simplified: '学', pinyin: 'xue2' };
+const words = [study, school, practice, learn];
+const wordOf = (id) => words.find((word) => word.id === id);
+const writingCard = (word, { lapses = 0, reps = 5 } = {}) => ({
+  id: `${word.id}#writing`,
+  wordId: word.id,
+  type: 'writing',
+  fsrsState: { lapses, reps },
+});
+const answered = (word, passedPerChar, extra = {}) => ({ cardId: `${word.id}#writing`, wordId: word.id, passedPerChar, ...extra });
+const times = (count, review) => Array.from({ length: count }, () => review);
+
+test("a character's results in the app are counted by card and script", () => {
+  const results = charResults(
+    [
+      answered(study, [false, true]),
+      answered(study, [true, true]),
+      answered(school, [true, false]),
+      // Not counted: no verdicts (Skritter), another kind of card, "I know
+      // this word", the word written with more characters then.
+      { cardId: `${study.id}#writing`, wordId: study.id },
+      { ...answered(study, [false, false]), cardId: `${study.id}#tone` },
+      answered(study, [false, false], { markedKnown: true }),
+      answered(study, [false, false, false]),
+      // The simplified card counts under the simplified script.
+      { ...answered(study, [false, true]), cardId: `${study.id}#writing#simplified` },
+    ],
+    wordOf,
+  );
+  assert.deepEqual(results.get('traditional|學').get(`${study.id}#writing`), { missed: 1, of: 2 });
+  assert.deepEqual(results.get('traditional|學').get(`${school.id}#writing`), { missed: 0, of: 1 });
+  assert.deepEqual(results.get('simplified|学').get(`${study.id}#writing#simplified`), { missed: 1, of: 1 });
+  assert.equal(results.has('traditional|校'), true);
+});
+
+test('how a character does in other words', () => {
+  const leechId = `${study.id}#writing`;
+  const how = (reviews, others) => howCharDoes('學', 'traditional', leechId, charResults(reviews, wordOf), others);
+  const schoolCard = writingCard(school);
+  // Missed in a quarter of 4 reviews in another word or more: it slips there.
+  assert.equal(how([...times(3, answered(school, [true, true])), answered(school, [false, true])], [{ card: schoolCard }]), 'weak');
+  // Less often: written well. The leech's own reviews don't count.
+  assert.equal(
+    how([...times(3, answered(school, [true, true])), ...times(5, answered(study, [false, true]))], [{ card: schoolCard }]),
+    'fine',
+  );
+  // Its own card a leech: it slips.
+  assert.equal(how([], [{ card: writingCard(learn, { lapses: 9 }), leech: true, single: true }]), 'weak');
+  // Missed in the app by another leech, even once.
+  assert.equal(how([answered(school, [false, true])], [{ card: schoolCard, leech: true }]), 'weak');
+  // No verdicts, but a word with it known well (Skritter's reviews): fine.
+  assert.equal(how([], [{ card: writingCard(school, { reps: 4, lapses: 2 }) }]), 'fine');
+  // Only words with it forgotten often or barely reviewed: not known.
+  assert.equal(how([], [{ card: writingCard(school, { reps: 4, lapses: 3 }) }, { card: writingCard(practice, { reps: 2 }) }]), 'unknown');
+  // In no other word.
+  assert.equal(how([], []), 'alone');
+});
+
+test('the cause of a writing leech', () => {
+  // Characters ever missed on the card, and how each does elsewhere.
+  assert.equal(leechCause([true, false], ['weak', 'fine']), 'character');
+  assert.equal(leechCause([true, true], ['weak', 'weak']), 'characters');
+  assert.equal(leechCause([true, true], ['fine', 'fine']), 'word');
+  assert.equal(leechCause([false, true], ['weak', 'fine']), 'word');
+  assert.equal(leechCause([true, true], ['weak', 'fine']), 'mixed');
+  assert.equal(leechCause([true, true], ['weak', 'alone']), 'unclear');
+  assert.equal(leechCause([true, false], ['unknown', 'fine']), 'unclear');
+  assert.equal(leechCause([false, false], ['fine', 'fine']), 'unclear');
+  // Not known which character the card misses (only Skritter's reviews):
+  // all are judged, and one known to slip is the likeliest.
+  assert.equal(leechCause(null, ['fine', 'fine']), 'word');
+  assert.equal(leechCause(null, ['weak', 'unknown']), 'character');
+  assert.equal(leechCause(null, ['weak', 'fine']), 'character');
+  assert.equal(leechCause(null, ['weak', 'weak']), 'characters');
+  assert.equal(leechCause(null, ['fine', 'alone']), 'unclear');
+});
+
+test("the Words tab's writing leeches get their cause", () => {
+  const leechCard = writingCard(study, { lapses: 8 });
+  const cards = [leechCard, writingCard(school, { reps: 6, lapses: 0 }), writingCard(practice, { reps: 6, lapses: 1 })];
+  const reviews = [answered(study, [false, false]), answered(study, [true, false])];
+  const leeches = findLeeches(words, cards, reviews, 6);
+  assert.equal(leeches.length, 1);
+  // Both missed on the card, both written well in 學校 and 練習: the word.
+  assert.equal(causesOfLeeches(leeches, words, cards, reviews).get(leechCard.id), 'word');
+  // With 學 itself a leech, 學 slips too: one of each.
+  const withLearn = [...cards, writingCard(learn, { lapses: 9 })];
+  const more = findLeeches(words, withLearn, reviews, 6);
+  assert.equal(causesOfLeeches(more, words, withLearn, reviews).get(leechCard.id), 'mixed');
+  // A word of one character is its character.
+  assert.equal(causesOfLeeches(more, words, withLearn, reviews).get(`${learn.id}#writing`), 'character');
+});
+
+test('the cause of a writing leech just answered, in Review', () => {
+  const leechCard = writingCard(study, { lapses: 8 });
+  const cards = [leechCard, writingCard(school, { reps: 6 }), writingCard(practice, { reps: 6 })];
+  const results = charResults([], wordOf);
+  const notLeech = () => false;
+  // 學 missed now, 習 before: both written well elsewhere, so the word.
+  assert.equal(causeOfAnswer(leechCard, study, [false, true], new Set([1]), results, cards, wordOf, notLeech), 'word');
+  // With 學 a leech of its own: 學 slips, 習 doesn't.
+  const withLearn = [...cards, writingCard(learn, { lapses: 9 })];
+  const learnIsLeech = (card) => card.wordId === learn.id;
+  assert.equal(causeOfAnswer(leechCard, study, [false, true], null, results, withLearn, wordOf, learnIsLeech), 'character');
+  assert.equal(causeOfAnswer(leechCard, study, [false, false], null, results, withLearn, wordOf, learnIsLeech), 'mixed');
+  // Verdicts not one per character (a sentence's gap): not known.
+  assert.equal(causeOfAnswer(leechCard, study, [false], null, results, cards, wordOf, notLeech), null);
 });

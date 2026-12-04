@@ -1,0 +1,19 @@
+# Word tips
+
+A way to remember **which characters make up a word**: a short picture tying the meanings of its characters to the word's meaning ("Everything you could buy came from 東 east or 西 west: things."). Shown in Review when a word's writing card keeps being forgotten though its characters are written well in other words (a leech of the word, not of a character; `docs/cards.md`), under the line giving each character's meaning. Read by `src/wordTips.js`.
+
+`tips.tsv` has one word a line, with tabs between the columns:
+
+1. the word in traditional characters
+2. its reading, numbered as in the app's word IDs (`tiao2jian4`)
+3. the tip, in English, naming the word's characters only as `{1}`, `{2}`, …, which the app replaces with the characters in the script studied, so one tip serves both scripts
+
+A word whose characters' meanings plainly add up to it (學習: study + practice) has no tip: the line of meanings is enough.
+
+## How they were made, and how far to trust them
+
+Written on 2026-12-04 by an AI model (Anthropic's Claude Sonnet) to a short brief, for the 83 words that were leeches of the word in the owner's study then (all in the HSK and TOCFL lists or the learning notes' `extra.tsv`). For each word the model was given its reading and meaning (CC-CEDICT), each character's first meaning in Make Me a Hanzi (as the app shows it) and the start of the word's learning note. A tip is a picture to remember the word by, not its history, and makes no claims about origins or usage. Checked by script (each character named, no other Chinese, no pinyin, 140 characters at most); then a second model (Claude Opus) read each one for a meaning given wrong, a picture calling up the wrong characters, history passed off as fact, and tips that don't help: 1 dropped, 5 reworded, 3 written for words declined. Three more were reworded by hand where Make Me a Hanzi's first meaning is a rare one (題 "forehead", 離 "rare beast", 廠 "cliff"). 49 tips; 34 words declined. **No person has checked them.** They may be wrong, and are meant to be corrected by hand: edit the file.
+
+## License
+
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), <https://creativecommons.org/licenses/by-sa/4.0/>. Credit: the 玉兔中文 (Yutu Chinese) contributors. The meanings they draw on are from CC-CEDICT (CC BY-SA 4.0) and Make Me a Hanzi's dictionary (LGPL). They are not covered by the GPL that applies to the app's code, and are kept as separate data files.

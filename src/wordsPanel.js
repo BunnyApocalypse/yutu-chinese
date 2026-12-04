@@ -1010,6 +1010,13 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
     // addExampleSentences (main.js).
     addSentence: (sentence, deckId) => sentenceForm.addSentence(sentence, deckId),
     tappableText: (element, text, script) => wordPage.tappableText(element, text, script),
+    // A text's dictionary entries (lookUp in dictionary.js), the dictionary
+    // fetched the first time: for a leech's link in Review (leechHelp.js).
+    lookUp: async (text) => {
+      await loadDictionary();
+      const dictionary = getDictionary();
+      return dictionary ? lookUp(dictionary, text) : [];
+    },
 
     // Opens a word's panel from elsewhere in the app (Review's "Edit word").
     // Returns a promise for what became of the word once the panel is closed:

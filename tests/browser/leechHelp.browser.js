@@ -167,13 +167,15 @@ describe('help with a leech', { concurrency: false }, () => {
     await tap(page, 'trace-dialog-trace');
     assert.equal(await isShown(page, 'trace-row'), true);
     assert.equal(await isShown(page, 'grade-row'), false);
-    // 大 has no tip: Make Me a Hanzi's line, over the reading and meaning.
-    // (A no-break space before Chinese in English text, lang.js: hence ".".)
+    // 大 and 小 are in no other word, so whether a character or the word
+    // slips is not known: both characters' meanings at once, the word's link
+    // (the owner, 2026-12-04), over the reading and meaning, the sense of
+    // each as read in the word (CC-CEDICT), 大 marked as traced. Under it,
+    // 大 has no tip: Make Me a Hanzi's line. (A no-break space before
+    // Chinese in English text, lang.js: hence ".".)
     await waitUntil(page, `/One way to see it: A man.人 with outstretched arms/.test(document.getElementById('trace-tip').textContent)`, "大's line");
-    // First 大's own reading and meaning, the word's reading making way
-    // (the owner, 2026-12-01, with 尊敬): the first sense only.
-    assert.equal(await textOf(page, '#trace-tip .trace-reading'), 'dà');
-    assert.match(await page.evaluate(`document.getElementById('trace-tip').textContent`), /^大.+dà.+big, great, vast, high, deep.*One way to see it/);
+    assert.match(await page.evaluate(`document.getElementById('trace-tip').textContent`), /^大\s*dà\s*big\s*·\s*小\s*xiǎo\s*small\s*One way to see it/);
+    assert.match(await textOf(page, '#trace-tip .link-part.current'), /^大/);
     assert.equal(await page.evaluate(`document.querySelector('#trace-tip .pinyin')`), null);
     // The area framed, "Leech · trace 1 of 2" on its edge.
     assert.equal(await page.evaluate(`document.getElementById('study-area').classList.contains('tracing')`), true);
@@ -183,18 +185,18 @@ describe('help with a leech', { concurrency: false }, () => {
     // 小 has a tip, marked as written by an AI model.
     await waitUntil(page, `/A hook.亅/.test(document.getElementById('trace-tip').textContent)`, "小's tip");
     assert.match(await textOf(page, '#trace-tip .note-badge'), /AI/);
-    // 小's reading is the second syllable of the word's; its first sense only.
-    assert.equal(await textOf(page, '#trace-tip .trace-reading'), 'xiǎo');
-    assert.match(await page.evaluate(`document.getElementById('trace-tip').textContent`), /small, tiny, insignificant/);
+    // Now 小 is marked in the link.
+    assert.match(await textOf(page, '#trace-tip .link-part.current'), /^小\s*xiǎo/);
     assert.equal(await textOf(page, 'trace-label'), 'Leech · trace 2 of 2');
     await trace('小');
-    // Done: the grades as they were, the reading and meaning back.
+    // Done: the grades as they were, the link staying with them, nothing
+    // marked (大小 has no word tip: the link alone).
     await waitUntil(page, grades, 'the grades after tracing');
     assert.equal(await page.evaluate(`document.getElementById('study-area').classList.contains('tracing')`), false);
     assert.equal(await isShown(page, 'trace-label'), false);
     assert.equal(await suggested(), 'Again');
-    assert.equal(await page.evaluate(`document.getElementById('trace-tip').hidden`), true);
-    assert.equal(await page.evaluate(`document.getElementById('prompt-meaning').classList.contains('ghost')`), false);
+    await waitUntil(page, `!document.getElementById('trace-tip').hidden && !document.querySelector('#trace-tip .link-part.current')`, 'the link after tracing');
+    assert.equal(await page.evaluate(`document.querySelector('#trace-tip .trace-how')`), null);
     // Tracing saved nothing: only the grade is saved.
     assert.equal((await all('reviews')).length, 0);
     // A tap on the area goes on with the suggestion, as before tracing (it
@@ -389,5 +391,95 @@ describe('help with a leech', { concurrency: false }, () => {
     await waitUntil(page, `/Tamed in the last 30 days: 1\\./.test(document.getElementById('leech-tamed-line').textContent)`, 'the tamed line');
     assert.match(await textOf(page, 'leech-tamed-line'), /A leech is tamed when you get it right a week or more after you last forgot it\.$/);
     assert.doesNotMatch(await textOf(page, 'word-list'), /tones/);
+  });
+
+  // 大 and 小 as words of their own, each with a writing card reviewed
+  // `reps` times and forgotten `lapses` times, not due.
+  async function putSingles({ big = {}, small = {} } = {}) {
+    const now = Date.now();
+    const single = (char, pinyin, { reps = 6, lapses = 0 }) => ({
+      id: `${char}|${pinyin}#writing`,
+      wordId: `${char}|${pinyin}`,
+      type: 'writing',
+      due: now + 30 * DAY,
+      firstReviewedAt: now - 300 * DAY,
+      lastReviewedAt: now - 20 * DAY,
+      fsrsState: {
+        due: new Date(now + 30 * DAY).toISOString(),
+        stability: 50,
+        difficulty: 5,
+        elapsed_days: 20,
+        scheduled_days: 50,
+        learning_steps: 0,
+        reps,
+        lapses,
+        state: 2,
+        last_review: new Date(now - 20 * DAY).toISOString(),
+      },
+    });
+    await inDatabase(`
+      stores.words.put({ id: '大|da4', traditional: '大', simplified: '大', pinyin: 'da4', definition: 'big', order: 1, addedAt: 1, learnedAt: 1 });
+      stores.words.put({ id: '小|xiao3', traditional: '小', simplified: '小', pinyin: 'xiao3', definition: 'small', order: 2, addedAt: 1, learnedAt: 1 });
+      stores.cards.put(${JSON.stringify(single('大', 'da4', big))});
+      stores.cards.put(${JSON.stringify(single('小', 'xiao3', small))});
+      stores.settings.put({ key: 'traceLeeches', value: true });
+    `);
+  }
+
+  it('shows the link with the grades, and traces nothing, for a leech of the word', async () => {
+    // 大 and 小 are written well as words of their own: 大小 slipping is the
+    // word's doing, not theirs.
+    await putSingles();
+    await makeDue(card('writing'));
+    await missBoth();
+    await waitUntil(page, `!document.getElementById('grade-row').hidden`, 'the grades');
+    assert.equal(await isShown(page, 'trace-row'), false);
+    assert.equal(await page.evaluate(`document.getElementById('study-area').classList.contains('tracing')`), false);
+    await waitUntil(page, `/^大\\s*dà\\s*big\\s*·\\s*小\\s*xiǎo\\s*small$/.test(document.getElementById('trace-tip').textContent.trim())`, 'the link');
+    assert.equal(await suggested(), 'Again');
+    // Graded, the next card has no link.
+    await page.evaluate(`[...document.querySelectorAll('#grade-row .grade')].find((button) => button.firstChild.textContent === 'Again').click()`);
+    await waitUntil(page, `document.getElementById('trace-tip').hidden`, 'the link gone');
+  });
+
+  it("traces one character's leech as before, with no link", async () => {
+    // 小 is a leech of its own, 大 written well: 小 alone slips. (The tests
+    // before left reviews of 大小 with 大 missed too, which would make it one
+    // of each: gone.)
+    await inDatabase(`
+      stores.reviews.getAll().onsuccess = (event) => {
+        for (const review of event.target.result.filter((each) => each.cardId === '大小|da4xiao3#writing')) {
+          stores.reviews.delete(review.id);
+        }
+      };
+    `);
+    await putSingles({ small: { lapses: 9 } });
+    await makeDue(card('writing'));
+    // 大 written right, 小 missed.
+    await waitUntil(page, writable, 'the writing card', 10000);
+    const area = await writingArea(page);
+    for (const median of loadStrokeData('大').medians) {
+      await drawStroke(page, area, median);
+    }
+    // On to 小 (› on a written character goes on, as a tap would).
+    await waitUntil(page, `!document.getElementById('verdict-row').hidden`, 'the verdicts');
+    await tap(page, 'skip-button');
+    await waitUntil(page, writable, '小');
+    for (let count = 0; count < 3; count++) {
+      await drawStroke(page, area, [[512, 850], [512, 400], [512, -50]]);
+    }
+    for (const median of loadStrokeData('小').medians) {
+      await drawStroke(page, area, median);
+    }
+    await waitUntil(page, `document.getElementById('status').textContent === 'Trace 小 once'`, 'tracing 小');
+    // 小's own reading and meaning, as before the link (Make Me a Hanzi).
+    await waitUntil(page, `/A hook.亅/.test(document.getElementById('trace-tip').textContent)`, "小's tip");
+    assert.equal(await textOf(page, '#trace-tip .trace-reading'), 'xiǎo');
+    assert.match(await page.evaluate(`document.getElementById('trace-tip').textContent`), /small, tiny, insignificant/);
+    assert.equal(await page.evaluate(`document.querySelector('#trace-tip .link-part')`), null);
+    await trace('小');
+    await waitUntil(page, grades, 'the grades after tracing');
+    assert.equal(await page.evaluate(`document.getElementById('trace-tip').hidden`), true);
+    assert.equal(await page.evaluate(`document.getElementById('prompt-meaning').classList.contains('ghost')`), false);
   });
 });

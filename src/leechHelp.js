@@ -17,7 +17,8 @@
 // was last forgotten says so (sameWrongTones in leeches.js, toneFlow.js).
 
 import { structureOf, soundClue } from './characters.js';
-import { loadTips, loadCharacters } from './characterAids.js';
+import { loadTips, loadCharacters, loadWordTips } from './characterAids.js';
+import { fillWordTip } from './wordTips.js';
 import { showReading } from './readingStyle.js';
 import { fillMixed, langFor } from './lang.js';
 import { t } from './text.js';
@@ -185,4 +186,136 @@ function fillHow(element, aid, char, script) {
     pieces.push(mixedSpan(text, script));
   }
   element.replaceChildren(...pieces);
+}
+
+// ---- The word's link: its characters' meanings side by side ----
+//
+// For a writing leech that is not one character's alone (leechCause in
+// leeches.js: the word, its characters, one of each, or not known), the
+// meanings of all its characters at once, "條 tiáo clause · 件 jiàn item",
+// so that the word's meaning calls them up together (the owner,
+// 2026-12-04), with the word's tip under it where it has one
+// (wordTips.js).
+
+// What CC-CEDICT says first that is no meaning to remember a character by.
+const NOT_A_SENSE = /^(surname|variant of|old variant|used in|abbr\.|see |classifier)/i;
+
+// The sense of a character as it is read in a word, from its dictionary
+// entries (lookUp in dictionary.js): the first sense of the entry with the
+// same reading (離 lí "to leave", where Make Me a Hanzi's first is "rare
+// beast"; 假 jià "vacation", not jiǎ "fake"), else of one read the same
+// but for the tone, else of the first entry; with labels such as "(bound
+// form)" taken off. Null if there is none.
+//
+// syllable: the character's numbered syllable in the word ("li2"), or null
+export function charSense(entries, syllable) {
+  const plain = (pinyin) => pinyin.toLowerCase().replace(/[1-5]$/, '');
+  // Names (a capital: a surname, a place) last.
+  const own = entries.filter((entry) => entry.pinyin === entry.pinyin.toLowerCase());
+  const wanted = syllable?.toLowerCase().replace('ü', 'u:');
+  const entry =
+    own.find((each) => each.pinyin === wanted) ||
+    own.find((each) => wanted && plain(each.pinyin) === plain(wanted)) ||
+    own[0] ||
+    entries[0];
+  for (const meaning of entry?.meanings || []) {
+    const first = meaning.split('; ')[0].trim();
+    if (NOT_A_SENSE.test(first)) {
+      continue;
+    }
+    const bare = first.replace(/^(\([^)]*\) )+/, '');
+    return bare || first;
+  }
+  return null;
+}
+
+// The link for a word's characters: [{ char, reading, meaning }] (reading
+// numbered as in the word, or null; meaning from charSense, else Make Me a
+// Hanzi's first sense, else '').
+//
+// chars:    the characters as shown
+// numbered: the word's reading as shown, numbered ("tiao2jian4")
+// lookUp:   gives a promise for a text's dictionary entries
+export async function wordLinkFor(chars, numbered, lookUp) {
+  const characters = await loadCharacters();
+  return Promise.all(
+    chars.map(async (char, index) => {
+      const syllable = syllableAt(numbered, chars, index);
+      const entries = await lookUp(char).catch(() => []);
+      const meaning = charSense(entries, syllable) || (characters.get(char)?.definition || '').split(';')[0].trim();
+      return { char, reading: syllable, meaning };
+    }),
+  );
+}
+
+// The word's tip (wordTips.js) with its characters put in, or null.
+//
+// id: the word's ID; chars: its characters as shown
+export async function wordTipFor(id, chars) {
+  const tips = await loadWordTips();
+  const tip = tips.get(id);
+  return tip ? fillWordTip(tip, chars) : null;
+}
+
+// Fills `element` with the link: each character in bold with its reading
+// (showSyllable turns "li2" into the reading as the learner reads it) and
+// meaning, "·" between them, the one at `current` (being traced) marked.
+// Then, from the next line, `how`: a span (the traced character's way to
+// remember it, traceHowSpan), or the word's tip as text, with the AI box;
+// or nothing.
+export function fillWordLink(element, link, script, { current = null, how = null, showSyllable = (syllable) => syllable } = {}) {
+  const pieces = [];
+  link.forEach(({ char, reading, meaning }, index) => {
+    if (index > 0) {
+      pieces.push(' · ');
+    }
+    const part = document.createElement('span');
+    part.className = 'link-part';
+    part.classList.toggle('current', index === current);
+    const bold = document.createElement('span');
+    bold.className = 'trace-char';
+    bold.lang = langFor(script);
+    bold.textContent = char;
+    part.append(bold);
+    if (reading) {
+      const sound = document.createElement('span');
+      sound.className = 'trace-reading';
+      sound.textContent = showSyllable(reading);
+      part.append(' ', sound);
+    }
+    if (meaning) {
+      part.append(' ', mixedSpan(meaning, script));
+    }
+    pieces.push(part);
+  });
+  if (how) {
+    pieces.push(document.createElement('br'));
+    if (typeof how === 'string') {
+      // Written by an AI model: the dashed box first, as for a character's tip.
+      const tip = document.createElement('span');
+      tip.className = 'trace-how';
+      const badge = document.createElement('span');
+      badge.className = 'note-badge unchecked';
+      badge.textContent = t('page.noteBadgeAi');
+      badge.title = t('page.tipUnchecked');
+      tip.append(badge, ' ', mixedSpan(how, script));
+      pieces.push(tip);
+    } else {
+      pieces.push(how);
+    }
+  }
+  element.replaceChildren(...pieces);
+}
+
+// The way to remember a traced character alone (as fillTraceAid gives it
+// from its second line), as a span for fillWordLink; null where there is
+// none.
+export function traceHowSpan(aid, char, script) {
+  if (!aid?.kind) {
+    return null;
+  }
+  const how = document.createElement('span');
+  how.className = 'trace-how';
+  fillHow(how, aid, char, script);
+  return how;
 }

@@ -1206,6 +1206,7 @@ async function startUp() {
       traceDialogTrace: byId('trace-dialog-trace'),
       traceDialogOff: byId('trace-dialog-off'),
       showText: (title, text) => tell(title, text),
+      lookUp: (text) => wordsPanel.lookUp(text),
       verdictRow: byId('verdict-row'),
       practiceAgainButton: byId('practice-again-button'),
       editWordButton: byId('edit-word-button'),
