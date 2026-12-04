@@ -584,11 +584,12 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (!started) {
       return;
     }
-    // The grades, "Practice again" and "About this word" wait; "Skip
-    // tracing" in the grades' place.
+    // The grades and "Practice again" wait; "Skip tracing" in the grades'
+    // place. "About this word" stays on the area's edge, for a look at the
+    // word while tracing (the owner, 2026-12-04).
     gradeRow.hidden = true;
     practiceAgainButton.hidden = true;
-    cardAboutButton.hidden = true;
+    showCardAbout();
     traceRow.hidden = false;
     showTracingFrame(true);
     explainTracingOnce();

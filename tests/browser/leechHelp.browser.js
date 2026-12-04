@@ -281,9 +281,10 @@ describe('help with a leech', { concurrency: false }, () => {
     await tap(page, 'traced-right-button');
     await waitUntil(page, `document.getElementById('status').textContent === 'Trace 小 once'`, 'tracing 小');
     assert.equal(await textOf(page, 'trace-label'), 'Leech · trace 1 of 1');
-    // The grades and "About this word" still wait for tracing to end.
+    // The grades still wait for tracing to end; "About this word" is there
+    // meanwhile (the owner, 2026-12-04).
     assert.equal(await isShown(page, 'grade-row'), false);
-    assert.equal(await isShown(page, 'card-about-button'), false);
+    assert.equal(await isShown(page, 'card-about-button'), true);
     assert.equal(await textOf(page, 'traced-right-button'), '✓ I wrote 小 right');
     assert.equal(await page.evaluate(`document.querySelector('#word-row .slot').classList.contains('passed')`), true);
     // 小 too: tracing ends, and with both right the card isn't failed.

@@ -18,7 +18,7 @@
 
 import { structureOf, soundClue } from './characters.js';
 import { loadTips, loadCharacters, loadWordTips } from './characterAids.js';
-import { fillWordTip } from './wordTips.js';
+import { fillWordTip, charSense } from './wordTips.js';
 import { showReading } from './readingStyle.js';
 import { fillMixed, langFor } from './lang.js';
 import { t } from './text.js';
@@ -197,41 +197,9 @@ function fillHow(element, aid, char, script) {
 // 2026-12-04), with the word's tip under it where it has one
 // (wordTips.js).
 
-// What CC-CEDICT says first that is no meaning to remember a character by.
-const NOT_A_SENSE = /^(surname|variant of|old variant|used in|abbr\.|see |classifier)/i;
-
-// The sense of a character as it is read in a word, from its dictionary
-// entries (lookUp in dictionary.js): the first sense of the entry with the
-// same reading (離 lí "to leave", where Make Me a Hanzi's first is "rare
-// beast"; 假 jià "vacation", not jiǎ "fake"), else of one read the same
-// but for the tone, else of the first entry; with labels such as "(bound
-// form)" taken off. Null if there is none.
-//
-// syllable: the character's numbered syllable in the word ("li2"), or null
-export function charSense(entries, syllable) {
-  const plain = (pinyin) => pinyin.toLowerCase().replace(/[1-5]$/, '');
-  // Names (a capital: a surname, a place) last.
-  const own = entries.filter((entry) => entry.pinyin === entry.pinyin.toLowerCase());
-  const wanted = syllable?.toLowerCase().replace('ü', 'u:');
-  const entry =
-    own.find((each) => each.pinyin === wanted) ||
-    own.find((each) => wanted && plain(each.pinyin) === plain(wanted)) ||
-    own[0] ||
-    entries[0];
-  for (const meaning of entry?.meanings || []) {
-    const first = meaning.split('; ')[0].trim();
-    if (NOT_A_SENSE.test(first)) {
-      continue;
-    }
-    const bare = first.replace(/^(\([^)]*\) )+/, '');
-    return bare || first;
-  }
-  return null;
-}
-
 // The link for a word's characters: [{ char, reading, meaning }] (reading
-// numbered as in the word, or null; meaning from charSense, else Make Me a
-// Hanzi's first sense, else '').
+// numbered as in the word, or null; meaning from charSense in wordTips.js,
+// or '').
 //
 // chars:    the characters as shown
 // numbered: the word's reading as shown, numbered ("tiao2jian4")
@@ -242,7 +210,7 @@ export async function wordLinkFor(chars, numbered, lookUp) {
     chars.map(async (char, index) => {
       const syllable = syllableAt(numbered, chars, index);
       const entries = await lookUp(char).catch(() => []);
-      const meaning = charSense(entries, syllable) || (characters.get(char)?.definition || '').split(';')[0].trim();
+      const meaning = charSense(entries, syllable, characters.get(char)?.definition || '') || '';
       return { char, reading: syllable, meaning };
     }),
   );

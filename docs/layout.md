@@ -59,7 +59,7 @@
 - `src/backup.js`: build, check and restore a backup file.
 - `src/importWorker.js`: Import backup's reading, combining and saving on a second thread (a Web Worker), asked by `main.js`.
 - `src/wordPage.js`: the page of a word or character (`docs/word-page.md`); `src/notes.js`, `src/characters.js` and `src/characterTips.js` are the plain calculation behind it (learning notes and example sentences; the parts of characters and their sound parts; "How to remember it").
-- `data/notes/`: learning notes and example sentences per level, CC BY-SA 4.0. `data/character-tips/`: "How to remember it" for characters, CC BY-SA 4.0. `local/`: development-only downloads, git-ignored.
+- `data/notes/`: learning notes and example sentences per level, CC BY-SA 4.0. `data/character-tips/`: "How to remember it" for characters, CC BY-SA 4.0. `data/word-tips/`: which characters make up a word, for a leech of the word, CC BY-SA 4.0. `local/`: development-only downloads, git-ignored.
 - `src/confirm.js`: the app's own panel for asking before something that cannot be undone.
 - `src/sentences.js`: sentences as things to study (`docs/word-page.md`). Plain calculation.
 - `src/speechPlan.js`, `src/speech.js`: speaking a word (`docs/word-page.md`): which recordings to play, as plain calculation, and playing them.
@@ -68,7 +68,7 @@
 - `data/unihan/`: which characters are standard in Taiwan (CNS 11643 planes 1 and 2) and on the mainland (通用规范汉字表), from Unicode's Unihan, Unicode License v3; written by `scripts/build-character-sets.js`, read only by `scripts/build-part-keys.js`.
 - `src/cardManager.js`, `src/cardsPanel.js`: managing cards by hand (`docs/cards.md`): the plain calculation, and its page side in the Decks tab.
 - `src/leeches.js`: which cards are leeches and which are tamed, suspended cards, a tone leech's repeated wrong tone, and the two leech exports (`docs/cards.md`). Plain calculation.
-- `src/leechHelp.js`: what shows above the writing area while a leech's missed character is traced: its tip or Make Me a Hanzi's line (`docs/cards.md`).
+- `src/leechHelp.js`: what shows above the writing area for a leech: a traced character's tip or Make Me a Hanzi's line, and the word's link (its characters' meanings side by side, with the word's tip). `src/wordTips.js`: the word tips read and filled in, and a character's sense in a word (`docs/cards.md`).
 - `src/characterAids.js`: loads the "How to remember it" tips and Make Me a Hanzi's characters once, for the word's page and tracing a leech.
 - `src/merge.js`: combines what is on the device with a backup from another device (`docs/merging.md`). Plain calculation.
 - `src/sync.js`: syncing: sends this device's batch of changes and takes in the other devices', through a storage handed in (`docs/sync.md`).

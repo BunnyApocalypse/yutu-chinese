@@ -23,6 +23,54 @@ export function parseWordTips(text) {
   return tips;
 }
 
+// ---- A character's sense in the word's link (leechHelp.js) ----
+
+// What CC-CEDICT says that is no meaning to remember a character by.
+const NOT_A_SENSE = /^(surname|variant of|old variant|used in|abbr\.|see |classifier)/i;
+// Senses of old texts only.
+const OLD_SENSE = /\((archaic|literary|old|classical)[^)]*\)/i;
+// A sense without its labels and notes: "(bound form) to practice" is
+// "to practice".
+const bareSense = (sense) => sense.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+
+// The meaning of a character as read in a word, for the word's link: Make
+// Me a Hanzi's senses in its order (the core meaning first: 尊 "to honor",
+// where CC-CEDICT starts with "senior"), the first that CC-CEDICT also
+// gives for this reading (假 jià "vacation", not jiǎ "fake"); if none is,
+// CC-CEDICT's first for the reading (離 lí "to leave", where Make Me a
+// Hanzi starts with "rare beast", which CC-CEDICT doesn't have at all);
+// else Make Me a Hanzi's first. Compared on 196 characters of the owner's
+// word leeches, 2026-12-04. Null if neither says anything.
+//
+// entries:    the character's dictionary entries (lookUp in dictionary.js)
+// syllable:   its numbered syllable in the word ("li2", "lv4"), or null
+// definition: Make Me a Hanzi's definition ("rare beast; strong; …"), or ''
+export function charSense(entries, syllable, definition = '') {
+  // Names (a capital: a surname, a place) are no sense.
+  const own = entries.filter((entry) => entry.pinyin === entry.pinyin.toLowerCase());
+  const plain = (pinyin) => pinyin.replace(/[1-5]$/, '');
+  const wanted = syllable ? syllable.toLowerCase().replace(/ü|v/g, 'u:') : null;
+  // The entries read so; else read so but for the tone (a neutral tone in
+  // the word, 消息's xi); else the first.
+  let read = own.filter((entry) => entry.pinyin === wanted);
+  if (read.length === 0 && wanted) {
+    read = own.filter((entry) => plain(entry.pinyin) === plain(wanted));
+  }
+  if (read.length === 0) {
+    read = own.slice(0, 1);
+  }
+  const senses = read
+    .flatMap((entry) => entry.meanings.flatMap((meaning) => meaning.split('; ')))
+    .map((sense) => sense.trim())
+    .filter((sense) => sense && !NOT_A_SENSE.test(sense) && !OLD_SENSE.test(sense));
+  const known = new Set(senses.map((sense) => bareSense(sense).toLowerCase()));
+  const parts = definition
+    .split(/[;,]/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  return parts.find((part) => known.has(part.toLowerCase())) || bareSense(senses[0] || '') || parts[0] || null;
+}
+
 // The tip with the word's characters (in the script shown) in place of
 // {1}, {2}, …; null if it names a character the word doesn't have (the
 // word written with other characters since).
