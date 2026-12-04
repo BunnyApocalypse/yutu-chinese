@@ -779,7 +779,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const script = cardScript(shown.word);
     const chars = charsOf(shown.word, script);
     const [parts, tip] = await Promise.all([
-      wordLinkFor(chars, readingOf(shown.word).primary, lookUp),
+      wordLinkFor(chars, readingOf(shown.word).primary, lookUp, shown.word.id),
       wordTipFor(shown.word.id, chars),
     ]);
     if (wordLink?.shown !== shown || current !== shown) {

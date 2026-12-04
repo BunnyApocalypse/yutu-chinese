@@ -7,17 +7,30 @@
 // A tip names the word's characters only as {1}, {2}, …, so that one tip
 // serves both scripts: the app puts in the characters of the script shown.
 
+//   and, if given, each character's sense as used in this word, in order,
+//   with "|" between them ("study|one who" for 學生; the owner, 2026-12-04:
+//   a character's sense in general is often not its sense in the word)
+//
+// The tip is "-" for a word whose senses plainly add up to it (學生: study +
+// one who): no tip, but its senses still serve Review's line.
+//
 // Returns a Map from word ID (traditional|reading, as the app's word IDs)
-// to the tip, placeholders and all.
+// to { tip, senses }: the tip, placeholders and all, or null; the senses,
+// one for each character, or null.
 export function parseWordTips(text) {
   const tips = new Map();
   for (const line of text.split('\n')) {
     if (line.trim() === '' || line.startsWith('#')) {
       continue;
     }
-    const [traditional, reading, tip] = line.split('\t');
+    const [traditional, reading, tip, senses] = line.split('\t');
     if (traditional && reading && tip) {
-      tips.set(`${traditional}|${reading}`, tip.trim());
+      const list = senses ? senses.split('|').map((sense) => sense.trim()) : null;
+      const fits = list && list.length === Array.from(traditional).length && list.every(Boolean);
+      const own = tip.trim() === '-' ? null : tip.trim();
+      if (own || fits) {
+        tips.set(`${traditional}|${reading}`, { tip: own, senses: fits ? list : null });
+      }
     }
   }
   return tips;
@@ -32,6 +45,18 @@ const OLD_SENSE = /\((archaic|literary|old|classical)[^)]*\)/i;
 // A sense without its labels and notes: "(bound form) to practice" is
 // "to practice".
 const bareSense = (sense) => sense.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+// A sense as a key, so that the two dictionaries' wordings of it match:
+// "learning", "to learn" and "learn" are one key (the owner, 2026-12-04:
+// matching only the same words gave 學 "science", the first wording both
+// dictionaries share). Each word loses an "-ing" and a final "e", the
+// sense a leading "to", "a", "an" or "the".
+const senseKey = (sense) =>
+  bareSense(sense)
+    .toLowerCase()
+    .replace(/^(to|a|an|the) /, '')
+    .split(' ')
+    .map((word) => (word.length > 5 ? word.replace(/ing$/, '') : word).replace(/e$/, ''))
+    .join(' ');
 
 // The meaning of a character as read in a word, for the word's link: Make
 // Me a Hanzi's senses in its order (the core meaning first: 尊 "to honor",
@@ -63,12 +88,12 @@ export function charSense(entries, syllable, definition = '') {
     .flatMap((entry) => entry.meanings.flatMap((meaning) => meaning.split('; ')))
     .map((sense) => sense.trim())
     .filter((sense) => sense && !NOT_A_SENSE.test(sense) && !OLD_SENSE.test(sense));
-  const known = new Set(senses.map((sense) => bareSense(sense).toLowerCase()));
+  const known = new Set(senses.map(senseKey));
   const parts = definition
     .split(/[;,]/)
     .map((part) => part.trim())
     .filter(Boolean);
-  return parts.find((part) => known.has(part.toLowerCase())) || bareSense(senses[0] || '') || parts[0] || null;
+  return parts.find((part) => known.has(senseKey(part))) || bareSense(senses[0] || '') || parts[0] || null;
 }
 
 // The tip with the word's characters (in the script shown) in place of

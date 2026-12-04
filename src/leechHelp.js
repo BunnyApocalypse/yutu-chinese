@@ -198,17 +198,25 @@ function fillHow(element, aid, char, script) {
 // (wordTips.js).
 
 // The link for a word's characters: [{ char, reading, meaning }] (reading
-// numbered as in the word, or null; meaning from charSense in wordTips.js,
-// or '').
+// numbered as in the word, or null; meaning '' if none is known). The
+// meaning is the character's sense as used in this word where the word's
+// tip gives it (wordTips.js: 學 "study" in 學生), else its sense from the
+// dictionaries (charSense in wordTips.js).
 //
 // chars:    the characters as shown
 // numbered: the word's reading as shown, numbered ("tiao2jian4")
 // lookUp:   gives a promise for a text's dictionary entries
-export async function wordLinkFor(chars, numbered, lookUp) {
-  const characters = await loadCharacters();
+// id:       the word's ID, for the senses its tip gives; or null
+export async function wordLinkFor(chars, numbered, lookUp, id = null) {
+  const [characters, tips] = await Promise.all([loadCharacters(), loadWordTips()]);
+  const given = id ? tips.get(id)?.senses : null;
+  const senses = given && given.length === chars.length ? given : null;
   return Promise.all(
     chars.map(async (char, index) => {
       const syllable = syllableAt(numbered, chars, index);
+      if (senses) {
+        return { char, reading: syllable, meaning: senses[index] };
+      }
       const entries = await lookUp(char).catch(() => []);
       const meaning = charSense(entries, syllable, characters.get(char)?.definition || '') || '';
       return { char, reading: syllable, meaning };
@@ -222,7 +230,7 @@ export async function wordLinkFor(chars, numbered, lookUp) {
 export async function wordTipFor(id, chars) {
   const tips = await loadWordTips();
   const tip = tips.get(id);
-  return tip ? fillWordTip(tip, chars) : null;
+  return tip?.tip ? fillWordTip(tip.tip, chars) : null;
 }
 
 // Fills `element` with the link: each character in bold with its reading

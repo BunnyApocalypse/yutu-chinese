@@ -56,6 +56,8 @@ describe('the word page', { concurrency: false }, () => {
     // Shown in both scripts, each line says which it is.
     assert.deepEqual(await page.evaluate(texts('.sentence-script')), ['trad.', 'simp.']);
     assert.equal(await textOf(page, '#word-page-body .page-english'), 'We are classmates.');
+    // 我們 has no word tip (its meanings add up): no box for one.
+    assert.equal(await page.evaluate(`!!document.querySelector('#word-page-body .word-tip')`), false);
     // No person has checked this note (a second AI model checked it): the
     // box beside its heading says AI, and a tap on it says what that means.
     assert.equal(await textOf(page, '#word-page-body .note-badge'), 'AI');
@@ -240,16 +242,47 @@ describe('the word page', { concurrency: false }, () => {
     assert.equal(await page.evaluate(`document.querySelector('#word-page-body .character-tip .note-badge-text').hidden`), true);
     await page.evaluate(`document.querySelector('#word-page-body .character-tip .note-badge').click()`);
     assert.match(await textOf(page, '#word-page-body .character-tip .note-badge-text'), /^Written by an AI model as a way to remember the character, not as its history/);
+    // A character's own page has no word's tip.
+    assert.equal(await page.evaluate(`!!document.querySelector('#word-page-body .word-tip')`), false);
   });
 
-  it('shows a note in the script of the word\'s cards', async () => {
-    // 我們 learned in simplified among traditional words: its note's Chinese
-    // is in simplified too. 時, from the step before, is removed first; its
-    // page is still open.
+  it("shows a way to remember a word's characters, only for a word with a tip", async () => {
+    // 印象 has a word tip (data/word-tips/tips.tsv); 時, from the step
+    // before, is removed first; its page is still open.
     await tap(page, 'word-page-remove');
     await waitUntil(page, `document.getElementById('confirm-dialog').open`, 'the question');
     await tap(page, 'confirm-yes');
     await waitUntil(page, `!document.getElementById('word-page').open && document.querySelectorAll('#word-list li').length === 0`, '時 removed');
+    await type(page, 'add-traditional', '印象');
+    await type(page, 'add-simplified', '印象');
+    await type(page, 'add-pinyin', 'yin4xiang4');
+    await type(page, 'add-definition', 'impression');
+    await page.evaluate(`document.getElementById('add-word-form').requestSubmit()`);
+    await waitUntil(page, `document.querySelectorAll('#word-list li').length === 1`, 'the word');
+    await page.evaluate(`document.querySelector('#word-list li button').click()`);
+    await waitUntil(page, `${shown('印象|yin4xiang4')} && document.querySelector('#word-page-body .word-tip')`, "the word's tip");
+    // At the top of "Characters", before each character's own card.
+    assert.equal(
+      await page.evaluate(`document.querySelector('#word-page-body .word-tip').nextElementSibling.classList.contains('character-card')`),
+      true,
+    );
+    assert.match(await textOf(page, '#word-page-body .word-tip .character-tip-heading'), /^How to remember it:AI$/);
+    // The characters' meanings in one line, each character bold, then the tip.
+    assert.deepEqual(await page.evaluate(texts('.word-tip .link-part .trace-char')), ['印', '象']);
+    assert.match(await textOf(page, '#word-page-body .word-tip .character-tip-text'), /象.*印|印.*象/);
+    assert.equal(await page.evaluate(`document.querySelector('#word-page-body .word-tip .character-tip-text span[lang]').lang`), 'zh-Hant-TW');
+    await page.evaluate(`document.querySelector('#word-page-body .word-tip .note-badge').click()`);
+    assert.match(await textOf(page, '#word-page-body .word-tip .note-badge-text'), /^Written by an AI model as a way to remember which characters make up the word/);
+  });
+
+  it('shows a note in the script of the word\'s cards', async () => {
+    // 我們 learned in simplified among traditional words: its note's Chinese
+    // is in simplified too. 印象, from the step before, is removed first; its
+    // page is still open.
+    await tap(page, 'word-page-remove');
+    await waitUntil(page, `document.getElementById('confirm-dialog').open`, 'the question');
+    await tap(page, 'confirm-yes');
+    await waitUntil(page, `!document.getElementById('word-page').open && document.querySelectorAll('#word-list li').length === 0`, '印象 removed');
     await type(page, 'add-traditional', '我們');
     await type(page, 'add-simplified', '我们');
     await type(page, 'add-pinyin', 'wo3men5');

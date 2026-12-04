@@ -757,7 +757,7 @@ export function createWordPage({
       const tip = await wordTipFor(idForTip, ownChars);
       if (tip) {
         const numbered = word ? readingsFor(word, settings.pronunciation, null).primary : shown.entries[0].pinyin;
-        wordTip = { link: await wordLinkFor(ownChars, numbered, lookUp), tip };
+        wordTip = { link: await wordLinkFor(ownChars, numbered, lookUp, idForTip), tip };
       }
     }
     const built = showCharacters(characters, tips, chars, chars.length === 1 && Array.from(forms.own).length === 1, script, wordTip);

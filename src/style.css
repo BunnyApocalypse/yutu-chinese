@@ -4265,11 +4265,12 @@ button.part.sound .part-role {
 }
 
 /* "How to remember it" (characterTips.js): a box of its own under the
-   lines on how the character is built, in the text's color, not muted. */
+   lines on how the character is built, in the text's color, not muted.
+   No fill, only the border (the owner, 2026-12-04: the lighter fill stood
+   out too much on the page). */
 .character-tip {
   margin: 0 0 var(--space-small);
   padding: var(--space-small) var(--space-medium);
-  background: var(--raised);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius);
   font-size: var(--size-small);

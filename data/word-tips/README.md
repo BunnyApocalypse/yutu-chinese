@@ -7,6 +7,9 @@ A way to remember **which characters make up a word**: a short picture tying the
 1. the word in traditional characters
 2. its reading, numbered as in the app's word IDs (`tiao2jian4`)
 3. the tip, in English, naming the word's characters only as `{1}`, `{2}`, …, which the app replaces with the characters in the script studied, so one tip serves both scripts
+4. each character's sense as used in this word, in order, with `|` between them (`study|one who` for 學生), shown in the line above the tip in place of the dictionaries' general meanings (from 2026-12-04; a line without it falls back to those)
+
+A word with `-` in place of a tip has none (its senses plainly add up: 上課, `to attend|class`) but is kept for its senses, which Review's line uses when the word keeps being forgotten. Its page shows nothing.
 
 A word whose characters' meanings plainly add up to it (學習: study + practice) has no tip: the line of meanings is enough.
 
