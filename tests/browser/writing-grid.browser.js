@@ -36,7 +36,9 @@ import { innerBoxForms } from '../../src/innerBox.js';
 // 9th stroke in its mainland shape was refused at half size, bottom right,
 // with or without this). Half the size is no longer followed (MIN_SCALE in
 // src/frame.js, 2026-11-08): the owner writes at 0.6 of the box and up.
-const CHARS = Array.from(process.env.CHARS || '學覺我馬國忙錢愉母出長麼這謝子好食房藍雨草花觀聽聰總充流育骨體滑郵華飽薦遍方旁睡北及級');
+// 獻 from the big set, its ノ inside 鬲 written downward (src/backwardStrokes.js);
+// 相 also with the 丨 of 木 written short (filledIn in src/lines.js).
+const CHARS = Array.from(process.env.CHARS || '學覺我馬國忙錢愉母出長麼這謝子好食房藍雨草花觀聽聰總充流育骨體滑郵華飽薦遍方旁睡北及級獻相');
 
 // Where and how big the character is written, compared with the centered
 // reference: `scale` times the size, moved `dx` to the right and `dy` up, in
@@ -181,6 +183,14 @@ describe('writing grid', { concurrency: BROWSER_COUNT }, () => {
     if ('食飽'.includes(char)) {
       const [, straightDown] = steepDotsOf(data.altShapes[2]);
       ways.push({ label: 'MOE order, dot under 人 straight down', strokeOrder: moeOrder, shapes: { 2: straightDown } });
+    }
+    // 相 with the 丨 of 木 written two thirds as long, from its top (the owner,
+    // 2026-12-04: such strokes had to be long to pass; filledIn in src/lines.js).
+    if (char === '相') {
+      const upright = data.medians[1];
+      const [[x0, y0], [x1, y1]] = [upright[1], upright[upright.length - 1]];
+      const end = [x0 + ((x1 - x0) * 2) / 3, y0 + ((y1 - y0) * 2) / 3];
+      ways.push({ label: 'MOE order, 丨 of 木 short', strokeOrder: moeOrder, shapes: { 1: [upright[0], upright[1], end] }, everywhere: true });
     }
     // The second form, every stroke its own (src/quiz.js, otherFormFor).
     if (data.altForm) {
