@@ -4048,6 +4048,24 @@ button.chip-button {
   font-size: var(--size-body);
 }
 
+/* Where the page's content comes from, at its end (showSources in
+   wordPage.js; the owner chose it from pictures, 2026-12-05): quiet lines,
+   no bold, the link to the credits under them at the left. */
+.page-sources {
+  margin-top: var(--space-large);
+  padding-top: var(--space-medium);
+  border-top: 1px solid var(--border-soft);
+}
+
+.page-sources .hint {
+  margin: 0 0 var(--space-tiny);
+}
+
+.page-sources .link-button {
+  margin: var(--space-small) 0 0;
+  padding: 0;
+}
+
 .page-pinyin {
   margin: 0 0 2px;
   color: var(--accent);

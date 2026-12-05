@@ -160,6 +160,20 @@ export function proposeMeaning(meanings, detail = DEFAULT_MEANING_DETAIL) {
     .join('; ');
 }
 
+// True if a word's meaning is still the dictionary's: what the app proposed
+// from one of `entries` (the dictionary's entries for the word's characters)
+// under any "Dictionary meanings" setting, as readingFixes.js also tells
+// them apart. False for a meaning the learner wrote or changed, one brought
+// over from Anki or Skritter, and a list's own (the few words CC-CEDICT
+// lacks). The word page says "Meanings from CC-CEDICT" only when true.
+export function isDictionaryMeaning(definition, entries) {
+  const meaning = (definition || '').trim();
+  return (
+    meaning !== '' &&
+    entries.some((entry) => MEANING_DETAILS.some((detail) => proposeMeaning(entry.meanings, detail) === meaning))
+  );
+}
+
 // Text ending where a radical's full form is named (meaningWithoutChinese):
 // "side form of ", "top form of (", "Kangxi radical 145, ", "Kangxi radical 61 (".
 // Only these: "erhua form of 一點" or "simplified form of …" would give the

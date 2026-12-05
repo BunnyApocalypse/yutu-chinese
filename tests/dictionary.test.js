@@ -9,6 +9,7 @@ import {
   readDictionary,
   lookUp,
   proposeMeaning,
+  isDictionaryMeaning,
   meaningWithoutChinese,
   otherScriptForm,
   splitIntoWords,
@@ -60,6 +61,20 @@ test('the proposed meaning leaves out specialist meanings unless told otherwise'
   assert.equal(proposeMeaning(LIAISON, 'everyday'), everyday);
   assert.equal(proposeMeaning(LIAISON, 'first'), 'to get in touch with');
   assert.equal(proposeMeaning(LIAISON, 'all'), `${everyday}; (math.) connection`);
+});
+
+test("a meaning is the dictionary's if the app proposed it under any setting", () => {
+  const entries = [{ traditional: '聯絡', simplified: '联络', pinyin: 'lian2luo4', meanings: LIAISON }];
+  const everyday = 'to get in touch with; to contact; to stay in contact (with); liaison';
+  assert.equal(isDictionaryMeaning(everyday, entries), true);
+  assert.equal(isDictionaryMeaning('to get in touch with', entries), true);
+  assert.equal(isDictionaryMeaning(`${everyday}; (math.) connection`, entries), true);
+  assert.equal(isDictionaryMeaning(` ${everyday} `, entries), true);
+  // Written or changed by the learner, brought over, or nothing at all.
+  assert.equal(isDictionaryMeaning('to contact', entries), false);
+  assert.equal(isDictionaryMeaning('get in touch', entries), false);
+  assert.equal(isDictionaryMeaning('', entries), false);
+  assert.equal(isDictionaryMeaning(everyday, []), false);
 });
 
 test('a specialist meaning is known by any of its labels', () => {

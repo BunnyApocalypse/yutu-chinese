@@ -1450,6 +1450,13 @@ export default {
   'page.oneWayToSee': 'One way to see it: {hint}.',
   'page.pictureHint': 'Seen as a picture: {hint}.',
   'page.picture': 'Seen as a picture.',
+  // Where the page's content comes from, at its end (the owner, 2026-12-05).
+  'page.sourcesMeanings': 'Meanings from CC-CEDICT.',
+  'page.sourcesCharacters': 'Characters and their parts from Make Me a Hanzi.',
+  'page.sourcesTips': 'Learning tips and “How to remember it” written by an AI model. The AI box beside each tip says whether that tip was checked, and how.',
+  // The same where a tip's box is ✓ (read by a native speaker), not "AI".
+  'page.sourcesTipsAnyBox': 'Learning tips and “How to remember it” written by an AI model. The box beside each tip says whether that tip was checked, and how.',
+  'page.allCredits': 'All credits and licenses',
   'page.notAnywhere': "Not in your words or the dictionary. To add it, type it on a deck's page.",
   'page.addedTo': 'Added to {deck}',
   'page.thisCard': 'This card: {label}',

@@ -30,6 +30,7 @@ import { deckButtonFor } from './deckChooser.js';
 import { speak } from './speech.js';
 import { isRadical } from './radicals.js';
 import { isSentence, sentenceId } from './sentences.js';
+import { isDictionaryMeaning } from './dictionary.js';
 
 // Every notes file there is: { path: address }. ("?url" makes Vite hand us
 // each file's address instead of its contents.)
@@ -661,6 +662,43 @@ export function createWordPage({
     return any ? section : null;
   }
 
+  // Where the page's content comes from, a few quiet lines at its end (tester
+  // 5 asked; the owner chose this from pictures, 2026-12-05): a line only for
+  // what the page shows, so that none says more than is true.
+  //
+  // fromDictionary: the meanings shown are CC-CEDICT's (isDictionaryMeaning
+  //                 for one of your words)
+  // shownParts:     the page's parts so far, looked through for character
+  //                 cards and the boxes beside AI-written tips
+  //
+  // Returns the element, or null when there is nothing to say.
+  function showSources(fromDictionary, shownParts) {
+    const found = (selector) => shownParts.some((part) => part.querySelector?.(selector));
+    const lines = [];
+    if (fromDictionary) {
+      lines.push(t('page.sourcesMeanings'));
+    }
+    if (found('.character-card')) {
+      lines.push(t('page.sourcesCharacters'));
+    }
+    if (found('.note-badge')) {
+      // A note read by a native speaker has ✓ in its box, not "AI".
+      lines.push(t(found('.note-badge.checked') ? 'page.sourcesTipsAnyBox' : 'page.sourcesTips'));
+    }
+    if (lines.length === 0) {
+      return null;
+    }
+    const sources = element('div', 'page-sources');
+    sources.append(...lines.map((line) => element('p', 'hint', line)));
+    // The credits dialog opens on top of this page; closing it (or Back)
+    // comes back here.
+    const credits = element('button', 'link-button', t('page.allCredits'));
+    credits.type = 'button';
+    credits.addEventListener('click', () => byId('credits-dialog').showModal());
+    sources.append(credits);
+    return sources;
+  }
+
   // Shows a page. target: { word } or { text }.
   async function show(target) {
     closePeek();
@@ -763,6 +801,16 @@ export function createWordPage({
     const built = showCharacters(characters, tips, chars, chars.length === 1 && Array.from(forms.own).length === 1, script, wordTip);
     if (built) {
       parts.push(built);
+    }
+    // A dictionary word's meanings are CC-CEDICT's; one of yours only if its
+    // meaning is still what the dictionary gave (not a sentence's or a
+    // radical's, which come from you or a list).
+    const fromDictionary = word
+      ? !isSentence(word) && !isRadical(word) && isDictionaryMeaning(word.definition, await lookUp(word.traditional))
+      : shown.entries.length > 0;
+    const sources = showSources(fromDictionary, parts);
+    if (sources) {
+      parts.push(sources);
     }
 
     // Opened from a card in Review: a strip under the word for that card,
