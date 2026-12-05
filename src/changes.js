@@ -13,6 +13,21 @@ import { formatDate } from './text.js';
 
 export const CHANGES = [
   {
+    id: '2026-12-05',
+    items: [
+      'A word\'s page now has "How to remember it" for many words of two or more characters: what each character means in this word, and a short picture tying them to the word\'s meaning.',
+      'Each character\'s meaning beside a word is now the one it has in that word: 明天 shows "next · day", where it used to show "bright · sky".',
+    ],
+    it: [
+      'La pagina di una parola ora ha «Come ricordarlo» per molte parole di due o più caratteri: cosa vuol dire ciascun carattere in questa parola, e una breve immagine che li lega al significato della parola.',
+      'Il significato di ciascun carattere accanto a una parola è ora quello che ha in quella parola: 明天 mostra «next · day», dove prima mostrava «bright · sky».',
+    ],
+    de: [
+      'Die Seite eines Wortes hat jetzt „So merkst du es dir“ für viele Wörter aus zwei oder mehr Zeichen: was jedes Zeichen in diesem Wort bedeutet, und ein kurzes Bild, das sie mit der Bedeutung des Wortes verbindet.',
+      'Die Bedeutung jedes Zeichens neben einem Wort ist jetzt die, die es in diesem Wort hat: 明天 zeigt „next · day“, wo früher „bright · sky“ stand.',
+    ],
+  },
+  {
     id: '2026-12-04',
     items: [
       'The Words tab now says why each writing leech keeps slipping: one character, its characters, or the word itself, when you write its characters well in other words.',
