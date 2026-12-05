@@ -13,6 +13,18 @@ import { formatDate } from './text.js';
 
 export const CHANGES = [
   {
+    id: '2026-12-05-2',
+    items: [
+      'The recording of the second tone (má) in "Basics of Chinese" no longer sounds glitchy; you hear the same clean recording wherever a word uses that syllable.',
+    ],
+    it: [
+      'La registrazione del secondo tono (má) in «Basi del cinese» non suona più a scatti; senti la stessa registrazione pulita ovunque una parola usi quella sillaba.',
+    ],
+    de: [
+      'Die Aufnahme des zweiten Tons (má) in „Grundlagen des Chinesischen“ klingt nicht mehr abgehackt; dieselbe saubere Aufnahme hörst du überall, wo ein Wort diese Silbe hat.',
+    ],
+  },
+  {
     id: '2026-12-05',
     items: [
       'A word\'s page now has "How to remember it" for many words of two or more characters: what each character means in this word, and a short picture tying them to the word\'s meaning.',
