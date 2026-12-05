@@ -1,6 +1,6 @@
 # Writing learning notes
 
-Read before writing or checking notes in this folder. The file format, the tags and how the notes were made are in `README.md`; how a batch is run now (notes and tips together, Sonnet writers, one Opus judge) is in the git-ignored `local/study-aids/README.md`. This file holds the owner's rules and what readers and past runs taught. Older detail is in git (`git log -- data/notes/CLAUDE.md`).
+Read before writing or checking notes in this folder. The file format, the tags and how the notes were made are in `README.md`; how a batch is run now (notes, character tips and word tips together, Sonnet writers, one Opus judge; word tips from batch 45, 2026-12-05) is in the git-ignored `local/study-aids/README.md`. This file holds the owner's rules and what readers and past runs taught. Older detail is in git (`git log -- data/notes/CLAUDE.md`).
 
 ## The owner's rules
 
