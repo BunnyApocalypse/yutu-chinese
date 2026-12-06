@@ -4048,6 +4048,66 @@ button.chip-button {
   font-size: var(--size-body);
 }
 
+/* The words a character is used in (wordsWithLine, wordsWithSection in
+   wordPage.js; the owner chose it from pictures, 2026-12-05). Under a
+   character of a word: one gray line and a link to the character's page. */
+.words-with {
+  margin-top: var(--space-small);
+}
+
+.words-with .hint {
+  margin: 0;
+}
+
+.words-with .link-button,
+.words-with-section .link-button {
+  margin: var(--space-tiny) 0 0;
+  padding: 0;
+}
+
+/* On the character's page: rows of word, reading and a short meaning. */
+.words-with-heading {
+  margin: var(--space-small) 0 var(--space-tiny);
+}
+
+.words-with-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.words-with-rows li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-medium);
+  align-items: baseline;
+  padding: var(--space-tiny) 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.words-with-rows button.words-with-word {
+  grid-row: span 2;
+  min-height: var(--tap-small);
+  padding: 0 var(--space-tiny);
+  border: none;
+  background: none;
+  font-size: var(--size-large);
+  text-decoration: underline dotted var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.words-with-rows .entry-pinyin,
+.words-with-meaning {
+  justify-self: start;
+  font-size: var(--size-small);
+}
+
+.words-with-meaning {
+  grid-column: 2;
+  color: var(--muted);
+}
+
 /* Where the page's content comes from, at its end (showSources in
    wordPage.js; the owner chose it from pictures, 2026-12-05): quiet lines,
    no bold, the link to the credits under them at the left. */

@@ -1422,6 +1422,9 @@ export default {
   'page.noteBadgeAi': "AI",
   'page.deckForSentence': 'Deck to add the sentence to',
   'page.addToMyWords': 'Add to my words',
+  // The same naming what is added, when it fits on the bar's line (the owner,
+  // 2026-12-06: on a character's page it could be taken for its list of words).
+  'page.addWordToMyWords': 'Add {word} to my words',
   'page.addSentence': 'Add sentence',
   'page.sentenceAdded': 'Added. Its cards come up in Review.',
   'page.makeCardsIn': 'Make cards from this sentence in',
@@ -1457,6 +1460,14 @@ export default {
   // The same where a tip's box is ✓ (read by a native speaker), not "AI".
   'page.sourcesTipsAnyBox': 'Learning tips and “How to remember it” written by an AI model. The box beside each tip says whether that tip was checked, and how.',
   'page.allCredits': 'All credits and licenses',
+  // The words a character is used in (the owner, 2026-12-05): a line under
+  // each character of a word, then the whole list on the character's page.
+  'page.alsoIn': 'Also in',
+  'page.allWordsWith': 'All words with {character} ({count})',
+  'page.wordsWith': 'Words with {character}',
+  'page.yourWords': 'Your words',
+  'page.fromLists': 'From the HSK and TOCFL lists, easiest first',
+  'page.showMoreWords': 'Show {count} more',
   'page.notAnywhere': "Not in your words or the dictionary. To add it, type it on a deck's page.",
   'page.addedTo': 'Added to {deck}',
   'page.thisCard': 'This card: {label}',

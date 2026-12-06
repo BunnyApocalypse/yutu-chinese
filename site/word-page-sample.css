@@ -163,6 +163,9 @@
 .app-sample button.chip-button { min-height: var(--tap-least); padding: 2px var(--space-small); background: var(--surface); color: var(--text-soft); font-size: var(--size-tiny); }
 .app-sample .page-section { margin-top: var(--space-large); padding-top: var(--space-medium); border-top: 1px solid var(--line); }
 .app-sample .page-section h3 { margin: 0 0 var(--space-small); font-size: var(--size-body); }
+.app-sample .words-with { margin-top: var(--space-small); }
+.app-sample .words-with .hint { margin: 0px; }
+.app-sample .words-with .link-button { margin: var(--space-tiny) 0 0; padding: 0px; }
 .app-sample .page-sources { margin-top: var(--space-large); padding-top: var(--space-medium); border-top: 1px solid var(--border-soft); }
 .app-sample .page-sources .hint { margin: 0 0 var(--space-tiny); }
 .app-sample .page-sources .link-button { margin: var(--space-small) 0 0; padding: 0px; }
@@ -179,6 +182,7 @@
 .app-sample button.note-word { position: relative; }
 .app-sample button.sentence-word::after,
 .app-sample button.note-word::after { content: ""; position: absolute; inset: -4px 0px; }
+.app-sample button.note-word + button.note-word { margin-left: 2px; }
 .app-sample .character-card { margin-bottom: var(--space-medium); }
 .app-sample .character-top { display: flex; align-items: center; gap: var(--space-medium); }
 .app-sample .character-top p { margin: 0px; font-size: var(--size-small); color: var(--muted); }

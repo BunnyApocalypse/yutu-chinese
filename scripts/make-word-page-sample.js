@@ -147,8 +147,8 @@ try {
     await page.evaluate(`document.querySelector('#word-list li button').click()`);
     await waitUntil(
       page,
-      `document.getElementById('word-page').open && document.querySelector('#word-page-content .character-tip') && document.querySelector('#word-page-content .sentence-word')`,
-      "the word's page, with its note and tip",
+      `document.getElementById('word-page').open && document.querySelector('#word-page-content .character-tip') && document.querySelector('#word-page-content .sentence-word') && document.getElementById('word-page').dataset.wordsWith === 'done'`,
+      "the word's page, with its note, tip and the words its character is used in",
       15000,
     );
     const { html, light, dark, base, rules } = await page.evaluate(COLLECT);

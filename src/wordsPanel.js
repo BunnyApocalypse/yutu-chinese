@@ -341,6 +341,17 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
       await data.settled();
       return wordDialog.showCardsOnPage(data.words().find((entry) => entry.id === word.id) || word);
     },
+    // The HSK 3.0 and TOCFL lists, for the words a character is used in:
+    // read with the dictionary (loadUsualReadings), so kept by then. A list
+    // that can't be had (offline before it was ever saved) is [].
+    readyLists: async () => {
+      await loadDictionary();
+      await loadUsualReadings();
+      const [hsk, tocfl] = await Promise.all(
+        ['hsk-3.0', 'tocfl'].map((listId) => dictionaryLoader.readyEntries(listId).catch(() => [])),
+      );
+      return { 'hsk-3.0': hsk, tocfl };
+    },
     // "Practice" on a word's page: Free practice with that word (main.js).
     practice: (word) => practiceWord(word),
     repeatLesson: (word) => repeatLesson(word),
