@@ -1413,6 +1413,9 @@ button.learned-word.sentence .learned-characters {
   flex-direction: column;
   align-items: center;
   gap: var(--space-medium);
+  /* Never wider than main: a status line too long for the screen is cut
+     with "…" (.status) instead of pushing the page wider. */
+  max-width: 100%;
 }
 
 /* Your strokes shrinking when a character begun too big would not fit (zoomInk
@@ -1818,6 +1821,8 @@ select {
   justify-content: center;
   gap: var(--space-small) var(--space-large);
   min-height: 44px;
+  /* No wider than the screen, however long the status line (.status) */
+  max-width: 100%;
 }
 
 .word-row {
@@ -2035,6 +2040,9 @@ button.slot {
 .status-row {
   display: flex;
   flex-wrap: wrap;
+  /* No wider than the screen: see .status below */
+  max-width: 100%;
+  min-width: 0;
   align-items: center;
   justify-content: center;
   gap: var(--space-tiny) var(--space-medium);
@@ -2051,10 +2059,21 @@ button.slot {
   white-space: nowrap;
 }
 
+/* One line, always, so the card below never moves. A text too wide for the
+   screen (a long translation, or a phone with bigger text) ends in "…"
+   rather than running off both edges, as "Zeichen nicht erkannt. Versuche
+   es noch einmal…" did on a tone card (2026-12-06); a screen reader still
+   reads all of it. */
 .status {
   margin: 0;
+  max-width: 100%;
+  min-width: 0;
   font-size: var(--size-large);
   white-space: nowrap;
+  /* clip, not hidden: only sideways, so tall marks (tone marks, Chinese)
+     are never cut at the top */
+  overflow-x: clip;
+  text-overflow: ellipsis;
   text-align: center;
 }
 

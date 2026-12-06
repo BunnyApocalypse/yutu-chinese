@@ -869,7 +869,8 @@ export default {
   'tone.not': 'Not {tone}. Tap to continue.',
   // On a leech answered with the same wrong tone as when it was last forgotten, under the right reading
   'tone.sameAsLast': 'You said {syllable} last time too.',
-  'tone.notRecognized': 'Mark not recognized. Try again, or use the buttons.',
+  // In the status line, which is one line: kept short (the buttons are offered on the card already)
+  'tone.notRecognized': 'Not recognized. Try again.',
 
   // Meaning and pinyin cards (recallCard.js), cards looked back at (pastCard.js)
   'recall.tapMeaning': 'Tap to show the meaning',

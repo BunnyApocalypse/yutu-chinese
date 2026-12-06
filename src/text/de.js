@@ -833,10 +833,10 @@ export default {
   'tone.wrong': '{count} falsch',
   'tone.youAnswered': 'Du hast {answer} geantwortet.',
   'tone.variant': 'Du hast {answer} geantwortet: akzeptiert als regionale oder neutraltonige Variante von {listed}.',
-  'tone.right': 'Richtig. Tippen zum Weitermachen.',
-  'tone.not': 'Nicht {tone}. Tippen zum Weitermachen.',
+  'tone.right': 'Richtig. Weiter mit Tippen.',
+  'tone.not': 'Nicht {tone}. Weiter mit Tippen.',
   'tone.sameAsLast': 'Auch letztes Mal hast du {syllable} gesagt.',
-  'tone.notRecognized': 'Zeichen nicht erkannt. Versuche es noch einmal oder nimm die Tasten.',
+  'tone.notRecognized': 'Nicht erkannt. Bitte noch einmal.',
 
   // Meaning and pinyin cards (recallCard.js), cards looked back at (pastCard.js)
   'recall.tapMeaning': 'Tippen, um die Bedeutung zu zeigen',

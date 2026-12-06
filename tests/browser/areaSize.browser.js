@@ -154,4 +154,29 @@ describe('the writing area on a short phone', { concurrency: false }, () => {
       }
     }
   });
+
+  // The status line is one line that never wraps (the card below would
+  // move). A text too long for it is cut with "…" rather than running off
+  // the screen (.status in style.css), but every text a tone card shows
+  // there should fit whole: "Zeichen nicht erkannt. Versuche es noch einmal
+  // oder nimm die Tasten." did not (2026-12-06).
+  it("fits a tone card's status line on the screen, in every language", { timeout: 60000 }, async () => {
+    await openLearn(page);
+    await waitUntil(page, `!document.getElementById('lesson-next-button').hidden`, 'Next step');
+    await tap(page, 'lesson-next-button');
+    await waitUntil(page, `Boolean(document.querySelector('#tone-buttons:not([hidden]) [data-tone]')?.offsetParent)`, 'the tone step');
+    // {tone} and {syllable} filled with a long syllable, {count} with a number.
+    const fill = (text) => text.replace(/\{(tone|syllable)\}/g, 'zhuàng').replace(/\{count\}/g, '2');
+    const keys = ['tone.whichTone', 'tone.practiceWhichTone', 'tone.right', 'tone.not', 'tone.allRight', 'tone.wrong', 'tone.notRecognized'];
+    for (const [language, text] of Object.entries({ english, italian, german })) {
+      for (const key of keys) {
+        const fits = await page.evaluate(`(() => {
+          const status = document.getElementById('status');
+          status.textContent = ${JSON.stringify(fill(text[key]))};
+          return status.scrollWidth <= status.clientWidth && document.documentElement.scrollWidth <= innerWidth;
+        })()`);
+        assert.ok(fits, `${language}: ${key} is too wide for the status line`);
+      }
+    }
+  });
 });
