@@ -122,6 +122,14 @@ describe('learning new words', { concurrency: false }, () => {
     // without the tap counting as one on the card (which would move on); nor
     // does the tap that closes the popup.
     await waitUntil(page, `document.querySelector('#card-face .note-word')`, 'the note\'s words');
+    // The example sentence's words too (the owner, 2026-12-06), in the
+    // script of the word's cards.
+    await waitUntil(page, `document.querySelectorAll('#card-face .face-tip-sentence .note-word').length > 0`, 'the sentence\'s words');
+    assert.deepEqual(
+      await page.evaluate(`[...document.querySelectorAll('#card-face .face-tip-sentence .note-word')].map((button) => button.textContent)`),
+      ['這個', '房子', '很', '大'],
+    );
+    assert.equal(await page.evaluate(`document.querySelector('#card-face .face-tip-sentence .note-word').lang`), 'zh-Hant-TW');
     // A press at `top` pixels from the top of the element, in the middle.
     const press = async (selector, top) => {
       const box = await page.evaluate(`JSON.stringify(document.querySelector('${selector}').getBoundingClientRect())`).then(JSON.parse);

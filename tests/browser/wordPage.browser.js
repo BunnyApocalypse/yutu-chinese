@@ -85,6 +85,13 @@ describe('the word page', { concurrency: false }, () => {
     await waitUntil(page, shown('門'), 'the page of 門');
     // Not one of the learner's words: the dictionary's entry.
     assert.match(await textOf(page, '#word-page-body .page-meaning'), /^mén: .*gate/);
+    // The Chinese in a meaning, the measure word 扇 here, can be tapped for
+    // the popup, as a learning note's words can.
+    const meaningWord = `[...document.querySelectorAll('#word-page-body .page-meaning .note-word')].find((button) => button.textContent === '扇')`;
+    await waitUntil(page, `${meaningWord} !== undefined`, 'the tappable 扇');
+    await page.evaluate(`${meaningWord}.click()`);
+    await waitUntil(page, `document.getElementById('word-peek').matches(':popover-open') && document.getElementById('word-peek-word').textContent === '扇'`, 'the popup for 扇');
+    await page.evaluate(`document.getElementById('word-peek').hidePopover()`);
     // It can be added to a deck from here, in either of its two readings
     // (the word and the surname), the likeliest first.
     // In the bar at the page's bottom edge, beside the other buttons.
@@ -237,7 +244,7 @@ describe('the word page', { concurrency: false }, () => {
     assert.match(await textOf(page, '#word-page-body .character-tip-heading'), /^How to remember it:AI$/);
     assert.match(await textOf(page, '#word-page-body .character-tip-text'), /日/);
     // Its Chinese is marked as Chinese.
-    assert.equal(await page.evaluate(`document.querySelector('#word-page-body .character-tip-text span[lang]').lang`), 'zh-Hant-TW');
+    assert.equal(await page.evaluate(`document.querySelector('#word-page-body .character-tip-text [lang]').lang`), 'zh-Hant-TW');
     // The AI box says what it means on a tap.
     assert.equal(await page.evaluate(`document.querySelector('#word-page-body .character-tip .note-badge-text').hidden`), true);
     await page.evaluate(`document.querySelector('#word-page-body .character-tip .note-badge').click()`);
@@ -270,7 +277,7 @@ describe('the word page', { concurrency: false }, () => {
     // The characters' meanings in one line, each character bold, then the tip.
     assert.deepEqual(await page.evaluate(texts('.word-tip .link-part .trace-char')), ['印', '象']);
     assert.match(await textOf(page, '#word-page-body .word-tip .character-tip-text'), /象.*印|印.*象/);
-    assert.equal(await page.evaluate(`document.querySelector('#word-page-body .word-tip .character-tip-text span[lang]').lang`), 'zh-Hant-TW');
+    assert.equal(await page.evaluate(`document.querySelector('#word-page-body .word-tip .character-tip-text [lang]').lang`), 'zh-Hant-TW');
     await page.evaluate(`document.querySelector('#word-page-body .word-tip .note-badge').click()`);
     assert.match(await textOf(page, '#word-page-body .word-tip .note-badge-text'), /^Written by an AI model as a way to remember which characters make up the word/);
   });
