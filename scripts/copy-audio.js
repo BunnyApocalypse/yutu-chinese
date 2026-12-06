@@ -21,7 +21,15 @@ const SOURCE = 'data/audio-cmn';
 const TARGET = 'public/audio';
 // Raise this when the script changes what it writes, or existing copies
 // will not be made again.
-const AUDIO_VERSION = 3;
+const AUDIO_VERSION = 4;
+
+// Syllable recordings that are faulty in the source, each replaced by the
+// recording of a one-character word saying exactly that syllable. ma2 (má)
+// is cut and joined in the middle: its pitch stays flat, then jumps up in
+// one step instead of rising, which sounds glitchy, and it is the second
+// tone's example in "Basics of Chinese" (the owner, 2026-12-05). The word
+// recording of 麻 má rises smoothly; it is the other speaker's voice.
+const REPLACED_SYLLABLES = { ma2: '麻' };
 
 // The name of a word's file, without ".mp3". The same function is in
 // src/speech.js; the two must agree.
@@ -91,7 +99,9 @@ if (isUpToDate()) {
     fs.copyFileSync(`${SOURCE}/words/${name}`, `${TARGET}/w/${wordFileName(itemOf(name))}.mp3`);
   }
   for (const name of syllables) {
-    fs.copyFileSync(`${SOURCE}/syllables/${name}`, `${TARGET}/s/${itemOf(name)}.mp3`);
+    const replacement = REPLACED_SYLLABLES[itemOf(name)];
+    const from = replacement ? `${SOURCE}/words/cmn-${replacement}.mp3` : `${SOURCE}/syllables/${name}`;
+    fs.copyFileSync(from, `${TARGET}/s/${itemOf(name)}.mp3`);
   }
   // The recordings are CC BY-SA, which asks that the credit travels with them.
   fs.copyFileSync(`${SOURCE}/README.md`, `${TARGET}/README.md`);
