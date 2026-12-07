@@ -1316,18 +1316,32 @@ export function createWordPage({
       if (target.textContent !== text || !pieces.some((piece) => piece.word)) {
         return;
       }
+      // Only words with characters in them are tapped: a reading in zhuyin
+      // ("門 ㄇㄣˊ gives the sound: 們 ˙ㄇㄣ") stays text.
+      const isWord = (piece) => piece?.word && /\p{Script=Han}/u.test(piece.text);
       const parts = [];
+      // The text between words, gathered and then marked as fillMixed marks
+      // it: zhuyin in it is Chinese too, and its "˙" stays with its syllable.
+      let between = '';
+      const putBetween = () => {
+        if (between !== '') {
+          const holder = document.createElement('span');
+          fillMixed(holder, between, script);
+          parts.push(...holder.childNodes);
+          between = '';
+        }
+      };
       pieces.forEach((piece, index) => {
-        if (!piece.word) {
+        if (!isWord(piece)) {
           // Punctuation right after a word went with it (below).
-          const after = pieces[index - 1]?.word ? piece.text.replace(/^[^\s\p{L}\p{N}]+/u, '') : piece.text;
-          parts.push(after);
+          between += isWord(pieces[index - 1]) ? piece.text.replace(/^[^\s\p{L}\p{N}]+/u, '') : piece.text;
           return;
         }
+        putBetween();
         // A word and the punctuation right after it ("们,") are kept on one
         // line, or the comma could start the next.
         const next = pieces[index + 1];
-        const punctuation = next && !next.word ? next.text.match(/^[^\s\p{L}\p{N}]+/u)?.[0] : null;
+        const punctuation = next && !isWord(next) ? next.text.match(/^[^\s\p{L}\p{N}]+/u)?.[0] : null;
         if (punctuation) {
           const together = element('span', 'nowrap');
           together.append(noteWordButton(piece, script), punctuation);
@@ -1336,6 +1350,7 @@ export function createWordPage({
           parts.push(noteWordButton(piece, script));
         }
       });
+      putBetween();
       target.replaceChildren(...parts);
     });
   }
