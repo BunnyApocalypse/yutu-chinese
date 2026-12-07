@@ -128,19 +128,19 @@ describe('the word page', { concurrency: false }, () => {
     // has split it into words. With no sentence to say which reading is
     // meant, the usual one is shown: 的 is "de", not "dí". The note is in
     // the script of the word's cards, traditional here, and marked so.
-    await waitUntil(page, `document.querySelectorAll('#word-page-body .note-word').length > 0`, 'the note\'s words');
+    await waitUntil(page, `document.querySelectorAll('#word-page-body .page-note .note-word').length > 0`, 'the note\'s words');
     assert.deepEqual(
-      await page.evaluate(texts('.note-word')),
+      await page.evaluate(texts('.page-note .note-word')),
       ['咱們', '我們', '的', '我們', '的', '老師', '我'],
     );
-    assert.equal(await page.evaluate(`document.querySelector('#word-page-body .note-word').lang`), 'zh-Hant-TW');
-    await page.evaluate(`document.querySelectorAll('#word-page-body .note-word')[2].click()`);
+    assert.equal(await page.evaluate(`document.querySelector('#word-page-body .page-note .note-word').lang`), 'zh-Hant-TW');
+    await page.evaluate(`document.querySelectorAll('#word-page-body .page-note .note-word')[2].click()`);
     await waitUntil(page, `${peekOpen} && document.getElementById('word-peek-word').textContent === '的'`, 'the popup for 的');
     assert.equal(await textOf(page, 'word-peek-pinyin'), 'de');
     await pressClose();
     await waitUntil(page, `!${peekOpen}`, 'the popup closed');
     // The page closed (here by Escape) takes its popup with it.
-    await page.evaluate(`document.querySelectorAll('#word-page-body .note-word')[2].click()`);
+    await page.evaluate(`document.querySelectorAll('#word-page-body .page-note .note-word')[2].click()`);
     await waitUntil(page, peekOpen, 'the popup for 的 again');
     await page.evaluate(`document.getElementById('word-page').close()`);
     await waitUntil(page, `!${peekOpen}`, 'the popup gone with the page');
@@ -302,8 +302,8 @@ describe('the word page', { concurrency: false }, () => {
     await page.evaluate(`document.getElementById('add-word-form').requestSubmit()`);
     await waitUntil(page, `document.querySelectorAll('#word-list li').length === 1`, 'the word');
     await page.evaluate(`document.querySelector('#word-list li button').click()`);
-    await waitUntil(page, `${shown('我們|wo3men5')} && document.querySelectorAll('#word-page-body .note-word').length > 0`, 'the note\'s words');
-    assert.deepEqual(await page.evaluate(texts('.note-word')), ['咱们', '我们', '的', '我们', '的', '老师', '我']);
-    assert.equal(await page.evaluate(`document.querySelector('#word-page-body .note-word').lang`), 'zh-Hans-CN');
+    await waitUntil(page, `${shown('我們|wo3men5')} && document.querySelectorAll('#word-page-body .page-note .note-word').length > 0`, 'the note\'s words');
+    assert.deepEqual(await page.evaluate(texts('.page-note .note-word')), ['咱们', '我们', '的', '我们', '的', '老师', '我']);
+    assert.equal(await page.evaluate(`document.querySelector('#word-page-body .page-note .note-word').lang`), 'zh-Hans-CN');
   });
 });
