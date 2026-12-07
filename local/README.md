@@ -87,3 +87,12 @@ Other projects' stroke orders, fetched once to compare against our stroke data (
 - `fsrs-binding/`: `@open-spaced-repetition/binding` 0.6.1 (BSD-3-Clause), the optimizer, and `ts-fsrs` 6.0.0 for FSRS-7's default weights: `PATH=local/node24/node-v24.22.3-linux-x64/bin:$PATH npm install --ignore-scripts @open-spaced-repetition/binding@0.6.1 ts-fsrs@6.0.0` inside it.
 - `fsrs-browser/`: `fsrs-browser` 6.6.0 (`npm pack fsrs-browser@6.6.0`), only read, never run: it fits FSRS-6 only and needs shared memory.
 - `fsrs-fit/`: `fit.mjs` (fits and scores default and fitted weights, FSRS-6 and FSRS-7, all kinds and each kind; run with `local/node24/node-v24.22.3-linux-x64/bin/node local/fsrs-fit/fit.mjs local/backups/<backup>.json [all|no-skritter-same-day]`), `table.mjs` (the results as a table: `node local/fsrs-fit/table.mjs local/fsrs-fit/results-*.jsonl`), `inspect.mjs` (a check of the optimizer's items), and the results of 2026-11-12.
+
+## measure-words/ (measure-word sources, fetched 2026-12-06)
+
+The two sources of `data/measure-words/measure-words.tsv` (`scripts/build-measure-words.js`, `data/measure-words/README.md`), and one looked at and not used.
+
+- `cedict_ts.u8`: CC-CEDICT, unpacked (CC BY-SA 4.0). `curl -fsSL https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz | gunzip > local/measure-words/cedict_ts.u8`
+- `kaikki.org-dictionary-Chinese.jsonl.gz`: Wiktionary's Chinese entries as extracted by wiktextract (156 MB; CC BY-SA 4.0 and GFDL), with `kaikki-date.txt`, the date of the extract (the server's Last-Modified). `curl -fsSL -o local/measure-words/kaikki.org-dictionary-Chinese.jsonl.gz https://kaikki.org/dictionary/Chinese/kaikki.org-dictionary-Chinese.jsonl.gz`, then `curl -sI` the same address for the date.
+- `tatoeba-cmn.tsv`: Tatoeba's Mandarin sentences (CC BY 2.0 FR), tried 2026-12-06 for filling gaps by counting 一本書-like phrases: without splitting sentences into words it is too unreliable (件 for 毛 from 毛衣). `curl -fsSL https://downloads.tatoeba.org/exports/per_language/cmn/cmn_sentences.tsv.bz2 | bunzip2 > local/measure-words/tatoeba-cmn.tsv`
+- `peek.mjs`: prints what the Wiktionary extract says about some words (`node local/measure-words/peek.mjs 書 東西`).

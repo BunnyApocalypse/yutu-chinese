@@ -25,6 +25,12 @@
 - Found by characters (`lookUpByCharacters`: written so, then longer words beginning so, 老 → 老師), pinyin, and English meaning (`lookUpByMeaning`: a whole meaning or gloss first, "eat" in "to eat; to consume"; then a whole word; then a word's start, "teach" → "teacher"; "to", "a", "the" and labels ignored; then list order, names, variants), then readings that only begin so, each word once.
 - **Searched once typing pauses** (200 ms): every meaning takes 20 to 50 ms on the PC, several times that on an old phone (the owner asked, 2026-10-15). The same text again is searched at once. A tap on a row opens the word's page (`openEntry`), where it is added (`docs/word-page.md`). On a deck's page the search is of the deck's words only.
 
+## Measure words
+
+- **A word's measure words** (量詞; the owner, 2026-12-06: the app had nothing for studying them) are in `data/measure-words/measure-words.tsv`, built by `scripts/build-measure-words.js` from CC-CEDICT's `CL:` notes (which `scripts/build-dictionary.js` leaves out of the meanings) and Wiktionary's Mandarin classifiers (kaikki.org's extract): 2,970 words, keyed by word ID, so only words with the dictionary's reading are found. Read with `readMeasureWords` and `measureWordsOf` in `src/measureWords.js`. How it is made and its limits: its README.
+- **Other sources first, not AI** (the owner, 2026-12-06): compared on 2026-12-06, CC-CEDICT alone has only about 1,550 entries with measure words, fewer with each release; Wiktionary more than doubles that; together about half the nouns of HSK 3.0 levels 1 to 3 and the TOCFL's lower levels. Tatoeba's sentences, counted for 一本書-like phrases without splitting them into words, were too unreliable to use. No source found says which measure words Taiwan or the mainland prefers. The TOCFL's own word sheet marks about 54 words as measure words (M), for a list of them later.
+- **Not built yet:** showing them (the word page and a meaning card's answer; pictures in `local/measure-words/shots/`, waiting for the owner's choice); filling the words without any; a card for practicing them; a list of the measure words themselves (the plan agreed 2026-12-06, step by step).
+
 ## Fitting the interface to what is learned
 
 - **Script:** "Traditional only", "Simplified only", "Both, cards in traditional", "Both, cards in simplified" (`script` plus `bothScripts`). `script` is what cards are shown and written in, unless the word has its own; `bothScripts` only decides what the Decks tab asks for and shows.
