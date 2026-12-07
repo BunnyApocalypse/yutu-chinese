@@ -3319,6 +3319,11 @@ button.menu-button.reminder::after {
   margin: 0 0 var(--space-large);
 }
 
+/* A setting that matters only with another one on (Volume, with sound). */
+.setting[hidden] {
+  display: none;
+}
+
 /* The small round "?" beside a setting, and the explanation it shows, which
    takes a line of its own under the setting. */
 .help-button {
@@ -3808,8 +3813,8 @@ button.word-entry {
    and --arrow-x for the arrow) and the class beside-above or beside-below.
    As a popover it would be centered by the browser, hence inset and margin.
    Without popovers it is a plain card, hidden with the "hidden" attribute. */
-/* The message about long-term storage under "Learn the next word"
-   (storageMessage.js). */
+/* The message about long-term storage under Learn's message and its
+   button (storageMessage.js). */
 .storage-message {
   margin-top: var(--space-huge);
   padding: var(--space-large) var(--space-large);

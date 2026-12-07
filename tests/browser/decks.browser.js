@@ -169,6 +169,20 @@ describe('decks', { concurrency: false }, () => {
     assert.match(await addWord('貓', '猫', 'mao1', 'cat'), /is already in this deck/);
   });
 
+  // The Words tab shares the word list, but the adding panel belongs to the
+  // Decks tab: there a tap on "+ Add to deck" opened nothing to be seen.
+  it('offers "+ Add to deck" on a deck\'s page, and not on the Words tab', async () => {
+    await waitUntil(page, `!document.getElementById('add-to-deck-button').hidden`, '"+ Add to deck" on the deck\'s page');
+    await tap(page, 'words-tab');
+    await waitUntil(page, `document.getElementById('word-list-title').textContent === 'All your words'`, 'the Words tab');
+    assert.equal(await isShown(page, 'add-to-deck-button'), false);
+    // The Decks tab comes back on its front page (the owner, 2026-10-14).
+    await tap(page, 'decks-tab');
+    await waitUntil(page, `document.getElementById('deck-head').hidden`, 'the front page of Decks');
+    await openDeck('Textbook');
+    await waitUntil(page, `!document.getElementById('add-to-deck-button').hidden`, '"+ Add to deck" back on the deck\'s page');
+  });
+
   it('keeps every word in at least one deck', async () => {
     await type(page, 'word-search', 'dog');
     await waitUntil(page, rows(1));

@@ -181,7 +181,7 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
     // A deck's page lists its words under it (the owner, 2026-10-14: it felt
     // strange to open a deck and not see them); the front page does not.
     byId('words-part').classList.toggle('view-hidden', !onWords && !openDeckId);
-    // The deck chooser and Free practice belong to the Words tab.
+    // The deck chooser and the dictionary switch belong to the Words tab.
     byId('words-tab-tools').classList.toggle('view-hidden', !onWords);
     // "My decks" and "Ready-made decks" belong to the Decks tab.
     byId('my-decks-button').parentElement.classList.toggle('view-hidden', onWords);
@@ -277,6 +277,8 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
     afterChange: () => afterChange(),
     // The word open in the pop-up panel was changed from the fold-out.
     onWordChanged: (word) => wordDialog.wordChanged(word),
+    // Not in Review or Learn: the card on screen would not hear of it.
+    canAct: () => canPractice(),
   });
 
   // A word's pop-up panel, and its cards on its page (wordDialog.js).
@@ -444,10 +446,15 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
       byId('place-title').hidden = onDeckPage;
     }
     byId('deck-adding').hidden = !openDeck();
-    // (A deck without words has it as its main button already.)
+    // (A deck without words has it as its main button already.) Only on the
+    // Decks tab: the Words tab shares the word list, but the adding panel
+    // sits inside the Decks part and adds to the Decks tab's open deck, so
+    // there a tap opened nothing to be seen.
     const deck = openDeck();
     byId('add-to-deck-button').hidden =
-      !deck || !data.words().some((word) => isInDecks(word, deckWithInside(data.decks(), deck.id)));
+      view !== 'decks' ||
+      !deck ||
+      !data.words().some((word) => isInDecks(word, deckWithInside(data.decks(), deck.id)));
     byId('word-list-title').textContent = t(listDeck() ? 'words.inThisDeck' : 'decks.wordListTitle');
   }
 

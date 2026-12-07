@@ -449,6 +449,7 @@ export default {
   'offline.dataSaving': 'Saving stroke data and dictionary: {percent}%.',
   'offline.audioSaved': 'All recordings are saved too.',
   'offline.audioSaving': 'Saving recordings: {percent}%.',
+  'offline.notFinished': 'Not finished; it continues the next time the app is opened with a connection.',
   'offline.audioOnPlay': 'Recordings of words are kept once played.',
 
   // Backups (backup.js)
@@ -566,7 +567,6 @@ export default {
   'review.pinyinButton': 'Show pinyin',
   'review.zhuyinButton': 'Show zhuyin',
   'review.readingButton': 'Show reading',
-  'review.aboutWordButton': 'About',
   'review.editWordButton': 'Edit',
   'review.aboutThisWord': 'About this word',
   'review.editThisWord': 'Edit this word',
@@ -584,7 +584,6 @@ export default {
   'review.practiceGo': 'Practice',
   'review.kindOfCard': 'Kind of card',
   'review.practiceNote': 'Practice only: nothing here counts as a review.',
-  'review.learnNextButton': 'Learn the next word',
   'review.startLevelButton': 'Start with a level',
   'review.addWordsButton': 'Add words',
   'review.otherLevelButton': 'Choose another level',
@@ -592,14 +591,12 @@ export default {
   'review.lookBackButton': '‹ Back to the last card',
 
   // The study area: writing, tone cards, grades (index.html)
-  'study.goBackToThe': 'Go back to the skipped character',
   'study.skipThisCharacter': 'Skip this character',
   'study.skipThisCharacterCounts': 'Skip this character (counts as known)',
   'study.cardAboutButton': 'About this word',
   'study.restartButton': 'Clear',
   'study.outlineButton': 'Show outline',
   'study.animateButton': 'Animate',
-  'study.nextButton': 'Next',
   'study.clearTheCharacterTo': 'Clear the character to write it again. A quick swipe up on the writing area does the same.',
   'study.firstTone': 'First tone',
   'study.secondTone': 'Second tone',
@@ -1435,7 +1432,6 @@ export default {
   'page.whichReading': 'Which reading to add',
   'page.deckForWord': 'Deck to add the word to',
   'page.alreadyInDeck': 'This word is already in that deck.',
-  // "Add [reading] to your words, in [deck]", around two lists
   'page.howBuilt': 'How it is built',
   'page.characters': 'Characters',
   'page.roleMeaning': 'meaning',

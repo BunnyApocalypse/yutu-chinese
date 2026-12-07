@@ -441,6 +441,7 @@ export default {
   'offline.dataSaving': 'Speichere Strichdaten und Wörterbuch: {percent} %.',
   'offline.audioSaved': 'Alle Aufnahmen sind auch gespeichert.',
   'offline.audioSaving': 'Speichere Aufnahmen: {percent} %.',
+  'offline.notFinished': 'Nicht fertig; es geht weiter, wenn die App das nächste Mal mit Verbindung geöffnet wird.',
   'offline.audioOnPlay': 'Aufnahmen von Wörtern werden nach dem Abspielen behalten.',
 
   // Backups (backup.js)
@@ -553,7 +554,6 @@ export default {
   'review.pinyinButton': 'Pinyin zeigen',
   'review.zhuyinButton': 'Zhuyin zeigen',
   'review.readingButton': 'Lesung zeigen',
-  'review.aboutWordButton': 'Info',
   'review.editWordButton': 'Ändern',
   'review.aboutThisWord': 'Über dieses Wort',
   'review.editThisWord': 'Dieses Wort ändern',
@@ -570,7 +570,6 @@ export default {
   'review.practiceGo': 'Üben',
   'review.kindOfCard': 'Art der Karte',
   'review.practiceNote': 'Nur zum Üben: zählt nicht als Wiederholung.',
-  'review.learnNextButton': 'Nächstes Wort lernen',
   'review.startLevelButton': 'Mit einer Stufe beginnen',
   'review.addWordsButton': 'Wörter hinzufügen',
   'review.otherLevelButton': 'Andere Stufe wählen',
@@ -578,14 +577,12 @@ export default {
   'review.lookBackButton': '‹ Zurück zur letzten Karte',
 
   // The study area: writing, tone cards, grades (index.html)
-  'study.goBackToThe': 'Zurück zum übersprungenen Zeichen',
   'study.skipThisCharacter': 'Dieses Zeichen überspringen',
   'study.skipThisCharacterCounts': 'Dieses Zeichen überspringen (zählt als gekonnt)',
   'study.cardAboutButton': 'Über dieses Wort',
   'study.restartButton': 'Neu',
   'study.outlineButton': 'Umriss',
   'study.animateButton': 'Animieren',
-  'study.nextButton': 'Weiter',
   'study.clearTheCharacterTo': 'Lösche das Zeichen, um es noch einmal zu schreiben. Schnelles Wischen nach oben auf dem Schreibfeld macht dasselbe.',
   'study.firstTone': 'Erster Ton',
   'study.secondTone': 'Zweiter Ton',
@@ -1392,7 +1389,6 @@ export default {
   'page.whichReading': 'Welche Lesung hinzufügen',
   'page.deckForWord': 'Stapel, dem das Wort hinzugefügt wird',
   'page.alreadyInDeck': 'Dieses Wort ist schon in diesem Stapel.',
-  // "Add [reading] to your words, in [deck]", around two lists
   'page.howBuilt': 'So ist es aufgebaut',
   'page.characters': 'Zeichen',
   'page.roleMeaning': 'Bedeutung',

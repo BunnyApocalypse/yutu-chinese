@@ -141,6 +141,8 @@ describe('hearing a word', { concurrency: false }, () => {
   it('has no Listen button with sound switched off', async () => {
     await tap(page, 'settings-button');
     await choose(page, 'sound-select', 'off');
+    // Volume goes with it: letting go of the slider plays a word.
+    assert.equal(await page.evaluate(`document.getElementById('volume-input').closest('.setting').hidden`), true);
     await tap(page, 'settings-close');
     await waitUntil(page, `document.getElementById('card-face').textContent.includes('星期')`, 'the first look again');
     assert.equal(await isShown(page, 'listen-button'), false);
@@ -149,6 +151,7 @@ describe('hearing a word', { concurrency: false }, () => {
   it('offers the loudspeaker all through a lesson, and in Review only where it gives nothing away', async () => {
     await tap(page, 'settings-button');
     await choose(page, 'sound-select', 'auto');
+    assert.equal(await page.evaluate(`document.getElementById('volume-input').closest('.setting').hidden`), false);
     await tap(page, 'settings-close');
     await waitUntil(page, `!document.getElementById('listen-button').hidden`, 'the loudspeaker back');
     // On to the lesson's next step, by a tap on the card, which does the

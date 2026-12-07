@@ -441,6 +441,7 @@ export default {
   'offline.dataSaving': 'Salvataggio dei dati dei tratti e del dizionario: {percent}%.',
   'offline.audioSaved': 'Anche tutte le registrazioni sono salvate.',
   'offline.audioSaving': 'Salvataggio delle registrazioni: {percent}%.',
+  'offline.notFinished': 'Non completato; continua la prossima volta che l’app viene aperta con una connessione.',
   'offline.audioOnPlay': 'Le registrazioni delle parole vengono conservate una volta riprodotte.',
 
   // Backups (backup.js)
@@ -553,7 +554,6 @@ export default {
   'review.pinyinButton': 'Mostra pinyin',
   'review.zhuyinButton': 'Mostra zhuyin',
   'review.readingButton': 'Mostra lettura',
-  'review.aboutWordButton': 'Info',
   'review.editWordButton': 'Modifica',
   'review.aboutThisWord': 'Info su questa parola',
   'review.editThisWord': 'Modifica questa parola',
@@ -570,7 +570,6 @@ export default {
   'review.practiceGo': 'Esercitati',
   'review.kindOfCard': 'Tipo di carta',
   'review.practiceNote': 'Solo esercizio: niente qui conta come ripasso.',
-  'review.learnNextButton': 'Impara la prossima parola',
   'review.startLevelButton': 'Parti da un livello',
   'review.addWordsButton': 'Aggiungi parole',
   'review.otherLevelButton': 'Scegli un altro livello',
@@ -578,14 +577,12 @@ export default {
   'review.lookBackButton': "‹ Torna all'ultima carta",
 
   // The study area: writing, tone cards, grades (index.html)
-  'study.goBackToThe': 'Torna al carattere saltato',
   'study.skipThisCharacter': 'Salta questo carattere',
   'study.skipThisCharacterCounts': 'Salta questo carattere (conta come noto)',
   'study.cardAboutButton': 'Info su questa parola',
   'study.restartButton': 'Rifai',
   'study.outlineButton': 'Contorno',
   'study.animateButton': 'Anima',
-  'study.nextButton': 'Avanti',
   'study.clearTheCharacterTo': "Cancella il carattere per scriverlo di nuovo. Un rapido gesto verso l'alto sull'area di scrittura fa lo stesso.",
   'study.firstTone': 'Primo tono',
   'study.secondTone': 'Secondo tono',
@@ -1391,7 +1388,6 @@ export default {
   'page.whichReading': 'Quale lettura aggiungere',
   'page.deckForWord': 'Mazzo in cui aggiungere la parola',
   'page.alreadyInDeck': 'Questa parola è già in quel mazzo.',
-  // "Add [reading] to your words, in [deck]", around two lists
   'page.howBuilt': 'Come è costruito',
   'page.characters': 'Caratteri',
   'page.roleMeaning': 'significato',

@@ -17,6 +17,7 @@
 import { makeCode, readCode } from './syncCode.js';
 import { showCode, copyCode, saveCodeFile, printCode, problemText, codeProblemText, progressText, showSyncLine } from './syncCodeView.js';
 import { scanForCode } from './syncScan.js';
+import { chooseServerFromLink } from './syncServerChoice.js';
 import { t } from './text.js';
 import { reloadPage } from './backButton.js';
 
@@ -137,13 +138,21 @@ export function createSyncInvite(control) {
   byId('sync-invite-saved').addEventListener('click', () => turnOn(newCode));
 
   // A code scanned goes in the box; joining is still a tap on the button.
+  // A server in the scanned link (someone running their own) is kept for
+  // that tap, as Settings and the introduction take it; there is no server
+  // box here to put it in. Typing in the box forgets it.
+  let scannedServer = null;
   byId('sync-invite-scan').addEventListener('click', async () => {
     const found = await scanForCode();
     if (found) {
       codeInput.value = found.code;
+      scannedServer = found.server;
       joinError.hidden = true;
       byId('sync-invite-join-submit').focus();
     }
+  });
+  codeInput.addEventListener('input', () => {
+    scannedServer = null;
   });
 
   parts.join.addEventListener('submit', async (event) => {
@@ -153,6 +162,21 @@ export function createSyncInvite(control) {
     if (reason) {
       joinError.textContent = codeProblemText(reason);
       return;
+    }
+    if (scannedServer) {
+      const serverReason = await chooseServerFromLink(control, scannedServer);
+      if (serverReason) {
+        joinError.hidden = false;
+        joinError.textContent = t(
+          {
+            notAddress: 'sync.serverProblem.notAddress',
+            notSecure: 'sync.serverProblem.notSecure',
+            noAnswer: 'sync.serverProblem.noAnswer',
+          }[serverReason],
+        );
+        return;
+      }
+      scannedServer = null;
     }
     codeInput.value = '';
     const result = await turnOn(code);

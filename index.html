@@ -166,9 +166,8 @@
           </button>
           <!-- On a writing card: shows the word's pinyin, which does not count against the grade. -->
           <button id="pinyin-button" class="link-button" type="button" hidden data-t="review.pinyinButton"></button>
-          <!-- Once the answer is showing: the word's page, and its panel to correct it
-               (review.js). Up here, so that nothing is added under the writing area. -->
-          <button id="about-word-button" class="link-button" type="button" data-t-title="review.aboutThisWord" hidden data-t="review.aboutWordButton"></button>
+          <!-- Once the answer is showing: the word's panel to correct it (review.js).
+               Up here, so that nothing is added under the writing area. -->
           <button id="edit-word-button" class="link-button" type="button" data-t-title="review.editThisWord" hidden data-t="review.editWordButton"></button>
         </div>
         <p id="prompt-meaning" class="meaning"></p>
@@ -243,7 +242,7 @@
         <!-- At the end of today's words in Learn: Review, where their cards
              now are (review.js, main.js). -->
         <button id="review-now-button" class="primary" type="button" hidden data-t="review.reviewNow"></button>
-        <button id="learn-next-button" class="primary" type="button" hidden data-t="review.learnNextButton"></button>
+        <button id="learn-next-button" class="primary" type="button" hidden></button>
         <!-- In Review with nothing due, while words wait to have their forms
              in the other script learned: "Learn 简体字 forms · 12" (review.js,
              offerForms; main.js opens Learn on them). -->
@@ -682,7 +681,7 @@
         <!-- Hanzi Writer draws the character into this SVG. wordFlow.js sets its size and adds the guide grid. -->
         <div id="writing-row" class="writing-row">
           <!-- Beside the writing area: go back to a character skipped by accident, and skip the current character. -->
-          <button id="back-button" class="side-arrow" type="button" data-t-aria-label="study.goBackToThe" data-t-title="study.goBackToThe"><svg class="side-arrow-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19" /></svg></button>
+          <button id="back-button" class="side-arrow" type="button" data-t-aria-label="write.backToCharacter" data-t-title="write.backToCharacter"><svg class="side-arrow-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19" /></svg></button>
           <svg id="writing-area" class="writing-area"></svg>
           <!-- Set into the area's top edge while a leech is traced (review.js). -->
           <span id="trace-label" class="trace-label" hidden></span>
@@ -706,7 +705,7 @@
           <button id="restart-button" type="button" data-t-title="study.clearTheCharacterTo" data-t="study.restartButton"></button>
           <button id="outline-button" type="button" data-t="study.outlineButton"></button>
           <button id="animate-button" type="button" data-t="study.animateButton"></button>
-          <button id="next-button" class="primary" type="button" hidden data-t="study.nextButton"></button>
+          <button id="next-button" class="primary" type="button" hidden></button>
         </div>
 
         <!-- Tone cards: one button per tone. The last is the neutral tone.
@@ -1160,7 +1159,7 @@
             <div class="buttons">
               <button id="know-word-button" class="small" type="button" data-t="page.knowWordButton" hidden></button>
             </div>
-            <p class="hint" data-t-html="page.startOverMakesA"></p>
+            <p id="edit-cards-start-over-hint" class="hint" data-t-html="page.startOverMakesA"></p>
           </details>
           </div>
         </div>

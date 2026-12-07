@@ -1210,7 +1210,6 @@ async function startUp() {
       verdictRow: byId('verdict-row'),
       practiceAgainButton: byId('practice-again-button'),
       editWordButton: byId('edit-word-button'),
-      aboutWordButton: byId('about-word-button'),
       leechTag: byId('leech-tag'),
       listenButton: byId('listen-button'),
       noticeElement: byId('review-notice'),

@@ -22,6 +22,22 @@ export const hostOf = (address) => new URL(address).host;
 // Every chooser made, to show a choice made in one in the others too.
 const choosers = [];
 
+// Chooses the server from a sync link where there is no chooser to show it
+// in (the sync invitation, syncInvite.js), once it answers. Resolves to
+// null once chosen, or a reason: 'notAddress', 'notSecure', 'noAnswer'.
+export async function chooseServerFromLink(control, address) {
+  const { address: checked, reason } = readServerAddress(address);
+  if (reason) {
+    return reason;
+  }
+  if (!(await serverAnswers(checked))) {
+    return 'noAnswer';
+  }
+  await control.chooseServer(checked);
+  await Promise.all(choosers.map((chooser) => chooser.refresh()));
+  return null;
+}
+
 // prefix:   the start of its elements' IDs
 // control:  from createSyncControl (syncControl.js)
 // summary:  true where the fold's line names the server (Settings); else

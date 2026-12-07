@@ -34,6 +34,8 @@ const SCRIPT_NAMES = { traditional: 'cards.traditional', simplified: 'cards.simp
 // afterChange():  call after saving anything; reads everything afresh,
 //                 shows the list again and tells the rest of the app
 // onWordChanged(word): the word open in the pop-up panel was changed here
+// canAct():       false in Review and Learn: the fold-out then shows the
+//                 facts without its buttons
 //
 // Returns:
 //   showCardsOf(word): fills the fold-out for the word being opened, with
@@ -54,6 +56,7 @@ export function createCardsPanel({
   showList,
   afterChange,
   onWordChanged,
+  canAct,
 }) {
   // ---- One word's cards ----
 
@@ -78,6 +81,12 @@ export function createCardsPanel({
     }
     const now = Date.now();
     const both = getSettings().bothScripts;
+    // On a page opened from Review or Learn, the facts only: Start over,
+    // Suspend and "I know this word" there would change the card on screen
+    // behind the study's back (and skip Learn's Undo). The strip under the
+    // grades does those jobs there.
+    const acting = canAct();
+    byId('edit-cards-start-over-hint').hidden = !acting;
     const rows = cardsOfWord(word, getCards(), reviews, scriptOf(word)).map((entry) => {
       const item = document.createElement('li');
       const name = document.createElement('b');
@@ -122,7 +131,10 @@ export function createCardsPanel({
         button(t('cards.startOver'), () => startOver(entry.type));
       }
       button(t(entry.suspended ? 'cards.resume' : 'cards.suspend'), () => setSuspended(entry.type, !entry.suspended));
-      item.append(text, buttons);
+      item.append(text);
+      if (acting) {
+        item.append(buttons);
+      }
       return item;
     });
     cardList.replaceChildren(...rows);
@@ -130,7 +142,7 @@ export function createCardsPanel({
     const suspendedCount = (word.suspended || []).length;
     cardsSummary.textContent = suspendedCount > 0 ? t('cards.summarySuspended', { count: suspendedCount }) : t('cards.summary');
     // Only offered while a card of a kind that is switched on is still new.
-    knowButton.hidden = markedKnown(word, getCards(), getSettings().enabledTypes, scriptOf(word), now, randomId).cards.length === 0;
+    knowButton.hidden = !acting || markedKnown(word, getCards(), getSettings().enabledTypes, scriptOf(word), now, randomId).cards.length === 0;
   }
 
   // Reads everything afresh and shows the open word's cards again.
