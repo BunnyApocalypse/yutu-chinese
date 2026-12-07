@@ -836,7 +836,7 @@ export default {
   'tone.right': 'Giusto. Tocca per continuare.',
   'tone.not': 'Non {tone}. Tocca per continuare.',
   'tone.sameAsLast': "Anche l'ultima volta hai detto {syllable}.",
-  'tone.notRecognized': 'Segno non riconosciuto. Riprova, oppure usa i pulsanti.',
+  'tone.notRecognized': 'Non riconosciuto. Riprova.',
 
   // Meaning and pinyin cards (recallCard.js), cards looked back at (pastCard.js)
   'recall.tapMeaning': 'Tocca per mostrare il significato',

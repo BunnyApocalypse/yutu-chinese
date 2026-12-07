@@ -593,10 +593,12 @@ export function createWordPage({
   // Each character's card is marked with its character (data-char), for the
   // line of the words it is used in, put there later (fillWordsWith).
   function showCharacters(characters, tips, chars, single, script, wordTip = null) {
-    // Text with Chinese in it, its Chinese marked.
+    // Text with Chinese in it, its Chinese words to be tapped for the popup,
+    // as in a learning note (the owner, 2026-12-06: the characters a tip or
+    // a meaning names, 巾 or 刂, can be looked up where they are).
     const mixed = (tag, className, text) => {
       const made = element(tag, className);
-      fillMixed(made, text, script);
+      tappableText(made, text, script);
       return made;
     };
     const section = element('section', 'page-section');
@@ -612,8 +614,7 @@ export function createWordPage({
       heading.append(element('strong', '', t('page.rememberIt')), badge);
       const link = element('p', 'word-tip-link');
       fillWordLink(link, wordTip.link, script, { showSyllable: (syllable) => showReading(syllable) });
-      const text = element('p', 'character-tip-text');
-      fillMixed(text, wordTip.tip, script);
+      const text = mixed('p', 'character-tip-text', wordTip.tip);
       box.append(heading, explanation, link, text);
       section.append(box);
     }
@@ -693,8 +694,7 @@ export function createWordPage({
         const [badge, explanation] = trustBadge(t('page.noteBadgeAi'), t('page.noteUncheckedLabel'), t('page.tipUnchecked'), 'unchecked');
         const heading = element('p', 'character-tip-heading');
         heading.append(element('strong', '', t('page.rememberIt')), badge);
-        const text = element('p', 'character-tip-text');
-        fillMixed(text, [tip.origin, tip.tip].filter(Boolean).join(' '), script);
+        const text = mixed('p', 'character-tip-text', [tip.origin, tip.tip].filter(Boolean).join(' '));
         box.append(heading, explanation, text);
         card.append(box);
       }
@@ -953,7 +953,8 @@ export function createWordPage({
       // The characters, pinyin and meaning together at the top, bigger than
       // what follows; the decks after them (tester 4, 2026-10-21).
       const meaning = element('p', 'page-meaning own');
-      fillMixed(meaning, word.definition, script);
+      // Its Chinese ("as in 忘不了") can be tapped, as in a note.
+      tappableText(meaning, word.definition, script);
       parts.push(meaning);
       const measures = measureLine(await measuring, word, script);
       if (measures) {
@@ -983,7 +984,8 @@ export function createWordPage({
       const table = await measuring;
       for (const entry of entries) {
         const meaning = element('p', 'page-meaning');
-        fillMixed(meaning, `${showReading(entry.pinyin, Array.from(entry.traditional || ''))}: ${entry.meanings.join('; ')}`, script);
+        // Its Chinese ("variant of 爲") can be tapped, as in a note.
+        tappableText(meaning, `${showReading(entry.pinyin, Array.from(entry.traditional || ''))}: ${entry.meanings.join('; ')}`, script);
         parts.push(meaning);
         const measures = measureLine(table, { id: wordId(entry) }, script);
         if (measures) {

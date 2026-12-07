@@ -85,6 +85,13 @@ describe('the word page', { concurrency: false }, () => {
     await waitUntil(page, shown('門'), 'the page of 門');
     // Not one of the learner's words: the dictionary's entry.
     assert.match(await textOf(page, '#word-page-body .page-meaning'), /^mén: .*gate/);
+    // The Chinese in a meaning, the measure word 扇 here, can be tapped for
+    // the popup, as a learning note's words can.
+    const meaningWord = `[...document.querySelectorAll('#word-page-body .page-meaning .note-word')].find((button) => button.textContent === '扇')`;
+    await waitUntil(page, `${meaningWord} !== undefined`, 'the tappable 扇');
+    await page.evaluate(`${meaningWord}.click()`);
+    await waitUntil(page, `document.getElementById('word-peek').matches(':popover-open') && document.getElementById('word-peek-word').textContent === '扇'`, 'the popup for 扇');
+    await page.evaluate(`document.getElementById('word-peek').hidePopover()`);
     // It can be added to a deck from here, in either of its two readings
     // (the word and the surname), the likeliest first.
     // In the bar at the page's bottom edge, beside the other buttons.
@@ -133,20 +140,20 @@ describe('the word page', { concurrency: false }, () => {
     // has split it into words. With no sentence to say which reading is
     // meant, the usual one is shown: 的 is "de", not "dí". The note is in
     // the script of the word's cards, traditional here, and marked so.
-    await waitUntil(page, `document.querySelectorAll('#word-page-body .note-word').length > 0`, 'the note\'s words');
+    await waitUntil(page, `document.querySelectorAll('#word-page-body .page-note .note-word').length > 0`, 'the note\'s words');
     assert.deepEqual(
       // The note's own (the line of words a character is used in has its own).
       await page.evaluate(texts('.page-note .note-word')),
       ['咱們', '我們', '的', '我們', '的', '老師', '我'],
     );
-    assert.equal(await page.evaluate(`document.querySelector('#word-page-body .note-word').lang`), 'zh-Hant-TW');
-    await page.evaluate(`document.querySelectorAll('#word-page-body .note-word')[2].click()`);
+    assert.equal(await page.evaluate(`document.querySelector('#word-page-body .page-note .note-word').lang`), 'zh-Hant-TW');
+    await page.evaluate(`document.querySelectorAll('#word-page-body .page-note .note-word')[2].click()`);
     await waitUntil(page, `${peekOpen} && document.getElementById('word-peek-word').textContent === '的'`, 'the popup for 的');
     assert.equal(await textOf(page, 'word-peek-pinyin'), 'de');
     await pressClose();
     await waitUntil(page, `!${peekOpen}`, 'the popup closed');
     // The page closed (here by Escape) takes its popup with it.
-    await page.evaluate(`document.querySelectorAll('#word-page-body .note-word')[2].click()`);
+    await page.evaluate(`document.querySelectorAll('#word-page-body .page-note .note-word')[2].click()`);
     await waitUntil(page, peekOpen, 'the popup for 的 again');
     await page.evaluate(`document.getElementById('word-page').close()`);
     await waitUntil(page, `!${peekOpen}`, 'the popup gone with the page');
@@ -250,7 +257,7 @@ describe('the word page', { concurrency: false }, () => {
     assert.match(await textOf(page, '#word-page-body .character-tip-heading'), /^How to remember it:AI$/);
     assert.match(await textOf(page, '#word-page-body .character-tip-text'), /日/);
     // Its Chinese is marked as Chinese.
-    assert.equal(await page.evaluate(`document.querySelector('#word-page-body .character-tip-text span[lang]').lang`), 'zh-Hant-TW');
+    assert.equal(await page.evaluate(`document.querySelector('#word-page-body .character-tip-text [lang]').lang`), 'zh-Hant-TW');
     // The AI box says what it means on a tap.
     assert.equal(await page.evaluate(`document.querySelector('#word-page-body .character-tip .note-badge-text').hidden`), true);
     await page.evaluate(`document.querySelector('#word-page-body .character-tip .note-badge').click()`);
@@ -283,7 +290,7 @@ describe('the word page', { concurrency: false }, () => {
     // The characters' meanings in one line, each character bold, then the tip.
     assert.deepEqual(await page.evaluate(texts('.word-tip .link-part .trace-char')), ['印', '象']);
     assert.match(await textOf(page, '#word-page-body .word-tip .character-tip-text'), /象.*印|印.*象/);
-    assert.equal(await page.evaluate(`document.querySelector('#word-page-body .word-tip .character-tip-text span[lang]').lang`), 'zh-Hant-TW');
+    assert.equal(await page.evaluate(`document.querySelector('#word-page-body .word-tip .character-tip-text [lang]').lang`), 'zh-Hant-TW');
     await page.evaluate(`document.querySelector('#word-page-body .word-tip .note-badge').click()`);
     assert.match(await textOf(page, '#word-page-body .word-tip .note-badge-text'), /^Written by an AI model as a way to remember which characters make up the word/);
   });
@@ -308,9 +315,9 @@ describe('the word page', { concurrency: false }, () => {
     await page.evaluate(`document.getElementById('add-word-form').requestSubmit()`);
     await waitUntil(page, `document.querySelectorAll('#word-list li').length === 1`, 'the word');
     await page.evaluate(`document.querySelector('#word-list li button').click()`);
-    await waitUntil(page, `${shown('我們|wo3men5')} && document.querySelectorAll('#word-page-body .note-word').length > 0`, 'the note\'s words');
+    await waitUntil(page, `${shown('我們|wo3men5')} && document.querySelectorAll('#word-page-body .page-note .note-word').length > 0`, 'the note\'s words');
     assert.deepEqual(await page.evaluate(texts('.page-note .note-word')), ['咱们', '我们', '的', '我们', '的', '老师', '我']);
-    assert.equal(await page.evaluate(`document.querySelector('#word-page-body .note-word').lang`), 'zh-Hans-CN');
+    assert.equal(await page.evaluate(`document.querySelector('#word-page-body .page-note .note-word').lang`), 'zh-Hans-CN');
   });
 
   it('says where the content comes from, a line only for what the page shows', async () => {

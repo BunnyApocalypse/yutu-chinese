@@ -31,9 +31,10 @@ export function cardTip(note, script, onMore, tappableText) {
     tip.append(text);
   }
   if (note.example) {
-    const sentence = paragraph('face-tip-sentence', note.example[script]);
-    // Tells the browser which regional font to use for the characters.
-    sentence.lang = script === 'traditional' ? 'zh-Hant-TW' : 'zh-Hans-CN';
+    // Its words can be tapped for their reading and meaning, as the note's
+    // can (the owner, 2026-12-06); marked with the script's lang meanwhile.
+    const sentence = paragraph('face-tip-sentence', '');
+    tappableText(sentence, note.example[script], script);
     tip.append(sentence, paragraph('face-tip-english', note.example.english));
   }
   const more = document.createElement('button');
