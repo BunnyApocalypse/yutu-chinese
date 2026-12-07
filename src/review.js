@@ -3960,6 +3960,11 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       (plan.newWordsLeftToday > 0
         ? ` · ${t(plan.fromAnki ? 'review.moreNewToday' : 'review.toWriteAgain', { count: plan.newWordsLeftToday })}`
         : '');
+    // With no words at all the message below says it all (emptied, not
+    // hidden: Learn fills the same line without showing it again).
+    if (data.words().length === 0) {
+      countsElement.textContent = '';
+    }
 
     if (limitReached) {
       current = null;

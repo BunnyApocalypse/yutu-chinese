@@ -511,6 +511,7 @@ dialog.side-menu::backdrop {
 .backup-due-line {
   margin: 0;
   padding: 0 var(--space-medium);
+  text-align: start;
   font-size: var(--size-small);
   color: var(--muted);
 }
@@ -3404,6 +3405,12 @@ fieldset.leech-settings > .setting:last-child {
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-small);
+}
+
+/* A quiet link beside a button there ("Choose another file" in the imports)
+   leaves the button its own height. */
+.anki-dialog .buttons {
+  align-items: center;
 }
 
 button {

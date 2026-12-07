@@ -443,8 +443,10 @@ export async function createSettings(elements, onChange) {
   for (const checkbox of typeCheckboxes) {
     checkbox.addEventListener('change', () => {
       const enabled = typeCheckboxes.filter((box) => box.checked).map((box) => box.dataset.cardType);
+      // With no card type on there would be nothing to review; ticked
+      // again, with a line saying so (it looked like a broken tap).
+      document.getElementById('card-types-note').hidden = enabled.length > 0;
       if (enabled.length === 0) {
-        // With no card type on there would be nothing to review.
         checkbox.checked = true;
         return;
       }
@@ -461,8 +463,9 @@ export async function createSettings(elements, onChange) {
       const chosen = otherScriptCheckboxes
         .filter((box) => box.checked)
         .map((box) => box.dataset.otherScriptType);
+      // None at all is what "No words" above is for.
+      document.getElementById('other-script-types-note').hidden = chosen.length > 0;
       if (chosen.length === 0) {
-        // None at all is what "No words" above is for.
         checkbox.checked = true;
         return;
       }

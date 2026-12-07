@@ -111,9 +111,9 @@
             <span data-t="menu.settings"></span>
           </button>
           <!-- Says what the red dot is about (main.js, showBackupStatus). -->
-          <p id="backup-due-line" class="backup-due-line" hidden data-t="menu.backupDue"></p>
+          <button id="backup-due-line" class="link-button backup-due-line" type="button" hidden data-t="menu.backupDue"></button>
           <!-- Or that syncing has been failing too long (main.js, syncIsLate). -->
-          <p id="sync-late-line" class="backup-due-line" hidden data-t="menu.syncLate"></p>
+          <button id="sync-late-line" class="link-button backup-due-line" type="button" hidden data-t="menu.syncLate"></button>
         </div>
       </dialog>
 
@@ -760,10 +760,15 @@
             <span data-t="edit.taiwanReadingIfDifferent"></span>
             <input id="edit-pinyin-taiwan" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
           </label>
+          <!-- Rarely needed (a neutral tone added by hand): folded, open when
+               the word has one (wordDialog.js). -->
+          <details id="edit-readings-row" class="add-list">
+            <summary data-t="edit.readingsAlsoAcceptedOn"></summary>
           <label class="setting stacked">
-            <span data-t="edit.readingsAlsoAcceptedOn"></span>
+            <span class="hint" data-t="edit.pinyinAlsoHint"></span>
             <input id="edit-pinyin-also" type="text" placeholder="xing1qi5" autocomplete="off" autocapitalize="off" spellcheck="false" />
           </label>
+          </details>
           <!-- Only for a sentence (wordsPanel.js). -->
           <label class="setting stacked" hidden>
             <span data-t="edit.wordToFillIn"></span>
@@ -804,6 +809,7 @@
         <div class="buttons">
           <button id="error-copy-button" class="small primary" type="button" data-t="error.errorCopyButton"></button>
         </div>
+        <p class="hint"><button id="error-feedback-button" class="link-button" type="button" data-t="feedback.sendFeedback"></button></p>
         <button id="error-close-button" class="dialog-close" type="button" data-t-aria-label="common.close" data-t-title="common.close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18" /></svg></button>
       </dialog>
 
@@ -1255,6 +1261,8 @@
           <p data-t="anki.looksRightPressImport"></p>
           <div class="buttons">
             <button id="anki-import-now" class="small primary" type="button" data-t="anki.ankiImportNow"></button>
+            <!-- The wrong file picked: the file chooser again, straight away. -->
+            <button id="anki-other-file" class="link-button" type="button" data-t="anki.otherFile"></button>
           </div>
         </section>
         <section id="anki-done-step" hidden>
@@ -1332,6 +1340,7 @@
           <p data-t="anki.looksRightPressImport"></p>
           <div class="buttons">
             <button id="skritter-import-now" class="small primary" type="button" data-t="anki.ankiImportNow"></button>
+            <button id="skritter-other-file" class="link-button" type="button" data-t="anki.otherFile"></button>
           </div>
         </section>
         <section id="skritter-done-step" hidden>
@@ -1535,11 +1544,11 @@
             </details>
               <p id="welcome-code" class="sync-code"></p>
               <p class="hint" data-t="sync.codeExplain"></p>
-              <p class="sync-buttons">
-                <button id="welcome-copy-button" class="link-button" type="button" data-t="sync.copy"></button>
-                <button id="welcome-file-button" class="link-button" type="button" data-t="sync.saveFile"></button>
-                <button id="welcome-print-button" class="link-button" type="button" data-t="sync.print"></button>
-              </p>
+              <div class="sync-buttons">
+                <button id="welcome-copy-button" class="small" type="button" data-t="sync.copy"></button>
+                <button id="welcome-file-button" class="small" type="button" data-t="sync.saveFile"></button>
+                <button id="welcome-print-button" class="small" type="button" data-t="sync.print"></button>
+              </div>
               <p id="welcome-code-note" class="hint" role="status"></p>
               <label><input id="welcome-code-saved" type="checkbox" /> <span data-t="welcome.codeSaved"></span></label>
               <div id="welcome-qr"></div>
@@ -1696,6 +1705,7 @@
           <label><input type="checkbox" data-card-type="pinyin" /> <span data-t="settings.cardTypePinyin"></span></label>
           <label><input type="checkbox" data-card-type="tone" /> <span data-t="settings.cardTypeTone"></span></label>
           <label><input type="checkbox" data-card-type="writing" /> <span data-t="settings.cardTypeWriting"></span></label>
+          <p id="card-types-note" class="hint" role="status" hidden data-t="settings.atLeastOneStaysOn"></p>
         </fieldset>
 
         <!-- Reading the script the cards are not in, without writing it
@@ -1721,6 +1731,7 @@
             <label><input type="checkbox" data-other-script-type="pinyin" /> <span data-t="settings.otherScriptPinyin"></span></label>
             <label><input type="checkbox" data-other-script-type="tone" /> <span data-t="settings.otherScriptTone"></span></label>
             <label><input type="checkbox" data-other-script-type="writing" /> <span data-t="settings.otherScriptWriting"></span></label>
+            <p id="other-script-types-note" class="hint" role="status" hidden data-t="settings.atLeastOneStaysOn"></p>
           </div>
         </fieldset>
 
@@ -1736,6 +1747,10 @@
             </select>
           </label>
           <span class="hint" data-t="settings.sentencesHint"></span>
+          <!-- Here, with the sentence cards, since 2026-12-07 (in Daily study
+               before, where the owner put it on 2026-11-04). -->
+          <label><input id="example-sentences-checkbox" type="checkbox" /> <span data-t="settings.addExampleSentences"></span></label>
+          <p class="hint" data-t="settings.addExampleSentencesHint"></p>
         </fieldset>
 
         <div class="setting">
@@ -1777,11 +1792,6 @@
         <div class="setting">
           <label><input id="review-start-checkbox" type="checkbox" /> <span data-t="settings.reviewStart"></span></label>
           <p class="hint" data-t="settings.reviewStartHint"></p>
-        </div>
-
-        <div class="setting">
-          <label><input id="example-sentences-checkbox" type="checkbox" /> <span data-t="settings.addExampleSentences"></span></label>
-          <p class="hint" data-t="settings.addExampleSentencesHint"></p>
         </div>
 
         <div class="setting">
@@ -1929,10 +1939,11 @@
           <p id="backup-status" class="hint"></p>
         <div class="setting">
           <button id="export-button" class="small" type="button" data-t="settings.exportBackup"></button>
-          <!-- Switching the reminder dot off, or back on (main.js). -->
-          <button id="backup-reminder-button" class="small" type="button" data-t="settings.stopBackupReminders"></button>
           <button id="import-button" class="small" type="button" data-t="settings.importBackup"></button>
           <input id="import-file" type="file" accept="application/json,.json" hidden />
+          <!-- Switching the reminder dot off, or back on (main.js): quiet, after
+               Import, so that Export stands out when a backup is due. -->
+          <button id="backup-reminder-button" class="link-button" type="button" data-t="settings.stopBackupReminders"></button>
           <!-- After Export backup: where the file went and what it is for (main.js). -->
           <p id="export-done" class="hint" role="status" hidden></p>
         </div>
@@ -1998,9 +2009,10 @@
               <button id="sync-now-button" class="small" type="button" data-t="sync.now"></button>
               <button id="sync-show-code-button" class="small" type="button" data-t="sync.showCode"></button>
               <button id="sync-off-button" class="small" type="button" data-t="sync.turnOff"></button>
-              <button id="sync-delete-button" class="small danger" type="button" data-t="sync.deleteData"></button>
             </div>
             <p><button class="link-button sync-privacy-button" type="button" data-t="sync.privacy"></button></p>
+            <!-- Rarely needed and not undone on any device: apart from the everyday row. -->
+            <p><button id="sync-delete-button" class="small danger" type="button" data-t="sync.deleteData"></button></p>
           </div>
         </div>
 

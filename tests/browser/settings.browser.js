@@ -673,4 +673,17 @@ describe('settings', { concurrency: false }, () => {
         document.getElementById('stroke-count').textContent.startsWith('1/')`,
     );
   });
+
+  it('keeps one kind of card on, and says so', async () => {
+    await openSettings(page, 'settings-learning');
+    const boxes = `[...document.querySelectorAll('#settings-panel [data-card-type]')]`;
+    const setAll = (on) =>
+      page.evaluate(`${boxes}.forEach((box) => { box.checked = ${on}; box.dispatchEvent(new Event('change', { bubbles: true })); })`);
+    await setAll(false);
+    assert.equal(await page.evaluate(`${boxes}.filter((box) => box.checked).length`), 1);
+    assert.equal(await textOf(page, 'card-types-note'), 'At least one stays on.');
+    await setAll(true);
+    assert.equal(await isShown(page, 'card-types-note'), false);
+    await tap(page, 'settings-close');
+  });
 });

@@ -117,6 +117,9 @@ export function createWordDialog(shared) {
     editPinyin.value = word.pinyin;
     editPinyinTaiwan.value = word.pinyinTaiwan || '';
     editPinyinAlso.value = word.pinyinAlso || '';
+    // Not for a sentence or radical; unfolded when the word has one.
+    byId('edit-readings-row').hidden = sentence || isRadical(word);
+    byId('edit-readings-row').open = Boolean(word.pinyinAlso);
     editCardScript.value = word.cardScript || '';
     // One checkbox per deck of the learner's own, in the fold-out "Decks".
     // The ready-made decks are not changed here (the owner, 2026-10-18: a

@@ -45,6 +45,7 @@
 - **Accepted tones are wider than shown readings** (`toneAnswers`): as a *variant*, the other region's tone; a tone CC-CEDICT links to the listed one as a mainland and Taiwan reading of the character; and the character's full tone where the list says neutral. These accept some things neither standard says (yìnggāi for 應該), so a variant answer is pointed out on the card with the listed reading.
 - **A neutral tone where the list has a full one** (the owner, 2026-10-13): a pointed-out variant where CC-CEDICT also gives the word a neutral reading (`neutralWords`, 122 words: 東西 dōngxi, 知道); simply right where the owner added it in "Readings also accepted on tone cards" (`pinyinAlso`, not part of the ID, any reading, used only by tone cards and search). Elsewhere neutral is wrong.
 - **The tone table** `data/cedict/tones.json` is built by `scripts/build-tone-table.js`, run by hand (the only script using the internet); CC BY-SA 4.0. Loaded with a dynamic `import()`; if it fails, tones are judged against the word list alone.
+- **"Readings also accepted on tone cards" is a fold** in a word's panel (`edit-readings-row`; the owner, 2026-12-07), open by itself when the word has one (`pinyinAlso`), with a line on what it is for. The Taiwan reading stays beside the main one (`placeReadingBoxes`).
 
 ## Zhuyin
 

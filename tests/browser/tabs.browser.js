@@ -312,6 +312,10 @@ describe('the Decks and Words tabs', { concurrency: false }, () => {
     await waitUntil(page, dot, 'the reminder');
     assert.equal(await page.evaluate(`document.getElementById('settings-button').classList.contains('reminder')`), true);
     assert.equal(await page.evaluate(`document.getElementById('backup-due-line').hidden`), false);
+    // The menu's line opens the group it is about, Export in sight.
+    await tap(page, 'backup-due-line');
+    await waitUntil(page, `document.getElementById('settings-panel').open && !document.getElementById('settings-data').hidden`, 'Your data and backups');
+    await tap(page, 'settings-close');
     // In Settings the dot is on the group it is about, in the list.
     await tap(page, 'settings-button');
     assert.equal(await page.evaluate(`document.querySelector('#settings-nav [data-group="settings-data"]').classList.contains('reminder')`), true);
