@@ -511,6 +511,7 @@ dialog.side-menu::backdrop {
 .backup-due-line {
   margin: 0;
   padding: 0 var(--space-medium);
+  text-align: start;
   font-size: var(--size-small);
   color: var(--muted);
 }
@@ -3319,6 +3320,11 @@ button.menu-button.reminder::after {
   margin: 0 0 var(--space-large);
 }
 
+/* A setting that matters only with another one on (Volume, with sound). */
+.setting[hidden] {
+  display: none;
+}
+
 /* The small round "?" beside a setting, and the explanation it shows, which
    takes a line of its own under the setting. */
 .help-button {
@@ -3349,6 +3355,15 @@ fieldset.setting {
   padding: var(--space-small) var(--space-medium);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+}
+
+/* The leech settings keep their own rows inside the box; the last needs no
+   room under it. */
+fieldset.leech-settings {
+  align-items: stretch;
+}
+fieldset.leech-settings > .setting:last-child {
+  margin-bottom: 0;
 }
 
 /* The kinds of card for reading the other script, one a line as in the
@@ -3390,6 +3405,12 @@ fieldset.setting {
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-small);
+}
+
+/* A quiet link beside a button there ("Choose another file" in the imports)
+   leaves the button its own height. */
+.anki-dialog .buttons {
+  align-items: center;
 }
 
 button {
@@ -3808,8 +3829,8 @@ button.word-entry {
    and --arrow-x for the arrow) and the class beside-above or beside-below.
    As a popover it would be centered by the browser, hence inset and margin.
    Without popovers it is a plain card, hidden with the "hidden" attribute. */
-/* The message about long-term storage under "Learn the next word"
-   (storageMessage.js). */
+/* The message about long-term storage under Learn's message and its
+   button (storageMessage.js). */
 .storage-message {
   margin-top: var(--space-huge);
   padding: var(--space-large) var(--space-large);
@@ -4477,15 +4498,8 @@ button.part.sound .part-role {
   }
 }
 
-/* A switch with its words, as tall as the drop-down lists beside it; the
-   words can be tapped too. */
-.list-tools .switch-label {
-  min-height: var(--tap-small);
-  cursor: pointer;
-}
-
-/* An on/off switch, made from a checkbox (the Words tab's "Dictionary
-   results"): a track with a round knob, to the right when on. appearance:
+/* An on/off switch, made from a checkbox (on Progress, counting
+   simplified and traditional forms apart): a track with a round knob, to the right when on. appearance:
    none takes the browser's own box away, so it can be drawn here. */
 input.switch {
   position: relative;

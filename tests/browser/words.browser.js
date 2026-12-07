@@ -93,23 +93,21 @@ describe('the Decks tab', { concurrency: false }, () => {
     assert.match(row, /waiting$/);
   });
 
-  it('changes the meaning and moves the word to the front', async () => {
+  it('changes the meaning', async () => {
     await page.evaluate(`document.querySelector('#word-list li button').click(); document.getElementById('word-page-edit').click()`);
     await type(page, 'edit-definition', 'owl (the bird)');
     await page.evaluate(`document.getElementById('word-dialog-form').requestSubmit()`);
     await waitUntil(page, `document.querySelector('#word-list li').textContent.includes('the bird')`);
-
-    await page.evaluate(`document.querySelector('#word-list li button').click(); document.getElementById('word-page-edit').click()`);
-    await tap(page, 'study-next-button');
-    await type(page, 'word-search', '');
-    await waitUntil(page, `document.querySelector('#word-list li').textContent.includes('貓頭鷹')`, 'the word at the top of the list');
   });
 
-  it('brings the word up as the next one in the Learn tab', async () => {
-    await openLearn(page);
+  it('brings the word up in Learn from "Learn it now" on its page', async () => {
+    await page.evaluate(`document.querySelector('#word-list li button').click()`);
+    await waitUntil(page, `!document.getElementById('word-page-lesson').hidden`, '"Learn it now"');
+    await tap(page, 'word-page-lesson');
     // A lesson starts with a look at the word.
     await waitUntil(page, `document.getElementById('card-face').textContent.includes('貓頭鷹')`, 'the lesson for the new word');
     assert.equal(await textOf(page, 'words-panel'), '');
+    await type(page, 'word-search', '');
   });
 
   it('fills in a word from the dictionary', async () => {

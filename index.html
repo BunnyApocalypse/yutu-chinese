@@ -111,9 +111,9 @@
             <span data-t="menu.settings"></span>
           </button>
           <!-- Says what the red dot is about (main.js, showBackupStatus). -->
-          <p id="backup-due-line" class="backup-due-line" hidden data-t="menu.backupDue"></p>
+          <button id="backup-due-line" class="link-button backup-due-line" type="button" hidden data-t="menu.backupDue"></button>
           <!-- Or that syncing has been failing too long (main.js, syncIsLate). -->
-          <p id="sync-late-line" class="backup-due-line" hidden data-t="menu.syncLate"></p>
+          <button id="sync-late-line" class="link-button backup-due-line" type="button" hidden data-t="menu.syncLate"></button>
         </div>
       </dialog>
 
@@ -166,9 +166,8 @@
           </button>
           <!-- On a writing card: shows the word's pinyin, which does not count against the grade. -->
           <button id="pinyin-button" class="link-button" type="button" hidden data-t="review.pinyinButton"></button>
-          <!-- Once the answer is showing: the word's page, and its panel to correct it
-               (review.js). Up here, so that nothing is added under the writing area. -->
-          <button id="about-word-button" class="link-button" type="button" data-t-title="review.aboutThisWord" hidden data-t="review.aboutWordButton"></button>
+          <!-- Once the answer is showing: the word's panel to correct it (review.js).
+               Up here, so that nothing is added under the writing area. -->
           <button id="edit-word-button" class="link-button" type="button" data-t-title="review.editThisWord" hidden data-t="review.editWordButton"></button>
         </div>
         <p id="prompt-meaning" class="meaning"></p>
@@ -243,7 +242,7 @@
         <!-- At the end of today's words in Learn: Review, where their cards
              now are (review.js, main.js). -->
         <button id="review-now-button" class="primary" type="button" hidden data-t="review.reviewNow"></button>
-        <button id="learn-next-button" class="primary" type="button" hidden data-t="review.learnNextButton"></button>
+        <button id="learn-next-button" class="primary" type="button" hidden></button>
         <!-- In Review with nothing due, while words wait to have their forms
              in the other script learned: "Learn 简体字 forms · 12" (review.js,
              offerForms; main.js opens Learn on them). -->
@@ -524,16 +523,6 @@
                 <span data-t="decks.deck"></span>
                 <select id="words-deck-select" class="deck-select" data-t-aria-label="decks.deckWhoseWordsAre"></select>
               </label>
-              <!-- Searching the dictionary too, or your words only (wordsPanel.js):
-                   an on/off switch, on to begin with. A checkbox "My words only"
-                   until 2026-10-18: a tester ticked it with nothing searched,
-                   saw nothing change and took it for broken; the owner chose a
-                   switch named for what it shows. role="switch" makes a screen
-                   reader say "on" and "off" instead of "checked". -->
-              <label class="switch-label">
-                <span data-t="decks.dictionaryResults"></span>
-                <input id="dictionary-results" class="switch" type="checkbox" role="switch" checked />
-              </label>
             </div>
           <div class="list-heading">
             <h2><span id="word-list-title" data-t="decks.wordListTitle"></span> (<span id="word-count">0</span>)</h2>
@@ -682,7 +671,7 @@
         <!-- Hanzi Writer draws the character into this SVG. wordFlow.js sets its size and adds the guide grid. -->
         <div id="writing-row" class="writing-row">
           <!-- Beside the writing area: go back to a character skipped by accident, and skip the current character. -->
-          <button id="back-button" class="side-arrow" type="button" data-t-aria-label="study.goBackToThe" data-t-title="study.goBackToThe"><svg class="side-arrow-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19" /></svg></button>
+          <button id="back-button" class="side-arrow" type="button" data-t-aria-label="write.backToCharacter" data-t-title="write.backToCharacter"><svg class="side-arrow-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19" /></svg></button>
           <svg id="writing-area" class="writing-area"></svg>
           <!-- Set into the area's top edge while a leech is traced (review.js). -->
           <span id="trace-label" class="trace-label" hidden></span>
@@ -706,7 +695,7 @@
           <button id="restart-button" type="button" data-t-title="study.clearTheCharacterTo" data-t="study.restartButton"></button>
           <button id="outline-button" type="button" data-t="study.outlineButton"></button>
           <button id="animate-button" type="button" data-t="study.animateButton"></button>
-          <button id="next-button" class="primary" type="button" hidden data-t="study.nextButton"></button>
+          <button id="next-button" class="primary" type="button" hidden></button>
         </div>
 
         <!-- Tone cards: one button per tone. The last is the neutral tone.
@@ -771,10 +760,15 @@
             <span data-t="edit.taiwanReadingIfDifferent"></span>
             <input id="edit-pinyin-taiwan" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
           </label>
+          <!-- Rarely needed (a neutral tone added by hand): folded, open when
+               the word has one (wordDialog.js). -->
+          <details id="edit-readings-row" class="add-list">
+            <summary data-t="edit.readingsAlsoAcceptedOn"></summary>
           <label class="setting stacked">
-            <span data-t="edit.readingsAlsoAcceptedOn"></span>
+            <span class="hint" data-t="edit.pinyinAlsoHint"></span>
             <input id="edit-pinyin-also" type="text" placeholder="xing1qi5" autocomplete="off" autocapitalize="off" spellcheck="false" />
           </label>
+          </details>
           <!-- Only for a sentence (wordsPanel.js). -->
           <label class="setting stacked" hidden>
             <span data-t="edit.wordToFillIn"></span>
@@ -797,7 +791,6 @@
           <p id="word-dialog-note" role="status" class="note"></p>
           <div class="buttons">
             <button type="submit" class="small primary" data-t="edit.save"></button>
-            <button id="study-next-button" class="small" type="button" data-t="edit.studyNextButton"></button>
             <button id="remove-word-button" class="small danger" type="button" data-t="edit.removeWordButton"></button>
           </div>
         </form>
@@ -816,6 +809,7 @@
         <div class="buttons">
           <button id="error-copy-button" class="small primary" type="button" data-t="error.errorCopyButton"></button>
         </div>
+        <p class="hint"><button id="error-feedback-button" class="link-button" type="button" data-t="feedback.sendFeedback"></button></p>
         <button id="error-close-button" class="dialog-close" type="button" data-t-aria-label="common.close" data-t-title="common.close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18" /></svg></button>
       </dialog>
 
@@ -1161,7 +1155,7 @@
             <div class="buttons">
               <button id="know-word-button" class="small" type="button" data-t="page.knowWordButton" hidden></button>
             </div>
-            <p class="hint" data-t-html="page.startOverMakesA"></p>
+            <p id="edit-cards-start-over-hint" class="hint" data-t-html="page.startOverMakesA"></p>
           </details>
           </div>
         </div>
@@ -1268,6 +1262,8 @@
           <p data-t="anki.looksRightPressImport"></p>
           <div class="buttons">
             <button id="anki-import-now" class="small primary" type="button" data-t="anki.ankiImportNow"></button>
+            <!-- The wrong file picked: the file chooser again, straight away. -->
+            <button id="anki-other-file" class="link-button" type="button" data-t="anki.otherFile"></button>
           </div>
         </section>
         <section id="anki-done-step" hidden>
@@ -1345,6 +1341,7 @@
           <p data-t="anki.looksRightPressImport"></p>
           <div class="buttons">
             <button id="skritter-import-now" class="small primary" type="button" data-t="anki.ankiImportNow"></button>
+            <button id="skritter-other-file" class="link-button" type="button" data-t="anki.otherFile"></button>
           </div>
         </section>
         <section id="skritter-done-step" hidden>
@@ -1548,11 +1545,11 @@
             </details>
               <p id="welcome-code" class="sync-code"></p>
               <p class="hint" data-t="sync.codeExplain"></p>
-              <p class="sync-buttons">
-                <button id="welcome-copy-button" class="link-button" type="button" data-t="sync.copy"></button>
-                <button id="welcome-file-button" class="link-button" type="button" data-t="sync.saveFile"></button>
-                <button id="welcome-print-button" class="link-button" type="button" data-t="sync.print"></button>
-              </p>
+              <div class="sync-buttons">
+                <button id="welcome-copy-button" class="small" type="button" data-t="sync.copy"></button>
+                <button id="welcome-file-button" class="small" type="button" data-t="sync.saveFile"></button>
+                <button id="welcome-print-button" class="small" type="button" data-t="sync.print"></button>
+              </div>
               <p id="welcome-code-note" class="hint" role="status"></p>
               <label><input id="welcome-code-saved" type="checkbox" /> <span data-t="welcome.codeSaved"></span></label>
               <div id="welcome-qr"></div>
@@ -1709,6 +1706,7 @@
           <label><input type="checkbox" data-card-type="pinyin" /> <span data-t="settings.cardTypePinyin"></span></label>
           <label><input type="checkbox" data-card-type="tone" /> <span data-t="settings.cardTypeTone"></span></label>
           <label><input type="checkbox" data-card-type="writing" /> <span data-t="settings.cardTypeWriting"></span></label>
+          <p id="card-types-note" class="hint" role="status" hidden data-t="settings.atLeastOneStaysOn"></p>
         </fieldset>
 
         <!-- Reading the script the cards are not in, without writing it
@@ -1734,6 +1732,7 @@
             <label><input type="checkbox" data-other-script-type="pinyin" /> <span data-t="settings.otherScriptPinyin"></span></label>
             <label><input type="checkbox" data-other-script-type="tone" /> <span data-t="settings.otherScriptTone"></span></label>
             <label><input type="checkbox" data-other-script-type="writing" /> <span data-t="settings.otherScriptWriting"></span></label>
+            <p id="other-script-types-note" class="hint" role="status" hidden data-t="settings.atLeastOneStaysOn"></p>
           </div>
         </fieldset>
 
@@ -1749,6 +1748,10 @@
             </select>
           </label>
           <span class="hint" data-t="settings.sentencesHint"></span>
+          <!-- Here, with the sentence cards, since 2026-12-07 (in Daily study
+               before, where the owner put it on 2026-11-04). -->
+          <label><input id="example-sentences-checkbox" type="checkbox" /> <span data-t="settings.addExampleSentences"></span></label>
+          <p class="hint" data-t="settings.addExampleSentencesHint"></p>
         </fieldset>
 
         <div class="setting">
@@ -1793,15 +1796,14 @@
         </div>
 
         <div class="setting">
-          <label><input id="example-sentences-checkbox" type="checkbox" /> <span data-t="settings.addExampleSentences"></span></label>
-          <p class="hint" data-t="settings.addExampleSentencesHint"></p>
-        </div>
-
-        <div class="setting">
           <label><input id="lessons-checkbox" type="checkbox" /> <span data-t="settings.lessons"></span></label>
           <p class="hint" data-t="settings.lessonsHint"></p>
         </div>
 
+        <!-- The three leech settings under a heading of their own, as Sentences
+             has (the owner, 2026-12-07). -->
+        <fieldset class="setting leech-settings">
+          <legend data-t="settings.leeches"></legend>
         <label class="setting">
           <span data-t="settings.leechAfter"></span>
           <input id="leech-input" type="number" min="2" max="30" inputmode="numeric" data-t-aria-label="settings.leechInput" />
@@ -1821,6 +1823,7 @@
           <label><input id="trace-leeches-checkbox" type="checkbox" /> <span data-t="settings.traceLeeches"></span></label>
           <p class="hint" data-t="settings.traceLeechesHint"></p>
         </div>
+        </fieldset>
 
         <div class="setting">
           <label><input id="streaks-checkbox" type="checkbox" /> <span data-t="settings.streaks"></span></label>
@@ -1937,10 +1940,11 @@
           <p id="backup-status" class="hint"></p>
         <div class="setting">
           <button id="export-button" class="small" type="button" data-t="settings.exportBackup"></button>
-          <!-- Switching the reminder dot off, or back on (main.js). -->
-          <button id="backup-reminder-button" class="small" type="button" data-t="settings.stopBackupReminders"></button>
           <button id="import-button" class="small" type="button" data-t="settings.importBackup"></button>
           <input id="import-file" type="file" accept="application/json,.json" hidden />
+          <!-- Switching the reminder dot off, or back on (main.js): quiet, after
+               Import, so that Export stands out when a backup is due. -->
+          <button id="backup-reminder-button" class="link-button" type="button" data-t="settings.stopBackupReminders"></button>
           <!-- After Export backup: where the file went and what it is for (main.js). -->
           <p id="export-done" class="hint" role="status" hidden></p>
         </div>
@@ -2006,9 +2010,10 @@
               <button id="sync-now-button" class="small" type="button" data-t="sync.now"></button>
               <button id="sync-show-code-button" class="small" type="button" data-t="sync.showCode"></button>
               <button id="sync-off-button" class="small" type="button" data-t="sync.turnOff"></button>
-              <button id="sync-delete-button" class="small danger" type="button" data-t="sync.deleteData"></button>
             </div>
             <p><button class="link-button sync-privacy-button" type="button" data-t="sync.privacy"></button></p>
+            <!-- Rarely needed and not undone on any device: apart from the everyday row. -->
+            <p><button id="sync-delete-button" class="small danger" type="button" data-t="sync.deleteData"></button></p>
           </div>
         </div>
 

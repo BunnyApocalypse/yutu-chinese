@@ -1,5 +1,5 @@
 // Practice at the end of Review (tester 4, 2026-10-27; the owner chose
-// practice that saves nothing): "Practice again" goes through today's cards,
+// practice that saves nothing): "Practice today's cards" goes through them,
 // those missed today first, with "Next card" in the grades' place; at its
 // end "Practice all my cards" goes through every card. Nothing is saved.
 //
@@ -111,9 +111,9 @@ describe('practice at the end of Review', { concurrency: false }, () => {
 
   it("goes through today's cards, missed first, then all, saving nothing", { timeout: 60000 }, async () => {
     const before = await saved();
-    await waitUntil(page, `!document.getElementById('practice-round-button').hidden`, 'Practice again');
+    await waitUntil(page, `!document.getElementById('practice-round-button').hidden`, 'Practice today’s cards');
     assert.match(await textOf(page, 'done-message'), /^All done for now/);
-    assert.equal(await textOf(page, 'practice-round-button'), 'Practice again');
+    assert.equal(await textOf(page, 'practice-round-button'), 'Practice today’s cards');
     await tap(page, 'practice-round-button');
 
     // The writing card missed today comes first.

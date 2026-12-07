@@ -34,6 +34,7 @@ The owner's file: 9,912 cards, 9,440 studied, of 2,476 words; 2,043 sessions wit
 - **Which section** a Skritter section belongs to (`listsOfWords`): the list it is found with in every item that names it, leaving out the learner's own lists, whose sections the file has; a section found with two lists belongs to neither. On the owner's file: 38 words with a list but no known section, 664 words in no list named with only the suggestions (in "Skritter").
 - **Banned** in Skritter (and not unbanned): those kinds suspended (`suspended`). In the owner's file the banned words were never studied, so they don't come over at all.
 - **The result:** new words, words already there, cards keeping Skritter's schedule with how many reviews, words suspended, cards left alone; then the words left out, by their characters.
+- **"Choose another file"** (`skritter-other-file`, beside Import on the check step, as in the Anki import; 2026-12-07).
 
 ## Schedules
 

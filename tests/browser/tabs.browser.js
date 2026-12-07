@@ -247,11 +247,7 @@ describe('the Decks and Words tabs', { concurrency: false }, () => {
     await waitUntil(page, `[...document.querySelectorAll('#word-list li')].some((row) => row.textContent.startsWith('老師'))`, '老師 among your words');
     await waitUntil(page, `!${dictionaryRows}.some((row) => row.startsWith('老師'))`, '老師 out of the dictionary\'s list');
 
-    // "Dictionary results" switched off leaves the dictionary out; so does a deck's page.
-    await page.evaluate(`document.getElementById('dictionary-results').click()`);
-    await waitUntil(page, `document.getElementById('dictionary-part').hidden`, 'the dictionary gone');
-    await page.evaluate(`document.getElementById('dictionary-results').click()`);
-    await waitUntil(page, `!document.getElementById('dictionary-part').hidden`, 'the dictionary back');
+    // A deck's page leaves the dictionary out.
     await tap(page, 'decks-tab');
     await waitUntil(page, `document.getElementById('dictionary-part').hidden`, 'no dictionary on the Decks tab');
     await type(page, 'word-search', '');
@@ -316,6 +312,10 @@ describe('the Decks and Words tabs', { concurrency: false }, () => {
     await waitUntil(page, dot, 'the reminder');
     assert.equal(await page.evaluate(`document.getElementById('settings-button').classList.contains('reminder')`), true);
     assert.equal(await page.evaluate(`document.getElementById('backup-due-line').hidden`), false);
+    // The menu's line opens the group it is about, Export in sight.
+    await tap(page, 'backup-due-line');
+    await waitUntil(page, `document.getElementById('settings-panel').open && !document.getElementById('settings-data').hidden`, 'Your data and backups');
+    await tap(page, 'settings-close');
     // In Settings the dot is on the group it is about, in the list.
     await tap(page, 'settings-button');
     assert.equal(await page.evaluate(`document.querySelector('#settings-nav [data-group="settings-data"]').classList.contains('reminder')`), true);

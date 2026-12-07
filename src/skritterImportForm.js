@@ -111,6 +111,7 @@ export function createSkritterImport(shared, dictionaryLoader) {
 
   // The real file chooser is a hidden <input type="file">; the button opens it.
   byId('skritter-file-button').addEventListener('click', () => fileInput.click());
+  byId('skritter-other-file').addEventListener('click', () => fileInput.click());
   fileInput.addEventListener('change', async () => {
     const file = fileInput.files[0];
     fileInput.value = ''; // so choosing the same file again still counts

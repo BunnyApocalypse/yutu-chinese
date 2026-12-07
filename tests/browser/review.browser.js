@@ -1188,6 +1188,11 @@ describe('grading in Review', { concurrency: false }, () => {
     await waitUntil(page, `/due in/.test(${writingRow})`, 'the writing card due later', 5000).catch(async (error) => {
       throw new Error(`${error.message}: ${await page.evaluate(writingRow)}`);
     });
+    // From Review, the facts only: Start over, Suspend and "I know this
+    // word" would change the card on screen behind Review's back.
+    assert.equal(await page.evaluate(`document.querySelectorAll('#edit-cards button').length`), 0);
+    assert.equal(await isShown(page, 'know-word-button'), false);
+    assert.equal(await isShown(page, 'edit-cards-start-over-hint'), false);
     await tap(page, 'word-page-close');
   });
 });

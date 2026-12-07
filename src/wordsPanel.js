@@ -103,7 +103,6 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
 
   const countElement = byId('word-count');
   const searchInput = byId('word-search');
-  const dictionaryResults = byId('dictionary-results');
   const dictionaryPart = byId('dictionary-part');
   const dictionaryList = byId('dictionary-list');
   const dictionaryNote = byId('dictionary-note');
@@ -181,7 +180,7 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
     // A deck's page lists its words under it (the owner, 2026-10-14: it felt
     // strange to open a deck and not see them); the front page does not.
     byId('words-part').classList.toggle('view-hidden', !onWords && !openDeckId);
-    // The deck chooser and Free practice belong to the Words tab.
+    // The deck chooser belongs to the Words tab.
     byId('words-tab-tools').classList.toggle('view-hidden', !onWords);
     // "My decks" and "Ready-made decks" belong to the Decks tab.
     byId('my-decks-button').parentElement.classList.toggle('view-hidden', onWords);
@@ -277,6 +276,8 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
     afterChange: () => afterChange(),
     // The word open in the pop-up panel was changed from the fold-out.
     onWordChanged: (word) => wordDialog.wordChanged(word),
+    // Not in Review or Learn: the card on screen would not hear of it.
+    canAct: () => canPractice(),
   });
 
   // A word's pop-up panel, and its cards on its page (wordDialog.js).
@@ -444,10 +445,15 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
       byId('place-title').hidden = onDeckPage;
     }
     byId('deck-adding').hidden = !openDeck();
-    // (A deck without words has it as its main button already.)
+    // (A deck without words has it as its main button already.) Only on the
+    // Decks tab: the Words tab shares the word list, but the adding panel
+    // sits inside the Decks part and adds to the Decks tab's open deck, so
+    // there a tap opened nothing to be seen.
     const deck = openDeck();
     byId('add-to-deck-button').hidden =
-      !deck || !data.words().some((word) => isInDecks(word, deckWithInside(data.decks(), deck.id)));
+      view !== 'decks' ||
+      !deck ||
+      !data.words().some((word) => isInDecks(word, deckWithInside(data.decks(), deck.id)));
     byId('word-list-title').textContent = t(listDeck() ? 'words.inThisDeck' : 'decks.wordListTitle');
   }
 
@@ -835,7 +841,6 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
   searchInput.addEventListener('input', renderList);
   filterSelect.addEventListener('change', renderList);
   sortSelect.addEventListener('change', renderList);
-  dictionaryResults.addEventListener('change', renderList);
 
   // ---- The dictionary under your words (Words tab) ----
 
@@ -860,7 +865,6 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
   function dictionaryWanted() {
     return (
       view === 'words' &&
-      dictionaryResults.checked &&
       filterSelect.value === '' &&
       !cardsPanel.selecting() &&
       searchInput.value.trim() !== ''
@@ -934,7 +938,7 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
   // The dictionary is fetched as soon as the search box is tapped on the
   // Words tab, so that it is usually there by the time a word is typed.
   searchInput.addEventListener('focus', () => {
-    if (view === 'words' && dictionaryResults.checked) {
+    if (view === 'words') {
       loadDictionary();
     }
   });
@@ -1002,7 +1006,7 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
   //
   // After a word is added (the owner, 2026-10-16, from a tester who wanted to
   // learn a word just added without looking for it): the word goes to the
-  // front of the line, as "Learn this word next" does, and Learn opens on the deck it
+  // front of the line, and Learn opens on the deck it
   // was added to. Offered in the panel for adding and on the word's page
   // after adding it from the dictionary (wordPage.js).
   async function learnNow(wordIdToLearn, deckId) {

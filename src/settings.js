@@ -251,6 +251,8 @@ export async function createSettings(elements, onChange) {
     streakGoal.hidden = !settings.streaks;
     soundSelect.value = settings.sound;
     volumeInput.value = Math.round(settings.volume * 100);
+    // Volume matters only with sound on (letting go of it plays a word).
+    volumeInput.closest('.setting').hidden = settings.sound === 'off';
     sentenceReadingCheckbox.checked = settings.sentenceReading;
     sentenceWritingSelect.value = settings.sentenceWriting;
     for (const checkbox of typeCheckboxes) {
@@ -398,13 +400,19 @@ export async function createSettings(elements, onChange) {
   });
 
   leechActionSelect.addEventListener('change', () => change('leechAction', leechActionSelect.value));
-  soundSelect.addEventListener('change', () => change('sound', soundSelect.value));
+  soundSelect.addEventListener('change', () => {
+    volumeInput.closest('.setting').hidden = soundSelect.value === 'off';
+    change('sound', soundSelect.value);
+  });
   sentenceReadingCheckbox.addEventListener('change', () => change('sentenceReading', sentenceReadingCheckbox.checked));
   sentenceWritingSelect.addEventListener('change', () => change('sentenceWriting', sentenceWritingSelect.value));
   // "change" comes when the slider is let go of. A word is spoken then, so
   // the new volume can be heard against whatever else is playing.
   volumeInput.addEventListener('change', async () => {
     await change('volume', Number(volumeInput.value) / 100);
+    if (settings.sound === 'off') {
+      return;
+    }
     speak({ simplified: '中文', traditional: '中文', pinyin: 'Zhong1wen2' }, 'Zhong1wen2', 'mainland', settings.volume);
   });
 
@@ -435,8 +443,10 @@ export async function createSettings(elements, onChange) {
   for (const checkbox of typeCheckboxes) {
     checkbox.addEventListener('change', () => {
       const enabled = typeCheckboxes.filter((box) => box.checked).map((box) => box.dataset.cardType);
+      // With no card type on there would be nothing to review; ticked
+      // again, with a line saying so (it looked like a broken tap).
+      document.getElementById('card-types-note').hidden = enabled.length > 0;
       if (enabled.length === 0) {
-        // With no card type on there would be nothing to review.
         checkbox.checked = true;
         return;
       }
@@ -453,8 +463,9 @@ export async function createSettings(elements, onChange) {
       const chosen = otherScriptCheckboxes
         .filter((box) => box.checked)
         .map((box) => box.dataset.otherScriptType);
+      // None at all is what "No words" above is for.
+      document.getElementById('other-script-types-note').hidden = chosen.length > 0;
       if (chosen.length === 0) {
-        // None at all is what "No words" above is for.
         checkbox.checked = true;
         return;
       }

@@ -168,7 +168,6 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     verdictRow,
     practiceAgainButton,
     editWordButton,
-    aboutWordButton,
     leechTag,
     listenButton,
     noticeElement,
@@ -467,7 +466,6 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     practiceAgainButton.textContent = t('study.practiceAgainButton');
     practiceAgainButton.hidden = true;
     editWordButton.hidden = true;
-    aboutWordButton.hidden = true;
     cardAboutButton.hidden = true;
     leechTag.hidden = true;
     options = null;
@@ -1000,7 +998,6 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     openAbout();
   });
 
-  aboutWordButton.addEventListener('click', () => openAbout());
   function openAbout() {
     if (!current) {
       return;
@@ -1305,7 +1302,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   const refilledParts = [typeElement, meaningElement, pinyinElement, cardFace, gradeRow, noticeElement, scriptFlag];
   const hiddenParts = [
     pinyinButton, wordRow, statusRow, writingRow, writingButtons, toneButtonRow, practiceAgainButton,
-    verdictRow, strokeCountElement, editWordButton, aboutWordButton, leechTag, cardAboutButton, listenButton, studyArea,
+    verdictRow, strokeCountElement, editWordButton, leechTag, cardAboutButton, listenButton, studyArea,
   ];
 
   // Sets the card on screen aside as it is, for bringBack: what it was
@@ -2932,7 +2929,6 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     typeElement.textContent = '';
     showStrip();
     doneMessage.textContent = message;
-    learnNextButton.textContent = t('review.learnNextButton');
     learnNextButton.classList.add('primary');
     learnNextButton.hidden = !canGoOn;
     reviewNowButton.hidden = true;
@@ -3989,6 +3985,11 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       (plan.newWordsLeftToday > 0
         ? ` · ${t(plan.fromAnki ? 'review.moreNewToday' : 'review.toWriteAgain', { count: plan.newWordsLeftToday })}`
         : '');
+    // With no words at all the message below says it all (emptied, not
+    // hidden: Learn fills the same line without showing it again).
+    if (data.words().length === 0) {
+      countsElement.textContent = '';
+    }
 
     if (limitReached) {
       current = null;

@@ -155,6 +155,11 @@ watchForErrors({
   closeButton: byId('error-close-button'),
 });
 showVersion();
+// From the error pop-up: "Send feedback", with the details copied above.
+byId('error-feedback-button').addEventListener('click', () => {
+  byId('error-dialog').close();
+  byId('feedback-button').click();
+});
 
 // The page about the app sends anyone who has used the app on to it (siteVisit.js).
 noteAppUsed();
@@ -820,6 +825,16 @@ async function showBackupStatus() {
   document.querySelector('#settings-nav [data-group="settings-data"]').classList.toggle('reminder', due || late);
 }
 
+// The menu's line under Settings opens the group it is about, as the
+// pop-up about late syncing does.
+for (const id of ['backup-due-line', 'sync-late-line']) {
+  byId(id).addEventListener('click', () => {
+    byId('settings-button').click();
+    document.querySelector('#settings-nav [data-group="settings-data"]').click();
+    byId(id === 'sync-late-line' ? 'sync-setting' : 'export-button').scrollIntoView({ block: 'start' });
+  });
+}
+
 byId('backup-reminder-button').addEventListener('click', async () => {
   const off = await getSetting('backupReminderOff', false);
   if (!off) {
@@ -1210,7 +1225,6 @@ async function startUp() {
       verdictRow: byId('verdict-row'),
       practiceAgainButton: byId('practice-again-button'),
       editWordButton: byId('edit-word-button'),
-      aboutWordButton: byId('about-word-button'),
       leechTag: byId('leech-tag'),
       listenButton: byId('listen-button'),
       noticeElement: byId('review-notice'),

@@ -443,7 +443,7 @@ export async function setUpOffline({ statusElement, keepElement, updateButton, k
     show();
   });
   if (!complete) {
-    state.data += ' Not finished; it continues the next time the app is opened with a connection.';
+    state.data += ` ${t('offline.notFinished')}`;
     show();
   }
 
@@ -464,7 +464,7 @@ export async function setUpOffline({ statusElement, keepElement, updateButton, k
       show();
     });
     if (!all && state.audio !== '') {
-      state.audio += ' Not finished; it continues the next time the app is opened with a connection.';
+      state.audio += ` ${t('offline.notFinished')}`;
       show();
     }
   };
