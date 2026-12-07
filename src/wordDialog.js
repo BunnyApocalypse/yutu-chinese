@@ -1,5 +1,5 @@
 // A word's pop-up panel: changing it (its characters, readings, meaning,
-// decks), moving it to the front of the line ("Learn this word next"), removing it; and
+// decks), removing it; and
 // on a word's page, how its cards stand and the boxes for suspending them.
 // Moved here from wordsPanel.js on 2026-10-17, when it was split by screen;
 // the two share the word that is open.
@@ -19,7 +19,7 @@ import { deckTree, readyMadeDeck } from './decks.js';
 import { ask } from './confirm.js';
 import { isSentence, sentenceId, clozeInBoth } from './sentences.js';
 import { isRadical } from './radicals.js';
-import { checkWord, orderForStudyingNext, scriptFor, withFormerId } from './words.js';
+import { checkWord, scriptFor, withFormerId } from './words.js';
 import { charsWithoutData } from './charData.js';
 import { t, formatList } from './text.js';
 
@@ -54,7 +54,6 @@ export function createWordDialog(shared) {
   const editCardScript = byId('edit-card-script');
   const editCloze = byId('edit-cloze');
   const dialogNote = byId('word-dialog-note');
-  const studyNextButton = byId('study-next-button');
   const saveButton = byId('word-dialog-form').querySelector('button[type="submit"]');
 
   // The word open in the dialog.
@@ -150,8 +149,6 @@ export function createWordDialog(shared) {
     showDeckCount();
     dialogNote.textContent = '';
     warnedFor = null;
-    // Only a word still waiting can be moved to the front of the line.
-    studyNextButton.hidden = studied;
     // showModal() opens a <dialog> on top of the page and dims the rest.
     dialog.showModal();
   }
@@ -338,14 +335,6 @@ export function createWordDialog(shared) {
     dialog.close();
   }
 
-  studyNextButton.addEventListener('click', async () => {
-    const moved = { ...openWord, order: orderForStudyingNext(shared.words()) };
-    await putAll('words', [moved]);
-    await shared.afterWordChange(moved);
-    dialogResult = { changed: true, word: moved };
-    dialog.close();
-  });
-
   // Asks, then removes the word with its cards (not its reviews). Returns
   // true if it was removed. Here, and on a word's page (wordPage.js).
   async function removeAsked(word) {
@@ -394,7 +383,6 @@ export function createWordDialog(shared) {
     wordChanged(word) {
       openWord = word;
       dialogResult = { changed: true, word };
-      studyNextButton.hidden = shared.isLearned(word.id);
       showDialogStatus(word);
     },
 

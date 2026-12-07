@@ -523,16 +523,6 @@
                 <span data-t="decks.deck"></span>
                 <select id="words-deck-select" class="deck-select" data-t-aria-label="decks.deckWhoseWordsAre"></select>
               </label>
-              <!-- Searching the dictionary too, or your words only (wordsPanel.js):
-                   an on/off switch, on to begin with. A checkbox "My words only"
-                   until 2026-10-18: a tester ticked it with nothing searched,
-                   saw nothing change and took it for broken; the owner chose a
-                   switch named for what it shows. role="switch" makes a screen
-                   reader say "on" and "off" instead of "checked". -->
-              <label class="switch-label">
-                <span data-t="decks.dictionaryResults"></span>
-                <input id="dictionary-results" class="switch" type="checkbox" role="switch" checked />
-              </label>
             </div>
           <div class="list-heading">
             <h2><span id="word-list-title" data-t="decks.wordListTitle"></span> (<span id="word-count">0</span>)</h2>
@@ -796,7 +786,6 @@
           <p id="word-dialog-note" role="status" class="note"></p>
           <div class="buttons">
             <button type="submit" class="small primary" data-t="edit.save"></button>
-            <button id="study-next-button" class="small" type="button" data-t="edit.studyNextButton"></button>
             <button id="remove-word-button" class="small danger" type="button" data-t="edit.removeWordButton"></button>
           </div>
         </form>
@@ -1800,6 +1789,10 @@
           <p class="hint" data-t="settings.lessonsHint"></p>
         </div>
 
+        <!-- The three leech settings under a heading of their own, as Sentences
+             has (the owner, 2026-12-07). -->
+        <fieldset class="setting leech-settings">
+          <legend data-t="settings.leeches"></legend>
         <label class="setting">
           <span data-t="settings.leechAfter"></span>
           <input id="leech-input" type="number" min="2" max="30" inputmode="numeric" data-t-aria-label="settings.leechInput" />
@@ -1819,6 +1812,7 @@
           <label><input id="trace-leeches-checkbox" type="checkbox" /> <span data-t="settings.traceLeeches"></span></label>
           <p class="hint" data-t="settings.traceLeechesHint"></p>
         </div>
+        </fieldset>
 
         <div class="setting">
           <label><input id="streaks-checkbox" type="checkbox" /> <span data-t="settings.streaks"></span></label>

@@ -111,6 +111,14 @@ describe('the word page', { concurrency: false }, () => {
     assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('#word-page-add select:first-of-type option')].map((option) => option.textContent)`), ['mén', 'Mén']);
     assert.equal(await isShown(page, 'word-page-edit'), false);
     assert.equal(await isShown(page, 'word-page-back'), true);
+    // The phone's Back (requestClose, as src/backButton.js closes a pop-up)
+    // goes back one page, as "‹ Back" does, and leaves the page open.
+    await page.evaluate(`document.getElementById('word-page').requestClose()`);
+    await waitUntil(page, shown('我們|wo3men5'), 'the word\'s page again, after Back');
+    assert.equal(await page.evaluate(`document.getElementById('word-page').open`), true);
+    // And "‹ Back" itself.
+    await page.evaluate(`document.querySelector('#word-page-body .part.sound').click()`);
+    await waitUntil(page, shown('門'), 'the page of 門 again');
     await tap(page, 'word-page-back');
     await waitUntil(page, shown('我們|wo3men5'), 'the word\'s page again');
 

@@ -1292,9 +1292,21 @@ export function createWordPage({
     return show(target);
   }
 
-  backButton.addEventListener('click', () => {
+  function stepBack() {
     trail.pop();
     show(trail.at(-1));
+  }
+  backButton.addEventListener('click', stepBack);
+  // The phone's Back (and Esc) goes back through the trail as "‹ Back" does,
+  // and closes the page only from the first (the owner, 2026-12-07; before,
+  // it closed the whole trail). Back closes a pop-up through its "cancel"
+  // event (requestClose, backButton.js), which can be refused, and the
+  // Back button's handling then keeps the page's place in the history.
+  dialog.addEventListener('cancel', (event) => {
+    if (trail.length > 1) {
+      event.preventDefault();
+      stepBack();
+    }
   });
   byId('word-page-close').addEventListener('click', () => dialog.close());
   editButton.addEventListener('click', () => {
