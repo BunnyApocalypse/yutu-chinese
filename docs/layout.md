@@ -58,7 +58,7 @@
 - `src/scriptCards.js`: files writing cards under the script they were learned in (`docs/cards.md`).
 - `src/backup.js`: build, check and restore a backup file.
 - `src/importWorker.js`: Import backup's reading, combining and saving on a second thread (a Web Worker), asked by `main.js`.
-- `src/wordPage.js`: the page of a word or character (`docs/word-page.md`); `src/notes.js`, `src/characters.js` and `src/characterTips.js` are the plain calculation behind it (learning notes and example sentences; the parts of characters and their sound parts; "How to remember it").
+- `src/wordPage.js`: the page of a word or character (`docs/word-page.md`); `src/notes.js`, `src/characters.js` and `src/characterTips.js` are the plain calculation behind it (learning notes and example sentences; the parts of characters and their sound parts; "How to remember it"), and `src/wordsWithCharacter.js` (the words a character is used in, from your words and the HSK and TOCFL lists).
 - `data/notes/`: learning notes and example sentences per level, CC BY-SA 4.0. `data/character-tips/`: "How to remember it" for characters, CC BY-SA 4.0. `data/word-tips/`: which characters make up a word, for a leech of the word, CC BY-SA 4.0. `local/`: development-only downloads, git-ignored.
 - `src/confirm.js`: the app's own panel for asking before something that cannot be undone.
 - `src/sentences.js`: sentences as things to study (`docs/word-page.md`). Plain calculation.
@@ -139,3 +139,4 @@
 - `tests/browser/tabs.browser.js`: what the Decks tab and the Words tab each show; `wordPage.browser.js`, `sentences.browser.js`, `sound.browser.js`: the word page, sentences, and hearing a word.
 - `tests/merge.test.js`, `tests/browser/merge.browser.js`: combining backups, as a calculation and in the app.
 - `tests/words.test.js`, `tests/dictionary.test.js`: tests for `src/words.js` and `src/dictionary.js`; the second also checks every line of the real dictionary.
+- `tests/wordsWithCharacter.test.js`: tests for `src/wordsWithCharacter.js`, on made-up lists and the real HSK and TOCFL lists.

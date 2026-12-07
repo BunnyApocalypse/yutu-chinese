@@ -140,6 +140,7 @@
 .app-sample button.icon-button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 36px; height: 36px; min-height: 0px; padding: 0px; border-radius: 50%; color: var(--accent); position: relative; }
 .app-sample button.icon-button::before { content: ""; position: absolute; inset: -4px; }
 .app-sample .meaning { font-size: var(--size-title); }
+.app-sample .link-button { display: block; margin: var(--space-medium) auto 0; min-height: var(--tap-small); padding: 0 var(--space-small); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: none; font-size: var(--size-small); color: var(--quiet-text); text-decoration: var(--quiet-line); text-underline-offset: 0.2em; }
 .app-sample .note { margin: 0px; font-size: var(--size-small); color: var(--warn); }
 .app-sample .note:empty { display: none; }
 .app-sample .settings-panel { width: min(92vw, 420px); padding: var(--space-huge); border: 1px solid var(--border); border-radius: var(--radius-large); background: var(--bg); color: var(--text); }
@@ -162,6 +163,12 @@
 .app-sample button.chip-button { min-height: var(--tap-least); padding: 2px var(--space-small); background: var(--surface); color: var(--text-soft); font-size: var(--size-tiny); }
 .app-sample .page-section { margin-top: var(--space-large); padding-top: var(--space-medium); border-top: 1px solid var(--line); }
 .app-sample .page-section h3 { margin: 0 0 var(--space-small); font-size: var(--size-body); }
+.app-sample .words-with { margin-top: var(--space-small); }
+.app-sample .words-with .hint { margin: 0px; }
+.app-sample .words-with .link-button { margin: var(--space-tiny) 0 0; padding: 0px; }
+.app-sample .page-sources { margin-top: var(--space-large); padding-top: var(--space-medium); border-top: 1px solid var(--border-soft); }
+.app-sample .page-sources .hint { margin: 0 0 var(--space-tiny); }
+.app-sample .page-sources .link-button { margin: var(--space-small) 0 0; padding: 0px; }
 .app-sample .page-pinyin { margin: 0px 0px 2px; color: var(--accent); }
 .app-sample .page-note,
 .app-sample .page-english { margin: 0 0 var(--space-small); }
@@ -175,6 +182,7 @@
 .app-sample button.note-word { position: relative; }
 .app-sample button.sentence-word::after,
 .app-sample button.note-word::after { content: ""; position: absolute; inset: -4px 0px; }
+.app-sample button.note-word + button.note-word { margin-left: 2px; }
 .app-sample .character-card { margin-bottom: var(--space-medium); }
 .app-sample .character-top { display: flex; align-items: center; gap: var(--space-medium); }
 .app-sample .character-top p { margin: 0px; font-size: var(--size-small); color: var(--muted); }
@@ -185,7 +193,7 @@
 .app-sample .part-role { font-size: var(--size-tiny); text-transform: uppercase; letter-spacing: 0.05em; }
 .app-sample button.part.meaning .part-role { color: var(--success-text); }
 .app-sample button.part.sound .part-role { color: var(--accent); }
-.app-sample .character-tip { margin: 0 0 var(--space-small); padding: var(--space-small) var(--space-medium); background: var(--raised); border: 1px solid var(--border-soft); border-radius: var(--radius); font-size: var(--size-small); }
+.app-sample .character-tip { margin: 0 0 var(--space-small); padding: var(--space-small) var(--space-medium); border: 1px solid var(--border-soft); border-radius: var(--radius); font-size: var(--size-small); }
 .app-sample .character-tip-heading,
 .app-sample .character-tip-text { margin: 0px; }
 .app-sample .character-tip-heading .note-badge { height: 24px; }

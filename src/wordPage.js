@@ -30,6 +30,8 @@ import { deckButtonFor } from './deckChooser.js';
 import { speak } from './speech.js';
 import { isRadical } from './radicals.js';
 import { isSentence, sentenceId } from './sentences.js';
+import { isDictionaryMeaning, proposeMeaning } from './dictionary.js';
+import { wordsWithCharacter } from './wordsWithCharacter.js';
 
 // Every notes file there is: { path: address }. ("?url" makes Vite hand us
 // each file's address instead of its contents.)
@@ -81,6 +83,9 @@ function element(tag, className, text) {
 //                     back going to this word's page
 // showCards(word):    fills in the part of the page that has the word's
 //                     cards and which of them are suspended
+// readyLists():       a promise for the HSK 3.0 and TOCFL lists, read
+//                     ({ 'hsk-3.0': entries, tocfl: entries }, each [] if it
+//                     could not be had), for the words a character is used in
 //
 // Returns { open(word), openText(characters), openEntry(entry) }.
 // Numbers the explanations of the boxes beside "Learning tips", so that each
@@ -107,6 +112,7 @@ export function createWordPage({
   canPractice,
   showDeck,
   showCards,
+  readyLists,
 }) {
   const dialog = byId('word-page');
   // The part that scrolls, and inside it what this file fills in. (Under
@@ -520,8 +526,15 @@ export function createWordPage({
       });
     }
     const { deckSelect, deckButton } = deckChooser('page.deckForWord');
-    const addButton = element('button', 'small primary', t('page.addToMyWords'));
+    // "Add 生 to my words", naming what is added (the owner, 2026-12-06: on a
+    // character's page, under its list of words, "Add to my words" could be
+    // taken for adding those), when that fits; "Add to my words" otherwise
+    // (shortenAddLabel).
+    const script = getSettings().script;
+    const addButton = element('button', 'small primary');
+    fillMixed(addButton, t('page.addWordToMyWords', { word: entries[0][script] || entries[0].traditional }), script);
     addButton.type = 'button';
+    shortenAddLabel(adding, addButton, deckButton);
     const said = element('p', 'note');
     said.setAttribute('role', 'status');
     addButton.addEventListener('click', async () => {
@@ -545,11 +558,38 @@ export function createWordPage({
     return [adding, said];
   }
 
+  // Back to the short "Add to my words" once the bar is drawn, if the label
+  // naming the word did not fit: it put part of the bar on a line of its own,
+  // or cut the deck's name short (the owner chose a label that leaves the
+  // deck's name room on a phone, 2026-10-22). Looked at again on the next
+  // frame until the bar is on the screen.
+  function shortenAddLabel(row, button, deckButton, tries = 0) {
+    requestAnimationFrame(() => {
+      if (tries > 30) {
+        return;
+      }
+      const box = button.getBoundingClientRect();
+      if (!row.isConnected || box.height === 0) {
+        shortenAddLabel(row, button, deckButton, tries + 1);
+        return;
+      }
+      // On one line, every part starts above the button's bottom edge (they
+      // are centered, so not all at the same height).
+      const wrapped = [...row.children].some((part) => part.getBoundingClientRect().top >= box.bottom);
+      const cut = [button, deckButton, ...deckButton.querySelectorAll('*')].some((part) => part.scrollWidth > part.clientWidth + 1);
+      if (wrapped || cut) {
+        button.textContent = t('page.addToMyWords');
+      }
+    });
+  }
+
   // How each character is built, and a way to remember it. `chars`: the
   // characters to show, written in `script` (for marking them as Chinese,
   // lang.js); `tips`: from parseTips.
   // `wordTip`: for a word of several characters with a word tip
   // (data/word-tips/), { link, tip } from wordLinkFor and wordTipFor; else null.
+  // Each character's card is marked with its character (data-char), for the
+  // line of the words it is used in, put there later (fillWordsWith).
   function showCharacters(characters, tips, chars, single, script, wordTip = null) {
     // Text with Chinese in it, its Chinese words to be tapped for the popup,
     // as in a learning note (the owner, 2026-12-06: the characters a tip or
@@ -656,13 +696,212 @@ export function createWordPage({
         box.append(heading, explanation, text);
         card.append(box);
       }
+      card.dataset.char = char;
       section.append(card);
     }
     return any ? section : null;
   }
 
+  // ---- Words a character is used in (wordsWithCharacter.js) ----
+  //
+  // The owner chose this from pictures, 2026-12-05 (C of three,
+  // local/drafts/word-page-sources-and-words/): a line under each character
+  // of a word, and the whole list on the character's own page.
+
+  // A word of the list, to tap: one of yours opens its page, a list word
+  // the dictionary's page with that reading first.
+  function wordWithButton(found, script, className) {
+    const own = Boolean(found.id);
+    const button = element('button', className, found[script] || found.traditional);
+    button.type = 'button';
+    button.lang = langFor(script);
+    button.addEventListener('click', () =>
+      go(own ? { word: found } : { text: found[script] || found.traditional, entry: found }),
+    );
+    return button;
+  }
+
+  // Under a character of a word of several: "Also in 學生、生日、醫生…" and
+  // "All words with 生 (74)", which opens the character's page at its list.
+  // `found`: from wordsWithCharacter, with the page's word, so the count is
+  // what the character's page lists; `forms`: the page's word, left out of
+  // the few shown. Null if the character is in no other word.
+  function wordsWithLine(char, found, script, forms) {
+    const all = [...found.own, ...found.listed];
+    const words = all.filter((each) => each.traditional !== forms.traditional && each.simplified !== forms.simplified);
+    if (words.length === 0) {
+      return null;
+    }
+    const line = element('p', 'hint words-with-line');
+    line.append(`${t('page.alsoIn')} `);
+    const few = words.slice(0, 4);
+    few.forEach((each, index) => {
+      if (index > 0) {
+        line.append('、');
+      }
+      line.append(wordWithButton(each, script, 'note-word'));
+    });
+    if (words.length > few.length) {
+      line.append('…');
+    }
+    const allButton = element('button', 'link-button words-with-all');
+    allButton.type = 'button';
+    fillMixed(allButton, t('page.allWordsWith', { character: char, count: all.length }), script);
+    allButton.addEventListener('click', () => go({ text: char, showWords: true }));
+    const part = element('div', 'words-with');
+    part.append(line, allButton);
+    return part;
+  }
+
+  // One row: the word, its reading, a short meaning (your own for your
+  // words; the dictionary's first for a list word, looked up here).
+  async function wordWithRow(found, script) {
+    const row = element('li');
+    const own = Boolean(found.id);
+    let meaning = own ? found.definition : '';
+    if (!own) {
+      const entries = await lookUp(found.traditional);
+      const entry = entries.find((each) => each.pinyin === found.pinyin) || entries.find((each) => each.traditional === found.traditional);
+      meaning = entry ? proposeMeaning(entry.meanings, 'first') : found.meaning || '';
+    }
+    const reading = element('span', 'entry-pinyin', showReading(found.pinyin, Array.from(found.traditional)));
+    const said = element('span', 'words-with-meaning');
+    fillMixed(said, meaning, script);
+    row.append(wordWithButton(found, script, 'words-with-word'), reading, said);
+    return row;
+  }
+
+  async function wordWithRows(words, script) {
+    const list = element('ul', 'words-with-rows');
+    list.append(...(await Promise.all(words.map((each) => wordWithRow(each, script)))));
+    return list;
+  }
+
+  // How many list words show before "Show more".
+  const LISTED_AT_FIRST = 8;
+
+  // On a character's own page: "Words with 生", your words, then the lists'
+  // words, the first few and "Show more". Null if there are none.
+  async function wordsWithSection(char, found, script) {
+    if (found.own.length + found.listed.length === 0) {
+      return null;
+    }
+    const section = element('section', 'page-section words-with-section');
+    const heading = element('h3');
+    fillMixed(heading, t('page.wordsWith', { character: char }), script);
+    section.append(heading);
+    if (found.own.length > 0) {
+      section.append(element('p', 'hint words-with-heading', t('page.yourWords')), await wordWithRows(found.own, script));
+    }
+    if (found.listed.length > 0) {
+      section.append(
+        element('p', 'hint words-with-heading', t('page.fromLists')),
+        await wordWithRows(found.listed.slice(0, LISTED_AT_FIRST), script),
+      );
+      const rest = found.listed.slice(LISTED_AT_FIRST);
+      if (rest.length > 0) {
+        const more = element('button', 'link-button words-with-more', t('page.showMoreWords', { count: rest.length }));
+        more.type = 'button';
+        more.addEventListener('click', async () => {
+          more.disabled = true;
+          more.replaceWith(await wordWithRows(rest, script));
+        });
+        section.append(more);
+      }
+    }
+    return section;
+  }
+
+  // Puts in the words each character is used in, once the lists are there
+  // (read with the dictionary, so usually at once after the first page).
+  // Only on the page it was worked out for (`showing`, from show). Not on a
+  // sentence's page: a line under each of its characters was too much, and
+  // slow (300 ms at tablet speed for 12 characters, 2026-12-06).
+  // data-words-with on the dialog says it is done, for the browser tests.
+  async function fillWordsWith(showing, { word, chars, single, forms, script, section, slot, scrollTo }) {
+    const done = () => {
+      if (showing === pagesShown) {
+        dialog.dataset.wordsWith = 'done';
+      }
+    };
+    if ((word && isSentence(word)) || chars.length === 0) {
+      done();
+      return;
+    }
+    const lists = await readyLists();
+    if (showing !== pagesShown) {
+      return;
+    }
+    const foundFor = (char) => wordsWithCharacter(char, { own: getWords(), lists, script });
+    if (single && slot) {
+      const list = await wordsWithSection(chars[0], foundFor(chars[0]), script);
+      if (showing !== pagesShown) {
+        return;
+      }
+      if (list) {
+        slot.replaceWith(list);
+        // Come from "All words with 生": to the list straight away.
+        if (scrollTo) {
+          list.scrollIntoView({ block: 'start' });
+        }
+      }
+    } else if (section) {
+      for (const card of section.querySelectorAll('.character-card[data-char]')) {
+        const line = wordsWithLine(card.dataset.char, foundFor(card.dataset.char), script, forms);
+        if (line) {
+          card.append(line);
+        }
+      }
+    }
+    done();
+  }
+
+  // Where the page's content comes from, a few quiet lines at its end (tester
+  // 5 asked; the owner chose this from pictures, 2026-12-05): a line only for
+  // what the page shows, so that none says more than is true.
+  //
+  // fromDictionary: the meanings shown are CC-CEDICT's (isDictionaryMeaning
+  //                 for one of your words)
+  // shownParts:     the page's parts so far, looked through for character
+  //                 cards and the boxes beside AI-written tips
+  //
+  // Returns the element, or null when there is nothing to say.
+  function showSources(fromDictionary, shownParts) {
+    const found = (selector) => shownParts.some((part) => part.querySelector?.(selector));
+    const lines = [];
+    if (fromDictionary) {
+      lines.push(t('page.sourcesMeanings'));
+    }
+    if (found('.character-card')) {
+      lines.push(t('page.sourcesCharacters'));
+    }
+    if (found('.note-badge')) {
+      // A note read by a native speaker has ✓ in its box, not "AI".
+      lines.push(t(found('.note-badge.checked') ? 'page.sourcesTipsAnyBox' : 'page.sourcesTips'));
+    }
+    if (lines.length === 0) {
+      return null;
+    }
+    const sources = element('div', 'page-sources');
+    sources.append(...lines.map((line) => element('p', 'hint', line)));
+    // The credits dialog opens on top of this page; closing it (or Back)
+    // comes back here.
+    const credits = element('button', 'link-button', t('page.allCredits'));
+    credits.type = 'button';
+    credits.addEventListener('click', () => byId('credits-dialog').showModal());
+    sources.append(credits);
+    return sources;
+  }
+
+  // Counts the pages shown: what is filled in later (fillWordsWith) is only
+  // put on the page it was worked out for.
+  let pagesShown = 0;
+
   // Shows a page. target: { word } or { text }.
   async function show(target) {
+    pagesShown += 1;
+    const showing = pagesShown;
+    delete dialog.dataset.wordsWith;
     closePeek();
     const settings = getSettings();
     // What goes in the bar for adding a dictionary word, if it is one.
@@ -762,9 +1001,26 @@ export function createWordPage({
         wordTip = { link: await wordLinkFor(ownChars, numbered, lookUp, idForTip), tip };
       }
     }
-    const built = showCharacters(characters, tips, chars, chars.length === 1 && Array.from(forms.own).length === 1, script, wordTip);
+    const single = chars.length === 1 && Array.from(forms.own).length === 1;
+    const built = showCharacters(characters, tips, chars, single, script, wordTip);
+    // A character's own page lists the words it is used in before how it is
+    // built: their place, filled once the lists are there (fillWordsWith).
+    const wordsSlot = single ? element('div', 'words-with-slot') : null;
+    if (wordsSlot) {
+      parts.push(wordsSlot);
+    }
     if (built) {
       parts.push(built);
+    }
+    // A dictionary word's meanings are CC-CEDICT's; one of yours only if its
+    // meaning is still what the dictionary gave (not a sentence's or a
+    // radical's, which come from you or a list).
+    const fromDictionary = word
+      ? !isSentence(word) && !isRadical(word) && isDictionaryMeaning(word.definition, await lookUp(word.traditional))
+      : shown.entries.length > 0;
+    const sources = showSources(fromDictionary, parts);
+    if (sources) {
+      parts.push(sources);
     }
 
     // Opened from a card in Review: a strip under the word for that card,
@@ -807,6 +1063,10 @@ export function createWordPage({
     showLessonButton(shown.word, Boolean(word && target.addedTo));
     // For the browser tests, which wait for a page to be filled in.
     dialog.dataset.shown = word ? word.id : target.text;
+    // Not waited for: the page is there first (measured 2026-12-06 with the
+    // owner's backup at tablet speed: waiting for the lists made the first
+    // page 2 s slower).
+    fillWordsWith(showing, { word, chars, single, forms, script, section: built, slot: wordsSlot, scrollTo: target.showWords });
   }
 
   // The strip for the card the page was opened from (see show).

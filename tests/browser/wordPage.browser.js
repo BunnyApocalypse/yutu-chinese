@@ -95,7 +95,19 @@ describe('the word page', { concurrency: false }, () => {
     // It can be added to a deck from here, in either of its two readings
     // (the word and the surname), the likeliest first.
     // In the bar at the page's bottom edge, beside the other buttons.
-    assert.equal(await textOf(page, '#word-page-add button'), 'Add to my words');
+    // It names 門 when that fits on the bar's line (shortenAddLabel, once
+    // the bar is drawn), else not; never on two lines.
+    await page.evaluate(`new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))`);
+    const label = await textOf(page, '#word-page-add button');
+    assert.match(label, /^Add (門 )?to my words$/);
+    if (label.includes('門')) {
+      assert.equal(await page.evaluate(`(() => {
+        const row = document.querySelector('#word-page-add .page-add-word-row');
+        const bottom = row.querySelector('button').getBoundingClientRect().bottom;
+        return [...row.children].some((part) => part.getBoundingClientRect().top >= bottom);
+      })()`), false, 'the bar is on one line');
+      assert.equal(await page.evaluate(`document.querySelector('#word-page-add button span[lang]').textContent`), '門');
+    }
     assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('#word-page-add select:first-of-type option')].map((option) => option.textContent)`), ['mén', 'Mén']);
     assert.equal(await isShown(page, 'word-page-edit'), false);
     assert.equal(await isShown(page, 'word-page-back'), true);
@@ -130,6 +142,7 @@ describe('the word page', { concurrency: false }, () => {
     // the script of the word's cards, traditional here, and marked so.
     await waitUntil(page, `document.querySelectorAll('#word-page-body .page-note .note-word').length > 0`, 'the note\'s words');
     assert.deepEqual(
+      // The note's own (the line of words a character is used in has its own).
       await page.evaluate(texts('.page-note .note-word')),
       ['咱們', '我們', '的', '我們', '的', '老師', '我'],
     );
@@ -305,5 +318,61 @@ describe('the word page', { concurrency: false }, () => {
     await waitUntil(page, `${shown('我們|wo3men5')} && document.querySelectorAll('#word-page-body .page-note .note-word').length > 0`, 'the note\'s words');
     assert.deepEqual(await page.evaluate(texts('.page-note .note-word')), ['咱们', '我们', '的', '我们', '的', '老师', '我']);
     assert.equal(await page.evaluate(`document.querySelector('#word-page-body .page-note .note-word').lang`), 'zh-Hans-CN');
+  });
+
+  it('says where the content comes from, a line only for what the page shows', async () => {
+    // 我們's meaning, "we; us", was typed: not said to be CC-CEDICT's.
+    await waitUntil(page, `document.querySelector('#word-page-content .page-sources')`, 'the sources');
+    const lines = await page.evaluate(texts('.page-sources .hint'));
+    assert.equal(lines.some((line) => line.includes('CC-CEDICT.') && line.startsWith('Meanings')), false);
+    assert.ok(lines.includes('Characters and their parts from Make Me a Hanzi.'));
+    assert.ok(lines.some((line) => line.startsWith('Learning tips and “How to remember it” written by an AI model. The AI box')));
+    // The link opens the credits on top of the page; closing them comes back.
+    await page.evaluate(`document.querySelector('#word-page-content .page-sources .link-button').click()`);
+    await waitUntil(page, `document.getElementById('credits-dialog').open`, 'the credits');
+    await tap(page, 'credits-close');
+    await waitUntil(page, `!document.getElementById('credits-dialog').open && document.getElementById('word-page').open`, 'back on the page');
+  });
+
+  it('shows the words a character is used in: yours first, then the lists', async () => {
+    await tap(page, 'word-page-close');
+    for (const [traditional, simplified, pinyin, meaning] of [['學生', '学生', 'xue2sheng5', 'student'], ['生日', '生日', 'sheng1ri4', 'birthday']]) {
+      const count = await page.evaluate(`document.querySelectorAll('#word-list li').length`);
+      await type(page, 'add-traditional', traditional);
+      await type(page, 'add-simplified', simplified);
+      await type(page, 'add-pinyin', pinyin);
+      await type(page, 'add-definition', meaning);
+      await page.evaluate(`document.getElementById('add-word-form').requestSubmit()`);
+      await waitUntil(page, `document.querySelectorAll('#word-list li').length === ${count + 1}`, traditional);
+    }
+    await page.evaluate(`[...document.querySelectorAll('#word-list li')].find((li) => li.textContent.includes('學生')).querySelector('button').click()`);
+    await waitUntil(page, `${shown('學生|xue2sheng5')} && document.getElementById('word-page').dataset.wordsWith === 'done'`, "學生's page with its words");
+    // Under 生: 生日 (yours) first, then the lists' words, and the link to all.
+    const line = await page.evaluate(`document.querySelector('#word-page-content .character-card[data-char="生"] .words-with').textContent`);
+    assert.match(line, /^Also in 生日、/);
+    const total = Number(line.match(/All words with 生 \((\d+)\)$/)[1]);
+    assert.ok(total > 50, `生 is in ${total} words`);
+    // The words are marked as Chinese.
+    assert.equal(await page.evaluate(`document.querySelector('#word-page-content .words-with .note-word').lang`), 'zh-Hant-TW');
+
+    // "All words with 生": 生's own page, at its list.
+    await page.evaluate(`document.querySelector('#word-page-content .character-card[data-char="生"] .words-with-all').click()`);
+    await waitUntil(page, `${shown('生')} && document.getElementById('word-page').dataset.wordsWith === 'done'`, "生's page with its words");
+    assert.equal(await textOf(page, '#word-page-content .words-with-section h3'), 'Words with 生');
+    assert.deepEqual(await page.evaluate(texts('.words-with-heading')), ['Your words', 'From the HSK and TOCFL lists, easiest first']);
+    const rows = await page.evaluate(texts('.words-with-word'));
+    assert.deepEqual(rows.slice(0, 2), ['學生', '生日']);
+    assert.equal(rows.length, 2 + 8);
+    // A dictionary word's page: its meanings are CC-CEDICT's.
+    assert.ok((await page.evaluate(texts('.page-sources .hint'))).includes('Meanings from CC-CEDICT.'));
+    // Show more: every one.
+    await page.evaluate(`document.querySelector('#word-page-content .words-with-more').click()`);
+    await waitUntil(page, `!document.querySelector('#word-page-content .words-with-more')`, 'the rest');
+    assert.equal(await page.evaluate(`document.querySelectorAll('#word-page-content .words-with-word').length`), total);
+    // A list word opens its page, and Back comes back.
+    await page.evaluate(`[...document.querySelectorAll('#word-page-content .words-with-word')].find((b) => b.textContent === '男生').click()`);
+    await waitUntil(page, shown('男生'), "男生's page");
+    await tap(page, 'word-page-back');
+    await waitUntil(page, shown('生'), "back on 生's page");
   });
 });
