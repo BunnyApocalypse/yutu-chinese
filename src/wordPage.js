@@ -32,6 +32,8 @@ import { isRadical } from './radicals.js';
 import { isSentence, sentenceId } from './sentences.js';
 import { isDictionaryMeaning, proposeMeaning } from './dictionary.js';
 import { wordsWithCharacter } from './wordsWithCharacter.js';
+import { measureWordsOf } from './measureWords.js';
+import { loadMeasureWords } from './measureWordsLoader.js';
 
 // Every notes file there is: { path: address }. ("?url" makes Vite hand us
 // each file's address instead of its contents.)
@@ -872,6 +874,9 @@ export function createWordPage({
     if (fromDictionary) {
       lines.push(t('page.sourcesMeanings'));
     }
+    if (found('.measure-words') || shownParts.some((part) => part.matches?.('.measure-words'))) {
+      lines.push(t('page.sourcesMeasureWords'));
+    }
     if (found('.character-card')) {
       lines.push(t('page.sourcesCharacters'));
     }
@@ -904,6 +909,8 @@ export function createWordPage({
     delete dialog.dataset.wordsWith;
     closePeek();
     const settings = getSettings();
+    // Fetched meanwhile (the first time): the line under the meaning.
+    const measuring = loadMeasureWords();
     // What goes in the bar for adding a dictionary word, if it is one.
     let adding = null;
     // The word as it is stored now: what this was called with may be a copy
@@ -948,6 +955,10 @@ export function createWordPage({
       const meaning = element('p', 'page-meaning own');
       fillMixed(meaning, word.definition, script);
       parts.push(meaning);
+      const measures = measureLine(await measuring, word, script);
+      if (measures) {
+        parts.push(measures);
+      }
       const chips = deckChips(word);
       if (chips) {
         parts.push(chips);
@@ -967,11 +978,17 @@ export function createWordPage({
         ? { word: first, reading: first.pinyin }
         : { word: { simplified: target.text, traditional: target.text, pinyin: '' }, reading: '' };
       parts.push(showHeading(forms, first ? showReading(first.pinyin, Array.from(first.traditional || '')) : '', null, speakable));
-      // Every reading the dictionary has, each with its meanings.
+      // Every reading the dictionary has, each with its meanings and its
+      // measure words.
+      const table = await measuring;
       for (const entry of entries) {
         const meaning = element('p', 'page-meaning');
         fillMixed(meaning, `${showReading(entry.pinyin, Array.from(entry.traditional || ''))}: ${entry.meanings.join('; ')}`, script);
         parts.push(meaning);
+        const measures = measureLine(table, { id: wordId(entry) }, script);
+        if (measures) {
+          parts.push(measures);
+        }
       }
       if (entries.length > 0) {
         adding = showAdding(entries);
@@ -1245,6 +1262,43 @@ export function createWordPage({
     return button;
   }
 
+  // The line of a word's measure words (measureWords.js; the owner chose it
+  // from pictures, 2026-12-07, style A of local/measure-words/shots/):
+  // "Measure words: 個 gè · 位 wèi", each measure word in `script`, tappable
+  // for the popup as a note's words are, with its reading as the learner
+  // reads (readingStyle.js). `max` of them at most: all on the word page, two
+  // on a card (measureLineFor). null for a word with none known.
+  function measureLine(table, word, script, max = Infinity) {
+    const measures = measureWordsOf(table, word).slice(0, max);
+    if (measures.length === 0) {
+      return null;
+    }
+    const line = element('p', 'measure-words');
+    line.append(element('span', 'measure-words-label', t(measures.length === 1 ? 'page.measureWord' : 'page.measureWords')), ' ');
+    measures.forEach((measure, index) => {
+      if (index > 0) {
+        line.append(' ', element('span', 'measure-words-dot', '·'), ' ');
+      }
+      // The measure word and its reading stay on one line together.
+      const item = element('span', 'nowrap');
+      const characters = measure[script] || measure.traditional;
+      const button = element('button', 'note-word measure-word', characters);
+      button.type = 'button';
+      button.lang = langFor(script);
+      button.addEventListener('pointerup', (event) => event.stopPropagation());
+      button.addEventListener('click', (event) => {
+        event.stopPropagation();
+        peek(button, { text: characters, pinyin: measure.pinyin ? formatPinyin(measure.pinyin) : null });
+      });
+      item.append(button);
+      if (measure.pinyin) {
+        item.append(' ', element('span', 'measure-word-reading', showReading(measure.pinyin, [measure.traditional])));
+      }
+      line.append(item);
+    });
+    return line;
+  }
+
   // Fills `target` with `text`, a learning note in `script` (the learner's,
   // if not given), whose Chinese words can be tapped for the popup. The text is there at once; its words become
   // buttons once the dictionary is there to split it into words (the first
@@ -1374,5 +1428,9 @@ export function createWordPage({
     // Fills an element with a learning note whose words can be tapped (for
     // the tip on a card: cardTip.js).
     tappableText,
+    // A promise for the line of the word's measure words, two at most, for
+    // the answer of a meaning card and a new word's first look in Learn
+    // (review.js); null for a word with none known.
+    measureLineFor: async (word, script) => measureLine(await loadMeasureWords(), word, script, 2),
   };
 }

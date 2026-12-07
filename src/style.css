@@ -3999,6 +3999,35 @@ html:has(main.focused) {
   font-size: var(--size-title);
 }
 
+/* A word's measure words, under its meaning on the word page, a meaning
+   card's answer and a new word's first look (wordPage.js, measureLine; the
+   owner, 2026-12-07): "Measure words: 個 gè · 位 wèi", the label and dots
+   quiet, each measure word a tappable word as in a note. Centered under a
+   centered meaning. */
+.measure-words {
+  margin: 0 0 var(--space-small);
+  font-size: var(--size-body);
+}
+
+.page-meaning.own + .measure-words,
+.face-measure-words {
+  text-align: center;
+}
+
+.face-measure-words {
+  margin: var(--space-small) 0 0;
+}
+
+.measure-words-label,
+.measure-words-dot {
+  color: var(--muted);
+}
+
+/* (Two classes, or button.note-word's "font: inherit" further down wins.) */
+button.note-word.measure-word {
+  font-size: var(--size-large);
+}
+
 .page-chips {
   display: flex;
   flex-wrap: wrap;

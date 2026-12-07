@@ -1251,6 +1251,7 @@ async function startUp() {
     catalog,
     studyData,
     otherScriptForms,
+    (word, script) => wordsPanel.measureLineFor(word, script),
   );
 
   // The words and cards, read once for every screen. (Review loads the

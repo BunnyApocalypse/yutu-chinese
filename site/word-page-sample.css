@@ -157,6 +157,11 @@
 .app-sample .page-reading { display: flex; align-items: center; justify-content: center; gap: var(--space-small); font-size: var(--size-big); }
 .app-sample .page-meaning { margin: var(--space-small) 0; font-size: var(--size-large); }
 .app-sample .page-meaning.own { text-align: center; font-size: var(--size-title); }
+.app-sample .measure-words { margin: 0 0 var(--space-small); font-size: var(--size-body); }
+.app-sample .page-meaning.own + .measure-words { text-align: center; }
+.app-sample .measure-words-label,
+.app-sample .measure-words-dot { color: var(--muted); }
+.app-sample button.note-word.measure-word { font-size: var(--size-large); }
 .app-sample .page-chips { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-small); margin: var(--space-small) 0; }
 .app-sample .chip { padding: 2px var(--space-small); border: 1px solid var(--border); border-radius: var(--radius); font-size: var(--size-tiny); color: var(--muted); }
 .app-sample .chips-label { font-size: var(--size-tiny); color: var(--muted); }
@@ -183,6 +188,7 @@
 .app-sample button.sentence-word::after,
 .app-sample button.note-word::after { content: ""; position: absolute; inset: -4px 0px; }
 .app-sample button.note-word + button.note-word { margin-left: 2px; }
+.app-sample .nowrap { white-space: nowrap; }
 .app-sample .character-card { margin-bottom: var(--space-medium); }
 .app-sample .character-top { display: flex; align-items: center; gap: var(--space-medium); }
 .app-sample .character-top p { margin: 0px; font-size: var(--size-small); color: var(--muted); }

@@ -368,4 +368,32 @@ describe('the word page', { concurrency: false }, () => {
     await tap(page, 'word-page-back');
     await waitUntil(page, shown('生'), "back on 生's page");
   });
+
+  it("shows a word's measure words under its meaning, each tappable", async () => {
+    await page.evaluate(`document.getElementById('word-page').close()`);
+    await openDeckPage(page);
+    await type(page, 'add-traditional', '老師');
+    await type(page, 'add-simplified', '老师');
+    await type(page, 'add-pinyin', 'lao3shi1');
+    await type(page, 'add-definition', 'teacher');
+    await page.evaluate(`document.getElementById('add-word-form').requestSubmit()`);
+    await waitUntil(page, `[...document.querySelectorAll('#word-list li')].some((li) => li.textContent.includes('老師'))`, 'the word');
+    await page.evaluate(`[...document.querySelectorAll('#word-list li')].find((li) => li.textContent.includes('老師')).querySelector('button').click()`);
+    await waitUntil(page, `${shown('老師|lao3shi1')} && document.querySelector('#word-page-content .measure-words')`, "老師's page with its measure words");
+    // All of them on the page (data/measure-words/), each marked as Chinese.
+    assert.equal(await textOf(page, '#word-page-content .measure-words'), 'Measure words: 個 gè · 位 wèi · 名 míng');
+    assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('#word-page-content .measure-word')].map((button) => button.lang)`), [
+      'zh-Hant-TW',
+      'zh-Hant-TW',
+      'zh-Hant-TW',
+    ]);
+    await waitUntil(page, `document.querySelector('#word-page-content .page-sources')`, 'the sources');
+    assert.ok((await page.evaluate(texts('.page-sources .hint'))).includes('Measure words from CC-CEDICT and Wiktionary.'));
+    // A tap shows the measure word in the popup, with its reading.
+    await page.evaluate(`document.querySelectorAll('#word-page-content .measure-word')[1].click()`);
+    await waitUntil(page, `document.getElementById('word-peek').matches(':popover-open') && document.getElementById('word-peek-meaning').textContent !== ''`, 'the popup');
+    assert.equal(await textOf(page, 'word-peek-word'), '位');
+    assert.equal(await textOf(page, 'word-peek-pinyin'), 'wèi');
+    await page.evaluate(`document.getElementById('word-peek').hidePopover()`);
+  });
 });

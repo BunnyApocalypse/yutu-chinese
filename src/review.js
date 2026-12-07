@@ -140,9 +140,12 @@ const RECHECK_MS = 15 * 1000;
 // changes
 // forms: the learner's forms in the other script (otherScriptForms.js), for
 //   learning them in Learn and the tip under a card in that script
+// measureLineFor(word, script): a promise for the line of the word's
+//   measure words, or null (wordPage.js), under the meaning of a meaning
+//   card's answer and a new word's first look
 //
 // Returns { activate, deactivate, practice, refresh, ... }.
-export function createReview(elements, flows, settings, editWord, showWord, noteOf, tappableText, streakScreen, catalog, data, forms) {
+export function createReview(elements, flows, settings, editWord, showWord, noteOf, tappableText, streakScreen, catalog, data, forms, measureLineFor) {
   const {
     deckButton,
     deckTag,
@@ -1997,6 +2000,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       // the other script, its forms instead (addFormsTip).
       onAnswerShown: () => {
         const still = () => current && current.word === word && current.type === ask;
+        if (ask === 'meaning') {
+          addMeasureLine(word, script, still);
+        }
         if (current.other) {
           addFormsTip(word, script, still);
         } else {
@@ -2038,6 +2044,23 @@ export function createReview(elements, flows, settings, editWord, showWord, note
           // The note's own "About this word" takes the place of the card's
           // (in Learn too, at a lesson's first look).
           cardAboutButton.hidden = true;
+        }
+      })
+      .catch(() => {});
+  }
+
+  // Puts the word's measure words under the meaning on the card's face
+  // (the owner, 2026-12-07: on a meaning card's answer and a new word's
+  // first look, not on pinyin cards), once they are loaded, if the card is
+  // still the one it was for. Right after the meaning, so above the tip
+  // whichever comes first. A word with none gets nothing.
+  function addMeasureLine(word, script, still) {
+    measureLineFor(word, script)
+      .then((line) => {
+        const meaning = cardFace.querySelector('.face-meaning');
+        if (line && meaning && still()) {
+          line.classList.add('face-measure-words');
+          meaning.after(line);
         }
       })
       .catch(() => {});
@@ -2294,7 +2317,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       // The word's learning tip, so that every word's is seen once, as it is
       // met (cardTip.js).
       const lessonNow = lesson;
-      addTip(word, script, () => lesson === lessonNow && lesson.steps[lesson.index] === 'meet');
+      const stillMeeting = () => lesson === lessonNow && lesson.steps[lesson.index] === 'meet';
+      addMeasureLine(word, script, stillMeeting);
+      addTip(word, script, stillMeeting);
       lessonNextButton.hidden = false;
       // The word is spoken by itself only once something has been tapped
       // here: not on arriving at the tab, when a voice out of nowhere would

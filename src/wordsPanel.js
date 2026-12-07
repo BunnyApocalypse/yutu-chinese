@@ -1021,6 +1021,8 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
     // addExampleSentences (main.js).
     addSentence: (sentence, deckId) => sentenceForm.addSentence(sentence, deckId),
     tappableText: (element, text, script) => wordPage.tappableText(element, text, script),
+    // The line of a word's measure words for a card (wordPage.js).
+    measureLineFor: (word, script) => wordPage.measureLineFor(word, script),
     // A text's dictionary entries (lookUp in dictionary.js), the dictionary
     // fetched the first time: for a leech's link in Review (leechHelp.js).
     lookUp: async (text) => {

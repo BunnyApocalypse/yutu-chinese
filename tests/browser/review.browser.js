@@ -300,6 +300,40 @@ describe('grading in Review', { concurrency: false }, () => {
     assert.equal(review.suggestedGrade, 3);
   });
 
+  it("shows two of the word's measure words under a meaning card's answer, and a tap on one leaves the card", async () => {
+    await inDatabase(`
+      stores.words.put({ id: '老師|lao3shi1', traditional: '老師', simplified: '老师', pinyin: 'lao3shi1', definition: 'teacher', order: 0, addedAt: 1, learnedAt: 1 });
+    `);
+    await makeDue(['老師|lao3shi1#meaning', '老師|lao3shi1', 'meaning']);
+    await waitUntil(page, `!document.getElementById('card-face').hidden && document.getElementById('card-face').textContent.includes('老師')`, 'the card');
+    // Not while the card asks.
+    assert.equal(await page.evaluate(`!!document.querySelector('#card-face .measure-words')`), false);
+    await page.evaluate(`['pointerdown', 'pointerup'].forEach((type) => document.getElementById('card-face').dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true })))`);
+    await waitUntil(page, `document.querySelector('#card-face .face-measure-words')`, 'the measure words');
+    // Two at most on a card (老師 has three: 個, 位, 名), right under the meaning.
+    assert.equal(await textOf(page, '#card-face .face-measure-words'), 'Measure words: 個 gè · 位 wèi');
+    assert.equal(await page.evaluate(`document.querySelector('#card-face .face-meaning').nextElementSibling.matches('.face-measure-words')`), true);
+    // A tap on 個 opens its popup; the card stays, its grades still offered.
+    await page.evaluate(`(() => {
+      const button = document.querySelector('#card-face .measure-word');
+      button.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, isPrimary: true }));
+      button.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, isPrimary: true }));
+      button.click();
+    })()`);
+    await waitUntil(page, `document.getElementById('word-peek').matches(':popover-open') && document.getElementById('word-peek-pinyin').textContent === 'gè'`, 'the popup');
+    assert.equal(await isShown(page, 'grade-row'), true);
+    assert.match(await textOf(page, 'card-face'), /老師/);
+    await page.evaluate(`document.getElementById('word-peek').hidePopover()`);
+    await chooseGrade('Good');
+    await waitUntil(page, `!document.getElementById('done-panel').hidden`, 'the end of Review');
+    // Gone again, so that the tests after this one have their three words only.
+    await inDatabase(`
+      stores.words.delete('老師|lao3shi1');
+      stores.cards.delete('老師|lao3shi1#meaning');
+    `);
+    await reloadApp(page);
+  });
+
   // The owner, 2026-10-24: an old character flashed up on the writing area.
   // The next word's stroke data is held back here, so the area is seen
   // while it loads: nothing of the word before may be on it.
