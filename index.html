@@ -717,6 +717,9 @@
           <p class="trace-why" data-t="review.traceWhy"></p>
           <button id="traced-right-button" type="button"></button>
           <button id="skip-trace-button" class="link-button" type="button" data-t="review.skipTracing"></button>
+          <!-- "I know 大: don't trace it again" (review.js, the setting
+               knownChars), for a word of several characters only. -->
+          <button id="known-char-button" class="link-button known-char-button" type="button" hidden></button>
         </div>
         <!-- Between the characters of a word in Review: the verdict on the one
              just written, "✕ 姓 missed" and "✓ 姓 right", in the grades' place

@@ -6,6 +6,7 @@ import { fillReading } from './lang.js';
 import { faceArrow, BACK } from './faceArrow.js';
 import { t } from './text.js';
 import { freshTaps } from './freshTap.js';
+import { clozePieces } from './sentences.js';
 
 const HINTS = {
   meaning: 'recall.tapMeaning',
@@ -99,6 +100,22 @@ export function createRecallCard(cardFace) {
       const text = options.word[options.script];
       // A sentence is shown smaller than a word, so that it fits.
       const wordElement = paragraph(Array.from(text).length > 6 ? 'face-word long' : 'face-word', text);
+      // A sentence's reading card underlines the word it is for, from the
+      // start (the owner, 2026-12-08: which word a sentence came from was
+      // not plain). It stays when the answer is shown (showAnswer keeps
+      // this element).
+      const pieces = clozePieces(options.word, options.script);
+      if (pieces) {
+        wordElement.replaceChildren(...pieces.map((piece) => {
+          if (!piece.cloze) {
+            return piece.text;
+          }
+          const span = document.createElement('span');
+          span.className = 'face-cloze';
+          span.textContent = piece.text;
+          return span;
+        }));
+      }
       // Tells the browser which regional font to use for the characters.
       wordElement.lang = options.script === 'traditional' ? 'zh-Hant-TW' : 'zh-Hans-CN';
       const reading = options.showReading ? [readingParagraph('face-pinyin', describeReading(options.reading).main)] : [];

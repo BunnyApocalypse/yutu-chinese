@@ -75,19 +75,38 @@ export function syllableAt(numbered, chars, index) {
 }
 
 // A part of a character in its box ("[木]").
-function partBox(part, script) {
+function partBox(part, script, tappable = null) {
   const box = document.createElement('span');
   box.className = 'trace-part';
   box.lang = langFor(script);
   box.textContent = part;
+  tappable?.(box, part, script);
   return box;
 }
 
-// Text with Chinese marked (lang.js), as a span.
-function mixedSpan(text, script) {
+// Text with Chinese marked (lang.js), as a span. With `tappable`
+// (tappableText in wordPage.js), its Chinese words can be tapped for their
+// popup, as in a learning note (the owner, 2026-12-08: in Review's leech
+// box too, 人 in "A man 人 with outstretched arms").
+function mixedSpan(text, script, tappable = null) {
   const span = document.createElement('span');
-  fillMixed(span, text, script);
+  if (tappable) {
+    tappable(span, text, script);
+  } else {
+    fillMixed(span, text, script);
+  }
   return span;
+}
+
+// A character in bold at the head of a line or a part ("尊", "條"), which
+// can be tapped too where `tappable` is given.
+function boldChar(char, script, tappable = null) {
+  const bold = document.createElement('span');
+  bold.className = 'trace-char';
+  bold.lang = langFor(script);
+  bold.textContent = char;
+  tappable?.(bold, char, script);
+  return bold;
 }
 
 const SOUND_TEXTS = {
@@ -105,11 +124,10 @@ const SOUND_TEXTS = {
 // span of its own (.trace-how). Option A of three drafts (the owner,
 // 2026-12-01; local/leech-mockups/meaning-*). Without a meaning, the
 // character in bold begins the tip's line, as before.
-export function fillTraceAid(element, aid, char, script, reading = null) {
-  const bold = document.createElement('span');
-  bold.className = 'trace-char';
-  bold.lang = langFor(script);
-  bold.textContent = char;
+// tappable: optional, tappableText in wordPage.js, for its Chinese to be
+// tapped (mixedSpan).
+export function fillTraceAid(element, aid, char, script, reading = null, tappable = null) {
+  const bold = boldChar(char, script, tappable);
   const head = [bold, ' '];
   if (aid.meaning) {
     head.length = 1;
@@ -120,19 +138,19 @@ export function fillTraceAid(element, aid, char, script, reading = null) {
       head.push('  ', sound);
     }
     // Marked, as a definition may name a character ("variant of 尊").
-    head.push('  ', mixedSpan(aid.meaning, script));
+    head.push('  ', mixedSpan(aid.meaning, script, tappable));
     if (aid.kind) {
       head.push(document.createElement('br'));
     }
   }
   const how = document.createElement('span');
   how.className = 'trace-how';
-  fillHow(how, aid, char, script);
+  fillHow(how, aid, char, script, tappable);
   element.replaceChildren(...head, ...(aid.kind ? [how] : []));
 }
 
 // The way to remember `char` (fillTraceAid), into `element`.
-function fillHow(element, aid, char, script) {
+function fillHow(element, aid, char, script, tappable = null) {
   const pieces = [];
   if (aid.kind === null) {
     return;
@@ -145,12 +163,12 @@ function fillHow(element, aid, char, script) {
     badge.className = 'note-badge unchecked';
     badge.textContent = t('page.noteBadgeAi');
     badge.title = t('page.tipUnchecked');
-    pieces.push(badge, ' ', mixedSpan(aid.text, script));
+    pieces.push(badge, ' ', mixedSpan(aid.text, script, tappable));
   } else if (aid.structure.kind === 'sound-meaning') {
     const { structure, clue, meaningPart, soundPart } = aid;
     if (meaningPart) {
       pieces.push(
-        partBox(meaningPart, script),
+        partBox(meaningPart, script, tappable),
         ' ',
         structure.hint ? t('trace.meaningPartHint', { hint: structure.hint }) : t('trace.meaningPart'),
       );
@@ -160,7 +178,7 @@ function fillHow(element, aid, char, script) {
     }
     if (soundPart) {
       pieces.push(
-        partBox(soundPart, script),
+        partBox(soundPart, script, tappable),
         ' ',
         clue
           ? mixedSpan(
@@ -170,6 +188,7 @@ function fillHow(element, aid, char, script) {
                 reading: showReading(clue.reading),
               }),
               script,
+              tappable,
             )
           : t('trace.soundPart'),
       );
@@ -183,7 +202,7 @@ function fillHow(element, aid, char, script) {
         : hint
           ? t('page.pictureHint', { hint: hint.replace(/\.$/, '') })
           : t('page.picture');
-    pieces.push(mixedSpan(text, script));
+    pieces.push(mixedSpan(text, script, tappable));
   }
   element.replaceChildren(...pieces);
 }
@@ -251,10 +270,11 @@ export function wordMeaningLine(definition) {
     .join('; ');
 }
 
-export function fillWordLink(element, link, script, { current = null, how = null, meaning = '', showSyllable = (syllable) => syllable } = {}) {
+// tappable: optional, as for fillTraceAid.
+export function fillWordLink(element, link, script, { current = null, how = null, meaning = '', showSyllable = (syllable) => syllable, tappable = null } = {}) {
   const pieces = [];
   if (meaning) {
-    const line = mixedSpan(meaning, script);
+    const line = mixedSpan(meaning, script, tappable);
     line.classList.add('link-meaning');
     pieces.push(line, document.createElement('br'));
   }
@@ -265,11 +285,7 @@ export function fillWordLink(element, link, script, { current = null, how = null
     const part = document.createElement('span');
     part.className = 'link-part';
     part.classList.toggle('current', index === current);
-    const bold = document.createElement('span');
-    bold.className = 'trace-char';
-    bold.lang = langFor(script);
-    bold.textContent = char;
-    part.append(bold);
+    part.append(boldChar(char, script, tappable));
     if (reading) {
       const sound = document.createElement('span');
       sound.className = 'trace-reading';
@@ -277,7 +293,7 @@ export function fillWordLink(element, link, script, { current = null, how = null
       part.append(' ', sound);
     }
     if (meaning) {
-      part.append(' ', mixedSpan(meaning, script));
+      part.append(' ', mixedSpan(meaning, script, tappable));
     }
     pieces.push(part);
   });
@@ -291,7 +307,7 @@ export function fillWordLink(element, link, script, { current = null, how = null
       badge.className = 'note-badge unchecked';
       badge.textContent = t('page.noteBadgeAi');
       badge.title = t('page.tipUnchecked');
-      tip.append(badge, ' ', mixedSpan(how, script));
+      tip.append(badge, ' ', mixedSpan(how, script, tappable));
       pieces.push(tip);
     } else {
       pieces.push(how);
@@ -302,13 +318,13 @@ export function fillWordLink(element, link, script, { current = null, how = null
 
 // The way to remember a traced character alone (as fillTraceAid gives it
 // from its second line), as a span for fillWordLink; null where there is
-// none.
-export function traceHowSpan(aid, char, script) {
+// none. tappable: optional, as for fillTraceAid.
+export function traceHowSpan(aid, char, script, tappable = null) {
   if (!aid?.kind) {
     return null;
   }
   const how = document.createElement('span');
   how.className = 'trace-how';
-  fillHow(how, aid, char, script);
+  fillHow(how, aid, char, script, tappable);
   return how;
 }

@@ -108,7 +108,7 @@ const RECHECK_MS = 15 * 1000;
 // elements: the page elements review controls:
 //   countsElement, typeElement, meaningElement, pinyinElement, pinyinButton,
 //   gradeRow, verdictRow, practiceAgainButton, editWordButton, leechTag, donePanel, doneMessage, studyArea, scriptFlag,
-//   traceRow, skipTraceButton, tracedRightButton, traceLabel, traceTip
+//   traceRow, skipTraceButton, tracedRightButton, knownCharButton, traceLabel, traceTip
 //   (tracing a leech), traceDialog,
 //   traceExplainText, traceDialogTrace, traceDialogOff (its first pop-up),
 //   showText(title, text) (a pop-up with a text in full: main.js's tell),
@@ -158,6 +158,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     traceRow,
     skipTraceButton,
     tracedRightButton,
+    knownCharButton,
     traceLabel,
     traceTip,
     traceDialog,
@@ -529,6 +530,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       data.cardList(),
       (id) => data.word(id),
       (card) => isLeech(card, settings.leechLapses, lastMissOfCard(card)),
+      new Set(settings.knownChars || []),
     );
   }
 
@@ -568,10 +570,16 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const missed = result.passedPerChar.flatMap((passed, index) =>
       passed === false && (pastMissed === null || pastMissed.has(index)) ? [index] : [],
     );
+    // A character the learner said they know is not traced in a word of
+    // several characters (the owner, 2026-12-08); in a word of one, the
+    // character is the word, and is traced.
+    const severalChars = result.passedPerChar.length > 1;
     const started = flows.writing.trace(missed, {
+      leaveOut: severalChars ? new Set(settings.knownChars || []) : null,
       onChar: (char, index) => {
         showTraceAid(char, shown, index);
         showTracedRight(char, shown);
+        showKnownChar(char, shown, severalChars);
       },
       onCount: (number, total) => {
         traceLabel.textContent = t('review.traceCount', { number, total });
@@ -621,6 +629,35 @@ export function createReview(elements, flows, settings, editWord, showWord, note
 
   tracedRightButton.addEventListener('click', () => flows.writing.markTracedRight());
 
+  // "I know 大: don't trace it again" (the owner, 2026-12-08, draft A of
+  // local/drafts-2026-12-08/): in the trace row, for a word of several
+  // characters. The character joins the setting knownChars: never traced
+  // again in a word of several characters, and counted as written well in
+  // finding what makes a leech (howCharDoes in leeches.js). Undone on the
+  // character's own page. The verdict and the grade stay as they were.
+  // It takes the place of "Tracing what you missed helps a leech stick."
+  // (said by the first tracing's pop-up too), so the row stays as tall and
+  // fits under the writing area on a small phone.
+  function showKnownChar(char, shown, severalChars) {
+    knownCharButton.hidden = !severalChars;
+    traceRow.querySelector('.trace-why').hidden = severalChars;
+    if (severalChars) {
+      fillMixed(knownCharButton, t('review.knowChar', { char }), cardScript(shown.word));
+    }
+  }
+
+  knownCharButton.addEventListener('click', async () => {
+    const char = flows.writing.tracedChar();
+    if (!char) {
+      return;
+    }
+    const known = settings.knownChars || [];
+    if (!known.includes(char)) {
+      await settings.change('knownChars', [...known, char], { quiet: true });
+    }
+    flows.writing.skipChar(char);
+  });
+
   // Tracing is over: the grades as they were offered.
   function endTracing() {
     traceRow.hidden = true;
@@ -666,7 +703,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const script = cardScript(shown.word);
     // A word with its link: the link, this character marked in it.
     if (wordLink?.shown === shown) {
-      wordLink.tracing = { index, how: traceHowSpan(aid, char, script) };
+      wordLink.tracing = { index, how: traceHowSpan(aid, char, script, tappableText) };
       placeWordLink();
       return;
     }
@@ -689,9 +726,11 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const text = document.createElement('p');
     text.className = 'trace-tip-text';
     if (link) {
-      fillWordLink(text, link.parts, script, { current: link.current, how: link.how, meaning: link.meaning, showSyllable: showReading });
+      fillWordLink(text, link.parts, script, { current: link.current, how: link.how, meaning: link.meaning, showSyllable: showReading, tappable: tappableText });
     } else {
-      fillTraceAid(text, aid, char, script, charReading);
+      // Its Chinese can be tapped for the popup, as in a learning note (the
+      // owner, 2026-12-08).
+      fillTraceAid(text, aid, char, script, charReading, tappableText);
     }
     // The room: from under the card's top line to the bottom of the meaning
     // and the reading, whichever is lower.
@@ -751,9 +790,14 @@ export function createReview(elements, flows, settings, editWord, showWord, note
               .filter(Boolean)
               .join('\n')
           : text.textContent;
-      text.addEventListener('click', () => showText(char, full));
+      // (A tap on one of its words opens that word's popup instead.)
+      text.addEventListener('click', (event) => {
+        if (!event.target.closest('button')) {
+          showText(char, full);
+        }
+      });
       text.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
+        if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('button')) {
           event.preventDefault();
           showText(char, full);
         }

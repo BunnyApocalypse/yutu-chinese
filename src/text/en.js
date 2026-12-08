@@ -653,6 +653,8 @@ export default {
   'review.traceWhy': 'Tracing what you missed helps a leech stick.',
   // While tracing: the character was written right, only judged missed (after a ✓)
   'review.tracedRight': 'I wrote {char} right',
+  // While tracing a word of several characters, under the trace row: the learner knows the character, it is the word that slips; it is never traced again (settings: knownChars)
+  'review.knowChar': 'I know {char}: don’t trace it again',
   // The first time a leech is traced: a pop-up saying why, with a way to switch it off
   'trace.title': 'Tracing a leech',
   'trace.explain': {

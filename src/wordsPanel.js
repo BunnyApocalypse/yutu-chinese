@@ -695,8 +695,10 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
         renderList();
       });
     }
-    const { leechLapses } = getSettings();
-    shownLeeches = onlyLeeches && !leechesWaiting ? findLeeches(searched, data.cardList(), reviews, leechLapses) : [];
+    const { leechLapses, knownChars } = getSettings();
+    shownLeeches = onlyLeeches && !leechesWaiting
+      ? findLeeches(searched, data.cardList(), reviews, leechLapses, searched, new Set(knownChars || []))
+      : [];
     const leechesOf = new Map();
     for (const leech of shownLeeches) {
       leechesOf.set(leech.word.id, [...(leechesOf.get(leech.word.id) || []), leech]);

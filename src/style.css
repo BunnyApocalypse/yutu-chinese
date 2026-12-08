@@ -2165,6 +2165,25 @@ button.slot {
   color: var(--muted);
 }
 
+.trace-why[hidden] {
+  display: none;
+}
+
+/* "I know 大: don't trace it again", in a word of several characters, in
+   the place of the line above (review.js, showKnownChar), and no taller
+   than it, so the row fits under the writing area on a small phone: the
+   least tap height (24px), not a quiet link's 44px, and no space above. */
+.known-char-button {
+  order: -1;
+  flex-basis: 100%;
+  margin: 0;
+  min-height: var(--tap-least);
+}
+
+.known-char-button[hidden] {
+  display: none;
+}
+
 /* Stands in for the writing area on tone, pinyin and meaning cards, at the
    same size. wordFlow.js sets --area-size when it sizes the writing area. */
 /* A row that keeps its room but is not to be seen (see showPartsFor in
@@ -2267,6 +2286,14 @@ button.slot {
 
 .face-word.single {
   font-size: 6rem;
+}
+
+/* The word a sentence's reading card is for (recallCard.js): a solid line
+   in the accent color, not the dotted one of a word that can be tapped. */
+.face-cloze {
+  text-decoration: underline var(--accent);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
 }
 
 .face-hint {

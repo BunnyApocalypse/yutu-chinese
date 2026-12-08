@@ -154,10 +154,13 @@ describe('sentences', { concurrency: false }, () => {
     await tap(page, 'settings-close');
     await waitUntil(page, cardType('Sentence · reading'), 'the sentence\'s reading card');
     assert.match(await textOf(page, 'card-face'), /^我們是同學。/);
+    // The word it is for underlined (the owner, 2026-12-08), before and after the answer.
+    assert.equal(await textOf(page, '#card-face .face-cloze'), '我們');
     await page.evaluate(`['pointerdown', 'pointerup'].forEach((type) => document.getElementById('card-face').dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true })))`);
     await waitUntil(page, `!document.getElementById('grade-row').hidden`, 'the grades');
     // The sentence, its pinyin, then its meaning, as on every card.
     assert.match(await textOf(page, 'card-face'), /Wǒmen shì tóngxué\.We are classmates\.About this sentence$/);
+    assert.equal(await textOf(page, '#card-face .face-cloze'), '我們');
     // Good.
     await page.evaluate(`document.querySelectorAll('#grade-row button')[2].click()`);
     await waitUntil(page, `document.getElementById('grade-row').hidden`, 'the card graded');

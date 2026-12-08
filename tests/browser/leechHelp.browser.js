@@ -293,6 +293,42 @@ describe('help with a leech', { concurrency: false }, () => {
     assert.notEqual(await suggested(), 'Again');
   });
 
+  it('leaves out a character the learner says they know, now and next time (knownChars)', async () => {
+    // The owner, 2026-12-08: "I know the character, I struggle with the word".
+    await makeDue(card('writing'));
+    await missBoth();
+    await waitUntil(page, `document.getElementById('status').textContent === 'Trace 大 once'`, 'tracing 大');
+    // In a word of several characters, in the place of the line saying why.
+    assert.equal(await isShown(page, 'known-char-button'), true);
+    assert.match(await textOf(page, 'known-char-button'), /^I know.大: don’t trace it again$/);
+    assert.equal(await page.evaluate(`document.querySelector('#trace-row .trace-why').hidden`), true);
+    // The box's Chinese can be tapped, as in a learning note.
+    await waitUntil(page, `[...document.querySelectorAll('#trace-tip button.note-word')].some((button) => button.textContent === '人')`, 'tappable words');
+    await page.evaluate(`[...document.querySelectorAll('#trace-tip button.note-word')].find((button) => button.textContent === '人').click()`);
+    await waitUntil(page, `document.getElementById('word-peek').matches(':popover-open')`, 'the popup');
+    await page.evaluate(`document.getElementById('word-peek').hidePopover()`);
+    // On to 小, the verdict on 大 as it was.
+    await tap(page, 'known-char-button');
+    await waitUntil(page, `document.getElementById('status').textContent === 'Trace 小 once'`, 'tracing 小');
+    assert.equal(await textOf(page, 'trace-label'), 'Leech · trace 1 of 1');
+    assert.equal(await page.evaluate(`document.querySelector('#word-row .slot').classList.contains('passed')`), false);
+    const known = (await all('settings')).find((setting) => setting.key === 'knownChars');
+    assert.deepEqual(known.value, ['大']);
+    await trace('小');
+    await waitUntil(page, grades, 'the grades');
+    assert.equal(await suggested(), 'Again');
+    // Next time 大 is not traced, and counts as written well: the word's
+    // link, since 小 is in no other word.
+    await makeDue(card('writing'));
+    await missBoth();
+    await waitUntil(page, `document.getElementById('status').textContent === 'Trace 小 once'`, 'only 小 traced');
+    assert.equal(await textOf(page, 'trace-label'), 'Leech · trace 1 of 1');
+    await waitUntil(page, `document.querySelector('#trace-tip .link-part')`, 'the link');
+    await trace('小');
+    await waitUntil(page, grades, 'the grades again');
+    await inDatabase(`stores.settings.delete('knownChars');`);
+  });
+
   it('traces only the characters missed before, where the reviews say', async () => {
     // Only 小 was missed when last forgotten: 大 missed now is a slip.
     await inDatabase(`

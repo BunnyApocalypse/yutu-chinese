@@ -165,6 +165,29 @@ export function newSentenceRecords(sentences, existing, deckId, now) {
   return { toAdd, alreadyHave };
 }
 
+// A sentence in one script cut where its cloze word stands, so its reading
+// card can mark the word it is for (the owner, 2026-12-08): a list of
+// { text, cloze } pieces in order, cloze true for each place the word
+// stands. null for a sentence without a cloze word or one not found in it
+// (and for anything that isn't a sentence).
+export function clozePieces(word, script) {
+  const sentence = word[script];
+  const cloze = word.kind === 'sentence' && word.cloze && word.cloze[script];
+  if (!cloze || !sentence || !sentence.includes(cloze)) {
+    return null;
+  }
+  const pieces = [];
+  sentence.split(cloze).forEach((text, index) => {
+    if (index > 0) {
+      pieces.push({ text: cloze, cloze: true });
+    }
+    if (text) {
+      pieces.push({ text, cloze: false });
+    }
+  });
+  return pieces;
+}
+
 // ---- Sentences in a list (words.js, readWordList) ----
 //
 // A list of words may have sentences in it too (the owner, 2026-11-22). A

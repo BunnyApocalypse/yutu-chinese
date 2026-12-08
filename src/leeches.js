@@ -247,8 +247,13 @@ export function charResults(reviews, wordOf) {
 // words. It is written well if it was missed less often than that, or if a
 // word with it is known well: no leech, 3 reviews or more, forgotten twice
 // at most (Skritter's whole-word reviews say that much: the word can't be
-// written without the character).
-export function howCharDoes(char, script, cardId, results, others) {
+// written without the character). A character the learner said they know (the setting knownChars,
+// `known`, a Set) is written well, whatever its reviews say (the owner,
+// 2026-12-08).
+export function howCharDoes(char, script, cardId, results, others, known = null) {
+  if (known?.has(char)) {
+    return 'fine';
+  }
   const leeches = new Set(others.filter(({ leech }) => leech).map(({ card }) => card.id));
   let missed = 0;
   let of = 0;
@@ -338,7 +343,8 @@ export function cardsWithChars(cards, wordOf, isLeechCard, wanted = null) {
 // chars:      the card's characters (charsOf)
 // missedHere: as leechCause
 // results:    charResults; withChars: cardsWithChars
-export function causeOf(card, chars, missedHere, results, withChars) {
+// known:      the characters the learner said they know (a Set), or null
+export function causeOf(card, chars, missedHere, results, withChars, known = null) {
   if (chars.length < 2) {
     return 'character';
   }
@@ -350,6 +356,7 @@ export function causeOf(card, chars, missedHere, results, withChars) {
       card.id,
       results,
       (withChars.get(charKey(script, char)) || []).filter((other) => other.card.id !== card.id),
+      known,
     ),
   );
   return leechCause(missedHere, elsewhere);
@@ -365,7 +372,8 @@ export function causeOf(card, chars, missedHere, results, withChars) {
 // results:       charResults of the reviews held
 // cards:         every card; wordOf: gives the word of an ID
 // isLeechCard:   gives true for a card that is a leech now
-export function causeOfAnswer(card, word, passedPerChar, pastMissed, results, cards, wordOf, isLeechCard) {
+// known:         as causeOf
+export function causeOfAnswer(card, word, passedPerChar, pastMissed, results, cards, wordOf, isLeechCard, known = null) {
   const script = scriptOfCardId(card.id);
   const chars = charsOf(word, script);
   if (chars.length !== passedPerChar.length) {
@@ -374,7 +382,7 @@ export function causeOfAnswer(card, word, passedPerChar, pastMissed, results, ca
   const wanted = new Set(chars.map((char) => charKey(script, char)));
   const withChars = cardsWithChars(cards, wordOf, isLeechCard, wanted);
   const missedHere = chars.map((_, position) => passedPerChar[position] === false || Boolean(pastMissed?.has(position)));
-  return causeOf(card, chars, missedHere, results, withChars);
+  return causeOf(card, chars, missedHere, results, withChars, known);
 }
 
 // Each character's results (charResults), worked out once for each list of
@@ -397,7 +405,8 @@ function charResultsKept(reviews, words) {
 // words:       every word
 // isLeechCard: gives true for any card that is a leech now; by default,
 //              the cards of `leeches`
-export function causesOfLeeches(leeches, words, cards, reviews, isLeechCard = null) {
+// known:       as causeOf
+export function causesOfLeeches(leeches, words, cards, reviews, isLeechCard = null, known = null) {
   const wordOf = new Map(words.map((word) => [word.id, word]));
   const getWord = (id) => wordOf.get(id);
   const leechIds = new Set(leeches.map(({ card }) => card.id));
@@ -411,7 +420,7 @@ export function causesOfLeeches(leeches, words, cards, reviews, isLeechCard = nu
   const causes = new Map();
   for (const { card, word, script } of writingLeeches) {
     const chars = charsOf(word, script);
-    causes.set(card.id, causeOf(card, chars, missedOnCard(card, byCard.get(card.id) || [], chars.length), results, withChars));
+    causes.set(card.id, causeOf(card, chars, missedOnCard(card, byCard.get(card.id) || [], chars.length), results, withChars, known));
   }
   return causes;
 }
@@ -505,6 +514,8 @@ function groupedReviews(reviews) {
 // threshold: how many lapses make a leech
 // allWords:  every word, when `words` are only some (a search): the cause
 //            of a writing leech looks at the learner's other words
+// known:     the characters the learner said they know (the setting
+//            knownChars), as causeOf
 //
 // Returns [{ word, card, lapses, script, missedChar, cause }], most
 // forgotten first:
@@ -513,7 +524,7 @@ function groupedReviews(reviews) {
 //               mostMissedCharacter; else null
 //   cause:      for a writing card, see leechCause ('character' for a word
 //               of one character); else null
-export function findLeeches(words, cards, reviews, threshold, allWords = words) {
+export function findLeeches(words, cards, reviews, threshold, allWords = words, known = null) {
   const wordOf = new Map(words.map((word) => [word.id, word]));
   const misses = lastMisses(reviews);
   const isLeechCard = (card) => isLeech(card, threshold, lastMissOf(card, misses));
@@ -537,7 +548,7 @@ export function findLeeches(words, cards, reviews, threshold, allWords = words) 
     })
     .sort((a, b) => b.lapses - a.lapses || a.word.order - b.word.order);
   if (reviews.length > 0) {
-    const causes = causesOfLeeches(leeches, allWords, cards, reviews, isLeechCard);
+    const causes = causesOfLeeches(leeches, allWords, cards, reviews, isLeechCard, known);
     for (const leech of leeches) {
       leech.cause = causes.get(leech.card.id) ?? null;
     }

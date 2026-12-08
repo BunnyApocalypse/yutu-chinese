@@ -1214,6 +1214,7 @@ async function startUp() {
       traceRow: byId('trace-row'),
       skipTraceButton: byId('skip-trace-button'),
       tracedRightButton: byId('traced-right-button'),
+      knownCharButton: byId('known-char-button'),
       traceLabel: byId('trace-label'),
       traceTip: byId('trace-tip'),
       traceDialog: byId('trace-dialog'),

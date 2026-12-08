@@ -77,6 +77,13 @@ const MAX_NEW_WORDS_PER_DAY = 50;
 //   traceLeeches:   true to trace a writing leech's missed characters once,
 //                   with a way to remember them, before grading it
 //                   (review.js; the owner, 2026-12-01). On by default.
+//   knownChars:     the characters the learner said they know ("I know 大:
+//                   don't trace it again" while tracing a leech; the owner,
+//                   2026-12-08): never traced in a leech of several
+//                   characters, and counted as written well in finding what
+//                   makes a leech (howCharDoes in leeches.js). A character
+//                   as written, so 學 and 学 are apart. Follows the learner
+//                   to their other devices.
 //   strokeCountInReview: true to show how many strokes a character has
 //                   ("3/7") in Review too; it is always shown in Learn and
 //                   Free practice. Off by default, since it is a hint (the
@@ -188,6 +195,7 @@ export async function createSettings(elements, onChange) {
     font: await getSetting('font', 'system'),
     lessons: await getSetting('lessons', true),
     traceLeeches: await getSetting('traceLeeches', true),
+    knownChars: await getSetting('knownChars', []),
     reviewStart: await getSetting('reviewStart', true),
     addExampleSentences: await getSetting('addExampleSentences', false),
     strokeCountInReview: await getSetting('strokeCountInReview', false),

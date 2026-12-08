@@ -643,6 +643,7 @@ export default {
   'review.traceWhy':
     'Nachzufahren, was du verfehlt hast, hilft dir, eine Problemkarte zu behalten.',
   'review.tracedRight': '{char} habe ich richtig geschrieben',
+  'review.knowChar': '{char} kann ich: nicht mehr nachfahren',
   'trace.title': 'Eine Problemkarte nachfahren',
   'trace.explain': {
     one: 'Du hast {word} {count} Mal vergessen, also ist es eine Problemkarte: eine Karte, die dir immer wieder entgleitet. Sie einmal mit einer Merkhilfe nachzufahren, hilft, sie zu behalten.',

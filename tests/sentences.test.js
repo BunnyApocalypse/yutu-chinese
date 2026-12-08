@@ -18,6 +18,7 @@ import {
   newSentenceRecords,
   learnedWhenAdded,
   shortForm,
+  clozePieces,
 } from '../src/sentences.js';
 import { heldForGapWord, sentenceLessonSteps, nextToLearn } from '../src/session.js';
 import { studyByDay } from '../src/streak.js';
@@ -213,4 +214,21 @@ test('a sentence counts for the streak once learned in Learn, not as it was adde
   const learned = { ...sentenceRecord({ ...example, traditional: '你好嗎？' }, 1, 'chinese', day - 1000, { waiting: true }), learnedAt: day };
   const [counts] = [...studyByDay([], [added, learned]).values()];
   assert.equal(counts.words, 1);
+});
+
+test('a sentence\'s reading card marks the word it is for, each place it stands', () => {
+  const sentence = { kind: 'sentence', traditional: '聞一聞，聞到了嗎？', simplified: '闻一闻，闻到了吗？', cloze: { traditional: '聞', simplified: '闻' } };
+  assert.deepEqual(clozePieces(sentence, 'simplified'), [
+    { text: '闻', cloze: true },
+    { text: '一', cloze: false },
+    { text: '闻', cloze: true },
+    { text: '，', cloze: false },
+    { text: '闻', cloze: true },
+    { text: '到了吗？', cloze: false },
+  ]);
+  // No cloze word, or one not in the sentence: nothing marked.
+  assert.equal(clozePieces({ ...sentence, cloze: null }, 'traditional'), null);
+  assert.equal(clozePieces({ ...sentence, cloze: { traditional: '看', simplified: '看' } }, 'traditional'), null);
+  // A word is never cut.
+  assert.equal(clozePieces({ traditional: '同學', cloze: { traditional: '同' } }, 'traditional'), null);
 });

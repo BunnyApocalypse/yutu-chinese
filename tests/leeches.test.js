@@ -342,3 +342,20 @@ test('the cause of a writing leech just answered, in Review', () => {
   // Verdicts not one per character (a sentence's gap): not known.
   assert.equal(causeOfAnswer(leechCard, study, [false], null, results, cards, wordOf, notLeech), null);
 });
+
+test('a character the learner said they know counts as written well (knownChars)', () => {
+  const leechCard = writingCard(study, { lapses: 8 });
+  const withLearn = [leechCard, writingCard(school, { reps: 6 }), writingCard(practice, { reps: 6 }), writingCard(learn, { lapses: 9 })];
+  const results = charResults([], wordOf);
+  const learnIsLeech = (card) => card.wordId === learn.id;
+  // 學 is a leech of its own, so it slips: but the learner says they know it.
+  assert.equal(causeOfAnswer(leechCard, study, [false, true], null, results, withLearn, wordOf, learnIsLeech), 'character');
+  assert.equal(causeOfAnswer(leechCard, study, [false, true], null, results, withLearn, wordOf, learnIsLeech, new Set(['學'])), 'word');
+  // In the Words tab too.
+  const reviews = [answered(study, [false, false])];
+  const leeches = findLeeches(words, withLearn, reviews, 6);
+  assert.equal(causesOfLeeches(leeches, words, withLearn, reviews).get(leechCard.id), 'mixed');
+  assert.equal(findLeeches(words, withLearn, reviews, 6, words, new Set(['學'])).find(({ card }) => card.id === leechCard.id).cause, 'word');
+  // A word of one character is still its character.
+  assert.equal(causesOfLeeches(leeches, words, withLearn, reviews, null, new Set(['學'])).get(`${learn.id}#writing`), 'character');
+});

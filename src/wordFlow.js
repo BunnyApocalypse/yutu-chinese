@@ -1125,8 +1125,10 @@ export function createWordFlow(elements) {
     //   onCount(number, total): which of how many is traced now (changes
     //                  when one is marked right meanwhile)
     //   onDone(): all are traced, or stopTracing was called
-    trace(indexes, { onChar, onCount, onDone } = {}) {
-      const queue = indexes.filter((index) => index >= 0 && index < chars.length);
+    //   leaveOut:      characters not to trace (a Set): those the learner
+    //                  said they know, in a word of several characters
+    trace(indexes, { onChar, onCount, onDone, leaveOut = null } = {}) {
+      const queue = indexes.filter((index) => index >= 0 && index < chars.length && !leaveOut?.has(chars[index]));
       if (!wordFinished() || queue.length === 0) {
         return false;
       }
@@ -1148,6 +1150,21 @@ export function createWordFlow(elements) {
 
     // The character being traced, or null.
     tracedChar: () => (tracing ? chars[position] : null),
+
+    // Stops tracing `char`, on screen or waiting, without changing its
+    // verdict ("I know 大: don't trace it again", review.js): the next
+    // character, or the end.
+    skipChar(char) {
+      if (!tracing) {
+        return;
+      }
+      for (const index of tracing.queue.filter((waiting) => chars[waiting] === char)) {
+        untrace(index);
+      }
+      if (chars[position] === char) {
+        untrace(position);
+      }
+    },
 
     // Forgets tracing without touching the writing area or telling Review:
     // the card was graded meanwhile, or another came up.
