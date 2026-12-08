@@ -21,15 +21,46 @@ const SOURCE = 'data/audio-cmn';
 const TARGET = 'public/audio';
 // Raise this when the script changes what it writes, or existing copies
 // will not be made again.
-const AUDIO_VERSION = 4;
+const AUDIO_VERSION = 5;
 
 // Syllable recordings that are faulty in the source, each replaced by the
-// recording of a one-character word saying exactly that syllable. ma2 (má)
-// is cut and joined in the middle: its pitch stays flat, then jumps up in
-// one step instead of rising, which sounds glitchy, and it is the second
-// tone's example in "Basics of Chinese" (the owner, 2026-12-05). The word
-// recording of 麻 má rises smoothly; it is the other speaker's voice.
-const REPLACED_SYLLABLES = { ma2: '麻' };
+// recording of a one-character word saying exactly that syllable (the other
+// speaker's voice). These were cut and joined in the middle of the vowel:
+// the voice runs steady, then for about 10 ms one vibration no longer
+// matches the next, and it carries on at another pitch, a step instead of
+// a glide, which sounds glitchy or cut off. ma2 was found by the owner in
+// "Basics of Chinese" (2026-12-05), niao3 in 鳥 (2026-12-08); a pitch
+// check of all 1,707 syllables flagged 66 (docs/word-page.md), and these
+// are the ones with a one-character word saying exactly that syllable. The
+// owner listened to the words and found them good; pitch-bent repairs of
+// the syllables sounded bad (2026-12-08). The other 43 are kept as they are.
+// 鸟 is left out as a word because the dictionary also gives diǎo, but its
+// recording says niǎo.
+const REPLACED_SYLLABLES = {
+  bing3: '丙',
+  chang2: '偿',
+  chen4: '趁',
+  chuan2: '船',
+  di3: '抵',
+  die2: '叠',
+  han2: '含',
+  huai2: '怀',
+  liang3: '两',
+  ling2: '灵',
+  ling3: '领',
+  lve4: '略',
+  ma2: '麻',
+  ming2: '名',
+  neng2: '能',
+  niao3: '鸟',
+  niu3: '扭',
+  pi2: '皮',
+  tian2: '填',
+  wo3: '我',
+  xing2: '刑',
+  xue2: '学',
+  xue3: '雪',
+};
 
 // The name of a word's file, without ".mp3". The same function is in
 // src/speech.js; the two must agree.

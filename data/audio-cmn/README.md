@@ -5,7 +5,7 @@ Spoken Mandarin for the app's "Listen" button: one recording for each of about 8
 - `words/cmn-<characters>.mp3`: words and single characters of the HSK word list of 2000, in simplified characters, spoken by Yue Tan. (A few files are sentence patterns with gaps, like `从_到_`; the app leaves those out.)
 - `syllables/cmn-<pinyin><tone>.mp3`: every syllable in its four tones (`ma1` to `ma4`; `v` stands for ü), spoken by Chen Wang. Only 19 syllables have a neutral-tone recording (tone 5).
 
-`scripts/copy-audio.js` copies them to where the app fetches them from, under plain file names. It replaces one faulty syllable, `ma2` (cut and joined in the middle), with the word recording of 麻.
+`scripts/copy-audio.js` copies them to where the app fetches them from, under plain file names. It replaces 23 faulty syllables (cut and joined in the middle of the vowel, so the pitch jumps), among them `ma2` and `niao3`, with word recordings of one-character words saying exactly that syllable (`REPLACED_SYLLABLES`).
 
 ## Source
 
