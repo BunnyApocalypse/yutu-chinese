@@ -128,11 +128,6 @@ The latest handover, the roadmap, and what the testing sessions taught. Trimmed 
 - Taiwan forms of parts in tips (房's tip names 户); 8 declined radicals and variants for `radicals.tsv` (氺 镸 旡 爫 攴 彑 襾 阜).
 - The old notes' rework (`local/old-notes/`): finished 2026-11-20, every note checked (the handover of the third session of 2026-11-20).
 
-**Testers:**
-
-- Tester 3: the Brave check (`local/testing/T3-brave-check-instructions.md`) to send; Brave's reminder asking to install an app already installed is still open (`local/testing/T3-2026-10-20.md`).
-- A German tester to find. The Italian and German texts Claude wrote since the Italian tester's check are unchecked.
-
 **Tests to watch:** `syncSettings.browser.js`'s "after 'Not now', the pop-up waits until the next day" ("Waited in vain for: the pop-up") failed once in a full run and passed alone (2026-11-20, fourth session); `sync.browser.js`'s "sends everything after Import backup…" ("the app did not load again") and two writing grid runs (愉, 薦) failed once in a full run and passed alone (2026-11-20); `cards.browser.js`'s "suspends or starts over the card on screen…" and `gestures.browser.js`'s "shows how a swipe measured…" have each waited in vain in a full run and passed alone (2026-11-08).
 
 **Handover from the session of 2026-12-08 (notes batches 57 to 60; released to stable the same day, see above).**
@@ -467,7 +462,7 @@ The earlier part of the same session:
 
 **The owner's feedback from real study** (2026-10-24 to 26, 20 items): all done, except 10 (the one-stroke ear of 阝 in 鄉, not accepted now and then, always passing in a test), struck unless it comes back. The list is in git (`git show 9557934:docs/history.md`).
 
-**High priority: the Italian and German interfaces** (the owner, 2026-10-21 and 2026-10-22). **Drafted** (2026-10-22: `src/text/it.js`, `de.js`, a Language choice in Settings; `docs/translations.md`), interface only, no dictionaries (the owner). Released 2026-10-22. The Italian tester has reported no issues (2026-10-30). Left: a German tester to find.
+**High priority: the Italian and German interfaces** (the owner, 2026-10-21 and 2026-10-22). **Drafted** (2026-10-22: `src/text/it.js`, `de.js`, a Language choice in Settings; `docs/translations.md`), interface only, no dictionaries (the owner). Released 2026-10-22. The Italian tester has reported no issues (2026-10-30).
 
 Agreed with the owner on 2026-10-18. **The first release** means the first users beyond testers: a small group of learners and an online language-learning community, without advertising. They are strangers trying the app on their own, so it is about first impressions and keeping their data safe. **Changes to the layout come before it** (the owner: no big UX changes once there are real users, if it can be avoided). Each item is planned with the owner before it is built.
 
