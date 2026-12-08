@@ -641,6 +641,9 @@ export default {
   'review.traceWhy': 'Ricalcare ciò che hai sbagliato aiuta a fissare una sanguisuga.',
   'review.tracedRight': 'Ho scritto bene {char}',
   'review.knowChar': 'Conosco {char}: non farmelo più ricalcare',
+  'page.knownChar': 'Hai segnato {char} come noto, quindi non viene ricalcato nelle sanguisughe.',
+  'page.traceAgain': 'Ricalcalo di nuovo',
+  'page.tracedAgain': '{char} verrà di nuovo ricalcato nelle sanguisughe.',
   'trace.title': 'Ricalcare una sanguisuga',
   'trace.explain': {
     one: 'Hai dimenticato {word} {count} volta: è una sanguisuga, una carta che continua a sfuggirti. Ricalcarla una volta, con un modo per ricordarla, aiuta a fissarla.',

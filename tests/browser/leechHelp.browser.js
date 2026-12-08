@@ -326,6 +326,16 @@ describe('help with a leech', { concurrency: false }, () => {
     await waitUntil(page, `document.querySelector('#trace-tip .link-part')`, 'the link');
     await trace('小');
     await waitUntil(page, grades, 'the grades again');
+    // 大's own page says so, and undoes it.
+    await page.evaluate(`[...document.querySelectorAll('#trace-tip button.note-word')].find((button) => button.textContent === '大').click()`);
+    await waitUntil(page, `document.getElementById('word-peek').matches(':popover-open')`, "大's popup");
+    await tap(page, 'word-peek-open');
+    await waitUntil(page, `document.querySelector('#word-page-content .page-known-char')`, 'the line on 大\'s page', 8000);
+    assert.match(await textOf(page, '#word-page-content .page-known-char'), /^You marked.大 as known, so it isn’t traced in leeches\. Trace it again$/);
+    await page.evaluate(`document.querySelector('#word-page-content .page-known-char button').click()`);
+    await waitUntil(page, `/will be traced again/.test(document.querySelector('#word-page-content .page-known-char').textContent)`, 'undone');
+    assert.deepEqual((await all('settings')).find((setting) => setting.key === 'knownChars').value, []);
+    await page.evaluate(`document.getElementById('word-page').close()`);
     await inDatabase(`stores.settings.delete('knownChars');`);
   });
 

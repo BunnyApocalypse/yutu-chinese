@@ -2184,6 +2184,20 @@ button.slot {
   display: none;
 }
 
+/* On a character's own page: "You marked 大 as known… Trace it again"
+   (wordPage.js, knownCharLine), quiet, the link in the line. */
+.page-known-char {
+  color: var(--muted);
+}
+
+.page-known-char .link-button {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  min-height: var(--tap-least);
+}
+
 /* Stands in for the writing area on tone, pinyin and meaning cards, at the
    same size. wordFlow.js sets --area-size when it sizes the writing area. */
 /* A row that keeps its room but is not to be seen (see showPartsFor in

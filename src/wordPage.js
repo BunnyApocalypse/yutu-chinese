@@ -903,6 +903,25 @@ export function createWordPage({
   let pagesShown = 0;
 
   // Shows a page. target: { word } or { text }.
+  // "You marked 大 as known, so it isn't traced in leeches. Trace it again"
+  // (show). The link takes the character out of knownChars; the line then
+  // says it will be traced again.
+  function knownCharLine(char, script) {
+    const line = element('p', 'page-known-char');
+    const said = element('span');
+    fillMixed(said, t('page.knownChar', { char }), script);
+    const undo = element('button', 'link-button', t('page.traceAgain'));
+    undo.type = 'button';
+    undo.addEventListener('click', async () => {
+      const settings = getSettings();
+      await settings.change('knownChars', (settings.knownChars || []).filter((each) => each !== char), { quiet: true });
+      fillMixed(said, t('page.tracedAgain', { char }), script);
+      undo.remove();
+    });
+    line.append(said, ' ', undo);
+    return line;
+  }
+
   async function show(target) {
     pagesShown += 1;
     const showing = pagesShown;
@@ -999,6 +1018,13 @@ export function createWordPage({
       }
     }
     chars = [...new Set(Array.from(forms.own).filter(isHan))];
+    // A character the learner said they know while tracing a leech ("I know
+    // 大", knownChars in settings.js): said on its own page, under its
+    // meanings, with the way to undo it (the owner, 2026-12-08, A of two
+    // pictures in local/drafts-2026-12-08/built/).
+    if (chars.length === 1 && Array.from(forms.own).length === 1 && (settings.knownChars || []).includes(forms.own)) {
+      parts.push(knownCharLine(forms.own, script));
+    }
 
     const notes = await loadNotes();
     const note = noteFor(notes, word || { simplified: forms.simplified, pinyin: shown.entries?.[0]?.pinyin || '' });

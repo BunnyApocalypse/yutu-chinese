@@ -655,6 +655,11 @@ export default {
   'review.tracedRight': 'I wrote {char} right',
   // While tracing a word of several characters, under the trace row: the learner knows the character, it is the word that slips; it is never traced again (settings: knownChars)
   'review.knowChar': 'I know {char}: don’t trace it again',
+  // On a character's own page, under its meanings, after "I know 大" while tracing a leech; then a link to undo it
+  'page.knownChar': 'You marked {char} as known, so it isn’t traced in leeches.',
+  'page.traceAgain': 'Trace it again',
+  // The same line once undone
+  'page.tracedAgain': '{char} will be traced again in leeches.',
   // The first time a leech is traced: a pop-up saying why, with a way to switch it off
   'trace.title': 'Tracing a leech',
   'trace.explain': {
