@@ -47,8 +47,10 @@ export default {
   'settings.cardTypePinyin': 'Pinyin: vedi la parola, ricorda come si legge',
   'settings.cardTypeTone': 'Toni: vedi la parola, indica ogni tono',
   'settings.cardTypeWriting': 'Scrittura: vedi il significato, scrivi la parola',
-  'settings.otherScriptLegendSimplified': 'Leggere anche i semplificati (<span lang="zh-Hans-CN">简体字</span>)',
-  'settings.otherScriptLegendTraditional': 'Leggere anche i tradizionali (<span lang="zh-Hant-TW">繁體字</span>)',
+  'settings.otherScriptLegendSimplified':
+    'Leggere anche i caratteri semplificati (<span lang="zh-Hans-CN">简体字</span>)',
+  'settings.otherScriptLegendTraditional':
+    'Leggere anche i caratteri tradizionali (<span lang="zh-Hant-TW">繁體字</span>)',
   'settings.otherScriptWhich': 'Quali parole',
   'settings.otherScriptOff': 'Nessuna',
   'settings.otherScriptDifferent': 'Quelle che sembrano davvero diverse',
@@ -57,8 +59,10 @@ export default {
   'settings.otherScriptPinyin': 'Pinyin: vedila nell\'altra scrittura, ricorda come si legge',
   'settings.otherScriptTone': "Tono: vedila nell'altra scrittura, indica ogni tono",
   'settings.otherScriptWriting': "Scrittura: scrivila anche nell'altra scrittura",
-  'settings.otherScriptHintSimplified': 'Aggiunge carte che mostrano le tue parole in caratteri semplificati, per imparare a leggerle; se scriverle lo scegli tu, qui sotto. <b>Quelle che sembrano davvero diverse:</b> un cambiamento come <span lang="zh-Hant-TW">爭</span> → <span lang="zh-Hans-CN">争</span> o <span lang="zh-Hant-TW">門</span> → <span lang="zh-Hans-CN">门</span> si impara una volta, sulla prima delle tue parole che lo contiene, e la sua risposta lo spiega; dopo, <span lang="zh-Hant-TW">淨</span> → <span lang="zh-Hans-CN">净</span> e <span lang="zh-Hant-TW">問</span> → <span lang="zh-Hans-CN">问</span> non hanno bisogno di carte. Un tratto in più o in meno (<span lang="zh-Hant-TW">黃</span> → <span lang="zh-Hans-CN">黄</span>) non ne ha mai bisogno. <b>Tutte quelle scritte in modo diverso:</b> ogni parola scritta in modo diverso ha le sue carte. Le carte di una parola iniziano dopo che l\'hai imparata.',
-  'settings.otherScriptHintTraditional': 'Aggiunge carte che mostrano le tue parole in caratteri tradizionali, per imparare a leggerle; se scriverle lo scegli tu, qui sotto. <b>Quelle che sembrano davvero diverse:</b> un cambiamento come <span lang="zh-Hans-CN">争</span> → <span lang="zh-Hant-TW">爭</span> o <span lang="zh-Hans-CN">门</span> → <span lang="zh-Hant-TW">門</span> si impara una volta, sulla prima delle tue parole che lo contiene, e la sua risposta lo spiega; dopo, <span lang="zh-Hans-CN">净</span> → <span lang="zh-Hant-TW">淨</span> e <span lang="zh-Hans-CN">问</span> → <span lang="zh-Hant-TW">問</span> non hanno bisogno di carte. Un tratto in più o in meno (<span lang="zh-Hans-CN">黄</span> → <span lang="zh-Hant-TW">黃</span>) non ne ha mai bisogno. <b>Tutte quelle scritte in modo diverso:</b> ogni parola scritta in modo diverso ha le sue carte. Le carte di una parola iniziano dopo che l\'hai imparata.',
+  'settings.otherScriptHintSimplified':
+    'Aggiunge carte che mostrano le tue parole in caratteri semplificati, per imparare a leggerle; se scriverle lo scegli tu, qui sotto. <b>Quelle che sembrano davvero diverse:</b> un cambiamento come <span lang="zh-Hant-TW">爭</span> → <span lang="zh-Hans-CN">争</span> o <span lang="zh-Hant-TW">門</span> → <span lang="zh-Hans-CN">门</span> si impara una volta, sulla prima delle tue parole che lo contiene, e la sua risposta lo spiega; dopo, <span lang="zh-Hant-TW">淨</span> → <span lang="zh-Hans-CN">净</span> e <span lang="zh-Hant-TW">問</span> → <span lang="zh-Hans-CN">问</span> non hanno bisogno di carte. Un tratto in più o in meno (<span lang="zh-Hant-TW">黃</span> → <span lang="zh-Hans-CN">黄</span>) non ne ha affatto bisogno. <b>Tutte quelle scritte in modo diverso:</b> ogni parola scritta in modo diverso ha le sue carte. Le carte di una parola compaiono dopo che l\'hai imparata.',
+  'settings.otherScriptHintTraditional':
+    'Aggiunge carte che mostrano le tue parole in caratteri tradizionali, per imparare a leggerle; se scriverle lo scegli tu, qui sotto. <b>Quelle che sembrano davvero diverse:</b> un cambiamento come <span lang="zh-Hans-CN">争</span> → <span lang="zh-Hant-TW">爭</span> o <span lang="zh-Hans-CN">门</span> → <span lang="zh-Hant-TW">門</span> si impara una volta, sulla prima delle tue parole che lo contiene, e la sua risposta lo spiega; dopo, <span lang="zh-Hans-CN">净</span> → <span lang="zh-Hant-TW">淨</span> e <span lang="zh-Hans-CN">问</span> → <span lang="zh-Hant-TW">問</span> non hanno bisogno di carte. Un tratto in più o in meno (<span lang="zh-Hans-CN">黄</span> → <span lang="zh-Hant-TW">黃</span>) non ne ha affatto bisogno. <b>Tutte quelle scritte in modo diverso:</b> ogni parola scritta in modo diverso ha le sue carte. Le carte di una parola compaiono dopo che l\'hai imparata.',
   'settings.sentences': 'Frasi',
   'settings.leeches': 'Sanguisughe',
   'settings.sentenceReading': 'Lettura: vedi la frase, ricorda cosa significa',
@@ -85,8 +89,9 @@ export default {
   'settings.reviewStart': 'Chiedi quante carte ripassare',
   'settings.reviewStartHint': 'Quando ci sono molte carte da fare, il Ripasso chiede prima se ripassarle tutte o un numero stabilito, come 50, e si ferma dopo quel numero. Disattivato, il Ripasso parte subito con tutte.',
   'settings.addExampleSentences': "Aggiungi la frase d'esempio di una parola quando la imparo",
-  'settings.addExampleSentencesHint': "Quando impari una parola in Impara, la sua frase d'esempio viene aggiunta al mazzo della parola, come farebbe Aggiungi frase sulla pagina della parola, con la parola come spazio da scrivere. Le sue carte arrivano subito nel Ripasso.",
-  'offer.exampleSentences': "Aggiungere le frasi d'esempio da sole?",
+  'settings.addExampleSentencesHint':
+    'Quando impari una parola in Impara, la sua frase d\'esempio viene aggiunta al mazzo della parola, come farebbe Aggiungi frase sulla pagina della parola, con la parola stessa da completare quando scrivi. Le sue carte arrivano subito nel Ripasso.',
+  'offer.exampleSentences': 'Aggiungere le frasi d\'esempio automaticamente?',
   'offer.exampleSentencesDetail': "Ogni parola che impari in Impara può portare con sé la sua frase d'esempio, nel mazzo della parola. Puoi cambiarlo in Impostazioni › Studio quotidiano.",
   'offer.turnOn': 'Attiva',
   'offer.notNow': 'Non ora',
@@ -96,7 +101,7 @@ export default {
   'settings.leechAfter': 'Una carta è una sanguisuga dopo',
   'settings.leechInput': 'Volte dimenticata prima che una carta sia una sanguisuga',
   'settings.leechHint':
-    "volte dimenticata. Una sanguisuga è una carta che continui a sbagliare; è domata quando la indovini una settimana o più dopo l'ultima volta che l'hai dimenticata. Parole, nel menu, può elencare le tue sanguisughe, così puoi fare qualcosa.",
+    'volte che viene dimenticata. Una sanguisuga è una carta che continui a sbagliare; è domata quando la indovini una settimana o più dopo l\'ultima volta che l\'hai dimenticata. Parole, nel menu, può elencare le tue sanguisughe, così puoi intervenire.',
   'settings.leechAction': 'Quando una carta diventa una sanguisuga',
   'settings.leechActionFlag': 'Segnalala',
   'settings.leechActionSuspend': 'Sospendila',
@@ -127,7 +132,7 @@ export default {
   'settings.hintMissed': 'Sbagliato',
   'settings.hintHard': 'Superato, al massimo Difficile',
   'settings.hintHint':
-    'Sbagliato: la parola prende Ripeti, come per un carattere che non sapevi scrivere. Superato: conta come scritto, ma la parola prende al massimo Difficile. (Un suggerimento è il tratto successivo che lampeggia in verde: tieni il dito o la penna fermi sull\'area di scrittura, oppure sbaglia un tratto tre volte.)',
+    'Sbagliato: la parola riceve Ripeti, come per un carattere che non sapevi scrivere. Superato: conta come scritto, ma la parola riceve al massimo Difficile. (Un suggerimento è il tratto successivo che lampeggia in verde: tieni il dito o la penna fermi sull\'area di scrittura, oppure sbaglia un tratto tre volte.)',
   'settings.tryWriting': 'Prova a scrivere con queste impostazioni',
   'settings.tryWritingHint':
     'Esercizio libero: scrivi qualsiasi carattere o parola, o prova qualsiasi tipo di carta. Non viene salvato nulla e il tuo programma di ripasso non cambia.',
@@ -183,7 +188,7 @@ export default {
   'sync.scanHint': 'Oppure inquadralo con la fotocamera dell\'altro dispositivo: apre <span lang="zh-Hant-TW">玉兔中文</span> con il codice già inserito.',
   'sync.fromLink':
     'Questo codice viene da un link. Usalo solo se il link viene da un tuo dispositivo: chi ha creato il codice può leggere tutto ciò che viene sincronizzato con esso.',
-  'sync.selfHosting': 'Server tuo?',
+  'sync.selfHosting': 'Hai un tuo server?',
   'sync.serverSummary':
     'Server di sincronizzazione: {host}',
   'sync.serverLabel':
@@ -221,7 +226,7 @@ export default {
   'privacy.where':
     '<b>Dove:</b> una macchina in affitto presso Hetzner in Germania, gestita dal team di <span lang="zh-Hant-TW">玉兔中文</span>, raggiungibile solo tramite HTTPS.',
   'privacy.kept':
-    '<b>Per quanto tempo:</b> finché lo usi. «Elimina i dati sincronizzati» li elimina in qualsiasi momento. Un account che nessuno dei tuoi dispositivi ha usato per un anno viene eliminato da sé; i tuoi dispositivi conservano le loro parole e le inviano di nuovo se torni.',
+    '<b>Per quanto tempo:</b> finché lo usi. «Elimina i dati sincronizzati» li elimina in qualsiasi momento. Un account che nessuno dei tuoi dispositivi ha usato per un anno viene eliminato automaticamente; i tuoi dispositivi conservano le loro parole e le inviano di nuovo se torni.',
   'privacy.code':
     '<b>Il tuo codice di sincronizzazione</b> è l’unica chiave e non viene mai inviato da nessuna parte. Se si perdono tutti i dispositivi e il codice, nessuno può aprire i tuoi dati sincronizzati, nemmeno noi.',
   'privacy.otherServer':
@@ -234,7 +239,7 @@ export default {
   'sync.progress.open': 'Apro le tue parole…',
   'sync.progress.merge': 'Le unisco alle parole di questo dispositivo…',
   'sync.progress.save': 'Salvataggio: {done} di {total} elementi. Tieni l\'app aperta finché non ha finito.',
-  'sync.progress.batches': 'Aggiungo le tue ultime modifiche: {done} di {total}…',
+  'sync.progress.batches': 'Applico le tue ultime modifiche: {done} di {total}…',
   'sync.progress.tidy': 'Riordino il server…',
   'sync.progress.load': 'Preparo le tue parole…',
   'sync.copy': 'Copia',
@@ -247,7 +252,7 @@ export default {
   'sync.saved': 'L\'ho salvato',
   'sync.hideCode': 'Nascondi il codice',
   'sync.keepingServer':
-    'Questo codice si sincronizza tramite {server}, non il server solito. Dove digiti il codice, scegli prima quel server (“Server tuo?” nell’introduzione, o “Server di sincronizzazione” nelle Impostazioni).',
+    'Questo codice si sincronizza tramite {server}, non il server solito. Dove digiti il codice, scegli prima quel server (“Hai un tuo server?” nell’introduzione, o “Server di sincronizzazione” nelle Impostazioni).',
   'sync.keepingText':
     'Codice di sincronizzazione di 玉兔中文 (Yutu Chinese)\n\n{code}\n\nCreato il {date}.\n\nPer sincronizzare un altro dispositivo, o per recuperare le tue parole su uno nuovo: apri {address}, vai in Impostazioni › I tuoi dati e i backup › Sincronizza tra dispositivi, scegli «Ho un codice di sincronizzazione» e digita questo codice. Oppure apri questo link su quel dispositivo:\n{link}\n\nChiunque abbia questo codice può leggere le tue parole sincronizzate. Conservalo al sicuro.',
   'sync.syncing': 'Sincronizzazione…',
@@ -265,7 +270,8 @@ export default {
   'syncLate.notNow': 'Non ora',
   'sync.problem.offline': 'Non è stato possibile raggiungere il server di sincronizzazione. Le tue modifiche sono conservate e partono con la prossima sincronizzazione.',
   'sync.problem.refused': 'Il server di sincronizzazione non ha accettato questo dispositivo. Disattiva e riattiva la sincronizzazione con il tuo codice.',
-  'sync.problem.cannotOpen': 'Alcune modifiche sincronizzate non si sono potute aprire con questo codice, quindi non sono state accolte.',
+  'sync.problem.cannotOpen':
+    'Alcune modifiche sincronizzate non si sono potute aprire con questo codice, quindi non sono state applicate.',
   'sync.problem.tooNew': 'Un altro dei tuoi dispositivi ha una versione più recente dell’app, quindi le sue ultime modifiche non si possono leggere qui. Aggiorna l’app su questo dispositivo: tocca «Nuova versione pronta» quando compare, oppure chiudi del tutto l’app e riaprila. Le tue modifiche qui sono conservate e vengono comunque inviate.',
   'sync.problem.missing': 'Mancano alcune modifiche di un altro dispositivo. Arriveranno con la sua prossima istantanea.',
   'sync.problem.full': 'Il server di sincronizzazione non ha più spazio per le tue parole.',
@@ -334,7 +340,7 @@ export default {
   'testing.leniency': 'Quanto è severa la valutazione dei tratti',
   'testing.leniencyHint':
     'Un valore più alto accetta tratti più lontani da quelli stampati per posizione, forma e lunghezza; troppo alto, e passa anche un tratto sbagliato. Vale dal carattere successivo. Solo su questo dispositivo.',
-  'testing.leniencyUsual': '{value} (normale)',
+  'testing.leniencyUsual': '{value} (predefinito)',
   'testing.rawInputCount': { one: '{count} carattere registrato.', other: '{count} caratteri registrati.' },
   'testing.saveRawInput': 'Salva come file',
   'testing.clearRawInput': 'Cancella la registrazione',
@@ -488,7 +494,7 @@ export default {
   // Free practice (main.js)
   'practice.notInList': '"{text}" non è nell\'elenco delle parole, quindi con essa si può esercitare solo la Scrittura.',
   'practice.noToneCard': "\"{text}\" non può avere una carta dei toni: il suo pinyin non ha una sillaba per carattere.",
-  'practice.again': 'Scrivila di nuovo',
+  'practice.again': 'Riscrivi',
   'main.meaning': 'Significato',
   'main.addingWords': 'Aggiunta delle parole…',
   'main.loading': 'Caricamento…',
@@ -525,7 +531,8 @@ export default {
   'merge.decksAdded': { one: '{count} mazzo nuovo', other: '{count} mazzi nuovi' },
   'merge.decksRemoved': { one: '{count} mazzo eliminato sull\'altro dispositivo', other: '{count} mazzi eliminati sull\'altro dispositivo' },
   'merge.reviewsAdded': { one: '{count} ripasso nuovo', other: '{count} ripassi nuovi' },
-  'merge.cardsChanged': { one: '{count} carta con un nuovo programma', other: '{count} carte con un nuovo programma' },
+  'merge.cardsChanged':
+    { one: '{count} carta con una nuova programmazione', other: '{count} carte con una nuova programmazione' },
   'merge.settingsChanged': {
     one: '{count} impostazione modificata sull\'altro dispositivo',
     other: '{count} impostazioni modificate sull\'altro dispositivo',
@@ -645,11 +652,11 @@ export default {
   'trace.meaningPart': 'significato',
   'trace.meaningPartHint': 'significato ({hint})',
   'trace.soundPart': 'suono',
-  'trace.sound.same': '{partReading} suono: {character} si legge allo stesso modo',
-  'trace.sound.tone': '{partReading} suono: {character} {reading} cambia solo nel tono',
-  'trace.sound.rhyme': '{partReading} suono: {character} {reading} fa rima',
-  'trace.sound.close': '{partReading} suono, un indizio: {character} si legge {reading}',
-  'trace.sound.changed': '{partReading} un tempo il suono: ora {character} si legge {reading}',
+  'trace.sound.same': 'suono {partReading}: {character} si legge allo stesso modo',
+  'trace.sound.tone': 'suono {partReading}: {character} {reading} differisce solo per il tono',
+  'trace.sound.rhyme': 'suono {partReading}: {character} {reading} ci fa rima',
+  'trace.sound.close': 'suono {partReading}, un indizio: {character} si legge {reading}',
+  'trace.sound.changed': 'un tempo suono {partReading}: ora {character} si legge {reading}',
   'review.leech': {
     one: 'Sanguisuga: hai dimenticato questa carta {count} volta. Parole, nel menu, elenca le tue sanguisughe.',
     other: 'Sanguisuga: hai dimenticato questa carta {count} volte. Parole, nel menu, elenca le tue sanguisughe.',
@@ -708,7 +715,7 @@ export default {
   'learnForms.canRead': 'So leggerla',
   'learnForms.show': 'Mostra',
   'learnForms.nextForm': 'Forma successiva',
-  'learnForms.todaysForms': 'Le forme di questa volta: {learned} di {size} imparate',
+  'learnForms.todaysForms': 'Forme di questa sessione: {learned} di {size} imparate',
   'learnForms.summarySimplified': { one: '1 forma 简体字 imparata', other: '{count} forme 简体字 imparate' },
   'learnForms.summaryTraditional': { one: '1 forma 繁體字 imparata', other: '{count} forme 繁體字 imparate' },
   'learnForms.learnMore': { one: 'Impara ancora 1 forma', other: 'Impara altre {count} forme' },
@@ -872,7 +879,8 @@ export default {
   'leech.kindTone': 'toni',
   'leech.kindWriting': 'scrittura',
   'leech.forgotten': { one: '{kind} · dimenticata {count} volta', other: '{kind} · dimenticata {count} volte' },
-  'leech.missedChar': { one: '{char} sbagliato {missed} volta su {count}', other: '{char} sbagliato {missed} volte su {count}' },
+  'leech.missedChar':
+    { one: '{char} sbagliato {missed} volta su {count}', other: '{char} sbagliato {missed} su {count} volte' },
   'leech.cause.character': 'un carattere',
   'leech.cause.characters': 'i suoi caratteri',
   'leech.cause.word': 'la parola, non i suoi caratteri',
@@ -1009,7 +1017,8 @@ export default {
     one: 'Domate negli ultimi {days} giorni: {count}.',
     other: 'Domate negli ultimi {days} giorni: {count}.',
   },
-  'words.tamedMeans': "Una sanguisuga è domata quando la indovini una settimana o più dopo l'ultima volta che l'hai dimenticata.",
+  'words.tamedMeans':
+    'Una sanguisuga è domata quando rispondi giusto una settimana o più dopo l\'ultima volta che l\'hai dimenticata.',
   'words.noSuspended': 'Nessuna carta sospesa qui.',
   'words.studiedSimplified': 'Forme semplificate studiate',
   'words.studiedTraditional': 'Forme tradizionali studiate',
@@ -1097,7 +1106,7 @@ export default {
   'add.chooseFromList': 'Scegli la parola dalla lista sotto il campo, oppure scrivi i suoi caratteri.',
   'add.alreadyInDeck': '{name} è già in questo mazzo.',
   'add.nowInDeckToo': '{name} era già tra le tue parole, così come l\'avevi. Ora è anche in questo mazzo.',
-  'add.noStrokeData': 'Nessun dato sui tratti per {chars}, quindi non ha una scheda di scrittura.',
+  'add.noStrokeData': 'Nessun dato sui tratti per {chars}, quindi non ha una carta di scrittura.',
   'add.added': 'Aggiunta {characters}. Aspetta in Impara, in fondo alla coda.',
   'add.traditionalOrSearch': 'Tradizionale 繁體, pinyin o inglese',
   'add.wordTraditional': 'Parola: 漢字, pinyin o inglese',
@@ -1256,7 +1265,7 @@ export default {
   'check.columns': 'Servono quattro colonne: semplificato, tradizionale, pinyin, significato. Oppure tre: caratteri, pinyin, significato.',
   'check.notInDictionaryMaybeSentence':
     'Non è nel dizionario, quindi servono il suo pinyin e il suo significato. Se è una frase, terminala con 。 o ？ e verrà aggiunta come frase.',
-  'check.sentenceMeaning': 'Una frase ha bisogno del suo significato.',
+  'check.sentenceMeaning': 'Per una frase serve il significato.',
   'check.sentenceColumns':
     'Una frase ha queste colonne: semplificato, tradizionale, pinyin, significato, una sua parola da completare. Una delle scritture, il pinyin e la parola si possono omettere.',
   'check.flagSimplified': 'sempl. 简体',
@@ -1318,13 +1327,16 @@ export default {
     '<b>Lettura dei codici QR</b> (sincronizzazione): <a href="https://github.com/cozmo/jsQR" target="_blank" rel="noopener">jsQR</a>. Apache License 2.0.',
   'credits.readingAnkiFilesSql': '<b>Lettura dei file di Anki:</b> <a href="https://github.com/sql-js/sql.js" target="_blank" rel="noopener">sql.js</a> (SQLite nel browser), MIT License; <a href="https://github.com/101arrowz/fzstd" target="_blank" rel="noopener">fzstd</a> di Arjun Barrett, MIT License. SQLite stesso è di pubblico dominio.',
   'credits.dictionaryAndTonesCc': '<b>Dizionario e toni:</b> <a href="https://cc-cedict.org" target="_blank" rel="noopener">CC-CEDICT</a>. Creative Commons Attribution-ShareAlike 4.0.',
-  'credits.measureWords': "<b>Classificatori:</b> <a href=\"https://cc-cedict.org\" target=\"_blank\" rel=\"noopener\">CC-CEDICT</a> e <a href=\"https://en.wiktionary.org\" target=\"_blank\" rel=\"noopener\">Wiktionary</a> (tramite l'estrazione di kaikki.org). Creative Commons Attribution-ShareAlike 4.0.",
+  'credits.measureWords':
+    '<b>Classificatori:</b> <a href="https://cc-cedict.org" target="_blank" rel="noopener">CC-CEDICT</a> e <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> (tramite l\'estratto di kaikki.org). Creative Commons Attribution-ShareAlike 4.0.',
   'credits.recordingsAudioCmnSyllables': '<b>Registrazioni:</b> <a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noopener">audio-cmn</a>: sillabe pronunciate da Chen Wang, parole pronunciate da Yue Tan (progetto Shtooka), raccolte da Hugo Lopez. Creative Commons Attribution-ShareAlike.',
   'credits.howCharactersAreBuilt': '<b>Come sono costruiti i caratteri:</b> il dizionario di Make Me a Hanzi (da Unihan e CJKlib). GNU Lesser General Public License. Con CC-CEDICT, indica anche quali parti cambiano tra tradizionale e semplificato, verificate sui caratteri standard di Taiwan e della Cina continentale elencati in Unihan di Unicode (Unicode License).',
-  'credits.learningTipsAndExample': "<b>Consigli di studio e frasi d'esempio:</b> scritti per questa app da un modello di IA (Claude di Anthropic), con l'aiuto di <a href=\"https://en.wiktionary.org\" target=\"_blank\" rel=\"noopener\">Wiktionary</a> per le origini dei caratteri. Creative Commons Attribution-ShareAlike 4.0. Nessun madrelingua li ha controllati riga per riga: potrebbero essere sbagliati. Alcuni sono stati letti da un madrelingua, o hanno avuto ciò che dicono dei loro caratteri controllato su Wiktionary, Make Me a Hanzi e CC-CEDICT, e quelli sulle dinastie cinesi hanno avuto la loro storia controllata su <a href=\"https://en.wikipedia.org\" target=\"_blank\" rel=\"noopener\">Wikipedia</a>: il riquadro accanto a un consiglio dice quale.",
+  'credits.learningTipsAndExample':
+    '<b>Consigli di studio e frasi d\'esempio:</b> scritti per questa app da un modello di IA (Claude di Anthropic), con l\'aiuto di <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> per le origini dei caratteri. Creative Commons Attribution-ShareAlike 4.0. Nessun madrelingua li ha controllati riga per riga: potrebbero essere sbagliati. Alcuni sono stati letti da un madrelingua, o le loro affermazioni sui caratteri sono state controllate su Wiktionary, Make Me a Hanzi e CC-CEDICT; per quelli sulle dinastie cinesi, la parte storica è stata controllata su <a href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a>: il riquadro accanto a ogni consiglio indica quale controllo ha avuto.',
   'credits.taiwanReadings': "<b>Letture di Taiwan nei consigli di studio:</b> controllate sul dizionario del Ministero dell'Istruzione di Taiwan, il <a href=\"https://dict.revised.moe.edu.tw\" target=\"_blank\" rel=\"noopener\"><span lang=\"zh-Hant-TW\">重編國語辭典修訂本</span></a>. Un consiglio può dire come si legge una parola a Taiwan; non si usa nessuna parte del testo del dizionario.",
   'credits.characterTips': "<b>«Come ricordarlo» per i caratteri:</b> scritti per questa app da un modello di IA (Claude di Anthropic) a partire dalle parti in Make Me a Hanzi, con <a href=\"https://en.wiktionary.org\" target=\"_blank\" rel=\"noopener\">Wiktionary</a> per l'origine di un carattere. Creative Commons Attribuzione-Condividi allo stesso modo 4.0. Nessuno li ha controllati: potrebbero essere sbagliati.",
-  'credits.wordTips': '<b>Suggerimenti per ricordare quali caratteri formano una parola</b> (mostrati nel Ripasso per una parola che continua a sfuggire anche se i suoi caratteri no): scritti per questa app da un modello di IA (Claude di Anthropic) a partire dai significati dei caratteri in CC-CEDICT e Make Me a Hanzi. Creative Commons Attribuzione-Condividi allo stesso modo 4.0. Nessuna persona li ha controllati: possono essere sbagliati.',
+  'credits.wordTips':
+    '<b>Suggerimenti per ricordare quali caratteri formano una parola</b> (mostrati nel Ripasso per una parola che continua a sfuggire anche se i suoi caratteri no): scritti per questa app da un modello di IA (Claude di Anthropic) a partire dai significati dei caratteri in CC-CEDICT e Make Me a Hanzi. Creative Commons Attribuzione-Condividi allo stesso modo 4.0. Nessun essere umano li ha controllati: possono essere sbagliati.',
   'credits.hskWordListsFrom': '<b>Liste di parole HSK:</b> da <a href="https://github.com/ivankra/hsk30" target="_blank" rel="noopener">ivankra/hsk30</a> e <a href="https://github.com/glxxyz/hskhsk.com" target="_blank" rel="noopener">glxxyz/hskhsk.com</a>. MIT License. Il loro raggruppamento in temi è stato fatto per questa app da modelli di IA. MIT License.',
   'credits.tocflWordListThe': "<b>Lista di parole TOCFL:</b> la <span lang=\"zh-Hant-TW\">華語八千詞表</span> pubblicata dallo Steering Committee for the Test of Proficiency-Huayu di Taiwan. Il comitato non dichiara alcuna licenza per essa.",
   'credits.radicalsThe214Kangxi': "<b>Radicali:</b> i 214 radicali Kangxi come elencati dall'Unicode Consortium (CJKRadicals.txt, Unicode License), ordinati per frequenza, da Make Me a Hanzi; i loro significati sono stati scritti per questa app. MIT License.",
@@ -1369,8 +1381,10 @@ export default {
   'page.learningTips': 'Consigli di studio',
   'page.noteNativeAndSources': "Scritto da un modello di IA. Una persona di madrelingua cinese ha letto questo consiglio e la sua frase d'esempio, e tutto ciò che dice dei suoi caratteri (significati, letture, componenti, origine) è stato trovato in Wiktionary, Make Me a Hanzi o CC-CEDICT.",
   'page.noteSources': "Scritto da un modello di IA. Tutto ciò che questo consiglio dice dei suoi caratteri (significati, letture, componenti, origine) è stato trovato in Wiktionary, Make Me a Hanzi o CC-CEDICT. Le osservazioni sull'uso e la frase d'esempio non sono state verificate. Nessuna persona l'ha verificato, quindi potrebbe essere sbagliato.",
-  'page.noteJudged': "Questo consiglio è stato scritto da un modello di IA e poi controllato da un secondo modello, distinto dal primo. Ogni fatto sui caratteri (come sono composti, da dove vengono, come si leggono) doveva essere trovato in Wiktionary, in CC-CEDICT o nel dizionario del Ministero dell'Istruzione di Taiwan, e il secondo modello li ha controllati uno per uno sulla fonte. Ha anche letto il resto del consiglio e la frase d'esempio in cerca di errori. Nessuna persona l'ha verificato, quindi potrebbe comunque essere sbagliato.",
-  'page.noteJudgedWikipedia': "Questo consiglio è stato scritto da un modello di IA e poi controllato da un secondo modello, distinto dal primo. Ogni fatto sui caratteri (come sono composti, da dove vengono, come si leggono) doveva essere trovato in Wiktionary, in CC-CEDICT o nel dizionario del Ministero dell'Istruzione di Taiwan, e il secondo modello li ha controllati uno per uno sulla fonte. Ha anche letto il resto del consiglio e la frase d'esempio in cerca di errori. Ciò che dice sulla storia è stato verificato su Wikipedia. Nessuna persona l'ha verificato, quindi potrebbe comunque essere sbagliato.",
+  'page.noteJudged':
+    'Questo consiglio è stato scritto da un modello di IA e poi controllato da un secondo modello, distinto dal primo. Ogni fatto sui caratteri (come sono composti, da dove vengono, come si leggono) doveva essere trovato in Wiktionary, in CC-CEDICT o nel dizionario del Ministero dell\'Istruzione di Taiwan, e il secondo modello li ha controllati uno per uno sulla fonte. Ha anche letto il resto del consiglio e la frase d\'esempio in cerca di errori. Non è stato verificato da nessun essere umano, quindi potrebbe comunque essere sbagliato.',
+  'page.noteJudgedWikipedia':
+    'Questo consiglio è stato scritto da un modello di IA e poi controllato da un secondo modello, distinto dal primo. Ogni fatto sui caratteri (come sono composti, da dove vengono, come si leggono) doveva essere trovato in Wiktionary, in CC-CEDICT o nel dizionario del Ministero dell\'Istruzione di Taiwan, e il secondo modello li ha controllati uno per uno sulla fonte. Ha anche letto il resto del consiglio e la frase d\'esempio in cerca di errori. Ciò che dice sulla storia è stato verificato su Wikipedia. Non è stato verificato da nessun essere umano, quindi potrebbe comunque essere sbagliato.',
   'page.noteNative': "Scritto da un modello di IA. Una persona di madrelingua cinese ha letto questo consiglio e la sua frase d'esempio.",
   'page.noteUncheckedNoSentence': "Questo consiglio di studio è stato scritto da un modello di IA e non è stato verificato. Potrebbe essere sbagliato.",
   'page.noteUnchecked': "Questo consiglio di studio e la sua frase d'esempio sono stati scritti da un modello di IA e non sono stati verificati. Potrebbero essere sbagliati.",
@@ -1615,10 +1629,8 @@ export default {
     one: 'A {count} parola che avevi già è stato dato il significato del mazzo.',
     other: 'A {count} parole che avevi già è stato dato il significato del mazzo.',
   },
-  'anki.withSchedule': {
-    one: '{count} carta mantiene la sua pianificazione di Anki, con {reviews} di cronologia.',
-    other: '{count} carte mantengono la loro pianificazione di Anki, con {reviews} di cronologia.',
-  },
+  'anki.withSchedule':
+    { one: '{count} carta mantiene la sua pianificazione di Anki, con uno storico di {reviews}.', other: '{count} carte mantengono la loro pianificazione di Anki, con uno storico di {reviews}.' },
   'anki.waiting': {
     one: '{count} parola che non avevi ancora studiato in Anki aspetta in Impara.',
     other: '{count} parole che non avevi ancora studiato in Anki aspettano in Impara.',
@@ -1666,10 +1678,8 @@ export default {
     one: '{count} parola che avevi già è stata aggiunta al mazzo Skritter.',
     other: '{count} parole che avevi già sono state aggiunte al mazzo Skritter.',
   },
-  'skritter.withSchedule': {
-    one: '{count} carta mantiene la sua programmazione di Skritter, con {reviews} di storico.',
-    other: '{count} carte mantengono la loro programmazione di Skritter, con {reviews} di storico.',
-  },
+  'skritter.withSchedule':
+    { one: '{count} carta mantiene la sua pianificazione di Skritter, con uno storico di {reviews}.', other: '{count} carte mantengono la loro pianificazione di Skritter, con uno storico di {reviews}.' },
   'skritter.suspended': {
     one: '{count} parola che avevi escluso su Skritter è sospesa.',
     other: '{count} parole che avevi escluso su Skritter sono sospese.',
@@ -1690,7 +1700,7 @@ export default {
   'skritter.guideLetter':
     'Copia lì la lettera qui sotto e completa ciò che è tra [parentesi].',
   'skritter.guideAnswer':
-    'Il supporto di Skritter risponde per email con un file .zip: uno studente l’ha avuto in dieci giorni. Sceglilo qui così com’è, senza decomprimerlo.',
+    'Il supporto di Skritter risponde per email con un file .zip: uno studente l’ha ricevuto in dieci giorni. Sceglilo qui così com’è, senza decomprimerlo.',
   'skritter.whereYouLive':
     'Dove vivi?',
   'skritter.whereEurope':
@@ -1797,7 +1807,8 @@ export default {
   'basics.hearMMa': 'Ascolta māma',
   'basics.moreSoundPractice': 'Vuoi esercitarti di più con questi suoni? Il mazzo Anki gratuito <a href="https://ankiweb.net/shared/info/854183352" target="_blank" rel="noopener">Pinyin Beginners</a> allena le sillabe, ognuna con registrazioni di madrelingua, e ha schemi che mostrano dove mettere la lingua.',
   'basics.tipsForLearning': 'Consigli per imparare',
-  'basics.tipCareful': '<b>Fai attenzione ai suoni fin dall’inizio.</b> Un errore ripetuto all’inizio diventa un’abitudine difficile da togliere. Non serve parlare in modo perfetto, però: quanto spingerti sta a te.',
+  'basics.tipCareful':
+    '<b>Fai attenzione ai suoni fin dall’inizio.</b> Un errore ripetuto all’inizio diventa un’abitudine difficile da perdere. Non serve avere una pronuncia perfetta, però: fin dove spingerti dipende da te.',
   'basics.tipAloud': '<b>Ascolta, poi dillo ad alta voce.</b> Ascolta le registrazioni e il cinese ogni volta che puoi: musica, video, podcast. Leggi anche ad alta voce e, se puoi, chiedi a qualcuno che parla cinese di correggerti.',
   'basics.tipSteady': '<b>Mantieni la costanza.</b> Essere costanti conta più della durata di ogni sessione. Tieni a mente il motivo per cui impari, abbi il coraggio di sembrare buffo e di sbagliare, e sii paziente con te stesso.',
   'basics.tipLookAround': '<b>Guardati intorno.</b> Online è facile trovare video gratuiti di grammatica per principianti e brevi storie graduate in cinese. Quest’app è per i caratteri; un libro di testo o un insegnante può occuparsi della grammatica.',
@@ -1807,8 +1818,10 @@ export default {
   'welcome.joining': 'Sto portando qui le tue parole…',
   'welcome.joinHeading': 'Sincronizza con l’altro dispositivo',
   'welcome.joinAbout': 'Parole, progressi e impostazioni arrivano dall’altro dispositivo, quindi qui non c’è altro da scegliere. Il suo codice di sincronizzazione è in Impostazioni › I tuoi dati e i backup › Sincronizza tra dispositivi.',
-  'welcome.joinSafariPhone': 'Safari cancella i dati di un sito dopo una settimana senza visite, e <span lang="zh-Hant-TW">玉兔中文</span> nella schermata Home tiene le sue parole separate da quelle di Safari. Quindi aggiungilo prima alla schermata Home e sincronizza da lì:',
-  'welcome.joinSafariMac': 'Safari cancella i dati di un sito dopo una settimana senza visite, e <span lang="zh-Hant-TW">玉兔中文</span> nel Dock tiene le sue parole separate da quelle di Safari. Quindi aggiungilo prima al Dock e sincronizza da lì:',
+  'welcome.joinSafariPhone':
+    'Safari cancella i dati di un sito dopo una settimana senza visite, e <span lang="zh-Hant-TW">玉兔中文</span> nella schermata Home tiene le sue parole separate da quelle di Safari. Quindi aggiungila prima alla schermata Home e sincronizza da lì:',
+  'welcome.joinSafariMac':
+    'Safari cancella i dati di un sito dopo una settimana senza visite, e <span lang="zh-Hant-TW">玉兔中文</span> nel Dock tiene le sue parole separate da quelle di Safari. Quindi aggiungila prima al Dock e sincronizza da lì:',
   'welcome.joinOpenFromHome': 'Apri <span lang="zh-Hant-TW">玉兔中文</span> dalla schermata Home, scegli “Usi già <span lang="zh-Hant-TW">玉兔中文</span> su un altro dispositivo?” e sincronizza da lì.',
   'welcome.joinOpenFromDock': 'Apri <span lang="zh-Hant-TW">玉兔中文</span> dal Dock, scegli “Usi già <span lang="zh-Hant-TW">玉兔中文</span> su un altro dispositivo?” e sincronizza da lì.',
   'welcome.joinInSafariAnyway': 'Sincronizza comunque in Safari',

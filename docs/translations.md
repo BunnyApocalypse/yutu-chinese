@@ -2,7 +2,9 @@
 
 How the Italian (`src/text/it.js`) and German (`src/text/de.js`) texts are written, for whoever adds or checks a text: the rules, then the words the app uses for its own ideas. How text works in the code: `docs/interface.md`, "Interface text and translations".
 
-Started on 2026-10-22 (the owner): Italian and German, interface only (no dictionary in either language), first drafts by Claude, to be checked by a native speaker of each (Italian: a tester, who has reported no issues as of 2026-10-30; German: still to find). Released to `stable` as drafts on 2026-10-22 (the owner: no learners outside the testers yet).
+Started on 2026-10-22 (the owner): Italian and German, interface only (no dictionary in either language), first drafts by Claude, to be checked by a native speaker of each (Italian: a tester, who has reported no issues as of 2026-10-30; German: none being looked for, the owner, 2026-12-08). Released to `stable` as drafts on 2026-10-22 (the owner: no learners outside the testers yet).
+
+**Read through by Claude on 2026-12-08** (the owner chose checking what exists over writing more): every Italian and German text new or changed since the Italian tester's check (520 and 523 keys) read by four Claude reviewers as native-level readers, against the English, these rules and the table below (brief and findings in the git-ignored `local/text-check/`). 99 of 101 findings applied: Italian 37 (worst: "da sole" for "by themselves", the plural of `leech.missedChar` agreeing with the wrong number, "scheda" for a card), German 62 (worst: "mit 5 Wiederholungen Verlauf", status lines reading as orders such as "Prüfe den Server…", an unfinished "zeigt, was davon"). German *Kurzzeichen* and *Langzeichen* (10 texts) became *vereinfacht* and *traditionell*, as the table says. Left as they were: German `tone.right` and `tone.not` ("Weiter mit Tippen"), whose longer fix would crowd the tone card's status line. Still not a native speaker's check.
 
 ## Rules
 

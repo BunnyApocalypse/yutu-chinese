@@ -47,18 +47,22 @@ export default {
   'settings.cardTypePinyin': 'Pinyin: Wort sehen, die Lesung abrufen',
   'settings.cardTypeTone': 'Töne: Wort sehen, jeden Ton angeben',
   'settings.cardTypeWriting': 'Schreiben: Bedeutung sehen, das Wort schreiben',
-  'settings.otherScriptLegendSimplified': 'Auch Kurzzeichen lesen (<span lang="zh-Hans-CN">简体字</span>)',
-  'settings.otherScriptLegendTraditional': 'Auch Langzeichen lesen (<span lang="zh-Hant-TW">繁體字</span>)',
+  'settings.otherScriptLegendSimplified':
+    'Auch vereinfachte Zeichen lesen (<span lang="zh-Hans-CN">简体字</span>)',
+  'settings.otherScriptLegendTraditional':
+    'Auch traditionelle Zeichen lesen (<span lang="zh-Hant-TW">繁體字</span>)',
   'settings.otherScriptWhich': 'Welche Wörter',
   'settings.otherScriptOff': 'Keine',
-  'settings.otherScriptDifferent': 'Die wirklich anders aussehen',
+  'settings.otherScriptDifferent': 'Die, die wirklich anders aussehen',
   'settings.otherScriptAll': 'Alle anders geschriebenen',
   'settings.otherScriptMeaning': 'Bedeutung: in der anderen Schrift sehen, die Bedeutung abrufen',
   'settings.otherScriptPinyin': 'Pinyin: in der anderen Schrift sehen, die Lesung abrufen',
   'settings.otherScriptTone': 'Ton: in der anderen Schrift sehen, jeden Ton angeben',
   'settings.otherScriptWriting': 'Schreiben: auch in der anderen Schrift schreiben',
-  'settings.otherScriptHintSimplified': 'Fügt Karten hinzu, die deine Wörter in Kurzzeichen zeigen, damit du sie lesen lernst; ob du sie auch schreibst, wählst du unten. <b>Die wirklich anders aussehen:</b> eine Änderung wie <span lang="zh-Hant-TW">爭</span> → <span lang="zh-Hans-CN">争</span> oder <span lang="zh-Hant-TW">門</span> → <span lang="zh-Hans-CN">门</span> lernst du einmal, am ersten deiner Wörter damit, und seine Antwort erklärt sie; danach brauchen <span lang="zh-Hant-TW">淨</span> → <span lang="zh-Hans-CN">净</span> und <span lang="zh-Hant-TW">問</span> → <span lang="zh-Hans-CN">问</span> keine Karten. Ein Strich mehr oder weniger (<span lang="zh-Hant-TW">黃</span> → <span lang="zh-Hans-CN">黄</span>) braucht nie eine. <b>Alle anders geschriebenen:</b> jedes anders geschriebene Wort bekommt Karten. Die Karten eines Worts beginnen, sobald du es gelernt hast.',
-  'settings.otherScriptHintTraditional': 'Fügt Karten hinzu, die deine Wörter in Langzeichen zeigen, damit du sie lesen lernst; ob du sie auch schreibst, wählst du unten. <b>Die wirklich anders aussehen:</b> eine Änderung wie <span lang="zh-Hans-CN">争</span> → <span lang="zh-Hant-TW">爭</span> oder <span lang="zh-Hans-CN">门</span> → <span lang="zh-Hant-TW">門</span> lernst du einmal, am ersten deiner Wörter damit, und seine Antwort erklärt sie; danach brauchen <span lang="zh-Hans-CN">净</span> → <span lang="zh-Hant-TW">淨</span> und <span lang="zh-Hans-CN">问</span> → <span lang="zh-Hant-TW">問</span> keine Karten. Ein Strich mehr oder weniger (<span lang="zh-Hans-CN">黄</span> → <span lang="zh-Hant-TW">黃</span>) braucht nie eine. <b>Alle anders geschriebenen:</b> jedes anders geschriebene Wort bekommt Karten. Die Karten eines Worts beginnen, sobald du es gelernt hast.',
+  'settings.otherScriptHintSimplified':
+    'Fügt Karten hinzu, die deine Wörter in vereinfachten Zeichen zeigen, damit du sie lesen lernst; ob du sie auch schreibst, wählst du unten. <b>Die, die wirklich anders aussehen:</b> eine Änderung wie <span lang="zh-Hant-TW">爭</span> → <span lang="zh-Hans-CN">争</span> oder <span lang="zh-Hant-TW">門</span> → <span lang="zh-Hans-CN">门</span> lernst du einmal, am ersten deiner Wörter, in dem sie vorkommt, und die Antwort der Karte erklärt sie; danach brauchen <span lang="zh-Hant-TW">淨</span> → <span lang="zh-Hans-CN">净</span> und <span lang="zh-Hant-TW">問</span> → <span lang="zh-Hans-CN">问</span> keine Karten. Ein Strich mehr oder weniger (<span lang="zh-Hant-TW">黃</span> → <span lang="zh-Hans-CN">黄</span>) braucht gar keine. <b>Alle anders geschriebenen:</b> jedes anders geschriebene Wort bekommt Karten. Die Karten eines Worts beginnen, sobald du es gelernt hast.',
+  'settings.otherScriptHintTraditional':
+    'Fügt Karten hinzu, die deine Wörter in traditionellen Zeichen zeigen, damit du sie lesen lernst; ob du sie auch schreibst, wählst du unten. <b>Die, die wirklich anders aussehen:</b> eine Änderung wie <span lang="zh-Hans-CN">争</span> → <span lang="zh-Hant-TW">爭</span> oder <span lang="zh-Hans-CN">门</span> → <span lang="zh-Hant-TW">門</span> lernst du einmal, am ersten deiner Wörter, in dem sie vorkommt, und die Antwort der Karte erklärt sie; danach brauchen <span lang="zh-Hans-CN">净</span> → <span lang="zh-Hant-TW">淨</span> und <span lang="zh-Hans-CN">问</span> → <span lang="zh-Hant-TW">問</span> keine Karten. Ein Strich mehr oder weniger (<span lang="zh-Hans-CN">黄</span> → <span lang="zh-Hant-TW">黃</span>) braucht gar keine. <b>Alle anders geschriebenen:</b> jedes anders geschriebene Wort bekommt Karten. Die Karten eines Worts beginnen, sobald du es gelernt hast.',
   'settings.sentences': 'Sätze',
   'settings.leeches': 'Problemkarten',
   'settings.sentenceReading': 'Lesen: Satz sehen, die Bedeutung abrufen',
@@ -85,9 +89,11 @@ export default {
   'settings.reviewStart': 'Fragen, wie viele Karten wiederholt werden',
   'settings.reviewStartHint': 'Sind viele Karten fällig, fragt Wiederholen zuerst, ob alle oder eine bestimmte Anzahl, etwa 50, wiederholt werden sollen, und hört danach auf. Ist das ausgeschaltet, beginnt Wiederholen sofort mit allen.',
   'settings.addExampleSentences': 'Beispielsatz eines Worts hinzufügen, wenn ich es lerne',
-  'settings.addExampleSentencesHint': 'Lernst du ein Wort unter Lernen, kommt sein Beispielsatz in den Stapel des Worts, so wie Satz hinzufügen auf der Seite des Worts ihn hinzufügen würde, mit dem Wort als Lücke zum Schreiben. Seine Karten kommen sofort beim Wiederholen.',
-  'offer.exampleSentences': 'Beispielsätze von selbst hinzufügen?',
-  'offer.exampleSentencesDetail': 'Jedes Wort, das du unter Lernen lernst, kann seinen Beispielsatz mitbringen, in den Stapel des Worts. Du kannst das unter Einstellungen › Tägliches Lernen ändern.',
+  'settings.addExampleSentencesHint':
+    'Lernst du ein Wort unter „Lernen“, kommt sein Beispielsatz in den Stapel des Worts, so wie „Satz hinzufügen“ auf der Seite des Worts ihn hinzufügen würde, mit dem Wort als Lücke zum Schreiben. Seine Karten kommen sofort unter „Wiederholen“ dran.',
+  'offer.exampleSentences': 'Beispielsätze automatisch hinzufügen?',
+  'offer.exampleSentencesDetail':
+    'Jedes Wort, das du unter „Lernen“ lernst, kann seinen Beispielsatz in den Stapel des Worts mitbringen. Du kannst das unter Einstellungen › Tägliches Lernen ändern.',
   'offer.turnOn': 'Einschalten',
   'offer.notNow': 'Nicht jetzt',
   'settings.lessons': 'Beim Wiederholen erst beibringen, dann abfragen',
@@ -194,12 +200,11 @@ export default {
     'Zurück zum üblichen Server',
   'sync.serverHint':
     'Jede und jeder kann einen eigenen Synchronisierungsserver betreiben: <a href="https://github.com/BunnyApocalypse/yutu-chinese/blob/main/deploy/README.md" target="_blank" rel="noopener">so richtest du einen ein</a>.',
-  'sync.serverChecking':
-    'Prüfe den Server…',
+  'sync.serverChecking': 'Server wird geprüft…',
   'sync.serverChosen':
     'Die Synchronisierung verwendet {host}.',
   'sync.serverProblem.notAddress':
-    'Das ist keine Serveradresse. Sie beginnt mit https://, ohne etwas nach dem Namen.',
+    'Das ist keine Serveradresse. Sie beginnt mit https:// und hat nach dem Namen nichts weiter.',
   'sync.serverProblem.notSecure':
     'Die Adresse eines Synchronisierungsservers beginnt mit https://.',
   'sync.serverProblem.noAnswer':
@@ -217,15 +222,15 @@ export default {
   'privacy.serverSees':
     '<b>Der Server sieht</b> eine aus deinem Code abgeleitete Kontonummer (nicht deinen Namen), wie viele Dateien du hast, ihre Größe und wann sie sich ändern. Es gibt keine Konten, Passwörter, E-Mail-Adressen oder Namen.',
   'privacy.addresses':
-    '<b>Deine Internetadresse</b> wird kurz verwendet, um zu begrenzen, wie oft eine Adresse anfragen darf, und wird normalerweise nicht aufgeschrieben. Nur wenn eine Adresse diese Grenzen überschreitet (etwa wenn jemand versucht, den Server zu überlasten), wird sie aufgeschrieben, mit der überschrittenen Grenze und der Zeit, und nach höchstens 14 Tagen gelöscht; sie dient nur dazu, nachzusehen, was passiert ist. Der Server vermerkt jede Anfrage nur nach ihrer Art (etwa „Datei gespeichert“), ohne Konto oder Adresse.',
+    '<b>Deine Internetadresse</b> wird kurz verwendet, um zu begrenzen, wie oft eine Adresse anfragen darf, und wird normalerweise nicht gespeichert. Nur wenn eine Adresse diese Grenzen überschreitet (etwa wenn jemand versucht, den Server zu überlasten), wird sie zusammen mit der überschrittenen Grenze und dem Zeitpunkt protokolliert und nach höchstens 14 Tagen gelöscht; sie dient nur dazu, nachzusehen, was passiert ist. Der Server vermerkt jede Anfrage nur nach ihrer Art (etwa „Datei gespeichert“), ohne Konto oder Adresse.',
   'privacy.where':
-    '<b>Wo:</b> eine gemietete Maschine bei Hetzner in Deutschland, betrieben vom <span lang="zh-Hant-TW">玉兔中文</span>-Team, nur über HTTPS erreichbar.',
+    '<b>Wo:</b> ein gemieteter Server bei Hetzner in Deutschland, betrieben vom <span lang="zh-Hant-TW">玉兔中文</span>-Team, nur über HTTPS erreichbar.',
   'privacy.kept':
     '<b>Wie lange:</b> solange du sie nutzt. „Synchronisierte Daten löschen“ löscht sie jederzeit. Ein Konto, das keines deiner Geräte ein Jahr lang genutzt hat, wird von selbst gelöscht; deine Geräte behalten ihre Wörter und senden sie erneut, wenn du zurückkommst.',
   'privacy.code':
     '<b>Dein Synchronisierungscode</b> ist der einzige Schlüssel und wird nirgendwohin gesendet. Gehen alle Geräte und der Code verloren, kann niemand deine synchronisierten Daten öffnen, auch wir nicht.',
   'privacy.otherServer':
-    '<b>Ein anderer Synchronisierungsserver</b> (gewählt unter „Synchronisierungsserver“) wird von dem betrieben, der ihn betreibt; diese Seite betrifft unseren.',
+    '<b>Ein anderer Synchronisierungsserver</b> (gewählt unter „Synchronisierungsserver“) liegt in der Verantwortung derer, die ihn betreiben; diese Seite beschreibt nur unseren.',
   'privacy.questions':
     '<b>Fragen oder Anliegen:</b> nutze „Feedback senden“ in den Einstellungen.',
   'sync.progress.pack': 'Deine Wörter werden zum Senden verpackt…',
@@ -250,7 +255,7 @@ export default {
     'Dieser Code synchronisiert über {server}, nicht über den üblichen Server. Wo du den Code eintippst, wähle zuerst diesen Server („Eigener Server?“ in der Einführung oder „Synchronisierungsserver“ in den Einstellungen).',
   'sync.keepingText':
     'Synchronisierungscode für 玉兔中文 (Yutu Chinese)\n\n{code}\n\nErstellt am {date}.\n\nUm ein weiteres Gerät zu synchronisieren oder deine Wörter auf einem neuen zurückzubekommen: Öffne {address}, gehe zu Einstellungen › Deine Daten und Sicherungen › Zwischen Geräten synchronisieren, wähle „Ich habe einen Synchronisierungscode“ und gib diesen Code ein. Oder öffne diesen Link auf dem Gerät:\n{link}\n\nWer diesen Code hat, kann deine synchronisierten Wörter lesen. Bewahre ihn sicher auf.',
-  'sync.syncing': 'Synchronisiere…',
+  'sync.syncing': 'Wird synchronisiert…',
   'sync.notYet': 'Noch nicht synchronisiert.',
   'sync.lastSynced': 'Zuletzt synchronisiert: {when}.',
   'syncNote.justNow': 'Gerade synchronisiert.',
@@ -260,11 +265,14 @@ export default {
   'sync.late': 'Die Synchronisierung klappt seit {when} nicht: Was du seitdem hier gemacht hast, ist vorerst nur auf diesem Gerät.',
   // The pop-up when syncing has been failing too long (syncLateMessage.js)
   'syncLate.title': 'Die Synchronisierung klappt nicht',
-  'syncLate.detail': 'Seit {when} wurde nichts synchronisiert, daher ist, was du seitdem hier gemacht hast, nur auf diesem Gerät.',
-  'syncLate.open': 'Synchronisierung öffnen',
+  'syncLate.detail':
+    'Seit {when} wurde nichts synchronisiert, daher ist alles, was du seitdem hier gemacht hast, nur auf diesem Gerät.',
+  'syncLate.open': 'Einstellungen öffnen',
   'syncLate.notNow': 'Nicht jetzt',
-  'sync.problem.offline': 'Der Synchronisierungsserver war nicht erreichbar. Deine Änderungen bleiben erhalten und gehen mit der nächsten Synchronisierung mit.',
-  'sync.problem.refused': 'Der Synchronisierungsserver hat dieses Gerät nicht angenommen. Schalte die Synchronisierung mit deinem Code aus und wieder ein.',
+  'sync.problem.offline':
+    'Der Synchronisierungsserver war nicht erreichbar. Deine Änderungen bleiben erhalten und werden bei der nächsten Synchronisierung übertragen.',
+  'sync.problem.refused':
+    'Der Synchronisierungsserver hat dieses Gerät nicht angenommen. Schalte die Synchronisierung aus und mit deinem Code wieder ein.',
   'sync.problem.cannotOpen': 'Einige synchronisierte Änderungen ließen sich mit diesem Code nicht öffnen und wurden deshalb nicht übernommen.',
   'sync.problem.tooNew': 'Ein anderes deiner Geräte hat eine neuere Version der App, deshalb lassen sich seine letzten Änderungen hier nicht lesen. Aktualisiere die App auf diesem Gerät: Tippe auf „Neue Version bereit“, sobald es erscheint, oder schließe die App ganz und öffne sie wieder. Deine Änderungen hier bleiben erhalten und werden weiter gesendet.',
   'sync.problem.missing': 'Einige Änderungen eines anderen Geräts fehlen. Sie kommen mit seinem nächsten Schnappschuss.',
@@ -307,9 +315,10 @@ export default {
   'scan.title': 'QR-Code scannen',
   'scan.where': 'Öffne auf deinem anderen Gerät Einstellungen › Deine Daten und Sicherungen › Zwischen Geräten synchronisieren › Synchronisierungscode zeigen, und halte seinen QR-Code vor diese Kamera.',
   'scan.starting': 'Kamera wird gestartet…',
-  'scan.pointAt': 'Suche den QR-Code…',
+  'scan.pointAt': 'QR-Code wird gesucht…',
   'scan.notACode': 'Dieser QR-Code ist kein Synchronisierungscode.',
-  'scan.denied': 'Die Kamera wurde nicht erlaubt. Erlaube sie in den Browsereinstellungen für diese Seite, oder gib den Code ein.',
+  'scan.denied':
+    'Der Zugriff auf die Kamera wurde nicht erlaubt. Erlaube ihn in den Browsereinstellungen für diese Seite oder gib den Code ein.',
   'scan.noCamera': 'Es wurde keine Kamera gefunden. Gib stattdessen den Code ein.',
   'scan.failed': 'Die Kamera konnte nicht gestartet werden. Gib stattdessen den Code ein.',
 
@@ -631,7 +640,8 @@ export default {
   'review.tamedTag': 'Gezähmt ✓',
   'review.skipTracing': 'Nachfahren überspringen',
   'review.traceCount': 'Problemkarte · {number} von {total} nachfahren',
-  'review.traceWhy': 'Nachzufahren, was du verfehlt hast, hilft, dass eine Problemkarte hängen bleibt.',
+  'review.traceWhy':
+    'Nachzufahren, was du verfehlt hast, hilft dir, eine Problemkarte zu behalten.',
   'review.tracedRight': '{char} habe ich richtig geschrieben',
   'trace.title': 'Eine Problemkarte nachfahren',
   'trace.explain': {
@@ -644,18 +654,20 @@ export default {
   'trace.inSettings': 'Unter Einstellungen › Tägliches Lernen kannst du das Nachfahren aus- oder wieder einschalten.',
   'trace.meaningPart': 'Bedeutung',
   'trace.meaningPartHint': 'Bedeutung ({hint})',
-  'trace.soundPart': 'Laut',
-  'trace.sound.same': '{partReading} Laut: {character} wird gleich gelesen',
-  'trace.sound.tone': '{partReading} Laut: {character} {reading} unterscheidet sich nur im Ton',
-  'trace.sound.rhyme': '{partReading} Laut: {character} {reading} reimt sich darauf',
-  'trace.sound.close': '{partReading} Laut, ein Hinweis: {character} ist {reading}',
-  'trace.sound.changed': '{partReading} einst der Laut: {character} ist heute {reading}',
+  'trace.soundPart': 'Klang',
+  'trace.sound.same': '{partReading} gibt den Klang: {character} wird genauso gelesen',
+  'trace.sound.tone':
+    '{partReading} gibt den Klang: {character} {reading} unterscheidet sich nur im Ton',
+  'trace.sound.rhyme': '{partReading} gibt den Klang: {character} {reading} reimt sich darauf',
+  'trace.sound.close': '{partReading} deutet den Klang an: {character} wird {reading} gelesen',
+  'trace.sound.changed':
+    '{partReading} gab einst den Klang: {character} wird heute {reading} gelesen',
   'review.leech': {
     one: 'Problemkarte: Du hast diese Karte {count} Mal vergessen. Unter „Wörter“ im Menü findest du alle deine Problemkarten.',
     other: 'Problemkarte: Du hast diese Karte {count} Mal vergessen. Unter „Wörter“ im Menü findest du alle deine Problemkarten.',
   },
   // A lesson's steps; each shares a line with "I know this word" on a phone, so short
-  'review.lessonMeet': 'Neues Wort: ansehen.',
+  'review.lessonMeet': 'Ein neues Wort.',
   'review.lessonMeetAgain': 'Schau noch einmal hin.',
   'review.lessonTone': 'Zuerst die Töne.',
   'review.lessonTrace': 'Jeder Strich wie gezeigt.',
@@ -683,8 +695,8 @@ export default {
   'learnForms.entrySimplified': '简体字-Formen',
   'learnForms.entryTraditional': '繁體字-Formen',
   'learnForms.toLearn': '{count} zu lernen',
-  'learnForms.inSimplified': 'in Kurzzeichen',
-  'learnForms.inTraditional': 'in Langzeichen',
+  'learnForms.inSimplified': 'in vereinfachter Schrift',
+  'learnForms.inTraditional': 'in traditioneller Schrift',
   'learnForms.explainRadical': 'Seitlich in einem Zeichen wird {before} {inScript} {after} geschrieben.',
   'learnForms.explainPart': '{before} wird {inScript} {after} geschrieben, in jedem Zeichen, das es enthält.',
   'learnForms.explainWhole': '{before} wird {inScript} {after} geschrieben.',
@@ -701,7 +713,7 @@ export default {
   'learnForms.loading': 'Wird geladen…',
   'learnForms.counts': { one: '1 Form zu lernen', other: '{count} Formen zu lernen' },
   'learnForms.noneLeft': 'Keine Formen mehr zu lernen: Du kannst alle bisher gelernten Wörter lesen. Mit neuen Wörtern kommen weitere dazu.',
-  'learnForms.noteChanged': 'Sieh, was sich ändert.',
+  'learnForms.noteChanged': 'Sieh dir an, was sich ändert.',
   'learnForms.noteElsewhere': 'Wo es sich noch ändert.',
   'learnForms.noteRead': 'Lies es {inScript}.',
   'learnForms.step': 'Form · Schritt {step} von {steps}',
@@ -896,7 +908,7 @@ export default {
   'leech.promptStart':
     'Ich lerne Chinesisch mit Karteikarten, und das sind die Wörter, die ich immer wieder vergesse. Zu jedem sage ich, was ich vergesse: die Bedeutung, das Pinyin, die Töne oder wie man es schreibt.',
   'leech.promptAsk':
-    'Bitte gib mir zu jedem Wort:\n1. Eine Zerlegung jedes Zeichens in seine Bestandteile, mit der Bedeutung oder dem Klang jedes Bestandteils. Sag dazu, wenn eine traditionelle Erklärung unsicher oder erfunden ist; erfinde keine Etymologie.\n2. Eine kurze, bildhafte Eselsbrücke für das, was ich vergesse: eine Geschichte, die die Bestandteile verbindet, für das Schreiben; eine Klangverbindung für Pinyin und Töne; ein Bild für die Bedeutung.\n3. Einen kurzen Beispielsatz mit Pinyin und deutscher Übersetzung.\n4. Falls das Wort leicht mit einem ähnlichen Wort oder Zeichen verwechselt wird, nenne es und sag, woran man sie unterscheidet.\n5. Wo ich sage, dass ich die Zeichen eines Wortes in anderen Wörtern schreiben kann, aber vergesse, dass sie dieses Wort bilden: eine Eselsbrücke, die die Bedeutungen der Zeichen mit der Bedeutung des Wortes verbindet, statt einer Zerlegung jedes Zeichens.\n\nHalte dich pro Wort an wenige Zeilen.',
+    'Bitte gib mir zu jedem Wort:\n1. Eine Zerlegung jedes Zeichens in seine Bestandteile, mit der Bedeutung oder dem Klang jedes Bestandteils. Sag dazu, wenn eine traditionelle Erklärung unsicher oder erfunden ist; erfinde keine Etymologie.\n2. Eine kurze, bildhafte Eselsbrücke für das, was ich vergesse: eine Geschichte, die die Bestandteile verbindet, für das Schreiben; eine Klangverbindung für Pinyin und Töne; ein Bild für die Bedeutung.\n3. Einen kurzen Beispielsatz mit Pinyin und deutscher Übersetzung.\n4. Falls das Wort leicht mit einem ähnlichen Wort oder Zeichen verwechselt wird, nenne es und sag, woran man sie unterscheidet.\n5. Wo ich sage, dass ich die Zeichen eines Wortes in anderen Wörtern schreiben kann, aber vergesse, dass sie dieses Wort bilden: eine Eselsbrücke, die die Bedeutungen der Zeichen mit der Bedeutung des Wortes verbindet, statt einer Zerlegung jedes Zeichens.\n\nBeschränke dich pro Wort auf wenige Zeilen.',
 
   // Settings › For testing: how a swipe up measured (gestures.js)
   'testing.swipeRise': 'Anstieg {rise} % (≥ {min} %) {mark}',
@@ -1002,20 +1014,21 @@ export default {
   'words.mainlandReading': 'Festland-Lesung',
   'words.pinyin': 'Pinyin',
   'words.showingFirst': 'Die ersten {shown} von {count} werden angezeigt. Such, um sie einzugrenzen.',
-  'words.noLeeches': {
-    one: 'Hier gibt es keine Problemkarten. Eine Karte wird eine, wenn sie {count} Mal vergessen wurde, bis du sie zähmst. (Die Zahl steht in den Einstellungen.)',
-    other: 'Hier gibt es keine Problemkarten. Eine Karte wird eine, wenn sie {count} Mal vergessen wurde, bis du sie zähmst. (Die Zahl steht in den Einstellungen.)',
-  },
+  'words.noLeeches':
+    { one: 'Hier gibt es keine Problemkarten. Eine Karte wird zur Problemkarte, sobald sie {count} Mal vergessen wurde, und bleibt es, bis du sie zähmst. (Die Zahl steht in den Einstellungen.)', other: 'Hier gibt es keine Problemkarten. Eine Karte wird zur Problemkarte, sobald sie {count} Mal vergessen wurde, und bleibt es, bis du sie zähmst. (Die Zahl steht in den Einstellungen.)' },
   'words.tamedRecently': {
     one: 'In den letzten {days} Tagen gezähmt: {count}.',
     other: 'In den letzten {days} Tagen gezähmt: {count}.',
   },
-  'words.tamedMeans': 'Eine Problemkarte ist gezähmt, wenn du sie eine Woche oder länger nach dem letzten Vergessen richtig hast.',
+  'words.tamedMeans':
+    'Eine Problemkarte ist gezähmt, wenn du sie eine Woche oder länger nach dem letzten Vergessen richtig beantwortest.',
   'words.noSuspended': 'Hier gibt es keine ausgesetzten Karten.',
-  'words.studiedSimplified': 'Gelernte Kurzzeichen',
-  'words.studiedTraditional': 'Gelernte Langzeichen',
-  'words.noneReadSimplified': 'Noch keine. Unter Lernen bringt die erste Wahl über den Stapeln ihre Kurzzeichen bei.',
-  'words.noneReadTraditional': 'Noch keine. Unter Lernen bringt die erste Wahl über den Stapeln ihre Langzeichen bei.',
+  'words.studiedSimplified': 'Gelernte vereinfachte Zeichen',
+  'words.studiedTraditional': 'Gelernte traditionelle Zeichen',
+  'words.noneReadSimplified':
+    'Noch keine. Unter „Lernen“ bringt dir die erste Option über den Stapeln ihre vereinfachten Zeichen bei.',
+  'words.noneReadTraditional':
+    'Noch keine. Unter „Lernen“ bringt dir die erste Option über den Stapeln ihre traditionellen Zeichen bei.',
   'words.noneOfYoursMatch': 'Keines deiner Wörter passt.',
   'words.noneMatch': 'Keine Wörter passen.',
   'words.inDeck': 'in {deck}',
@@ -1142,7 +1155,8 @@ export default {
   'addList.problem': 'Zeile {line} ({text}): {problem}',
   'addList.andMore': '… und {count} weitere.',
   'addList.waitInLearn': 'Sie warten in „Lernen“.',
-  'addList.wentIntoDeck': { one: '{count} Wort, das du schon hattest, kam in diesen Stapel.', other: '{count} Wörter, die du schon hattest, kamen in diesen Stapel.' },
+  'addList.wentIntoDeck':
+    { one: '{count} Wort, das du schon hattest, ist jetzt auch in diesem Stapel.', other: '{count} Wörter, die du schon hattest, sind jetzt auch in diesem Stapel.' },
   'addList.addSentencesTo': { one: '{count} Satz zu {deck} hinzufügen', other: '{count} Sätze zu {deck} hinzufügen' },
   'addList.addWordsAndSentencesTo': '{words} und {sentences} zu {deck} hinzufügen',
   'addList.wordCount': { one: '{count} Wort', other: '{count} Wörter' },
@@ -1152,10 +1166,8 @@ export default {
     one: '{count} Satz zu {deck} hinzugefügt. Er wartet in „Lernen“.',
     other: '{count} Sätze zu {deck} hinzugefügt. Sie warten in „Lernen“.',
   },
-  'addList.sentencesWentIntoDeck': {
-    one: '{count} Satz, den du schon hattest, kam in diesen Stapel.',
-    other: '{count} Sätze, die du schon hattest, kamen in diesen Stapel.',
-  },
+  'addList.sentencesWentIntoDeck':
+    { one: '{count} Satz, den du schon hattest, ist jetzt auch in diesem Stapel.', other: '{count} Sätze, die du schon hattest, sind jetzt auch in diesem Stapel.' },
   'addList.hintSentences':
     'Eine Zeile mit den Satzzeichen eines Satzes (。，？！) ist ein Satz: der Satz, in einer Schrift oder in beiden; sein Pinyin oder Zhuyin, geschrieben, wie du magst (darf fehlen); seine Bedeutung; und, wenn du willst, ein Wort daraus, das auf seiner Schreibkarte zu ergänzen ist. Sätze warten in „Lernen“, wie Wörter.',
   'addList.hintBoth':
@@ -1221,10 +1233,8 @@ export default {
     one: '{count} Wort ausgewählt. Tippe Wörter in der Liste an, um sie auszuwählen.',
     other: '{count} Wörter ausgewählt. Tippe Wörter in der Liste an, um sie auszuwählen.',
   },
-  'cards.markedKnown': {
-    one: '{count} Wort als bekannt markiert: Seine neuen Karten wurden mit „Einfach“ beantwortet und kommen in einigen Tagen in „Wiederholen“.',
-    other: '{count} Wörter als bekannt markiert: Ihre neuen Karten wurden mit „Einfach“ beantwortet und kommen in einigen Tagen in „Wiederholen“.',
-  },
+  'cards.markedKnown':
+    { one: '{count} Wort als bekannt markiert: Seine neuen Karten wurden mit „Einfach“ beantwortet und kommen in einigen Tagen unter „Wiederholen“ dran.', other: '{count} Wörter als bekannt markiert: Ihre neuen Karten wurden mit „Einfach“ beantwortet und kommen in einigen Tagen unter „Wiederholen“ dran.' },
   'cards.suspendedAll': { one: 'Alle Karten von {count} Wort ausgesetzt.', other: 'Alle Karten von {count} Wörtern ausgesetzt.' },
   'cards.resumedAll': {
     one: 'Die ausgesetzten Karten von {count} Wort fortgesetzt.',
@@ -1234,7 +1244,8 @@ export default {
   'cards.startOverAllDetail': 'Sie werden zu neuen Karten, als wären sie nie gelernt worden. Ihre Wiederholungen bleiben im Verlauf erhalten, zählen aber nicht mehr.',
   'cards.startedOverAll': { one: 'Die Karten von {count} Wort neu begonnen.', other: 'Die Karten von {count} Wörtern neu begonnen.' },
   'cards.putInDeck': { one: '{count} Wort auch in {deck} gelegt.', other: '{count} Wörter auch in {deck} gelegt.' },
-  'cards.moved': { one: '{count} Wort nach {deck} verschoben.', other: '{count} Wörter nach {deck} verschoben.' },
+  'cards.moved':
+    { one: '{count} Wort in {deck} verschoben.', other: '{count} Wörter in {deck} verschoben.' },
   'cards.removeQuestion': {
     one: '{count} Wort ganz aus deinen Wörtern entfernen?',
     other: '{count} Wörter ganz aus deinen Wörtern entfernen?',
@@ -1274,7 +1285,8 @@ export default {
   'edit.editPinyinCaption': 'Festland-Lesung',
   'edit.meaning': 'Bedeutung',
   'edit.traditional': 'Traditionell',
-  'edit.pinyinAlsoHint': 'Eine weitere Lesung, die eine Töne-Karte als richtig nimmt, etwa ein neutraler Ton.',
+  'edit.pinyinAlsoHint':
+    'Eine weitere Lesung, die eine Töne-Karte als richtig gelten lässt, etwa ein neutraler Ton.',
   'edit.taiwanReadingIfDifferent': 'Taiwan-Lesung (falls anders)',
   'edit.readingsAlsoAcceptedOn': 'Auch akzeptierte Lesungen bei Töne-Karten',
   'edit.asInSettings': 'Wie in den Einstellungen',
@@ -1321,11 +1333,14 @@ export default {
   'credits.dictionaryAndTonesCc': '<b>Wörterbuch und Töne:</b> <a href="https://cc-cedict.org" target="_blank" rel="noopener">CC-CEDICT</a>. Creative Commons Attribution-ShareAlike 4.0.',
   'credits.measureWords': '<b>Zählwörter:</b> <a href="https://cc-cedict.org" target="_blank" rel="noopener">CC-CEDICT</a> und <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> (über den Auszug von kaikki.org). Creative Commons Attribution-ShareAlike 4.0.',
   'credits.recordingsAudioCmnSyllables': '<b>Aufnahmen:</b> <a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noopener">audio-cmn</a>: Silben gesprochen von Chen Wang, Wörter gesprochen von Yue Tan (Shtooka-Projekt), gesammelt von Hugo Lopez. Creative Commons Attribution-ShareAlike.',
-  'credits.howCharactersAreBuilt': '<b>Aufbau der Schriftzeichen:</b> das Wörterbuch von Make Me a Hanzi (aus Unihan und CJKlib). GNU Lesser General Public License. Mit CC-CEDICT zeigt es auch, welche Teile sich zwischen traditionell und vereinfacht ändern, geprüft an den Standardzeichen Taiwans und Festlandchinas aus Unicodes Unihan (Unicode License).',
-  'credits.learningTipsAndExample': '<b>Lerntipps und Beispielsätze:</b> für diese App von einem KI-Modell (Claude von Anthropic) geschrieben, mit <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> als Quelle für die Herkunft der Zeichen. Creative Commons Attribution-ShareAlike 4.0. Kein Muttersprachler hat sie Zeile für Zeile geprüft: Sie können Fehler enthalten. Einige wurden von einer Person mit Chinesisch als Muttersprache gelesen oder ihre Angaben zu den Zeichen mit Wiktionary, Make Me a Hanzi und CC-CEDICT abgeglichen, und bei denen zu chinesischen Dynastien wurde die Geschichte mit <a href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a> abgeglichen: Das Kästchen neben einem Tipp zeigt, was davon.',
+  'credits.howCharactersAreBuilt':
+    '<b>Aufbau der Schriftzeichen:</b> das Wörterbuch von Make Me a Hanzi (aus Unihan und CJKlib). GNU Lesser General Public License. Mit CC-CEDICT zeigt es auch, welche Teile sich zwischen traditionell und vereinfacht ändern, geprüft an den Standardzeichen Taiwans und Festlandchinas aus Unihan von Unicode (Unicode License).',
+  'credits.learningTipsAndExample':
+    '<b>Lerntipps und Beispielsätze:</b> für diese App von einem KI-Modell (Claude von Anthropic) geschrieben, mit <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> als Quelle für die Herkunft der Zeichen. Creative Commons Attribution-ShareAlike 4.0. Niemand, der fließend Chinesisch spricht, hat sie Zeile für Zeile geprüft: Sie können Fehler enthalten. Einige wurden von einer Person mit Chinesisch als Muttersprache gelesen oder ihre Angaben zu den Zeichen mit Wiktionary, Make Me a Hanzi und CC-CEDICT abgeglichen, und bei denen zu chinesischen Dynastien wurde die Geschichte mit <a href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a> abgeglichen: Das Kästchen neben einem Tipp zeigt, was davon zutrifft.',
   'credits.taiwanReadings': '<b>Taiwanische Lesungen in den Lerntipps:</b> geprüft am Wörterbuch des taiwanischen Bildungsministeriums, dem <a href="https://dict.revised.moe.edu.tw" target="_blank" rel="noopener"><span lang="zh-Hant-TW">重編國語辭典修訂本</span></a>. Ein Tipp kann sagen, wie ein Wort in Taiwan gelesen wird; vom Text des Wörterbuchs wird nichts übernommen.',
   'credits.characterTips': '<b>„So merkst du es dir“ für Zeichen:</b> für diese App von einem KI-Modell (Claude von Anthropic) aus den Teilen in Make Me a Hanzi geschrieben, mit <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> für die Herkunft eines Zeichens. Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0. Niemand hat sie geprüft: Sie können falsch sein.',
-  'credits.wordTips': '<b>Tipps, um sich zu merken, welche Zeichen ein Wort bilden</b> (im Wiederholen gezeigt für ein Wort, das immer wieder entgleitet, obwohl seine Zeichen es nicht tun): für diese App von einem KI-Modell (Claude von Anthropic) aus den Bedeutungen der Zeichen in CC-CEDICT und Make Me a Hanzi geschrieben. Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0. Niemand hat sie geprüft: Sie können falsch sein.',
+  'credits.wordTips':
+    '<b>Tipps, um sich zu merken, welche Zeichen ein Wort bilden</b> (beim Wiederholen gezeigt für ein Wort, das immer wieder entfällt, obwohl man seine Zeichen kann): für diese App von einem KI-Modell (Claude von Anthropic) aus den Bedeutungen der Zeichen in CC-CEDICT und Make Me a Hanzi geschrieben. Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0. Niemand hat sie geprüft: Sie können falsch sein.',
   'credits.hskWordListsFrom': '<b>HSK-Wortlisten:</b> von <a href="https://github.com/ivankra/hsk30" target="_blank" rel="noopener">ivankra/hsk30</a> und <a href="https://github.com/glxxyz/hskhsk.com" target="_blank" rel="noopener">glxxyz/hskhsk.com</a>. MIT License. Ihre Einteilung in Themen wurde für diese App von KI-Modellen erstellt. MIT License.',
   'credits.tocflWordListThe': '<b>TOCFL-Wortliste:</b> die <span lang="zh-Hant-TW">華語八千詞表</span>, veröffentlicht vom Steering Committee for the Test of Proficiency-Huayu in Taiwan. Das Komitee nennt keine Lizenz dafür.',
   'credits.radicalsThe214Kangxi': '<b>Radikale:</b> die 214 Kangxi-Radikale, wie sie das Unicode Consortium auflistet (CJKRadicals.txt, Unicode License), nach Häufigkeit geordnet, aus Make Me a Hanzi; ihre Bedeutungen wurden für diese App geschrieben. MIT License.',
@@ -1370,8 +1385,10 @@ export default {
   'page.learningTips': 'Lerntipps',
   'page.noteNativeAndSources': "Von einem KI-Modell geschrieben. Eine Person mit Chinesisch als Muttersprache hat diesen Tipp und seinen Beispielsatz gelesen, und alles, was er über seine Zeichen sagt (Bedeutungen, Lesungen, Bestandteile, Herkunft), wurde in Wiktionary, Make Me a Hanzi oder CC-CEDICT gefunden.",
   'page.noteSources': "Von einem KI-Modell geschrieben. Alles, was dieser Tipp über seine Zeichen sagt (Bedeutungen, Lesungen, Bestandteile, Herkunft), wurde in Wiktionary, Make Me a Hanzi oder CC-CEDICT gefunden. Seine Hinweise zum Gebrauch und der Beispielsatz wurden nicht geprüft. Keine Person hat ihn geprüft, er kann also Fehler enthalten.",
-  'page.noteJudged': "Dieser Tipp wurde von einem KI-Modell geschrieben und dann von einem zweiten, davon unabhängigen geprüft. Jede Angabe zu den Zeichen (wie sie aufgebaut sind, woher sie kommen, wie sie gelesen werden) musste in Wiktionary, CC-CEDICT oder im Wörterbuch des taiwanischen Bildungsministeriums zu finden sein, und das zweite Modell hat jede einzeln an der Quelle geprüft. Es hat außerdem den Rest des Tipps und den Beispielsatz auf Fehler gelesen. Keine Person hat ihn geprüft, er kann also trotzdem Fehler enthalten.",
-  'page.noteJudgedWikipedia': "Dieser Tipp wurde von einem KI-Modell geschrieben und dann von einem zweiten, davon unabhängigen geprüft. Jede Angabe zu den Zeichen (wie sie aufgebaut sind, woher sie kommen, wie sie gelesen werden) musste in Wiktionary, CC-CEDICT oder im Wörterbuch des taiwanischen Bildungsministeriums zu finden sein, und das zweite Modell hat jede einzeln an der Quelle geprüft. Es hat außerdem den Rest des Tipps und den Beispielsatz auf Fehler gelesen. Was er über Geschichte sagt, wurde mit Wikipedia abgeglichen. Keine Person hat ihn geprüft, er kann also trotzdem Fehler enthalten.",
+  'page.noteJudged':
+    'Dieser Tipp wurde von einem KI-Modell geschrieben und dann von einem zweiten, davon unabhängigen geprüft. Jede Angabe zu den Zeichen (wie sie aufgebaut sind, woher sie kommen, wie sie gelesen werden) musste in Wiktionary, CC-CEDICT oder im Wörterbuch des taiwanischen Bildungsministeriums zu finden sein, und das zweite Modell hat jede einzeln an der Quelle geprüft. Es hat außerdem den Rest des Tipps und den Beispielsatz auf Fehler durchgesehen. Kein Mensch hat ihn geprüft, er kann also trotzdem Fehler enthalten.',
+  'page.noteJudgedWikipedia':
+    'Dieser Tipp wurde von einem KI-Modell geschrieben und dann von einem zweiten, davon unabhängigen geprüft. Jede Angabe zu den Zeichen (wie sie aufgebaut sind, woher sie kommen, wie sie gelesen werden) musste in Wiktionary, CC-CEDICT oder im Wörterbuch des taiwanischen Bildungsministeriums zu finden sein, und das zweite Modell hat jede einzeln an der Quelle geprüft. Es hat außerdem den Rest des Tipps und den Beispielsatz auf Fehler durchgesehen. Was der Tipp über Geschichte sagt, wurde mit Wikipedia abgeglichen. Kein Mensch hat ihn geprüft, er kann also trotzdem Fehler enthalten.',
   'page.noteNative': "Von einem KI-Modell geschrieben. Eine Person mit Chinesisch als Muttersprache hat diesen Tipp und seinen Beispielsatz gelesen.",
   'page.noteUncheckedNoSentence': "Dieser Lerntipp wurde von einem KI-Modell geschrieben und nicht geprüft. Er kann Fehler enthalten.",
   'page.noteUnchecked': "Dieser Lerntipp und sein Beispielsatz wurden von einem KI-Modell geschrieben und nicht geprüft. Sie können Fehler enthalten.",
@@ -1404,7 +1421,8 @@ export default {
   'page.sound.changed': '{part} {partReading} gab einst den Klang an, der sich seitdem verändert hat: {character} wird heute {reading} gelesen.',
   'page.rememberIt': 'So merkst du es dir:',
   'page.tipUnchecked': 'Von einem KI-Modell geschrieben, als Hilfe, sich das Zeichen zu merken, nicht als seine Geschichte (außer einem ersten Satz über seine Herkunft, der in Wiktionary steht). Kein Mensch hat es geprüft; es kann falsch sein.',
-  'page.wordTipUnchecked': 'Von einem KI-Modell geschrieben, als Hilfe, sich zu merken, aus welchen Zeichen das Wort besteht, nicht als ihre Geschichte. Kein Mensch hat es geprüft; es kann falsch sein.',
+  'page.wordTipUnchecked':
+    'Von einem KI-Modell geschrieben, als Merkhilfe dafür, aus welchen Zeichen das Wort besteht, nicht als Erklärung ihrer Herkunft. Kein Mensch hat das geprüft; es kann falsch sein.',
   'page.oneWayToSee': 'Eine Sichtweise: {hint}.',
   'page.pictureHint': 'Als Bild gesehen: {hint}.',
   'page.picture': 'Als Bild gesehen.',
@@ -1587,7 +1605,8 @@ export default {
   'anki.sentencesStartNew': 'Deine Anki-Wiederholungen werden nicht verwendet: Die Karten beginnen neu in Wiederholen.',
   'anki.countsFor': 'Deine Anki-Wiederholungen zählen für: {types}.',
   'anki.allStartNew': 'Deine Anki-Wiederholungen werden nicht verwendet: Jede Karte beginnt neu.',
-  'anki.startNew': { one: '{types} beginnt neu: ein paar Wörter am Tag in Wiederholen, mit einer Lektion.', other: '{types} beginnen neu: ein paar Wörter am Tag in Wiederholen, mit einer Lektion.' },
+  'anki.startNew':
+    { one: '{types} beginnt neu: ein paar Wörter am Tag unter „Wiederholen“, mit einer Lektion.', other: '{types} beginnen neu: ein paar Wörter am Tag unter „Wiederholen“, mit einer Lektion.' },
   'anki.whereParts': 'Wo die Notizen die Teile des Worts ablegen',
   'anki.wherePartsHint':
     'Eine Anki-Notiz legt ein Wort in Feldern ab, die der Ersteller des Stapels benannt hat. Wähle das Feld für jeden Teil; in Klammern steht, was die erste Notiz dort hat.',
@@ -1600,7 +1619,7 @@ export default {
   'anki.noHandwriting':
     'Anki kann Handschrift nicht prüfen. Hake Schreiben nur an, wenn du die Zeichen für diese Karten geschrieben hast; sonst beginnt Schreiben neu, mit einer Lektion.',
   'anki.notBroughtOver': 'Nicht übernommen: {names}.',
-  'anki.showCheckboxes': { one: 'Sein Kästchen zeigen', other: 'Ihre Kästchen zeigen' },
+  'anki.showCheckboxes': { one: 'Kästchen dazu zeigen', other: 'Kästchen dazu zeigen' },
   'anki.importing': 'Wird importiert…',
   'anki.failed': 'Der Import ist fehlgeschlagen, nichts wurde geändert. {reason}',
   'anki.newWords': { one: '{count} neues Wort', other: '{count} neue Wörter' },
@@ -1616,22 +1635,16 @@ export default {
     one: '{count} Wort, das du schon hattest, hat die Bedeutung des Stapels bekommen.',
     other: '{count} Wörter, die du schon hattest, haben die Bedeutung des Stapels bekommen.',
   },
-  'anki.withSchedule': {
-    one: '{count} Karte behält ihren Lernplan aus Anki, mit {reviews} Verlauf.',
-    other: '{count} Karten behalten ihren Lernplan aus Anki, mit {reviews} Verlauf.',
-  },
-  'anki.waiting': {
-    one: '{count} Wort, das du in Anki noch nicht gelernt hattest, wartet in Lernen.',
-    other: '{count} Wörter, die du in Anki noch nicht gelernt hattest, warten in Lernen.',
-  },
+  'anki.withSchedule':
+    { one: '{count} Karte behält ihren Lernplan aus Anki, mit einem Verlauf von {reviews}.', other: '{count} Karten behalten ihren Lernplan aus Anki, mit einem Verlauf von {reviews}.' },
+  'anki.waiting':
+    { one: '{count} Wort, das du in Anki noch nicht gelernt hattest, wartet unter „Lernen“.', other: '{count} Wörter, die du in Anki noch nicht gelernt hattest, warten unter „Lernen“.' },
   'anki.alreadyStudied': {
     one: '{count} Karte, die hier schon gelernt wurde, blieb unverändert.',
     other: '{count} Karten, die hier schon gelernt wurden, blieben unverändert.',
   },
-  'anki.sameWord': {
-    one: '{count} Notiz war dasselbe Wort wie eine andere; es wurde einmal übernommen.',
-    other: '{count} Notizen waren dieselben Wörter wie andere; jedes Wort wurde einmal übernommen.',
-  },
+  'anki.sameWord':
+    { one: '{count} Notiz enthielt dasselbe Wort wie eine andere; es wurde nur einmal übernommen.', other: '{count} Notizen enthielten dasselbe Wort wie andere; jedes Wort wurde nur einmal übernommen.' },
   'anki.leftOut': { one: '{count} Notiz wurde ausgelassen', other: '{count} Notizen wurden ausgelassen' },
   'anki.andMore': '{shown} und {count} weitere',
 
@@ -1667,10 +1680,8 @@ export default {
     one: '{count} Wort, das du schon hattest, wurde zum Stapel Skritter hinzugefügt.',
     other: '{count} Wörter, die du schon hattest, wurden zum Stapel Skritter hinzugefügt.',
   },
-  'skritter.withSchedule': {
-    one: '{count} Karte behält ihren Zeitplan aus Skritter, mit {reviews} Verlauf.',
-    other: '{count} Karten behalten ihren Zeitplan aus Skritter, mit {reviews} Verlauf.',
-  },
+  'skritter.withSchedule':
+    { one: '{count} Karte behält ihren Lernplan aus Skritter, mit einem Verlauf von {reviews}.', other: '{count} Karten behalten ihren Lernplan aus Skritter, mit einem Verlauf von {reviews}.' },
   'skritter.suspended': {
     one: '{count} Wort, das du in Skritter gesperrt hattest, ist ausgesetzt.',
     other: '{count} Wörter, die du in Skritter gesperrt hattest, sind ausgesetzt.',
@@ -1683,7 +1694,7 @@ export default {
     'Bring dein Lernen aus Skritter mit: deine Wörter und von jeder Karte den Zeitplan und den Verlauf der Wiederholungen, damit Karten fällig sind, wann Skritter es sagte.',
   'skritter.fileButton': '.zip-Datei wählen',
   'skritter.howToGetIt':
-    'Skritter hat keine Export-Schaltfläche: Der Support schickt dir eine Kopie deiner Daten, wenn du darum bittest. Er schickt eine .zip-Datei; wähle sie so, wie sie kam.',
+    'Skritter hat keine Export-Schaltfläche: Der Support schickt dir eine Kopie deiner Daten, wenn du darum bittest. Er schickt eine .zip-Datei; wähle sie unverändert aus.',
   'skritter.guideSummary':
     'So bekommst du deine Daten von Skritter',
   'skritter.guideContact':
@@ -1691,7 +1702,7 @@ export default {
   'skritter.guideLetter':
     'Kopiere den Brief unten dorthin und ergänze, was in [Klammern] steht.',
   'skritter.guideAnswer':
-    'Der Support von Skritter antwortet per E-Mail mit einer .zip-Datei: Ein Lernender hatte sie nach zehn Tagen. Wähle sie hier so, wie sie kam, ohne sie zu entpacken.',
+    'Der Support von Skritter antwortet per E-Mail mit einer .zip-Datei: Ein Lernender hatte sie nach zehn Tagen. Wähle sie hier unverändert aus, ohne sie zu entpacken.',
   'skritter.whereYouLive':
     'Wo wohnst du?',
   'skritter.whereEurope':
@@ -1796,12 +1807,14 @@ export default {
   'basics.hearM3': 'mǎ anhören',
   'basics.hearM4': 'mà anhören',
   'basics.hearMMa': 'māma anhören',
-  'basics.moreSoundPractice': 'Mehr Übung mit diesen Lauten? Das kostenlose Anki-Deck <a href="https://ankiweb.net/shared/info/854183352" target="_blank" rel="noopener">Pinyin Beginners</a> übt Silben, jede mit Aufnahmen von Muttersprachlern, und hat Schaubilder dazu, wo die Zunge hingehört.',
+  'basics.moreSoundPractice':
+    'Mehr Übung mit diesen Lauten? Der kostenlose Anki-Stapel <a href="https://ankiweb.net/shared/info/854183352" target="_blank" rel="noopener">Pinyin Beginners</a> trainiert Silben, jede mit Aufnahmen von Muttersprachlern, und hat Schaubilder dazu, wo die Zunge hingehört.',
   'basics.tipsForLearning': 'Tipps zum Lernen',
   'basics.tipCareful': '<b>Achte von Anfang an auf die Laute.</b> Ein Fehler, den du am Anfang wiederholst, wird zur Gewohnheit, die schwer wieder abzulegen ist. Du musst aber nicht perfekt klingen: Wie weit du gehst, entscheidest du.',
   'basics.tipAloud': '<b>Hör zu, dann sprich es laut aus.</b> Hör dir die Aufnahmen an und höre Chinesisch, wann immer du kannst: Musik, Videos, Podcasts. Lies auch laut und bitte, wenn möglich, jemanden, der Chinesisch spricht, dich zu korrigieren.',
   'basics.tipSteady': '<b>Bleib dran.</b> Regelmäßigkeit zählt mehr als die Länge der einzelnen Lerneinheit. Behalte deinen Grund zum Lernen im Blick, hab den Mut, albern zu klingen und Fehler zu machen, und sei geduldig mit dir.',
-  'basics.tipLookAround': '<b>Schau dich um.</b> Kostenlose Videos zur Grammatik für Anfänger und kurze Lesegeschichten auf Chinesisch findest du leicht online. Diese App ist für Schriftzeichen; ein Lehrbuch oder eine Lehrkraft kann die Grammatik übernehmen.',
+  'basics.tipLookAround':
+    '<b>Schau dich um.</b> Kostenlose Videos zur Grammatik für Anfänger und kurze, nach Niveau gestufte Geschichten auf Chinesisch findest du leicht online. Diese App ist für Schriftzeichen; ein Lehrbuch oder eine Lehrkraft kann die Grammatik übernehmen.',
 
   // The introduction (index.html)
   'welcome.alreadyUsing': 'Nutzt du <span lang="zh-Hant-TW">玉兔中文</span> schon auf einem anderen Gerät?',
@@ -1851,7 +1864,7 @@ export default {
   'welcome.moreLevelsAndWords': 'Weitere Stufen und eigene Wörter kannst du jederzeit unter <b>Stapel</b> hinzufügen.',
   'welcome.startWith': 'Beginnen mit',
   'welcome.keepYourWordsSafe': 'Deine Wörter sichern',
-  'welcome.hsk30Level': 'HSK Stufe 1 (Version 3.0): der Test des chinesischen Festlands, 509 Wörter',
+  'welcome.hsk30Level': 'HSK Stufe 1 (Version 3.0): die Prüfung aus Festlandchina, 509 Wörter',
   'welcome.tocflNovice1Taiwans': 'TOCFL, Novice 1: der Test Taiwans, 182 Wörter',
   'welcome.aDeckFromAnki': 'Ein Stapel aus Anki: bring deine Wörter und ihre Lernpläne mit',
   'welcome.fromSkritter': 'Deine Wörter aus Skritter, mit ihren Lernplänen',
@@ -1879,14 +1892,15 @@ export default {
   'welcome.welcomeBack': 'Zurück',
   // The move to yutuchinese.com: the page at the old address (move.html,
   // move.js) and the app taking the words in there (moveIn.js)
-  'move.title': '<span lang="zh-Hant-TW">玉兔中文</span> ist umgezogen: yutuchinese.com',
+  'move.title': '<span lang="zh-Hant-TW">玉兔中文</span> ist nach yutuchinese.com umgezogen',
   'move.intro': 'Die App ist jetzt unter yutuchinese.com/app zu finden. Deine Wörter und dein Fortschritt sind noch hier in diesem Browser: Übertrage sie einmal und lerne dann dort weiter.',
   'move.contents': 'Hier: {words}, {reviews}.',
   'move.already': 'Du hast deine Wörter am {when} von hier übertragen. Ein erneutes Übertragen behält, was dort ist, und fügt Neues von hier hinzu.',
   'move.button': 'Meine Wörter übertragen',
   'move.opening': 'yutuchinese.com wird in einem neuen Fenster geöffnet…',
   'move.sending': 'Deine Wörter werden übergeben…',
-  'move.savingThere': 'Speichern auf yutuchinese.com: {saved} von {total} Einträgen. Lass beide Fenster offen, bis es fertig ist.',
+  'move.savingThere':
+    'Wird auf yutuchinese.com gespeichert: {saved} von {total} Einträgen. Lass beide Fenster offen, bis es fertig ist.',
   'move.done': {
     one: 'Fertig: {words} Wort ist auf yutuchinese.com, mit deinem Fortschritt und deinen Einstellungen. Lerne ab jetzt dort.',
     other: 'Fertig: {words} Wörter sind auf yutuchinese.com, mit deinem Fortschritt und deinen Einstellungen. Lerne ab jetzt dort.',
@@ -1895,7 +1909,8 @@ export default {
   'move.noAnswer': 'yutuchinese.com hat nicht geantwortet. Schließe sein Fenster, falls es sich geöffnet hat, und versuche es noch einmal, oder nutze unten eine Sicherungsdatei.',
   'move.blocked': 'Dein Browser hat das neue Fenster blockiert. Erlaube Pop-ups für diese Seite und versuche es noch einmal, oder nutze unten eine Sicherungsdatei.',
   'move.open': 'yutuchinese.com öffnen',
-  'move.installedText': 'In einer installierten App erreicht die Übertragung die neue Adresse nicht. Mach sie deshalb im Browser, der dieselben Wörter hat: Öffne diese Adresse in Firefox oder Chrome (nicht in der installierten App) und tippe dort auf „Meine Wörter übertragen“. Installiere dann die App von yutuchinese.com und entferne diese.',
+  'move.installedText':
+    'In einer installierten App erreicht die Übertragung die neue Adresse nicht. Starte sie deshalb im Browser, der dieselben Wörter hat: Öffne diese Adresse in Firefox oder Chrome (nicht in der installierten App) und tippe dort auf „Meine Wörter übertragen“. Installiere dann die App von yutuchinese.com und entferne diese.',
   'move.copyAddress': 'Adresse kopieren',
   'move.copied': 'Kopiert.',
   'move.copyFailed': 'Kopieren nicht möglich: Markiere stattdessen die Adresse oben.',
@@ -1909,7 +1924,7 @@ export default {
   'move.backupTitle': 'Oder mit einer Sicherungsdatei',
   'move.backupText': 'Speichert alles von hier in einer Datei, die die App auf yutuchinese.com mit Einstellungen › Deine Daten und Sicherungen › Sicherung importieren einliest.',
   'move.backupButton': 'Sicherungsdatei speichern',
-  'move.backupSaved': 'Gespeichert. Du findest sie bei deinen Downloads.',
+  'move.backupSaved': 'Gespeichert. Du findest sie in deinen Downloads.',
   'move.kept': 'Hier wird nichts gelöscht: Deine Wörter bleiben auch unter dieser Adresse, als Sicherheitskopie.',
   'move.inWaiting': 'Deine Wörter werden von der alten Adresse geholt…',
   'move.inSaving': 'Deine Wörter werden gespeichert…',
