@@ -30,8 +30,19 @@ export const BROWSER_COUNT =
 // out from its folder, so tests running in two worktrees at once (parallel
 // Claude jobs) don't wait on or talk to each other's server.
 // PORT_OFFSET=n sets it by hand.
+//
+// Chromium refuses to load anything from a few ports kept for other services
+// ("unsafe ports"), with no page error to say so: the worktree
+// `ts-fsrs-check` came out at 5060 (the telephone port, SIP), and its
+// built-app tests failed every time with "The app did not start" (found
+// 2026-12-08). A folder landing on one moves to the next number. The ports
+// listed are those of Chromium's list within the range used here.
+const UNSAFE_PORTS = new Set([5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668, 6669, 6679, 6697]);
 const FOLDER_HASH = [...process.cwd()].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) % 1000, 0);
-const PORT_OFFSET = process.env.PORT_OFFSET === undefined ? FOLDER_HASH : Number(process.env.PORT_OFFSET);
+let PORT_OFFSET = process.env.PORT_OFFSET === undefined ? FOLDER_HASH : Number(process.env.PORT_OFFSET);
+while (UNSAFE_PORTS.has(5273 + PORT_OFFSET) || UNSAFE_PORTS.has(4273 + PORT_OFFSET)) {
+  PORT_OFFSET += 1;
+}
 const DEV_PORT = 5273 + PORT_OFFSET;
 const BUILT_PORT = 4273 + PORT_OFFSET;
 
