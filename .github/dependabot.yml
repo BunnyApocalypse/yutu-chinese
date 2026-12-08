@@ -24,11 +24,6 @@ updates:
       minor-and-patch:
         patterns: ['*']
         update-types: [minor, patch]
-    ignore:
-      # ts-fsrs 6 changes how cards are scheduled: its own to-do on the
-      # roadmap (docs/history.md, "Near-term"), not an update to merge.
-      - dependency-name: ts-fsrs
-        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /

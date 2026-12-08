@@ -1353,7 +1353,7 @@ export default {
   'credits.intro': '<b><span lang="zh-Hant-TW">玉兔中文</span></b> (Yùtù Zhōngwén, “Jade Rabbit Chinese”) is free software under the GNU General Public License, version 3. Its source is at <a href="https://github.com/BunnyApocalypse/yutu-chinese" target="_blank" rel="noopener">github.com/BunnyApocalypse/yutu-chinese</a>. It comes with no warranty.',
   'credits.strokeDataMakeMe': '<b>Stroke data:</b> <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noopener">Make Me a Hanzi</a> (by way of hanzi-writer-data) and <a href="https://github.com/parsimonhi/animCJK" target="_blank" rel="noopener">AnimCJK</a> for Taiwan\'s forms, both derived from fonts by Arphic Technology. Arphic Public License.',
   'credits.showingAndCheckingStrokes': '<b>Showing and checking strokes:</b> <a href="https://hanziwriter.org" target="_blank" rel="noopener">Hanzi Writer</a> by David Chanin. MIT License.',
-  'credits.schedulingTheFsrsMethod': '<b>Scheduling:</b> the FSRS method, in <a href="https://github.com/open-spaced-repetition/ts-fsrs" target="_blank" rel="noopener">ts-fsrs</a>. MIT License.',
+  'credits.schedulingTheFsrsMethod': '<b>Scheduling:</b> the FSRS method, in <a href="https://github.com/open-spaced-repetition/ts-fsrs" target="_blank" rel="noopener">ts-fsrs</a>. MIT License. Its part <a href="https://github.com/open-spaced-repetition/ts-fsrs/tree/main/packages/srs-kit" target="_blank" rel="noopener">srs-kit</a>: BSD 3-Clause License.',
   'credits.qrCodes':
     '<b>QR codes</b> (syncing): <a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener">qrcode-generator</a> by Kazuhiko Arase. MIT License. “QR Code” is a registered trademark of DENSO WAVE INCORPORATED.',
   'credits.qrReading':

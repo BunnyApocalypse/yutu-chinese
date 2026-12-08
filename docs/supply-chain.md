@@ -23,7 +23,8 @@ As of 2026-11-08. All come from registry.npmjs.org, all 24 installed packages ha
 |---|---|---|---|---|---|
 | `hanzi-writer` | 3.7.3 | 2025-09 | one person | the writing area, every review | central; no dependencies |
 | `hanzi-writer-data` | 2.0.1 | 2018-10 | one person | data only (stroke files) | finished; never runs |
-| `ts-fsrs` | 5.4.2 | 2026-09 | one person, in the FSRS project | every card's schedule | 6.0 is out: see "Planned" |
+| `ts-fsrs` | 6.0.1 | 2026-11 | one person, in the FSRS project | every card's schedule | kept on FSRS-6 (2026-12-08); FSRS-7: see "Planned" |
+| `@open-spaced-repetition/srs-kit` | 1.0.1 | 2026-11 | the same project, BSD-3-Clause | every card's schedule, inside ts-fsrs | comes with ts-fsrs 6, which pins it exactly; no dependencies (the owner's yes, 2026-12-08) |
 | `sql.js` | 1.15.0 | 2026-10 | two people | Anki files being imported | WebAssembly build of SQLite |
 | `fzstd` | 0.1.1 | 2024-03 | one person | Anki files being imported | small, finished |
 | `qrcode-generator` | 2.0.4 | 2025-08 | one person | the sync code shown as a QR code | |
@@ -55,7 +56,7 @@ Fetched once into the repository, each folder with a README giving source and li
 
 ## Taking updates
 
-**Dependabot** (`.github/dependabot.yml`) looks once a week and opens pull requests: one for the week's small npm updates, one for each new major version, one for the actions. A **cooldown of 7 days** holds back any release younger than a week: a package taken over by an attacker is usually found out and withdrawn within days. Security fixes are proposed apart, right away. The major version of `ts-fsrs` is left out (see "Planned").
+**Dependabot** (`.github/dependabot.yml`) looks once a week and opens pull requests: one for the week's small npm updates, one for each new major version, one for the actions. A **cooldown of 7 days** holds back any release younger than a week: a package taken over by an attacker is usually found out and withdrawn within days. Security fixes are proposed apart, right away.
 
 Before merging one:
 
@@ -91,7 +92,7 @@ Before merging one:
 
 ## Planned
 
-- **ts-fsrs 6 and FSRS-7** (roadmap, "Near-term"; the owner, 2026-11-08). 6.0.0 (2026-10-28) brings the FSRS-7 model, with intervals of part of a day and a separate short-term memory, and a new package from the same project, `@open-spaced-repetition/srs-kit` (BSD-3-Clause). Not a routine update: about ten breaking changes (`get_retrievability` is gone, card fields renamed, other fuzz), Node 24 required, and moving cards to FSRS-7 means rebuilding them from their complete review history. Its own milestone once 6.0 has settled.
+- **FSRS-7** (roadmap, "Near-term"; the owner, 2026-11-08). **ts-fsrs 6 itself is in** (6.0.1, 2026-12-08, the owner: "we can just do the upgrade"), kept on FSRS-6 through its older way of calling it (`fsrs()`), so cards and reviews are saved as before (`src/scheduler.js`; `docs/cards.md`, "FSRS"). It needs Node 24 or later; the deploy already uses 24. Left: moving cards to FSRS-7, with the new way of calling it (`DefaultScheduler`, other field names) and rebuilding cards from their complete review history, decided together with weights fitted to the learner.
 
 ## GitHub's own checks
 

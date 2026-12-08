@@ -8,6 +8,19 @@
 // From those and your grade it works out when the card is due next. A brand
 // new card first goes through short "learning steps" (it comes back after a
 // minute, then ten minutes) before being scheduled days ahead.
+//
+// The model is FSRS-6, with its 21 default weights. ts-fsrs 6 (from
+// 2026-12-08) also has FSRS-7 and a new way of calling it
+// (`DefaultScheduler`), which stores cards with other field names. This file
+// keeps the older way (`fsrs()`), which ts-fsrs 6 still offers for
+// compatibility and which is always FSRS-6, so cards and reviews are saved
+// exactly as before: no change to the database or to backups. Checked
+// against ts-fsrs 5.4.2 on random review histories: the same stability,
+// difficulty and retrievability; the only differences, both fixes in 6.0,
+// are Hard during learning steps coming back after 5.5 minutes instead of 6
+// and the 100-year cap kept; fuzz draws other random numbers, as widely.
+// Moving to the new way belongs with moving cards to FSRS-7
+// (docs/cards.md, "FSRS").
 
 import { fsrs, generatorParameters, createEmptyCard } from 'ts-fsrs';
 import { t } from './text.js';
@@ -70,7 +83,10 @@ export function setTargetRetention(targetRetention) {
 
 // ts-fsrs works with Date objects. We store plain data instead (dates become
 // text like "2026-10-12T08:00:00.000Z"), because plain data can go straight
-// into a backup file. ts-fsrs accepts dates in that form too.
+// into a backup file. ts-fsrs accepts dates in that form too. Cards and logs
+// saved before ts-fsrs 6 also have `elapsed_days` (and logs
+// `last_elapsed_days`), which ts-fsrs 6 no longer makes and ignores; nothing
+// in the app reads them.
 function toPlainData(value) {
   return JSON.parse(JSON.stringify(value));
 }
@@ -103,7 +119,7 @@ export function gradeOptions(fsrsState, now) {
 // or milliseconds): what FSRS calls retrievability. Practicing all cards
 // takes the lowest first (practiceCards in session.js).
 export function retrievability(fsrsState, now) {
-  return scheduler.get_retrievability(fsrsState, now, false);
+  return scheduler.retrievability(fsrsState, now);
 }
 
 // Works out a card's schedule afresh from the reviews made of it, as if they

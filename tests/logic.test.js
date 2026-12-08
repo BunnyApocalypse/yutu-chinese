@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import {
   gradeOptions,
   replay,
+  retrievability,
   gradeButtons,
   gradeFor,
   setTargetRetention,
@@ -116,6 +117,37 @@ test('saved card state survives being written to a backup and read back', () => 
   const reloaded = JSON.parse(JSON.stringify(first.fsrsState));
   const again = gradeOptions(reloaded, new Date(first.due))[GOOD];
   assert.ok(again.due > first.due);
+});
+
+test('cards are scheduled with FSRS-6 and its default weights', () => {
+  // A new card's first stability is the weight of its grade: w[0] to w[3]
+  // of FSRS-6's defaults. FSRS-7 would give other numbers: moving to it is
+  // its own decision (src/scheduler.js).
+  const now = new Date('2026-10-12T10:00:00Z');
+  const options = gradeOptions(null, now);
+  assert.deepEqual(
+    [AGAIN, HARD, GOOD].map((grade) => options[grade].fsrsState.stability),
+    [0.212, 1.2931, 2.3065],
+  );
+  // Hard on the first learning step: halfway between 1 and 10 minutes
+  // (6 minutes before ts-fsrs 6, which rounded to the minute).
+  assert.equal(options[HARD].due - now.getTime(), 5.5 * MINUTE);
+});
+
+test('a card saved before ts-fsrs 6 carries on as it would have', () => {
+  // As the app saved it with ts-fsrs 5.4.2, `elapsed_days` included. The
+  // numbers expected are 5.4.2's own for this card (2026-12-08).
+  const saved = {
+    due: '2026-10-10T10:00:00.000Z', stability: 12.5, difficulty: 5.2, elapsed_days: 4, scheduled_days: 8,
+    learning_steps: 0, reps: 6, lapses: 1, state: 2, last_review: '2026-10-02T10:00:00.000Z',
+  };
+  const now = new Date('2026-10-12T10:00:00Z');
+  const options = gradeOptions(saved, now);
+  assert.deepEqual(
+    [AGAIN, HARD, GOOD, EASY].map((grade) => [options[grade].fsrsState.stability, options[grade].fsrsState.difficulty]),
+    [[1.51601397, 8.40750101], [25.59580764, 6.79876469], [34.27553649, 5.19002837], [53.28340229, 3.58129205]],
+  );
+  assert.equal(retrievability(saved, now), 0.91458592);
 });
 
 test('replaying a card\'s reviews gives the state that was saved with it', () => {
