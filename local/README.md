@@ -101,3 +101,16 @@ The two sources of `data/measure-words/measure-words.tsv` (`scripts/build-measur
 - `pilot.mjs` picks the 100 pairs of the pilot check (beginner-level nouns, seen 10+ times on Wikipedia; 68 with no measure word known, 32 adding one) into `pilot.json` and `pilot.tsv`; `pilot-csv.mjs` writes `pilot.csv`, brought into the review Sheet (2026-12-07). `workload.mjs` counts the pairs a full check would take; `sample.mjs` prints a sample of `candidates.json`.
 - `pilot-no-de.json`: the first pilot draw, made before the 的 rule; the Sheet was filled again from the counts with the rule the same day (only 3 pairs in common: the pool changed).
 - `pilot-simplified.mjs` writes the pilot in simplified characters with English and Chinese headers (`pilot-simplified.csv`), what the review Sheet now holds (the owner, 2026-12-07); traditional is turned into simplified with the app's dictionary, longest word first (乾隆 stays, 乾淨 becomes 干净).
+
+## cedict-raw/ (simplified forms check, 2026-12-08)
+
+- `cedict.txt`: CC-CEDICT as released, with its "variant of" notes (CC BY-SA 4.0), release of 2026-12-08: `curl -sSfL -o local/cedict-raw/cedict.txt.gz https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz && gunzip local/cedict-raw/cedict.txt.gz`.
+- `scan-variants.mjs`: lists words in the simplified columns of `data/notes/` that CC-CEDICT gives only as a variant of another simplified form (`docs/history.md`, "Notes and word lists").
+
+## text-check/ (Italian and German read through, 2026-12-08; `docs/translations.md`)
+
+- `changed-keys.mjs` lists the keys new or changed since a commit; `brief.md` is the reviewers' brief; `it-1.json` to `de-2.json` their chunks and `*-findings.json` their findings; `verify.mjs`, `apply.mjs` and `check-applied.mjs` check, apply and confirm them.
+
+## measure-words-claude/ (the pilot answered by Claude, 2026-12-08; `docs/words.md`, "Measure words")
+
+- `judge-a.json`, `judge-b.json`: two Claude judges' answers to the 100 pilot pairs, made apart and before the reviewer started, to the reviewer's instructions (`brief.md`); `pilot-simplified.csv` is the Sheet's copy. Never put into the Sheet.
