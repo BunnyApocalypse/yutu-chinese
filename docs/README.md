@@ -16,6 +16,7 @@ CLAUDE.md keeps the rules and points here. Each file has what an area does now, 
 | `word-page.md` | The word page, sentences, hearing a word |
 | `writing.md` | Raw input, shortcuts, following the frame, two stroke orders, the stroke count, gestures |
 | `pitfalls.md` | Things that are easy to get wrong |
+| `learning-research.md` | How the app teaches, checked against learning research (2026-12-10): agreements, disagreements, thin evidence, recommendations |
 | `offline.md` | The two copies, the service worker, icons, the old address |
 | `interface.md` | Introduction, storage, tips, menu, tabs, practice, Settings, pop-ups, What's new, wording, sizes, looks, accessibility |
 | `translations.md` | The Italian and German texts: rules for translating, the words used for the app's ideas |
