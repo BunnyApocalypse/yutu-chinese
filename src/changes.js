@@ -13,6 +13,36 @@ import { formatDate } from './text.js';
 
 export const CHANGES = [
   {
+    id: '2026-12-10',
+    items: [
+      'A word\'s page now lists its measure words ("Measure words: 個 gè · 位 wèi"), and a meaning card shows up to two after you answer. Tap one to look it up.',
+      'Under each character on a word\'s page you\'ll find other words it\'s used in, and "All words with 大" opens the full list. At the end of the page, a line says where its content comes from.',
+      'More Chinese can be tapped to look it up: a card tip\'s example sentence, a word\'s meanings and tips, and the Chinese above the writing area in Review. A sentence\'s reading card underlines the word it\'s for.',
+      'Tracing a leech: "I know 大" stops a character you know from being traced again, in every word.',
+      'Back now steps back through the word pages you opened, and many buttons and settings have clearer names.',
+      'A few more recordings that sounded cut off, such as 鳥 (niǎo), are replaced with clean ones. The tone card\'s status line no longer runs off the screen.',
+      'The Italian and German interfaces read more naturally: about a hundred texts reworded, and German now says "vereinfacht" and "traditionell" everywhere.',
+    ],
+    it: [
+      'La pagina di una parola ora elenca i suoi classificatori («Classificatori: 個 gè · 位 wèi»), e una carta di significato ne mostra fino a due dopo la risposta. Toccane uno per cercarlo.',
+      'Sotto ogni carattere nella pagina di una parola trovi altre parole in cui compare, e «Tutte le parole con 大» apre l\'elenco completo. In fondo alla pagina, una riga dice da dove viene il contenuto.',
+      'Si può toccare più cinese per cercarlo: la frase d\'esempio nel consiglio di una carta, i significati e i consigli di una parola, e il cinese sopra l\'area di scrittura nel Ripasso. La carta di lettura di una frase sottolinea la parola a cui si riferisce.',
+      'Ricalcare una sanguisuga: «Conosco 大» fa sì che un carattere che conosci non venga più ricalcato, in nessuna parola.',
+      'Indietro ora ripercorre le pagine delle parole che hai aperto, e molti pulsanti e impostazioni hanno nomi più chiari.',
+      'Alcune altre registrazioni che suonavano troncate, come 鳥 (niǎo), sono sostituite da registrazioni pulite. La riga di stato della carta dei toni non esce più dallo schermo.',
+      'Le interfacce in italiano e in tedesco suonano più naturali: circa cento testi riformulati.',
+    ],
+    de: [
+      'Die Seite eines Wortes nennt jetzt seine Zählwörter („Zählwörter: 個 gè · 位 wèi“), und eine Bedeutungskarte zeigt nach der Antwort bis zu zwei davon. Tippe auf eines, um es nachzuschlagen.',
+      'Unter jedem Zeichen auf der Seite eines Wortes stehen andere Wörter, in denen es vorkommt, und „Alle Wörter mit 大“ öffnet die ganze Liste. Am Ende der Seite sagt eine Zeile, woher ihr Inhalt stammt.',
+      'Mehr Chinesisch lässt sich zum Nachschlagen antippen: der Beispielsatz im Tipp einer Karte, die Bedeutungen und Tipps eines Wortes und das Chinesisch über dem Schreibfeld beim Wiederholen. Die Lesekarte eines Satzes unterstreicht das Wort, um das es geht.',
+      'Eine Problemkarte nachfahren: „大 kann ich“ sorgt dafür, dass ein Zeichen, das du kannst, in keinem Wort mehr nachgefahren wird.',
+      'Zurück geht jetzt durch die Wortseiten, die du geöffnet hast, und viele Schaltflächen und Einstellungen haben klarere Namen.',
+      'Ein paar weitere Aufnahmen, die abgehackt klangen, etwa 鳥 (niǎo), sind durch saubere ersetzt. Die Statuszeile der Tonkarte läuft nicht mehr über den Bildschirmrand.',
+      'Die italienische und die deutsche Oberfläche klingen natürlicher: rund hundert Texte neu formuliert, und es heißt jetzt überall „vereinfacht“ und „traditionell“.',
+    ],
+  },
+  {
     id: '2026-12-05-2',
     items: [
       'The recording of the second tone (má) in "Basics of Chinese" no longer sounds glitchy; you hear the same clean recording wherever a word uses that syllable.',
