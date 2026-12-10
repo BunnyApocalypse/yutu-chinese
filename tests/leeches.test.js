@@ -23,6 +23,8 @@ import {
   leechCause,
   causesOfLeeches,
   causeOfAnswer,
+  leechesMissedToday,
+  withinLeechBudget,
 } from '../src/leeches.js';
 import { gradeOptions, AGAIN, GOOD } from '../src/scheduler.js';
 import { formatPinyin } from '../src/wordList.js';
@@ -358,4 +360,39 @@ test('a character the learner said they know counts as written well (knownChars)
   assert.equal(findLeeches(words, withLearn, reviews, 6, words, new Set(['學'])).find(({ card }) => card.id === leechCard.id).cause, 'word');
   // A word of one character is still its character.
   assert.equal(causesOfLeeches(leeches, words, withLearn, reviews, null, new Set(['學'])).get(`${learn.id}#writing`), 'character');
+});
+
+test('the leeches missed today are counted once each, in the order first missed', () => {
+  const dayStart = Date.parse('2026-12-10T04:00:00');
+  const hour = 60 * 60 * 1000;
+  const leeches = new Set(['a#writing', 'b#writing', 'c#tone']);
+  const reviews = [
+    // Missed yesterday: not today's.
+    { cardId: 'a#writing', time: dayStart - hour, grade: AGAIN },
+    { cardId: 'b#writing', time: dayStart + 3 * hour, grade: AGAIN },
+    { cardId: 'a#writing', time: dayStart + 2 * hour, grade: AGAIN },
+    // Missed again later: still one.
+    { cardId: 'b#writing', time: dayStart + 4 * hour, grade: AGAIN },
+    // Right today: not missed.
+    { cardId: 'c#tone', time: dayStart + hour, grade: GOOD },
+    // Not a leech.
+    { cardId: 'd#writing', time: dayStart + hour, grade: AGAIN },
+    // "I know this word" is no miss.
+    { cardId: 'c#tone', time: dayStart + 5 * hour, grade: AGAIN, markedKnown: true },
+  ];
+  assert.deepEqual(leechesMissedToday(reviews, dayStart, (id) => leeches.has(id)), ['a#writing', 'b#writing']);
+});
+
+test('a leech is within the budget while fewer than the limit were missed today, or if it is among the first', () => {
+  const missed = ['a', 'b', 'c'];
+  // Off: every leech is worked on.
+  assert.equal(withinLeechBudget('z', missed, null), true);
+  // Room left: any leech.
+  assert.equal(withinLeechBudget('z', missed, 4), true);
+  // Full: only those already among the first three.
+  assert.equal(withinLeechBudget('b', missed, 3), true);
+  assert.equal(withinLeechBudget('z', missed, 3), false);
+  // A limit lowered during the day: the first two are worked on, not the third.
+  assert.equal(withinLeechBudget('b', missed, 2), true);
+  assert.equal(withinLeechBudget('c', missed, 2), false);
 });

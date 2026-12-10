@@ -1826,6 +1826,17 @@
           <label><input id="trace-leeches-checkbox" type="checkbox" /> <span data-t="settings.traceLeeches"></span></label>
           <p class="hint" data-t="settings.traceLeechesHint"></p>
         </div>
+
+        <!-- The daily leech budget (the owner, 2026-12-10, draft B of
+             local/drafts/leech-budget/): the number inside the switch's line. -->
+        <div class="setting">
+          <label>
+            <input id="leech-budget-checkbox" type="checkbox" /> <span data-t="settings.leechBudget"></span>
+            <input id="leeches-per-day-input" class="leech-budget-number" type="number" min="3" max="30" inputmode="numeric" data-t-aria-label="settings.leechesPerDayInput" />
+            <span data-t="settings.leechBudgetAfter"></span>
+          </label>
+          <p class="hint" data-t="settings.leechBudgetHint"></p>
+        </div>
         </fieldset>
 
         <div class="setting">

@@ -109,6 +109,11 @@ export default {
   'settings.traceLeeches': "Trace a leech's missed characters",
   'settings.traceLeechesHint':
     'When you miss a character of a writing card that is a leech, you trace it once over its outline, with a way to remember it, before grading. Nothing about the card changes.',
+  'settings.leechBudget': 'Work on at most',
+  'settings.leechBudgetAfter': 'leeches a day',
+  'settings.leechesPerDayInput': 'How many leeches to work on a day',
+  'settings.leechBudgetHint':
+    "Once you have missed this many leeches in a day, the other leeches wait until the rest of your cards are done, and aren't traced. Every card you miss comes back later in the same sitting until you get it right.",
   'settings.streaks': 'Count a streak of days studied',
   'settings.streaksHint': 'A pop-up the first time each day that you have studied enough, and a line at the end of Review.',
   // The streak's goal is one sentence with two number boxes in it, in three pieces.

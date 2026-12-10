@@ -156,6 +156,20 @@ describe('leeches', { concurrency: false }, () => {
   it('points a leech out in Review, and suspends it once the setting says so', async () => {
     await tap(page, 'settings-button');
     assert.equal(await page.evaluate(`document.getElementById('leech-input').value`), '6');
+    // The daily leech budget: on, 10, kept within 3 to 30, the number
+    // greyed out while it is off.
+    assert.equal(await page.evaluate(`document.getElementById('leech-budget-checkbox').checked`), true);
+    assert.equal(await page.evaluate(`document.getElementById('leeches-per-day-input').value`), '10');
+    await page.evaluate(`(() => {
+      const input = document.getElementById('leeches-per-day-input');
+      input.value = '50';
+      input.dispatchEvent(new Event('change'));
+    })()`);
+    assert.equal(await page.evaluate(`document.getElementById('leeches-per-day-input').value`), '30');
+    await page.evaluate(`document.getElementById('leech-budget-checkbox').click()`);
+    assert.equal(await page.evaluate(`document.getElementById('leeches-per-day-input').disabled`), true);
+    await page.evaluate(`document.getElementById('leech-budget-checkbox').click()`);
+    assert.equal(await page.evaluate(`document.getElementById('leeches-per-day-input').disabled`), false);
     await choose(page, 'leech-action-select', 'suspend');
     await tap(page, 'settings-close');
     await tap(page, 'review-tab');

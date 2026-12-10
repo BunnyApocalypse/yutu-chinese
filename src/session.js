@@ -5,7 +5,7 @@
 //
 // Times are in milliseconds since 1970, the same as Date.now().
 
-import { AGAIN, HARD, GOOD } from './scheduler.js';
+import { AGAIN, HARD, GOOD, RELEARNING } from './scheduler.js';
 import { t } from './text.js';
 
 // The four kinds of card a word can have, in the order they are introduced
@@ -276,7 +276,10 @@ export function relatedWords(words) {
 }
 
 export function planSession(words, cards, now, options) {
-  const { newWordsPerDay, enabledTypes, catalog = {} } = options;
+  // beyondLeechBudget (optional, Review's): card → true if it is a leech
+  // beyond the day's budget (withinLeechBudget in leeches.js); left out, no
+  // card is.
+  const { newWordsPerDay, enabledTypes, catalog = {}, beyondLeechBudget = () => false } = options;
   const { hasCardType = () => true, scriptOf = () => 'traditional', otherCardsOf = () => null } = catalog;
   const dayStart = startOfStudyDay(now);
   // A study day is not always 24 hours (summer time), so the next one's
@@ -443,8 +446,22 @@ export function planSession(words, cards, now, options) {
     }
   }
 
-  // Longest overdue first.
-  due.sort((a, b) => a.card.due - b.card.due);
+  // The order (the owner, 2026-12-10), each group longest overdue first:
+  // 1. Cards forgotten today and not yet answered right again (FSRS's
+  //    relearning step, 10 minutes after the miss). Getting a missed card
+  //    right again in the same sitting is what makes it stick ("successive
+  //    relearning" in the research); longest overdue first alone put them
+  //    behind every card due earlier, so they seldom came back the same
+  //    day and then led the next day's sitting (measured on the owner's
+  //    history: 146 of 913).
+  // 2. Every other card due.
+  // 3. Leeches beyond the day's budget (leechesMissedToday in leeches.js):
+  //    once that many leeches were missed today, the others wait until the
+  //    rest are done, a missed one included.
+  const missedToday = (card) => card.fsrsState?.state === RELEARNING && lastReviewOf(card) >= dayStart;
+  const group = (entry) => (beyondLeechBudget(entry.card) ? 3 : missedToday(entry.card) ? 1 : 2);
+  const groups = new Map(due.map((entry) => [entry, group(entry)]));
+  due.sort((a, b) => groups.get(a) - groups.get(b) || a.card.due - b.card.due);
 
   const newWordsLeftToday = Math.min(
     toLearnAgain.length,

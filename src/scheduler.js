@@ -31,6 +31,12 @@ export const HARD = 2;
 export const GOOD = 3;
 export const EASY = 4;
 
+// FSRS's state for a card forgotten and not yet answered right again: graded
+// Again, it comes back after a short "relearning step" (10 minutes) before
+// going back to days apart. In ts-fsrs's own numbering (State.Relearning),
+// written out here so other files need not import ts-fsrs.
+export const RELEARNING = 3;
+
 export const GRADES = [
   { value: AGAIN, label: t('grade.again') },
   { value: HARD, label: t('grade.hard') },

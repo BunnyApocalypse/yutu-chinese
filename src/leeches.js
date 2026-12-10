@@ -81,6 +81,50 @@ export function lastMisses(reviews) {
   return last;
 }
 
+// ---- The daily leech budget (the owner, 2026-12-10) ----
+//
+// Relearning a leech properly takes time: a miss, tracing it, and getting it
+// right again later in the same sitting. On the owner's history a writing
+// leech took about 23 seconds a review against 15 for other cards, and their
+// sittings are about 22 minutes, so ten or so leeches a sitting is what fits;
+// research on study time agrees that extra time on the hardest items pays
+// off poorly. So only the first leeches missed each day are worked on (come
+// back first in the sitting, traced); the rest wait until the other cards
+// are done (planSession in session.js) and aren't traced (review.js).
+// Counted by leeches missed, not shown: one answered right needs no work.
+export const DEFAULT_LEECHES_PER_DAY = 10;
+export const MIN_LEECHES_PER_DAY = 3;
+export const MAX_LEECHES_PER_DAY = 30;
+
+// The leeches missed since `dayStart`, each once, in the order first missed
+// that day: an array of card IDs.
+// reviews:     whole reviews or the few fields Review keeps of each
+// isLeechCard: card ID → true if that card is a leech now (one missed today
+//              is a leech if it has enough lapses: its last miss is today)
+export function leechesMissedToday(reviews, dayStart, isLeechCard) {
+  const today = reviews
+    .filter((review) => review.time >= dayStart && review.grade === AGAIN && !review.markedKnown)
+    .sort((a, b) => a.time - b.time);
+  const missed = [];
+  for (const review of today) {
+    if (!missed.includes(review.cardId) && isLeechCard(review.cardId)) {
+      missed.push(review.cardId);
+    }
+  }
+  return missed;
+}
+
+// Whether a leech is one worked on today: the budget is off (limit null),
+// the card is among the first `limit` missed today, or fewer than `limit`
+// have been missed so far (so a miss now would be one of them).
+export function withinLeechBudget(cardId, missedToday, limit) {
+  if (limit === null) {
+    return true;
+  }
+  const place = missedToday.indexOf(cardId);
+  return place === -1 ? missedToday.length < limit : place < limit;
+}
+
 // For a leech's tone card (review.js, toneFlow.js): whether a wrong tone
 // repeats the one given when the card was last forgotten. In the owner's
 // history 20 of the 27 tone cards missed twice in the app gave the same

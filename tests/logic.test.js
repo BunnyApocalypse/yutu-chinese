@@ -18,6 +18,7 @@ import {
   HARD,
   GOOD,
   EASY,
+  RELEARNING,
 } from '../src/scheduler.js';
 import {
   planSession,
@@ -239,6 +240,50 @@ test('due cards come before new ones, longest overdue first', () => {
   assert.equal(plan.next.type, 'writing');
   assert.equal(plan.dueCount, 2);
   assert.equal(plan.nextDueAt, now + 30 * MINUTE);
+});
+
+test('a card forgotten is relearning, in the numbering session.js reads', () => {
+  const now = new Date(at('2026-10-12T10:00:00'));
+  const learned = gradeOptions(null, now)[EASY].fsrsState;
+  const later = new Date(now.getTime() + 10 * DAY);
+  const forgotten = gradeOptions(learned, later)[AGAIN];
+  assert.equal(forgotten.fsrsState.state, RELEARNING);
+  // Its relearning step: back within the sitting.
+  assert.ok(forgotten.due - later.getTime() <= 10 * MINUTE);
+});
+
+test('a card forgotten today comes back before cards due earlier; leeches beyond the budget come last', () => {
+  const now = at('2026-10-12T10:00:00');
+  const old = now - 30 * DAY;
+  const relearning = (wordId, { due, last }) => [
+    cardId(wordId, 'writing'),
+    { id: cardId(wordId, 'writing'), due, firstReviewedAt: old, lastReviewedAt: last, fsrsState: { state: RELEARNING } },
+  ];
+  const cards = new Map([
+    // Due for days: first by the old order.
+    studied('w0', 'writing', { due: now - 3 * DAY, first: old }),
+    // Forgotten 20 minutes ago, its 10 minutes up.
+    relearning('w1', { due: now - 10 * MINUTE, last: now - 20 * MINUTE }),
+    // Forgotten yesterday and not relearned: an ordinary due card now.
+    relearning('w2', { due: now - DAY, last: now - DAY - 10 * MINUTE }),
+    // A leech beyond the budget, longest overdue of all.
+    studied('w3', 'writing', { due: now - 10 * DAY, first: old }),
+  ]);
+  const leech = cards.get(cardId('w3', 'writing'));
+  // The cards in the order Review takes them, one at a time.
+  const order = (options) => {
+    const taken = [];
+    let left = new Map(cards);
+    while (left.size > 0) {
+      const id = planSession(makeWords(4), left, now, options).next.word.id;
+      taken.push(id);
+      left = new Map([...left].filter(([key]) => key !== cardId(id, 'writing')));
+    }
+    return taken;
+  };
+  assert.deepEqual(order({ ...WRITING_ONLY, beyondLeechBudget: (card) => card === leech }), ['w1', 'w0', 'w2', 'w3']);
+  // Without a budget, longest overdue first after the card forgotten today.
+  assert.deepEqual(order(WRITING_ONLY), ['w1', 'w3', 'w0', 'w2']);
 });
 
 test('the cards reviewed today and those coming later today and tomorrow are counted by the study day', () => {

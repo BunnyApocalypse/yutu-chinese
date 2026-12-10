@@ -529,4 +529,91 @@ describe('help with a leech', { concurrency: false }, () => {
     assert.equal(await page.evaluate(`document.getElementById('trace-tip').hidden`), true);
     assert.equal(await page.evaluate(`document.getElementById('prompt-meaning').classList.contains('ghost')`), false);
   });
+
+  // ---- Missed cards come back in the sitting; the daily leech budget
+  // (the owner, 2026-12-10; planSession in session.js, leeches.js) ----
+
+  // 大's writing card forgotten 15 minutes ago (a leech, 7 lapses), its
+  // relearning step of 10 minutes up, with a review saying so; 小's due
+  // since yesterday, no leech.
+  async function putMissedToday() {
+    const now = Date.now();
+    const minute = 60 * 1000;
+    await inDatabase(`
+      stores.cards.put(${JSON.stringify({
+        id: '大|da4#writing',
+        wordId: '大|da4',
+        type: 'writing',
+        due: now - 5 * minute,
+        firstReviewedAt: now - 300 * DAY,
+        lastReviewedAt: now - 15 * minute,
+        fsrsState: {
+          due: new Date(now - 5 * minute).toISOString(),
+          stability: 1,
+          difficulty: 8,
+          elapsed_days: 0,
+          scheduled_days: 0,
+          learning_steps: 0,
+          reps: 30,
+          lapses: 7,
+          state: 3,
+          last_review: new Date(now - 15 * minute).toISOString(),
+        },
+      })});
+      stores.reviews.put(${JSON.stringify({ id: 'budget-miss-big', cardId: '大|da4#writing', wordId: '大|da4', type: 'writing', time: now - 15 * minute, grade: 1 })});
+      stores.cards.get('小|xiao3#writing').onsuccess = (event) => {
+        // No leech (the step before made it one).
+        const small = event.target.result;
+        stores.cards.put({ ...small, due: ${now - DAY}, fsrsState: { ...small.fsrsState, lapses: 0 } });
+      };
+    `);
+  }
+
+  const meaningIs = async (meaning) => {
+    try {
+      await waitUntil(page, `${writable} && document.getElementById('prompt-meaning').textContent.trim() === '${meaning}'`, `the card for "${meaning}"`, 10000);
+    } catch (error) {
+      const shown = await page.evaluate(`document.getElementById('prompt-meaning').textContent.trim() + ' | ' + document.getElementById('status').textContent + ' | ' + document.getElementById('review-counts').textContent`);
+      throw new Error(`${error.message}; showing: ${shown}`);
+    }
+  };
+
+  // Writes the character on screen right and grades it Good.
+  async function writeRight(char) {
+    const area = await writingArea(page);
+    for (const median of loadStrokeData(char).medians) {
+      await drawStroke(page, area, median);
+    }
+    await waitUntil(page, `!document.getElementById('grade-row').hidden`, 'the grades');
+    await page.evaluate(`[...document.querySelectorAll('#grade-row .grade')].find((button) => button.firstChild.textContent === 'Good').click()`);
+  }
+
+  it('brings a card forgotten today back before cards due earlier', async () => {
+    await inDatabase(`stores.settings.put({ key: 'leechBudget', value: false });`);
+    await putMissedToday();
+    // 大小 is overdue by ten days, 大 by five minutes: 大 first all the same.
+    await makeDue(card('writing', { dueIn: -10 * DAY }));
+    await meaningIs('big');
+  });
+
+  it("puts leeches beyond the day's budget after the other cards, and doesn't trace them", async () => {
+    // One leech a day (below what Settings allows, for the test), and 大 is
+    // that one: 大小, a leech too, waits until 小 is done.
+    await inDatabase(`
+      stores.settings.put({ key: 'leechBudget', value: true });
+      stores.settings.put({ key: 'leechesPerDay', value: 1 });
+    `);
+    await putMissedToday();
+    await makeDue(card('writing', { dueIn: -10 * DAY }));
+    await meaningIs('big');
+    await writeRight('大');
+    await meaningIs('small');
+    await writeRight('小');
+    await meaningIs('size');
+    // Missed, but beyond the budget: no tracing, the grades at once.
+    await missBoth();
+    await waitUntil(page, grades, 'the grades without tracing');
+    assert.equal(await page.evaluate(`document.getElementById('trace-dialog').open`), false);
+    assert.equal(await suggested(), 'Again');
+  });
 });

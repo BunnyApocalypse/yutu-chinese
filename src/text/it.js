@@ -109,6 +109,11 @@ export default {
   'settings.traceLeeches': 'Ricalca i caratteri sbagliati di una sanguisuga',
   'settings.traceLeechesHint':
     'Quando sbagli un carattere di una carta di scrittura che è una sanguisuga, lo ricalchi una volta sul contorno, con un modo per ricordarlo, prima di dare il voto. La carta non cambia.',
+  'settings.leechBudget': 'Lavora al massimo su',
+  'settings.leechBudgetAfter': 'sanguisughe al giorno',
+  'settings.leechesPerDayInput': 'Su quante sanguisughe lavorare al giorno',
+  'settings.leechBudgetHint':
+    'Quando hai sbagliato questo numero di sanguisughe in un giorno, le altre aspettano che tu abbia finito il resto delle carte, e non si ricalcano. Ogni carta che sbagli torna più tardi nella stessa sessione finché non la indovini.',
   'settings.streaks': 'Conta una serie di giorni di studio',
   'settings.streaksHint': 'Un avviso la prima volta ogni giorno che hai studiato abbastanza, e una riga alla fine del Ripasso.',
   // The streak's goal is one sentence with two number boxes in it, in three pieces.

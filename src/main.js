@@ -1179,6 +1179,8 @@ async function startUp() {
       meaningDetailSelect: byId('meaning-detail-select'),
       newWordsInput: byId('new-words-input'),
       leechInput: byId('leech-input'),
+      leechBudgetCheckbox: byId('leech-budget-checkbox'),
+      leechesPerDayInput: byId('leeches-per-day-input'),
       leechActionSelect: byId('leech-action-select'),
       streaksCheckbox: byId('streaks-checkbox'),
       streakCardsInput: byId('streak-cards-input'),

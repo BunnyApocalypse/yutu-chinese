@@ -22,7 +22,7 @@ import {
   getReviewsOfWord,
 } from './db.js';
 import { traceAidFor, fillTraceAid, syllableAt, wordLinkFor, wordTipFor, fillWordLink, traceHowSpan, wordMeaningLine } from './leechHelp.js';
-import { gradeOptions, gradeButtons, gradeFor, retrievability, AGAIN, GOOD } from './scheduler.js';
+import { gradeOptions, gradeButtons, gradeFor, retrievability, AGAIN, GOOD, RELEARNING } from './scheduler.js';
 import { deckWithInside, isInDecks, dailyGoal, startingLevel } from './decks.js';
 import { createDeckChooser } from './deckChooser.js';
 import {
@@ -35,6 +35,7 @@ import {
   CARD_TYPES,
   startOfStudyDay,
   practiceCards,
+  lastReviewOf,
 } from './session.js';
 import { describeReading } from './tones.js';
 import { scriptFor, scriptFlagFor } from './words.js';
@@ -61,6 +62,8 @@ import {
   charsOf,
   charResults,
   causeOfAnswer,
+  leechesMissedToday,
+  withinLeechBudget,
 } from './leeches.js';
 import { speak } from './speech.js';
 import { createStudyLog } from './studyLog.js';
@@ -508,6 +511,49 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     return lastMissOf(card, misses.byCard);
   }
 
+  // ---- The daily leech budget (leeches.js, the owner, 2026-12-10) ----
+  //
+  // The leeches missed today, in order (leechesMissedToday): worked out from
+  // the reviews held once, and again when they change or a new study day
+  // begins. Until the reviews are first read, from the cards: those forgotten
+  // today and not yet answered right again (a leech missed and then got
+  // right earlier today is missed out until then, which only lets one more
+  // through).
+  let missedLeeches = null; // { from, count, day, ids }
+  function leechesMissed() {
+    const day = startOfStudyDay(Date.now());
+    const isLeechCard = (id) => lapsesOf(data.cards().get(id)) >= settings.leechLapses;
+    if (!reviewsRead) {
+      return data
+        .cardList()
+        .filter(
+          (card) =>
+            card.fsrsState?.state === RELEARNING && lastReviewOf(card) >= day && lapsesOf(card) >= settings.leechLapses,
+        )
+        .sort((a, b) => lastReviewOf(a) - lastReviewOf(b))
+        .map((card) => card.id);
+    }
+    if (missedLeeches?.from !== reviewTimes || missedLeeches.count !== reviewTimes.length || missedLeeches.day !== day) {
+      missedLeeches = { from: reviewTimes, count: reviewTimes.length, day, ids: leechesMissedToday(reviewTimes, day, isLeechCard) };
+    }
+    return missedLeeches.ids;
+  }
+  // How many leeches are worked on a day, or null with the setting off.
+  const leechLimit = () => (settings.leechBudget ? settings.leechesPerDay : null);
+  // A function card → true if that card is a leech beyond today's budget:
+  // it waits until the other cards are done (planSession) and isn't traced
+  // (traceIfLeech). Made once for each plan, so the leeches missed today are
+  // worked out once.
+  function beyondLeechBudget() {
+    const limit = leechLimit();
+    const missed = limit === null ? [] : leechesMissed();
+    if (limit === null || missed.length < limit) {
+      return () => false;
+    }
+    return (card) =>
+      isLeech(card, settings.leechLapses, lastMissOfCard(card)) && !withinLeechBudget(card.id, missed, limit);
+  }
+
   // What makes the writing leech just answered a leech (leechCause in
   // leeches.js): 'character', 'characters', 'word', 'mixed' or 'unclear';
   // null until the reviews are first read (then it is traced as one
@@ -552,6 +598,14 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       return;
     }
     if (!isLeechAnswered(current.card, settings.leechLapses, lastMissOfCard(current.card), false, finishedAt.getTime())) {
+      return;
+    }
+    // A leech beyond today's budget is answered like any card: tracing and
+    // its way to remember it pay off when the card comes back in the same
+    // sitting, which one beyond the budget doesn't (the owner, 2026-12-10).
+    // The answer just given isn't saved yet, so it isn't among those missed.
+    const limit = leechLimit();
+    if (limit !== null && !withinLeechBudget(current.card.id, leechesMissed(), limit)) {
       return;
     }
     const shown = current;
@@ -3997,6 +4051,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       // sentences have settings of their own.
       enabledTypes: CARD_TYPES,
       catalog: reviewCatalog,
+      beyondLeechBudget: beyondLeechBudget(),
     });
     const total = plan.dueCount + plan.newCardCount;
     // The chooser's count of cards in the other script, kept up to date.

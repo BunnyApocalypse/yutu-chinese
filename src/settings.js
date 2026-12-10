@@ -4,7 +4,14 @@
 import { getSetting, setSetting } from './db.js';
 import { DEFAULT_MEANING_DETAIL } from './dictionary.js';
 import { CARD_TYPES, DEFAULT_NEW_WORDS_PER_DAY } from './session.js';
-import { DEFAULT_LEECH_LAPSES, MIN_LEECH_LAPSES, MAX_LEECH_LAPSES } from './leeches.js';
+import {
+  DEFAULT_LEECH_LAPSES,
+  MIN_LEECH_LAPSES,
+  MAX_LEECH_LAPSES,
+  DEFAULT_LEECHES_PER_DAY,
+  MIN_LEECHES_PER_DAY,
+  MAX_LEECHES_PER_DAY,
+} from './leeches.js';
 import { speak } from './speech.js';
 import { setTheme } from './theme.js';
 import { setFont } from './font.js';
@@ -115,6 +122,11 @@ const MAX_NEW_WORDS_PER_DAY = 50;
 //                   out as a leech (see leeches.js)
 //   leechAction:    'flag' to only point a leech out, 'suspend' to also
 //                   suspend the card when it becomes one
+//   leechBudget, leechesPerDay: true (the default) to work on at most
+//                   leechesPerDay (10) leeches a day, counted by leeches
+//                   missed; the rest wait until the other cards are done and
+//                   aren't traced (leeches.js, session.js; the owner,
+//                   2026-12-10). Follow the learner to their other devices.
 //   streaks:        true to count a streak of days studied (streak.js): the
 //                   streak screen and its line at the end of Review
 //   streakCards, streakWords: how many cards reviewed, or words learned, make
@@ -164,6 +176,8 @@ export async function createSettings(elements, onChange) {
     newWordsInput,
     leechInput,
     leechActionSelect,
+    leechBudgetCheckbox,
+    leechesPerDayInput,
     streaksCheckbox,
     streakCardsInput,
     streakWordsInput,
@@ -207,6 +221,8 @@ export async function createSettings(elements, onChange) {
     newWordsPerDay: await getSetting('newWordsPerDay', DEFAULT_NEW_WORDS_PER_DAY),
     leechLapses: await getSetting('leechLapses', DEFAULT_LEECH_LAPSES),
     leechAction: await getSetting('leechAction', 'flag'),
+    leechBudget: await getSetting('leechBudget', true),
+    leechesPerDay: await getSetting('leechesPerDay', DEFAULT_LEECHES_PER_DAY),
     streaks: await getSetting('streaks', true),
     streakCards: await getSetting('streakCards', DEFAULT_STREAK_CARDS),
     streakWords: await getSetting('streakWords', DEFAULT_STREAK_WORDS),
@@ -252,6 +268,10 @@ export async function createSettings(elements, onChange) {
     newWordsInput.value = settings.newWordsPerDay;
     leechInput.value = settings.leechLapses;
     leechActionSelect.value = settings.leechAction;
+    leechBudgetCheckbox.checked = settings.leechBudget;
+    leechesPerDayInput.value = settings.leechesPerDay;
+    // The number matters only with the budget on.
+    leechesPerDayInput.disabled = !settings.leechBudget;
     streaksCheckbox.checked = settings.streaks;
     streakCardsInput.value = settings.streakCards;
     streakWordsInput.value = settings.streakWords;
@@ -431,6 +451,20 @@ export async function createSettings(elements, onChange) {
       : settings.leechLapses;
     leechInput.value = value;
     change('leechLapses', value);
+  });
+
+  leechBudgetCheckbox.addEventListener('change', () => {
+    leechesPerDayInput.disabled = !leechBudgetCheckbox.checked;
+    change('leechBudget', leechBudgetCheckbox.checked);
+  });
+
+  leechesPerDayInput.addEventListener('change', () => {
+    const typed = Math.round(Number(leechesPerDayInput.value));
+    const value = Number.isFinite(typed)
+      ? Math.min(MAX_LEECHES_PER_DAY, Math.max(MIN_LEECHES_PER_DAY, typed))
+      : settings.leechesPerDay;
+    leechesPerDayInput.value = value;
+    change('leechesPerDay', value);
   });
 
   streaksCheckbox.addEventListener('change', () => {

@@ -3123,6 +3123,16 @@ main:not(.focused) > .top-pill-place > #import-pill {
   width: 4.5em;
 }
 
+/* "Work on at most 10 leeches a day": the box inside the switch's line;
+   greyed out, like a button that cannot be used, with the switch off. */
+.setting input.leech-budget-number {
+  width: 4.5em;
+}
+
+.setting input.leech-budget-number:disabled {
+  opacity: 0.45;
+}
+
 /* "What's new" (whatsNew.js): each release's date, then its lines. Long
    lists scroll inside the pop-up, which keeps its ✕ in view. */
 .whats-new-list {
