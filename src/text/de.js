@@ -648,6 +648,8 @@ export default {
   'review.traceWhy':
     'Nachzufahren, was du verfehlt hast, hilft dir, eine Problemkarte zu behalten.',
   'review.tracedRight': '{char} habe ich richtig geschrieben',
+  'review.knowWeakChar': 'Ich kann {char}',
+  'review.knowWeakCharLabel': 'Ich kann {char}: nicht mehr bei den Zeichen zeigen, die mir entgleiten, und bei Problemkarten nicht nachzeichnen',
   'review.knowChar': '{char} kann ich: nicht mehr nachfahren',
   'page.knownChar': 'Du hast {char} als bekannt markiert, deshalb wird es bei Problemkarten nicht nachgefahren.',
   'page.traceAgain': 'Wieder nachfahren',

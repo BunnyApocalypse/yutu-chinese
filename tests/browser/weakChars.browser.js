@@ -8,7 +8,20 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { startApp, startBrowsers, reloadApp, addTestWords, tap, choose, textOf, waitUntil, isShown } from './harness.js';
+import {
+  startApp,
+  startBrowsers,
+  reloadApp,
+  addTestWords,
+  tap,
+  choose,
+  textOf,
+  waitUntil,
+  isShown,
+  writingArea,
+  drawStroke,
+  loadStrokeData,
+} from './harness.js';
 
 // Writing reviews put straight into the database: each [wordId, verdicts],
 // the simplified writing card (the test app learns both scripts, so a
@@ -116,6 +129,33 @@ describe('characters missed in several words', { concurrency: false }, () => {
     assert.equal(await isShown(page, 'study-back-button'), true);
     await tap(page, 'study-back-button');
     await waitUntil(page, `!document.getElementById('weak-chars').hidden`, 'back on the leeches');
+    assert.equal(await reviewCount(page), before);
+  });
+
+  // The grader can mark a character missed for messy writing though it is
+  // known (the owner, 2026-12-10): "I know 学" beside "Next card" leaves it
+  // out, as "I know 大" while tracing does (the setting knownChars).
+  it('leaves out a character said to be known', async () => {
+    const before = await reviewCount(page);
+    await page.evaluate(`document.querySelector('#weak-chars-tiles .weak-char').click()`);
+    await waitUntil(
+      page,
+      `document.getElementById('stroke-count').textContent.startsWith('1/') && !document.getElementById('writing-area').hasAttribute('data-busy')`,
+      'the character to be writable',
+    );
+    const area = await writingArea(page);
+    for (const median of loadStrokeData('学').medians) {
+      await drawStroke(page, area, median);
+    }
+    await waitUntil(page, `!document.getElementById('grade-row').hidden`, 'Next card');
+    // One row: Next card and the link side by side.
+    assert.equal(await page.evaluate(`document.getElementById('grade-row').className`), 'grade-row two');
+    assert.equal(await textOf(page, '#grade-row .known-weak-char'), 'I know 学');
+    await page.evaluate(`document.querySelector('#grade-row .known-weak-char').click()`);
+    await waitUntil(page, `document.getElementById('done-panel').textContent.includes('Practice done')`, 'the end of practice');
+    await tap(page, 'study-back-button');
+    await waitUntil(page, `document.getElementById('word-list-note').textContent.startsWith('No leeches')`, 'back on the leeches');
+    assert.equal(await isShown(page, 'weak-chars'), false);
     assert.equal(await reviewCount(page), before);
   });
 });

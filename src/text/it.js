@@ -645,6 +645,8 @@ export default {
   'review.traceCount': 'Sanguisuga · ricalco {number} di {total}',
   'review.traceWhy': 'Ricalcare ciò che hai sbagliato aiuta a fissare una sanguisuga.',
   'review.tracedRight': 'Ho scritto bene {char}',
+  'review.knowWeakChar': 'Conosco {char}',
+  'review.knowWeakCharLabel': 'Conosco {char}: toglilo dai caratteri che sbaglio e non farmelo ricalcare nelle sanguisughe',
   'review.knowChar': 'Conosco {char}: non farmelo più ricalcare',
   'page.knownChar': 'Hai segnato {char} come noto, quindi non viene ricalcato nelle sanguisughe.',
   'page.traceAgain': 'Ricalcalo di nuovo',

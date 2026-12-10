@@ -4704,6 +4704,13 @@ button.word-entry.selected {
   margin-top: var(--space-small);
 }
 
+/* "I know 学" beside "Next card" while a weak character is practiced
+   (review.js, knownWeakCharLink): a quiet link, as tall as the button. */
+.grade-row .known-weak-char {
+  min-height: var(--tap);
+  margin: 0;
+}
+
 .entry-new {
   font-size: var(--size-tiny);
   color: var(--warn);

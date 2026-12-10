@@ -659,6 +659,9 @@ export default {
   // While tracing: the character was written right, only judged missed (after a ✓)
   'review.tracedRight': 'I wrote {char} right',
   // While tracing a word of several characters, under the trace row: the learner knows the character, it is the word that slips; it is never traced again (settings: knownChars)
+  // On a weak character practiced from the Words tab (review.js, knownWeakCharLink).
+  'review.knowWeakChar': 'I know {char}',
+  'review.knowWeakCharLabel': 'I know {char}: leave it out of the characters I miss, and don’t trace it in leeches',
   'review.knowChar': 'I know {char}: don’t trace it again',
   // On a character's own page, under its meanings, after "I know 大" while tracing a leech; then a link to undo it
   'page.knownChar': 'You marked {char} as known, so it isn’t traced in leeches.',

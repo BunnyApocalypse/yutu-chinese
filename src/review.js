@@ -1795,11 +1795,40 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // gradeButtons) with the suggested one highlighted.
   // In practice at the end of Review, one button in their place, "Next
   // card", as a tap on the card does: nothing is graded.
+  // "I know 学" on a weak character practiced from the Words tab (the owner,
+  // 2026-12-10: the grader marks some missed for messy writing though they
+  // are known). In the grades' row beside "Next card", one row as always
+  // (docs/pitfalls.md). The character joins the setting knownChars, as "I
+  // know 大" while tracing a leech does: left out of "Characters you miss in
+  // several words", not traced in leeches, counted as written well; undone
+  // on the character's page. Then the next card.
+  function knownWeakCharLink() {
+    const char = current?.word?.[cardScript(current.word)];
+    if (!char || Array.from(char).length !== 1) {
+      return null;
+    }
+    const link = document.createElement('button');
+    link.type = 'button';
+    link.className = 'link-button known-weak-char';
+    fillMixed(link, t('review.knowWeakChar', { char }), cardScript(current.word));
+    link.setAttribute('aria-label', t('review.knowWeakCharLabel', { char }));
+    link.addEventListener('click', async () => {
+      const known = settings.knownChars || [];
+      if (!known.includes(char)) {
+        await settings.change('knownChars', [...known, char], { quiet: true });
+      }
+      grade(GOOD);
+    });
+    return link;
+  }
+
   function renderGrades() {
     gradeRow.replaceChildren();
     const buttons = practicing ? [] : gradeButtons(settings.gradeButtons);
-    gradeRow.classList.toggle('two', buttons.length === 2);
-    gradeRow.classList.toggle('one', practicing);
+    // A weak character practiced: "I know 学" beside "Next card".
+    const knownLink = practicing && round?.which === 'chars' ? knownWeakCharLink() : null;
+    gradeRow.classList.toggle('two', buttons.length === 2 || Boolean(knownLink));
+    gradeRow.classList.toggle('one', practicing && !knownLink);
     if (practicing) {
       const button = document.createElement('button');
       button.type = 'button';
@@ -1809,6 +1838,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       button.setAttribute('aria-keyshortcuts', '1');
       button.addEventListener('click', () => grade(GOOD));
       gradeRow.appendChild(button);
+      if (knownLink) {
+        gradeRow.appendChild(knownLink);
+      }
     }
     for (const [index, { value, label }] of buttons.entries()) {
       const button = document.createElement('button');
