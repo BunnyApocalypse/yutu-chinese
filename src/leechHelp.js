@@ -89,10 +89,15 @@ function mixedSpan(text, script, tappable = null) {
 }
 
 // A character in bold at the head of a line or a part ("尊", "條"), which
-// can be tapped too where `tappable` is given.
-function boldChar(char, script, tappable = null) {
+// can be tapped too where `tappable` is given. hidden: "～" in its place,
+// while it is written from memory after tracing.
+function boldChar(char, script, tappable = null, hidden = false) {
   const bold = document.createElement('span');
   bold.className = 'trace-char';
+  if (hidden) {
+    bold.textContent = '～';
+    return bold;
+  }
   bold.lang = langFor(script);
   bold.textContent = char;
   tappable?.(bold, char, script);
@@ -115,9 +120,11 @@ const SOUND_TEXTS = {
 // 2026-12-01; local/leech-mockups/meaning-*). Without a meaning, the
 // character in bold begins the tip's line, as before.
 // tappable: optional, tappableText in wordPage.js, for its Chinese to be
-// tapped (mixedSpan).
-export function fillTraceAid(element, aid, char, script, reading = null, tappable = null) {
-  const bold = boldChar(char, script, tappable);
+// tapped (mixedSpan). memory: while the character is written from memory
+// after tracing, "～" in its place and no way to remember it (the owner,
+// 2026-12-10: draft B of local/drafts/leech-recall/).
+export function fillTraceAid(element, aid, char, script, reading = null, tappable = null, { memory = false } = {}) {
+  const bold = boldChar(char, script, tappable, memory);
   const head = [bold, ' '];
   if (aid.meaning) {
     head.length = 1;
@@ -129,14 +136,14 @@ export function fillTraceAid(element, aid, char, script, reading = null, tappabl
     }
     // Marked, as a definition may name a character ("variant of 尊").
     head.push('  ', mixedSpan(aid.meaning, script, tappable));
-    if (aid.kind) {
+    if (aid.kind && !memory) {
       head.push(document.createElement('br'));
     }
   }
   const how = document.createElement('span');
   how.className = 'trace-how';
   fillHow(how, aid, char, script, tappable);
-  element.replaceChildren(...head, ...(aid.kind ? [how] : []));
+  element.replaceChildren(...head, ...(aid.kind && !memory ? [how] : []));
 }
 
 // The way to remember `char` (fillTraceAid), into `element`.
@@ -261,7 +268,8 @@ export function wordMeaningLine(definition) {
 }
 
 // tappable: optional, as for fillTraceAid.
-export function fillWordLink(element, link, script, { current = null, how = null, meaning = '', showSyllable = (syllable) => syllable, tappable = null } = {}) {
+// hidden: the place of a character written from memory, shown as "～".
+export function fillWordLink(element, link, script, { current = null, hidden = null, how = null, meaning = '', showSyllable = (syllable) => syllable, tappable = null } = {}) {
   const pieces = [];
   if (meaning) {
     const line = mixedSpan(meaning, script, tappable);
@@ -275,7 +283,7 @@ export function fillWordLink(element, link, script, { current = null, how = null
     const part = document.createElement('span');
     part.className = 'link-part';
     part.classList.toggle('current', index === current);
-    part.append(boldChar(char, script, tappable));
+    part.append(boldChar(char, script, tappable, index === hidden));
     if (reading) {
       const sound = document.createElement('span');
       sound.className = 'trace-reading';

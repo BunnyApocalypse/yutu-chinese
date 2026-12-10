@@ -214,10 +214,17 @@ export function createWordFlow(elements) {
   // Tracing a leech's missed characters once the word is finished (trace();
   // review.js; the owner, 2026-12-01): each is practiced in turn over its
   // outline, its next stroke shown, which changes nothing, as practicing
-  // does. null when not tracing; otherwise { queue, number, total, onChar,
-  // onCount, onDone }: the positions still to trace, which of how many is
-  // on screen ("trace 1 of 2"), and what to tell Review. A character
-  // marked right meanwhile is traced no more (untrace).
+  // does; then (the owner, 2026-12-10) each traced one is written once from
+  // memory, in the same order: no outline, no next stroke shown, the
+  // character itself out of sight. null when not tracing; otherwise
+  // { phase, queue, toRecall, number, total, peeked, again, onChar,
+  // onCount, onPhase, onDone }: 'trace' or 'memory'; the positions still to
+  // go in this phase, and those to write from memory after tracing; which
+  // of how many is on screen ("trace 1 of 2"); whether the outline was
+  // shown while writing from memory (then the character is written again,
+  // "again" set, until it is written without it; the owner, 2026-12-10);
+  // and what to tell Review. A character marked right meanwhile is traced
+  // and asked no more (untrace).
   let tracing = null;
 
   // What the current mode wants; see start().
@@ -236,7 +243,8 @@ export function createWordFlow(elements) {
     wordRow.replaceChildren();
     wordRow.classList.toggle('single', chars.length === 1);
     chars.forEach((char, index) => {
-      const finished = Boolean(finishedPerChar[index]);
+      // Written from memory after tracing: its box empty, as not yet written.
+      const finished = Boolean(finishedPerChar[index]) && !recalling(index);
       const hasVerdict = finished && passedPerChar[index] !== undefined;
       const slot = document.createElement(hasVerdict ? 'button' : 'span');
       const preview = !finished && Boolean(options.showCharacters);
@@ -398,18 +406,63 @@ export function createWordFlow(elements) {
     showCurrentCharacter();
   }
 
+  // Writes a traced character from memory (see tracing): the outline
+  // hidden, no stroke shown, its box empty. again: the same one once more,
+  // after the outline was shown.
+  function recallNext(again = false) {
+    const index = again ? position : tracing.queue.shift();
+    position = index;
+    charDone = false;
+    practicing = true;
+    tracing.again = again;
+    if (!again) {
+      tracing.number += 1;
+    }
+    setOutlineVisible(false);
+    tracing.peeked = false;
+    tracing.onChar?.(chars[index], index);
+    tracing.onCount?.(tracing.number, tracing.total);
+    renderWordRow();
+    showCurrentCharacter();
+  }
+
+  // On to what comes next while tracing: the next character of this phase,
+  // writing the traced ones from memory, or the end.
+  function tracingGoesOn() {
+    if (tracing.queue.length > 0) {
+      if (tracing.phase === 'trace') {
+        traceNext();
+      } else {
+        recallNext();
+      }
+    } else if (tracing.phase === 'trace' && tracing.toRecall.length > 0) {
+      tracing.phase = 'memory';
+      tracing.queue = tracing.toRecall;
+      tracing.toRecall = [];
+      tracing.number = 0;
+      tracing.total = tracing.queue.length;
+      tracing.onPhase?.('memory');
+      recallNext();
+    } else {
+      endTracing();
+    }
+  }
+
+  // Whether the character at `index` is on screen to be written from
+  // memory: its box stays empty meanwhile.
+  function recalling(index) {
+    return tracing?.phase === 'memory' && index === position && !charDone;
+  }
+
   // A character marked right while tracing ("I wrote 大 right", or its box):
   // the one on screen goes on to the next, or ends tracing; one waiting is
   // taken out. True if the writing area moved on.
   function untrace(index) {
+    tracing.toRecall = tracing.toRecall.filter((waiting) => waiting !== index);
     if (index === position && !charDone) {
       tracing.number -= 1;
       tracing.total -= 1;
-      if (tracing.queue.length > 0) {
-        traceNext();
-      } else {
-        endTracing();
-      }
+      tracingGoesOn();
       return true;
     }
     const waiting = tracing.queue.indexOf(index);
@@ -421,7 +474,8 @@ export function createWordFlow(elements) {
     return false;
   }
 
-  // Tracing is over: every character traced, or "Skip tracing" (stopTracing).
+  // Tracing is over: every character traced and written from memory, or
+  // "Skip" (stopTracing).
   // The character on screen is shown printed, in its verdict's color, as
   // after the word was written; Review brings back the grades (onDone).
   function endTracing() {
@@ -436,6 +490,7 @@ export function createWordFlow(elements) {
     practicing = false;
     setOutlineVisible(false);
     quiz.setDemoStrokes(Boolean(options.demoStrokes));
+    renderWordRow();
     if (!charDone) {
       charDone = true;
       taps.mark();
@@ -472,6 +527,10 @@ export function createWordFlow(elements) {
     const mistakes = carriedMistakes + currentMistakes;
     const status = !started && mistakes === 0 ? t('write.firstStroke') : mistakesShown(mistakes);
     // While tracing, what to do: "Trace 家 once" (short, as below).
+    if (tracing?.phase === 'memory') {
+      statusElement.textContent = t(tracing.again ? 'write.fromMemoryAgain' : 'write.fromMemory');
+      return;
+    }
     if (tracing) {
       statusElement.textContent = t('write.trace', { char: chars[position] });
       return;
@@ -535,6 +594,10 @@ export function createWordFlow(elements) {
       currentMistakes = 0;
       if (practicing) {
         carriedMistakes = 0;
+        // A new try from memory: it counts if the outline stays hidden.
+        if (tracing?.phase === 'memory') {
+          tracing.peeked = outlineVisible;
+        }
         // The way on stays where the word is finished (a lesson's "Next
         // step"); Review has none, its grades are the way on.
         nextButton.hidden = !(wordFinished() && options.continueLabel);
@@ -575,9 +638,15 @@ export function createWordFlow(elements) {
         showArrows();
         renderVerdictButtons();
         if (tracing) {
-          // The next missed character, or the end of tracing. Not from
+          // The next missed character, or the end of tracing; written from
+          // memory with the outline shown, the same one again. Not from
           // inside the quiz's own callback (docs/pitfalls.md, Hanzi Writer).
-          setTimeout(() => (tracing?.queue.length > 0 ? traceNext() : endTracing()));
+          const again = tracing.phase === 'memory' && tracing.peeked;
+          setTimeout(() => {
+            if (tracing) {
+              again ? recallNext(true) : tracingGoesOn();
+            }
+          });
         } else if (wordFinished()) {
           options.onPracticeDone?.();
         }
@@ -790,6 +859,10 @@ export function createWordFlow(elements) {
     outlineVisible = visible;
     quiz.setOutlineVisible(visible);
     outlineButton.textContent = t(visible ? 'write.hideOutline' : 'study.outlineButton');
+    // Writing from memory after tracing: this try doesn't count.
+    if (visible && tracing?.phase === 'memory') {
+      tracing.peeked = true;
+    }
     if (visible && chars.length > 0 && !practicing) {
       peekedPerChar[position] = true;
       showArrows();
@@ -843,7 +916,7 @@ export function createWordFlow(elements) {
 
   async function showCurrentCharacter() {
     carriedMistakes = 0;
-    quiz.setDemoStrokes(Boolean(options.demoStrokes || tracing));
+    quiz.setDemoStrokes(Boolean(options.demoStrokes || tracing?.phase === 'trace'));
     return quiz.showCharacter(chars[position], options.script, options.rawInput !== false);
   }
 
@@ -1117,24 +1190,51 @@ export function createWordFlow(elements) {
 
     // Traces characters of the finished word, one after another, over their
     // outline with each next stroke shown: as practice, which changes
-    // nothing (a leech's missed characters, review.js). Returns false if
+    // nothing (a leech's missed characters, review.js); then each once from
+    // memory, again until written without the outline. Returns false if
     // the word isn't finished or there is nothing to trace.
     //   indexes: the positions of the characters, in order
-    //   onChar(char, index): a character's tracing begins (index: its place
+    //   onChar(char, index): a character's tracing, or writing it from
+    //                  memory, begins (index: its place
     //                  among the word's characters with stroke data)
-    //   onCount(number, total): which of how many is traced now (changes
-    //                  when one is marked right meanwhile)
+    //   onCount(number, total): which of how many is traced, or written
+    //                  from memory, now (changes when one is marked right
+    //                  meanwhile)
+    //   onPhase(phase): 'memory' once all are traced, before the first is
+    //                  written from memory
     //   onDone(): all are traced, or stopTracing was called
     //   leaveOut:      characters not to trace (a Set): those the learner
     //                  said they know, in a word of several characters
-    trace(indexes, { onChar, onCount, onDone, leaveOut = null } = {}) {
+    trace(indexes, { onChar, onCount, onPhase, onDone, leaveOut = null } = {}) {
       const queue = indexes.filter((index) => index >= 0 && index < chars.length && !leaveOut?.has(chars[index]));
       if (!wordFinished() || queue.length === 0) {
         return false;
       }
-      tracing = { queue, number: 0, total: queue.length, onChar, onCount, onDone };
+      tracing = {
+        phase: 'trace',
+        queue,
+        toRecall: [...queue],
+        number: 0,
+        total: queue.length,
+        peeked: false,
+        again: false,
+        onChar,
+        onCount,
+        onPhase,
+        onDone,
+      };
       traceNext();
       return true;
+    },
+
+    // 'trace' or 'memory' while tracing (trace()), else null.
+    tracingPhase: () => tracing?.phase ?? null,
+
+    // Shows or hides the outline ("Show outline" while writing from memory
+    // after tracing); true if it is shown now.
+    toggleOutline() {
+      setOutlineVisible(!outlineVisible);
+      return outlineVisible;
     },
 
     // Ends tracing before every character is traced ("Skip tracing").

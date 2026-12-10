@@ -108,7 +108,7 @@ export default {
   'settings.leechActionHint': "A suspended card no longer comes up in Review, until you resume it, on the word's page.",
   'settings.traceLeeches': "Trace a leech's missed characters",
   'settings.traceLeechesHint':
-    'When you miss a character of a writing card that is a leech, you trace it once over its outline, with a way to remember it, before grading. Nothing about the card changes.',
+    'When you miss a character of a writing card that is a leech, you trace it once over its outline, with a way to remember it, then write it once from memory, before grading. Nothing about the card changes.',
   'settings.leechBudget': 'Work on at most',
   'settings.leechBudgetAfter': 'leeches a day',
   'settings.leechesPerDayInput': 'How many leeches to work on a day',
@@ -654,8 +654,14 @@ export default {
   'review.skipTracing': 'Skip tracing',
   // Set into the writing area's top edge while a leech's missed characters are traced
   'review.traceCount': 'Leech · trace {number} of {total}',
-  // Under the writing area while tracing, above its buttons
-  'review.traceWhy': 'Tracing what you missed helps a leech stick.',
+  // Under the writing area while tracing, above its buttons (one line on a small phone)
+  'review.traceWhy': 'Trace it, then write it from memory.',
+  // Set into the writing area's top edge while the traced characters are written from memory, one after another
+  'review.memoryCount': 'Leech · from memory {number} of {total}',
+  // Under the writing area while a traced character is written from memory, above "Show outline" and "Skip"
+  'review.memoryWhy': 'Once from memory, so it sticks.',
+  // Writing the traced characters from memory: skips the rest of them, on to the grades
+  'review.skipMemory': 'Skip',
   // While tracing: the character was written right, only judged missed (after a ✓)
   'review.tracedRight': 'I wrote {char} right',
   // While tracing a word of several characters, under the trace row: the learner knows the character, it is the word that slips; it is never traced again (settings: knownChars)
@@ -671,8 +677,8 @@ export default {
   // The first time a leech is traced: a pop-up saying why, with a way to switch it off
   'trace.title': 'Tracing a leech',
   'trace.explain': {
-    one: "You have forgotten {word} {count} time, so it's a leech: a card that keeps slipping away. Tracing it once, with a way to remember it, helps it stick.",
-    other: "You have forgotten {word} {count} times, so it's a leech: a card that keeps slipping away. Tracing it once, with a way to remember it, helps it stick.",
+    one: "You have forgotten {word} {count} time, so it's a leech: a card that keeps slipping away. Tracing what you missed once, with a way to remember it, then writing it once from memory, helps it stick.",
+    other: "You have forgotten {word} {count} times, so it's a leech: a card that keeps slipping away. Tracing what you missed once, with a way to remember it, then writing it once from memory, helps it stick.",
   },
   'trace.tamed': "It's tamed once you get it right a week or more after you last forgot it.",
   'trace.traceIt': 'Trace it',
@@ -851,6 +857,10 @@ export default {
   'write.practice': 'Practice',
   // The status line while tracing a leech's missed character; short, beside the boxes
   'write.trace': 'Trace {char} once',
+  // The status line while a traced character is written from memory (the character isn't named: it is the answer)
+  'write.fromMemory': 'Write it from memory',
+  // The same, after the outline was shown: written again until without it
+  'write.fromMemoryAgain': 'Again, without the outline',
   'write.practiceStatus': 'Practice · {status}',
   'write.watch': 'Watch the stroke order…',
   'write.skipped': 'Skipped',

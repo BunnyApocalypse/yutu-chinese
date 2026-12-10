@@ -112,7 +112,7 @@ const RECHECK_MS = 15 * 1000;
 // elements: the page elements review controls:
 //   countsElement, typeElement, meaningElement, pinyinElement, pinyinButton,
 //   gradeRow, verdictRow, practiceAgainButton, editWordButton, leechTag, donePanel, doneMessage, studyArea, scriptFlag,
-//   traceRow, skipTraceButton, tracedRightButton, knownCharButton, traceLabel, traceTip
+//   traceRow, skipTraceButton, tracedRightButton, memoryOutlineButton, knownCharButton, traceLabel, traceTip
 //   (tracing a leech), traceDialog,
 //   traceExplainText, traceDialogTrace, traceDialogOff (its first pop-up),
 //   showText(title, text) (a pop-up with a text in full: main.js's tell),
@@ -162,6 +162,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     traceRow,
     skipTraceButton,
     tracedRightButton,
+    memoryOutlineButton,
     knownCharButton,
     traceLabel,
     traceTip,
@@ -633,12 +634,18 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       leaveOut: severalChars ? new Set(settings.knownChars || []) : null,
       onChar: (char, index) => {
         showTraceAid(char, shown, index);
+        if (flows.writing.tracingPhase() === 'memory') {
+          showMemoryOutline(false);
+          return;
+        }
         showTracedRight(char, shown);
         showKnownChar(char, shown, severalChars);
       },
       onCount: (number, total) => {
-        traceLabel.textContent = t('review.traceCount', { number, total });
+        const key = flows.writing.tracingPhase() === 'memory' ? 'review.memoryCount' : 'review.traceCount';
+        traceLabel.textContent = t(key, { number, total });
       },
+      onPhase: () => showTraceRow('memory'),
       onDone: () => {
         if (current === shown) {
           endTracing();
@@ -654,6 +661,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     gradeRow.hidden = true;
     practiceAgainButton.hidden = true;
     showCardAbout();
+    showTraceRow('trace');
     traceRow.hidden = false;
     showTracingFrame(true);
     explainTracingOnce();
@@ -683,6 +691,33 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   }
 
   tracedRightButton.addEventListener('click', () => flows.writing.markTracedRight());
+
+  // The row under the area while tracing ('trace': "I wrote 大 right",
+  // "Skip tracing") or writing the traced characters from memory after it
+  // ('memory': "Show outline", "Skip"; the owner, 2026-12-10). The line
+  // above them says why; while tracing a word of several characters, "I
+  // know 大" takes its place (showKnownChar).
+  function showTraceRow(phase) {
+    const memory = phase === 'memory';
+    tracedRightButton.hidden = memory;
+    memoryOutlineButton.hidden = !memory;
+    const why = traceRow.querySelector('.trace-why');
+    why.textContent = t(memory ? 'review.memoryWhy' : 'review.traceWhy');
+    if (memory) {
+      knownCharButton.hidden = true;
+      why.hidden = false;
+    }
+    skipTraceButton.textContent = t(memory ? 'review.skipMemory' : 'review.skipTracing');
+  }
+
+  // "Show outline" while writing from memory: a look, after which the
+  // character is written again until it is written without one (the owner,
+  // 2026-12-10; wordFlow.js). shown: whether the outline is on now.
+  function showMemoryOutline(shown) {
+    memoryOutlineButton.textContent = t(shown ? 'write.hideOutline' : 'study.outlineButton');
+  }
+
+  memoryOutlineButton.addEventListener('click', () => showMemoryOutline(flows.writing.toggleOutline()));
 
   // "I know 大: don't trace it again" (the owner, 2026-12-08, draft A of
   // local/drafts-2026-12-08/): in the trace row, for a word of several
@@ -756,20 +791,23 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       return;
     }
     const script = cardScript(shown.word);
+    // Written from memory after tracing: the character out of sight, and no
+    // way to remember it (the owner, 2026-12-10).
+    const memory = flows.writing.tracingPhase() === 'memory';
     // A word with its link: the link, this character marked in it.
     if (wordLink?.shown === shown) {
-      wordLink.tracing = { index, how: traceHowSpan(aid, char, script, tappableText) };
+      wordLink.tracing = { index, memory, how: memory ? null : traceHowSpan(aid, char, script, tappableText) };
       placeWordLink();
       return;
     }
-    if (!aid) {
+    if (!aid || (memory && !aid.meaning)) {
       hideTraceAid();
       return;
     }
     // The character's syllable in the word's reading, where they match.
     const chars = Array.from(shown.word[script]).filter((each) => each.trim() !== '');
     const syllable = chars[index] === char ? syllableAt(readingOf(shown.word).primary, chars, index) : null;
-    traceAidShown = { char, aid, script, reading: syllable ? showReading(syllable) : null };
+    traceAidShown = { char, aid, script, reading: syllable ? showReading(syllable) : null, memory };
     placeTraceAid();
   }
 
@@ -777,15 +815,15 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (!traceAidShown) {
       return;
     }
-    const { char, aid, script, reading: charReading, link } = traceAidShown;
+    const { char, aid, script, reading: charReading, link, memory } = traceAidShown;
     const text = document.createElement('p');
     text.className = 'trace-tip-text';
     if (link) {
-      fillWordLink(text, link.parts, script, { current: link.current, how: link.how, meaning: link.meaning, showSyllable: showReading, tappable: tappableText });
+      fillWordLink(text, link.parts, script, { current: link.current, hidden: link.hidden, how: link.how, meaning: link.meaning, showSyllable: showReading, tappable: tappableText });
     } else {
       // Its Chinese can be tapped for the popup, as in a learning note (the
       // owner, 2026-12-08).
-      fillTraceAid(text, aid, char, script, charReading, tappableText);
+      fillTraceAid(text, aid, char, script, charReading, tappableText, { memory });
     }
     // The room: from under the card's top line to the bottom of the meaning
     // and the reading, whichever is lower.
@@ -845,16 +883,18 @@ export function createReview(elements, flows, settings, editWord, showWord, note
               .filter(Boolean)
               .join('\n')
           : text.textContent;
+      // Not titled with the character while it is written from memory.
+      const title = memory || (link && link.hidden !== null) ? t('write.fromMemory') : char;
       // (A tap on one of its words opens that word's popup instead.)
       text.addEventListener('click', (event) => {
         if (!event.target.closest('button')) {
-          showText(char, full);
+          showText(title, full);
         }
       });
       text.addEventListener('keydown', (event) => {
         if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('button')) {
           event.preventDefault();
-          showText(char, full);
+          showText(title, full);
         }
       });
     }
@@ -901,7 +941,13 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       script,
       aid: null,
       reading: null,
-      link: { parts, current: tracing?.index ?? null, how: tracing ? tracing.how : tip, meaning: wordMeaningLine(shown.word.definition) },
+      link: {
+        parts,
+        current: tracing?.index ?? null,
+        hidden: tracing?.memory ? tracing.index : null,
+        how: tracing ? tracing.how : tip,
+        meaning: wordMeaningLine(shown.word.definition),
+      },
     };
     placeTraceAid();
   }

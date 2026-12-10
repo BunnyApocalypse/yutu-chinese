@@ -135,6 +135,18 @@ describe('help with a leech', { concurrency: false }, () => {
     }
   }
 
+  // Writes the character asked for from memory, after tracing (the
+  // character on screen is `char`; the page doesn't name it).
+  const recalling = (again = false) =>
+    `document.getElementById('status').textContent === '${again ? 'Again, without the outline' : 'Write it from memory'}' && !document.getElementById('writing-area').hasAttribute('data-busy')`;
+  async function fromMemory(char, again = false) {
+    await waitUntil(page, recalling(again), `writing ${char} from memory`);
+    const area = await writingArea(page);
+    for (const median of loadStrokeData(char).medians) {
+      await drawStroke(page, area, median);
+    }
+  }
+
   const grades = `!document.getElementById('grade-row').hidden && document.getElementById('trace-row').hidden`;
   const suggested = () => page.evaluate(`document.querySelector('#grade-row .grade.primary')?.firstChild.textContent`);
 
@@ -189,6 +201,27 @@ describe('help with a leech', { concurrency: false }, () => {
     assert.match(await textOf(page, '#trace-tip .link-part.current'), /^小\s*xiǎo/);
     assert.equal(await textOf(page, 'trace-label'), 'Leech · trace 2 of 2');
     await trace('小');
+    // Then each from memory (the owner, 2026-12-10): no outline, the
+    // character out of sight (its box empty, "～" in the link), no way to
+    // remember it; "Show outline" and "Skip" under the area.
+    await waitUntil(page, recalling(), 'writing 大 from memory');
+    assert.equal(await textOf(page, 'trace-label'), 'Leech · from memory 1 of 2');
+    assert.equal(await page.evaluate(`document.getElementById('study-area').classList.contains('tracing')`), true);
+    await waitUntil(page, `/^size\\s*～\\s*dà\\s*big\\s*·\\s*小\\s*xiǎo\\s*small$/.test(document.getElementById('trace-tip').textContent.trim())`, 'the link, 大 hidden');
+    assert.equal(await textOf(page, '#word-row .slot.current'), '·');
+    assert.equal(await isShown(page, 'memory-outline-button'), true);
+    assert.equal(await isShown(page, 'traced-right-button'), false);
+    assert.equal(await isShown(page, 'known-char-button'), false);
+    assert.equal(await textOf(page, 'skip-trace-button'), 'Skip');
+    assert.equal(await textOf(page, '#trace-row .trace-why'), 'Once from memory, so it sticks.');
+    // With a look at the outline, 大 is written again, until without it.
+    await tap(page, 'memory-outline-button');
+    assert.equal(await textOf(page, 'memory-outline-button'), 'Hide outline');
+    await fromMemory('大');
+    await fromMemory('大', true);
+    assert.equal(await textOf(page, 'memory-outline-button'), 'Show outline');
+    await waitUntil(page, `document.getElementById('trace-label').textContent === 'Leech · from memory 2 of 2'`, '小 from memory');
+    await fromMemory('小');
     // Done: the grades as they were, the link staying with them, nothing
     // marked (大小 has no word tip: the link alone).
     await waitUntil(page, grades, 'the grades after tracing');
@@ -245,6 +278,11 @@ describe('help with a leech', { concurrency: false }, () => {
     assert.equal(await unavailable('back-button'), true, '‹ while tracing 小');
     assert.equal(await unavailable('skip-button'), true, '› while tracing 小');
     await trace('小');
+    await waitUntil(page, recalling(), 'from memory');
+    assert.equal(await unavailable('back-button'), true, '‹ while writing from memory');
+    assert.equal(await unavailable('skip-button'), true, '› while writing from memory');
+    await fromMemory('大');
+    await fromMemory('小');
     // After tracing, ‹ shows 大 as it was written, the grades staying (the
     // owner: back gave an empty "Practice" box with no grades), and › 小.
     await waitUntil(page, grades, 'the grades after tracing');
@@ -315,6 +353,10 @@ describe('help with a leech', { concurrency: false }, () => {
     const known = (await all('settings')).find((setting) => setting.key === 'knownChars');
     assert.deepEqual(known.value, ['大']);
     await trace('小');
+    // Only 小 from memory: 大 wasn't traced.
+    await waitUntil(page, recalling(), 'from memory');
+    assert.equal(await textOf(page, 'trace-label'), 'Leech · from memory 1 of 1');
+    await fromMemory('小');
     await waitUntil(page, grades, 'the grades');
     assert.equal(await suggested(), 'Again');
     // Next time 大 is not traced, and counts as written well: the word's
@@ -325,6 +367,9 @@ describe('help with a leech', { concurrency: false }, () => {
     assert.equal(await textOf(page, 'trace-label'), 'Leech · trace 1 of 1');
     await waitUntil(page, `document.querySelector('#trace-tip .link-part')`, 'the link');
     await trace('小');
+    // "Skip" while writing from memory: on to the grades.
+    await waitUntil(page, recalling(), 'from memory');
+    await tap(page, 'skip-trace-button');
     await waitUntil(page, grades, 'the grades again');
     // 大's own page says so, and undoes it.
     await page.evaluate(`[...document.querySelectorAll('#trace-tip button.note-word')].find((button) => button.textContent === '大').click()`);
@@ -525,6 +570,11 @@ describe('help with a leech', { concurrency: false }, () => {
     assert.match(await page.evaluate(`document.getElementById('trace-tip').textContent`), /small, tiny, insignificant/);
     assert.equal(await page.evaluate(`document.querySelector('#trace-tip .link-part')`), null);
     await trace('小');
+    // From memory: its reading and meaning, "～" for it, no tip.
+    await waitUntil(page, `${recalling()} && /^～/.test(document.getElementById('trace-tip').textContent.trim())`, '小 from memory');
+    assert.equal(await page.evaluate(`document.querySelector('#trace-tip .trace-how')`), null);
+    assert.equal(await textOf(page, '#trace-tip .trace-reading'), 'xiǎo');
+    await fromMemory('小');
     await waitUntil(page, grades, 'the grades after tracing');
     assert.equal(await page.evaluate(`document.getElementById('trace-tip').hidden`), true);
     assert.equal(await page.evaluate(`document.getElementById('prompt-meaning').classList.contains('ghost')`), false);
