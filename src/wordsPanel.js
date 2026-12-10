@@ -28,7 +28,8 @@ import { createAnkiImport } from './ankiImportForm.js';
 import { createSkritterImport } from './skritterImportForm.js';
 import { createAddWordForm } from './addWordForm.js';
 import { charactersElement, mixedSpan, entryRow, whenHeld } from './wordRows.js';
-import { fillMixed } from './lang.js';
+import { fillMixed, langFor } from './lang.js';
+import { weakCharacters, cueFor, practiceWordFor } from './weakChars.js';
 import { showReading } from './readingStyle.js';
 import { lapsesOf } from './leeches.js';
 import {
@@ -43,6 +44,9 @@ import {
 
 // The line above the leeches counts those tamed in this many days.
 const TAMED_LINE_DAYS = 30;
+// The characters missed in several words shown at first, and practiced by
+// "Practice these" (the owner, 2026-12-10, draft B: two rows of three).
+const WEAK_CHAR_TILES = 6;
 import {
   checkWord,
   newWordRecords,
@@ -90,6 +94,9 @@ const byId = (id) => document.getElementById(id);
 // getMode(): the screen showing ('decks', 'words', 'practice', ...)
 // repeatLesson(word): the lesson of a word already learned, again, as
 //           practice ("Repeat lesson" on its page; main.js)
+// formsOnPage(word): a word's forms in the other script, for its page
+// practiceCharacters(characters): Review, practicing these weak characters
+//           first, nothing saved (main.js; above the leeches)
 //
 // The panel serves two tabs. The Decks tab shows the decks: choosing one,
 // adding to it, studying it. The Words tab shows the words: finding them,
@@ -98,7 +105,7 @@ const byId = (id) => document.getElementById(id);
 // Returns { show(view), edit(word), showWord(word) }; call show() whenever
 // one of the two tabs is opened ('decks' or 'words') or a setting has
 // changed (without a view: the one that was showing).
-export function createWordsPanel(data, getSettings, studyDeck, practiceWord, canPractice, setMode, getMode, repeatLesson, formsOnPage) {
+export function createWordsPanel(data, getSettings, studyDeck, practiceWord, canPractice, setMode, getMode, repeatLesson, formsOnPage, practiceCharacters) {
 
 
   const countElement = byId('word-count');
@@ -664,6 +671,87 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
     );
   }
 
+  // ---- The characters missed in several words, above the leeches ----
+  //
+  // Each character a tile, "7/12 · 3 words"; a tap practices it, "Practice
+  // these 6" the first six, in Review's practice round (main.js), nothing
+  // saved. Worked out from all the words and reviews (weakChars.js), once
+  // for each reading of the reviews.
+  const weakBox = byId('weak-chars');
+  const weakTiles = byId('weak-chars-tiles');
+  const weakPracticeButton = byId('weak-chars-practice');
+  const weakAllButton = byId('weak-chars-all');
+  // { reviews, known, list }: the list worked out for those reviews and
+  // known characters.
+  let weakWorkedOut = null;
+  // Whether every weak character is shown, not only the first six.
+  let allWeakShown = false;
+
+  function weakChars() {
+    const known = (getSettings().knownChars || []).join('');
+    if (weakWorkedOut?.reviews !== reviews || weakWorkedOut.known !== known) {
+      weakWorkedOut = { reviews, known, list: weakCharacters(reviews, data.words(), new Set(known)) };
+    }
+    return weakWorkedOut.list;
+  }
+
+  function showWeakChars(wanted) {
+    const weak = wanted ? weakChars() : [];
+    weakBox.hidden = weak.length === 0;
+    if (weakBox.hidden) {
+      return;
+    }
+    const shown = allWeakShown ? weak : weak.slice(0, WEAK_CHAR_TILES);
+    byId('weak-chars-note').textContent = t('words.weakCharsNote', { count: weak.length });
+    weakTiles.replaceChildren(
+      ...shown.map((char) => {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'weak-char';
+        const big = document.createElement('span');
+        big.className = 'weak-char-big';
+        big.lang = langFor(char.script);
+        big.textContent = char.char;
+        const count = document.createElement('span');
+        count.className = 'weak-char-count';
+        count.textContent = t('words.weakCharTile', { missed: char.missed, of: char.of, words: char.words.length });
+        tile.append(big, count);
+        tile.addEventListener('click', () => practiceWeak([char]));
+        return tile;
+      }),
+    );
+    const first = Math.min(WEAK_CHAR_TILES, weak.length);
+    weakPracticeButton.textContent = t(allWeakShown && weak.length > first ? 'words.weakCharsPracticeFirst' : 'words.weakCharsPractice', { count: first });
+    weakAllButton.hidden = weak.length <= WEAK_CHAR_TILES;
+    weakAllButton.textContent = allWeakShown ? t('words.weakCharsShowFewer') : t('words.weakCharsShowAll', { count: weak.length });
+  }
+
+  weakPracticeButton.addEventListener('click', () => practiceWeak(weakChars().slice(0, WEAK_CHAR_TILES)));
+  weakAllButton.addEventListener('click', () => {
+    allWeakShown = !allWeakShown;
+    showWeakChars(true);
+  });
+
+  // Practices the characters given (from weakCharacters) as writing cards:
+  // each as the learner's own word for it, or one made from the dictionary
+  // (practiceWordFor), with its words as the cue ("什～ · 怎～"). A
+  // character the dictionary lacks is left out.
+  async function practiceWeak(chars) {
+    await loadDictionary();
+    const dictionary = getDictionary();
+    const words = data.words();
+    const settings = getSettings();
+    const characters = chars
+      .map((char) => {
+        const word = practiceWordFor(char, words, dictionary ? lookUp(dictionary, char.char) : [], settings);
+        return word && { word, type: 'writing', card: null, cue: cueFor(char, words) };
+      })
+      .filter(Boolean);
+    if (characters.length > 0) {
+      await practiceCharacters(characters);
+    }
+  }
+
   // ---- The list of words ----
 
   function renderList() {
@@ -741,6 +829,7 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
         (tamed > 0 ? `${t('words.tamedRecently', { count: tamed, days: TAMED_LINE_DAYS })} ` : '') +
         t('words.tamedMeans', { days: TAMED_AFTER_DAYS });
     }
+    showWeakChars(onlyLeeches && !leechesWaiting && searchInput.value.trim() === '');
     listNote.textContent = leechesWaiting
       ? t('main.loading')
       : matching.length > MAX_ROWS

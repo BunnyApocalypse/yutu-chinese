@@ -59,3 +59,14 @@ export function isSyllables(letters) {
   }
   return letters.length > 0 && canEnd[letters.length];
 }
+
+// The reading of the character at `index` of a word, from the word's own
+// reading as shown (numbered, "zun1jing4"): its syllable there, or null
+// where the syllables don't match the characters one for one (a sentence,
+// a radical). From the word rather than the dictionary, so that a Taiwan
+// reading stays one.
+export function syllableAt(numbered, chars, index) {
+  // The first of several listed readings ("bu4shi4, bu2shi4").
+  const syllables = (numbered || '').split(',')[0].match(/[a-zA-ZüÜ:]+[1-5]/g) || [];
+  return syllables.length === chars.length ? syllables[index] : null;
+}

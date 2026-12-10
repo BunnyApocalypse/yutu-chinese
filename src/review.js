@@ -21,7 +21,8 @@ import {
   setSetting,
   getReviewsOfWord,
 } from './db.js';
-import { traceAidFor, fillTraceAid, syllableAt, wordLinkFor, wordTipFor, fillWordLink, traceHowSpan, wordMeaningLine } from './leechHelp.js';
+import { traceAidFor, fillTraceAid, wordLinkFor, wordTipFor, fillWordLink, traceHowSpan, wordMeaningLine } from './leechHelp.js';
+import { syllableAt } from './pinyinSyllables.js';
 import { gradeOptions, gradeButtons, gradeFor, retrievability, AGAIN, GOOD, RELEARNING } from './scheduler.js';
 import { deckWithInside, isInDecks, dailyGoal, startingLevel } from './decks.js';
 import { createDeckChooser } from './deckChooser.js';
@@ -1831,7 +1832,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       return;
     }
     gradeRow.hidden = false;
-    editWordButton.hidden = false;
+    // Not on a weak character practiced: its word may be one made for it
+    // from the dictionary, not the learner's (practiceCharacters).
+    editWordButton.hidden = round?.which === 'chars';
     showCardAbout();
     offerListen(true);
     showLeechTag();
@@ -1908,9 +1911,11 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const script = cardScript(word);
     // What is written: the word; or for a sentence its missing word, with
     // the sentence and its gap shown under the meaning, or all of it.
+    // A weak character practiced: its words with it left out, "什～ · 怎～",
+    // under its meaning as a sentence's gap is (practiceCharacters).
     const asked = isSentence(word)
       ? sentenceWriting(word, script, settings.sentenceWriting)
-      : { text: word[script], prompt: null };
+      : { text: word[script], prompt: current.cue || null };
     const showPrompt = (sentence) => showMeaning(word, sentence, script);
     showPrompt(asked.prompt);
     // Kept for looking back at the card (the sentence shown in full then).
@@ -3930,7 +3935,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       return;
     }
     // The card as it is now (it may have been reviewed since practice began).
-    current = { ...entry, card: data.cards().get(entry.card.id) ?? entry.card };
+    // A weak character's has none (practiceCharacters).
+    current = { ...entry, card: entry.card ? (data.cards().get(entry.card.id) ?? entry.card) : null };
     practicing = true;
     setFocus(true);
     donePanel.hidden = true;
@@ -4283,7 +4289,12 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     //
     // forms: in Learn, the forms in the other script (Review's end has a
     // button for them, main.js)
-    async activate(newMode = 'review', { word = null, forms: onForms = false } = {}) {
+    //
+    // characters: in Review, weak characters to practice first, as
+    // [{ word, type: 'writing', card: null, cue }] (the Words tab's
+    // "Characters you miss in several words", weakChars.js; the owner,
+    // 2026-12-10): a practice round of their own, nothing saved, then Review
+    async activate(newMode = 'review', { word = null, forms: onForms = false, characters = null } = {}) {
       activations += 1;
       active = true;
       mode = newMode;
@@ -4306,6 +4317,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       }
       // Leaving Review ends practice.
       round = null;
+      if (mode === 'review' && characters?.length > 0) {
+        round = { which: 'chars', cards: characters, done: 0, limit: characters.length, step: null };
+      }
       opening += 1;
       try {
         await data.settled();

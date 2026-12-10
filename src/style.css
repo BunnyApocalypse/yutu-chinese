@@ -4655,6 +4655,55 @@ button.word-entry.selected {
   color: var(--danger);
 }
 
+/* Above the leeches: the characters missed in several words, three tiles a
+   row, each a tap to practice it (wordsPanel.js; the owner, 2026-12-10,
+   draft B of local/drafts/weak-chars/). */
+.weak-chars {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-small) var(--space-medium);
+  margin-bottom: var(--space-medium);
+}
+
+.weak-chars h3 {
+  margin: 0 0 var(--space-small);
+}
+
+.weak-chars .hint {
+  margin-top: 0;
+}
+
+.weak-char-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-small);
+}
+
+.weak-char {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: var(--space-small) 0;
+}
+
+.weak-char-big {
+  font-size: var(--size-big);
+  line-height: 1.1;
+}
+
+.weak-char-count {
+  font-size: var(--size-small);
+  color: var(--muted);
+}
+
+.weak-chars .buttons {
+  margin-top: var(--space-small);
+}
+
 .entry-new {
   font-size: var(--size-tiny);
   color: var(--warn);

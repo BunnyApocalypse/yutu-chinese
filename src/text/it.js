@@ -1028,6 +1028,16 @@ export default {
   },
   'words.tamedMeans':
     'Una sanguisuga è domata quando rispondi giusto una settimana o più dopo l\'ultima volta che l\'hai dimenticata.',
+  'words.weakCharsHeading': 'Caratteri che sbagli in più parole',
+  'words.weakCharsNote': {
+    one: '{count} carattere ti sfugge in due o più parole. Esercitarlo da solo aiuta ogni parola in cui compare.',
+    other: '{count} caratteri ti sfuggono in due o più parole. Esercitarne uno da solo aiuta ogni parola in cui compare.',
+  },
+  'words.weakCharTile': '{missed}/{of} · {words} parole',
+  'words.weakCharsPractice': { one: 'Esercitalo', other: 'Esercita questi {count}' },
+  'words.weakCharsPracticeFirst': 'Esercita i primi {count}',
+  'words.weakCharsShowAll': 'Mostra tutti e {count}',
+  'words.weakCharsShowFewer': 'Mostra meno',
   'words.noSuspended': 'Nessuna carta sospesa qui.',
   'words.studiedSimplified': 'Forme semplificate studiate',
   'words.studiedTraditional': 'Forme tradizionali studiate',

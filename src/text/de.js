@@ -1031,6 +1031,16 @@ export default {
   },
   'words.tamedMeans':
     'Eine Problemkarte ist gezähmt, wenn du sie eine Woche oder länger nach dem letzten Vergessen richtig beantwortest.',
+  'words.weakCharsHeading': 'Zeichen, die dir in mehreren Wörtern entgleiten',
+  'words.weakCharsNote': {
+    one: '{count} Zeichen entgleitet dir in zwei oder mehr Wörtern. Es allein zu üben hilft jedem Wort, in dem es vorkommt.',
+    other: '{count} Zeichen entgleiten dir in zwei oder mehr Wörtern. Eines allein zu üben hilft jedem Wort, in dem es vorkommt.',
+  },
+  'words.weakCharTile': '{missed}/{of} · {words} Wörter',
+  'words.weakCharsPractice': { one: 'Es üben', other: 'Diese {count} üben' },
+  'words.weakCharsPracticeFirst': 'Die ersten {count} üben',
+  'words.weakCharsShowAll': 'Alle {count} zeigen',
+  'words.weakCharsShowFewer': 'Weniger zeigen',
   'words.noSuspended': 'Hier gibt es keine ausgesetzten Karten.',
   'words.studiedSimplified': 'Gelernte vereinfachte Zeichen',
   'words.studiedTraditional': 'Gelernte traditionelle Zeichen',

@@ -1062,6 +1062,17 @@ export default {
     other: 'Tamed in the last {days} days: {count}.',
   },
   'words.tamedMeans': 'A leech is tamed when you get it right a week or more after you last forgot it.',
+  // Above the leeches: the characters missed in several words (wordsPanel.js).
+  'words.weakCharsHeading': 'Characters you miss in several words',
+  'words.weakCharsNote': {
+    one: '{count} character slips in two words or more. Practicing it alone helps every word it is in.',
+    other: '{count} characters slip in two words or more. Practicing one alone helps every word it is in.',
+  },
+  'words.weakCharTile': '{missed}/{of} · {words} words',
+  'words.weakCharsPractice': { one: 'Practice it', other: 'Practice these {count}' },
+  'words.weakCharsPracticeFirst': 'Practice the first {count}',
+  'words.weakCharsShowAll': 'Show all {count}',
+  'words.weakCharsShowFewer': 'Show fewer',
   'words.noSuspended': 'No suspended cards here.',
   'words.studiedSimplified': 'Studied simplified forms',
   'words.studiedTraditional': 'Studied traditional forms',

@@ -313,6 +313,7 @@ const wordsPanel = createWordsPanel(
   (word) => repeatLesson(word),
   // A word's forms in the other script, for its page (formsForPage below).
   (word) => formsForPage(word),
+  (characters) => practiceCharacters(characters),
 );
 
 // Free practice: any kind of card for what is in the text box. Nothing is
@@ -364,6 +365,9 @@ practiceType.addEventListener('change', startFreePractice);
 // True while Learn is being opened on the forms in the other script
 // (Review's "Learn 简体字 forms"), for setMode to pass on.
 let learnFormsNext = false;
+// Weak characters for Review to practice first, while Review is being
+// opened for them (practiceCharacters), for setMode to pass on.
+let charactersNext = null;
 
 function setMode(newMode, { keepPlace = false } = {}) {
   mode = newMode;
@@ -418,7 +422,9 @@ function setMode(newMode, { keepPlace = false } = {}) {
     }
     const forms = learnFormsNext;
     learnFormsNext = false;
-    return review.activate(mode, { word: repeatedWord, forms });
+    const characters = charactersNext;
+    charactersNext = null;
+    return review.activate(mode, { word: repeatedWord, forms, characters });
   }
   // Stops any card being shown and brings the study area back for writing.
   review.deactivate();
@@ -590,6 +596,23 @@ byId('study-back-button').addEventListener('click', async () => {
   await setMode(studiedFrom.mode, { keepPlace: true });
   window.scrollTo(0, studiedFrom.scrollY);
 });
+
+// The Words tab's "Characters you miss in several words" (weakChars.js; the
+// owner, 2026-12-10): Review opens on a practice round of them, nothing
+// saved, "‹ Words" in the top bar as for a deck studied from there.
+//
+// characters: [{ word, type: 'writing', card: null, cue }]
+async function practiceCharacters(characters) {
+  studiedFrom = { mode, scrollY: window.scrollY };
+  charactersNext = characters;
+  const shown = setMode('review');
+  const backTo = t('menu.words');
+  byId('study-back-label').textContent = backTo;
+  byId('study-back-button').setAttribute('aria-label', t('place.backTo', { place: backTo }));
+  byId('place-title').hidden = true;
+  byId('study-back-button').hidden = false;
+  await shown;
+}
 
 // "Repeat lesson" on the page of a word already learned (tester 2's R6; the
 // owner, 2026-10-18): its lesson again, as practice, nothing saved
