@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 
 import { mergeBackups, describeMerge } from '../src/merge.js';
 import { gradeOptions, replay, GOOD, HARD, AGAIN } from '../src/scheduler.js';
+import { ownTipsFrom } from '../src/ownTips.js';
 
 const DAY = 24 * 60 * 60 * 1000;
 const START = new Date('2026-09-01T09:00:00').getTime();
@@ -429,4 +430,27 @@ test('of two copies of a review, the one corrected later is kept, from either si
     assert.equal(data.reviews.find((review) => review.id === second.id).grade, AGAIN);
     assert.deepEqual(data.cards[0].fsrsState, replay([first.reviews[0], corrected]).fsrsState);
   }
+});
+
+test('your own ways to remember characters are combined one character at a time', () => {
+  // Each character's is a setting of its own (ownTips.js), so a tip written
+  // on each device before they meet is kept, and of two for one character,
+  // the later; one cleared later (an empty value) stays cleared.
+  const mine = device({
+    settings: [
+      { key: 'ownTip:學', value: 'Mine for 學', changedAt: START + DAY },
+      { key: 'ownTip:大', value: 'Old 大', changedAt: START },
+      { key: 'ownTip:人', value: 'A person', changedAt: START },
+    ],
+  });
+  const theirs = device({
+    settings: [
+      { key: 'ownTip:大', value: 'New 大', changedAt: START + 2 * DAY },
+      { key: 'ownTip:人', value: '', changedAt: START + 3 * DAY },
+      { key: 'ownTip:木', value: 'A tree', changedAt: START },
+    ],
+  });
+  const { data } = mergeBackups(mine, theirs);
+  const tips = Object.fromEntries(ownTipsFrom(data.settings));
+  assert.deepEqual(tips, { 學: 'Mine for 學', 大: 'New 大', 木: 'A tree' });
 });

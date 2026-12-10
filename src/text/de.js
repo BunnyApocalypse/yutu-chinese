@@ -675,6 +675,19 @@ export default {
   'trace.sound.close': '{partReading} deutet den Klang an: {character} wird {reading} gelesen',
   'trace.sound.changed':
     '{partReading} gab einst den Klang: {character} wird heute {reading} gelesen',
+  'ownTip.title': 'Deine Eselsbrücke für {name}',
+  'ownTip.why': 'Eine, die du dir selbst ausdenkst, bleibt am besten hängen: ein Bild oder eine kleine Geschichte, die seine Teile mit der Bedeutung verbindet.',
+  'ownTip.idea': 'Eine Idee zum Anfangen:',
+  'ownTip.startFrom': 'Damit anfangen',
+  'ownTip.placeholder': 'Ein eigenes Bild oder eine Geschichte',
+  'ownTip.yours': 'Deine Eselsbrücke',
+  'ownTip.save': 'Speichern',
+  'ownTip.remove': 'Deine entfernen',
+  'ownTip.edit': 'Eigene Eselsbrücke für {name} schreiben',
+  'ownTip.write': 'Eigene schreiben',
+  'ownTip.badge': 'Deine',
+  'ownTip.badgeLabel': 'Von dir geschrieben',
+  'ownTip.change': 'Ändern',
   'review.leech': {
     one: 'Problemkarte: Du hast diese Karte {count} Mal vergessen. Unter „Wörter“ im Menü findest du alle deine Problemkarten.',
     other: 'Problemkarte: Du hast diese Karte {count} Mal vergessen. Unter „Wörter“ im Menü findest du alle deine Problemkarten.',
@@ -912,7 +925,7 @@ export default {
   'leech.suspended': 'ausgesetzt',
   'leech.suspendedKinds': 'ausgesetzt: {kinds}',
   // The list for a spreadsheet: its line of captions, with tabs between them
-  'leech.listCaptions': 'Wort\tPinyin\tBedeutung\tKarte\tMal vergessen\tam häufigsten verfehltes Zeichen\tUrsache',
+  'leech.listCaptions': 'Wort\tPinyin\tBedeutung\tKarte\tMal vergessen\tam häufigsten verfehltes Zeichen\tUrsache\tdeine Eselsbrücke',
   // The request to an AI model
   'leech.promptTrouble': { one: '{kind} ({count} Mal vergessen)', other: '{kind} ({count} Mal vergessen)' },
   'leech.promptTroubleChar': {
@@ -920,6 +933,7 @@ export default {
     other: '{kind} ({count} Mal vergessen, meist das Zeichen {char})',
   },
   'leech.promptWord': '- {word} ({pinyin}): {meaning}. Ich vergesse immer wieder: {trouble}.',
+  'leech.promptOwn': 'Bisher merke ich es mir so: {own}.',
   'leech.promptStart':
     'Ich lerne Chinesisch mit Karteikarten, und das sind die Wörter, die ich immer wieder vergesse. Zu jedem sage ich, was ich vergesse: die Bedeutung, das Pinyin, die Töne oder wie man es schreibt.',
   'leech.promptAsk':

@@ -186,7 +186,7 @@ describe('help with a leech', { concurrency: false }, () => {
     // 大 has no tip: Make Me a Hanzi's line. (A no-break space before
     // Chinese in English text, lang.js: hence ".".)
     await waitUntil(page, `/One way to see it: A man.人 with outstretched arms/.test(document.getElementById('trace-tip').textContent)`, "大's line");
-    assert.match(await page.evaluate(`document.getElementById('trace-tip').textContent`), /^size\s*大\s*dà\s*big\s*·\s*小\s*xiǎo\s*small\s*One way to see it/);
+    assert.match(await page.evaluate(`document.getElementById('trace-tip').textContent`), /^size\s*大\s*dà\s*big\s*·\s*小\s*xiǎo\s*small\s*✎\s*One way to see it/);
     assert.match(await textOf(page, '#trace-tip .link-part.current'), /^大/);
     assert.equal(await page.evaluate(`document.querySelector('#trace-tip .pinyin')`), null);
     // The area framed, "Leech · trace 1 of 2" on its edge.
@@ -223,13 +223,13 @@ describe('help with a leech', { concurrency: false }, () => {
     await waitUntil(page, `document.getElementById('trace-label').textContent === 'Leech · from memory 2 of 2'`, '小 from memory');
     await fromMemory('小');
     // Done: the grades as they were, the link staying with them, nothing
-    // marked (大小 has no word tip: the link alone).
+    // marked (大小 has no word tip: the link, and a way to write your own).
     await waitUntil(page, grades, 'the grades after tracing');
     assert.equal(await page.evaluate(`document.getElementById('study-area').classList.contains('tracing')`), false);
     assert.equal(await isShown(page, 'trace-label'), false);
     assert.equal(await suggested(), 'Again');
     await waitUntil(page, `!document.getElementById('trace-tip').hidden && !document.querySelector('#trace-tip .link-part.current')`, 'the link after tracing');
-    assert.equal(await page.evaluate(`document.querySelector('#trace-tip .trace-how')`), null);
+    assert.equal(await textOf(page, '#trace-tip .trace-how'), '✎ Write your own');
     // Tracing saved nothing: only the grade is saved.
     assert.equal((await all('reviews')).length, 0);
     // A tap on the area goes on with the suggestion, as before tracing (it
@@ -527,11 +527,33 @@ describe('help with a leech', { concurrency: false }, () => {
     await waitUntil(page, `!document.getElementById('grade-row').hidden`, 'the grades');
     assert.equal(await isShown(page, 'trace-row'), false);
     assert.equal(await page.evaluate(`document.getElementById('study-area').classList.contains('tracing')`), false);
-    await waitUntil(page, `/^size\\s*大\\s*dà\\s*big\\s*·\\s*小\\s*xiǎo\\s*small$/.test(document.getElementById('trace-tip').textContent.trim())`, 'the link');
+    await waitUntil(page, `/^size\\s*大\\s*dà\\s*big\\s*·\\s*小\\s*xiǎo\\s*small\\s*✎ Write your own$/.test(document.getElementById('trace-tip').textContent.trim())`, 'the link');
     assert.equal(await suggested(), 'Again');
-    // Graded, the next card has no link.
+
+    // Your own way to remember the word (ownTips.js): nothing saved for an
+    // empty box; then one written, kept on the word and shown with "Yours".
+    const word = async () => (await all('words')).find((each) => each.id === '大小|da4xiao3');
+    const before = await word();
+    await page.evaluate(`document.querySelector('#trace-tip .own-tip-edit').click()`);
+    await waitUntil(page, `document.getElementById('own-tip-dialog').open`, 'the pop-up for your own');
+    assert.equal(await textOf(page, 'own-tip-title'), 'Your way to remember 大小');
+    assert.equal(await isShown(page, 'own-tip-idea'), false, 'no word tip to start from');
+    await tap(page, 'own-tip-save');
+    await waitUntil(page, `!document.getElementById('own-tip-dialog').open`, 'the pop-up closed');
+    assert.deepEqual(await word(), before, 'nothing saved for an empty box');
+    await page.evaluate(`document.querySelector('#trace-tip .own-tip-edit').click()`);
+    await waitUntil(page, `document.getElementById('own-tip-dialog').open`, 'the pop-up again');
+    await page.evaluate(`document.getElementById('own-tip-text').value = '  Big or small:\\n the size  '`);
+    await tap(page, 'own-tip-save');
+    await waitUntil(page, `/Yours\\s*Big or small: the size$/.test(document.getElementById('trace-tip').textContent.trim())`, 'your own under the link');
+    assert.equal((await word()).ownTip, 'Big or small: the size');
+    // Graded (the next card has no link), the word keeps it: the card's copy
+    // of the word was replaced.
     await page.evaluate(`[...document.querySelectorAll('#grade-row .grade')].find((button) => button.firstChild.textContent === 'Again').click()`);
     await waitUntil(page, `document.getElementById('trace-tip').hidden`, 'the link gone');
+    assert.equal((await word()).ownTip, 'Big or small: the size');
+    // Taken away again, for the tests after.
+    await inDatabase(`stores.words.get('大小|da4xiao3').onsuccess = (event) => { const { ownTip, ...rest } = event.target.result; stores.words.put(rest); };`);
   });
 
   it("traces one character's leech as before, with no link", async () => {
@@ -569,6 +591,47 @@ describe('help with a leech', { concurrency: false }, () => {
     assert.equal(await textOf(page, '#trace-tip .trace-reading'), 'xiǎo');
     assert.match(await page.evaluate(`document.getElementById('trace-tip').textContent`), /small, tiny, insignificant/);
     assert.equal(await page.evaluate(`document.querySelector('#trace-tip .link-part')`), null);
+
+    // Your own way to remember 小 (ownTips.js), from ✎ before its tip: the
+    // tip offered as an idea; started from and saved unchanged, nothing is
+    // kept (the owner, 2026-12-10: nothing saved for the default).
+    const ownSetting = async () => (await all('settings')).find((setting) => setting.key === 'ownTip:小');
+    const openOwn = async () => {
+      await page.evaluate(`document.querySelector('#trace-tip .own-tip-edit').click()`);
+      await waitUntil(page, `document.getElementById('own-tip-dialog').open`, 'the pop-up for your own');
+    };
+    await openOwn();
+    assert.equal(await textOf(page, 'own-tip-title'), 'Your way to remember 小');
+    assert.match(await textOf(page, 'own-tip-idea-text'), /A hook.亅/);
+    assert.equal(await page.evaluate(`document.getElementById('own-tip-text').value`), '');
+    assert.equal(await isShown(page, 'own-tip-remove'), false);
+    await tap(page, 'own-tip-start');
+    assert.equal(await page.evaluate(`document.getElementById('own-tip-text').value`), await textOf(page, 'own-tip-idea-text'));
+    await tap(page, 'own-tip-save');
+    await waitUntil(page, `!document.getElementById('own-tip-dialog').open`, 'the pop-up closed');
+    assert.equal(await ownSetting(), undefined, 'nothing saved for the tip unchanged');
+    // Written: saved as its own setting, and shown with "Yours" in the
+    // tip's place, still tracing.
+    await openOwn();
+    await page.evaluate(`document.getElementById('own-tip-text').value = 'Three small drops'`);
+    await tap(page, 'own-tip-save');
+    await waitUntil(page, `/Yours\\s*Three small drops$/.test(document.getElementById('trace-tip').textContent.trim())`, 'your own in place of the tip');
+    assert.equal((await ownSetting()).value, 'Three small drops');
+    assert.equal(await page.evaluate(`document.querySelector('#trace-tip .note-badge.unchecked')`), null);
+    assert.equal(await textOf(page, 'status'), 'Trace 小 once');
+    // Cancelled: nothing changes. Removed: an empty value, which tells other
+    // devices it is gone, and the tip is back.
+    await openOwn();
+    assert.equal(await page.evaluate(`document.getElementById('own-tip-text').value`), 'Three small drops');
+    await page.evaluate(`document.getElementById('own-tip-text').value = 'Changed my mind'`);
+    await tap(page, 'own-tip-cancel');
+    await waitUntil(page, `!document.getElementById('own-tip-dialog').open`, 'the pop-up cancelled');
+    assert.equal((await ownSetting()).value, 'Three small drops');
+    await openOwn();
+    await tap(page, 'own-tip-remove');
+    await waitUntil(page, `/A hook.亅/.test(document.getElementById('trace-tip').textContent)`, "小's tip back");
+    assert.equal((await ownSetting()).value, '');
+
     await trace('小');
     // From memory: its reading and meaning, "～" for it, no tip.
     await waitUntil(page, `${recalling()} && /^～/.test(document.getElementById('trace-tip').textContent.trim())`, '小 from memory');

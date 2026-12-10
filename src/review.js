@@ -21,7 +21,9 @@ import {
   setSetting,
   getReviewsOfWord,
 } from './db.js';
-import { traceAidFor, fillTraceAid, wordLinkFor, wordTipFor, fillWordLink, traceHowSpan, wordMeaningLine } from './leechHelp.js';
+import { traceAidFor, fillTraceAid, wordLinkFor, wordTipFor, fillWordLink, traceHowSpan, wordHowSpan, wordMeaningLine, ideaOf } from './leechHelp.js';
+import { saveOwnCharTip, saveOwnWordTip } from './ownTips.js';
+import { askOwnTip } from './ownTipDialog.js';
 import { syllableAt } from './pinyinSyllables.js';
 import { gradeOptions, gradeButtons, gradeFor, retrievability, AGAIN, GOOD, RELEARNING } from './scheduler.js';
 import { deckWithInside, isInDecks, dailyGoal, startingLevel } from './decks.js';
@@ -794,28 +796,69 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     // Written from memory after tracing: the character out of sight, and no
     // way to remember it (the owner, 2026-12-10).
     const memory = flows.writing.tracingPhase() === 'memory';
+    // ✎, to write one's own way to remember it; not while it is written
+    // from memory, when no way to remember it is shown.
+    const onEdit = memory ? null : () => editCharTip(char, shown, index, aid);
     // A word with its link: the link, this character marked in it.
     if (wordLink?.shown === shown) {
-      wordLink.tracing = { index, memory, how: memory ? null : traceHowSpan(aid, char, script, tappableText) };
+      wordLink.tracing = { index, memory, how: memory ? null : traceHowSpan(aid, char, script, tappableText, onEdit) };
       placeWordLink();
       return;
     }
-    if (!aid || (memory && !aid.meaning)) {
+    if (memory && !aid.meaning) {
       hideTraceAid();
       return;
     }
     // The character's syllable in the word's reading, where they match.
     const chars = Array.from(shown.word[script]).filter((each) => each.trim() !== '');
     const syllable = chars[index] === char ? syllableAt(readingOf(shown.word).primary, chars, index) : null;
-    traceAidShown = { char, aid, script, reading: syllable ? showReading(syllable) : null, memory };
+    traceAidShown = { char, aid, script, reading: syllable ? showReading(syllable) : null, memory, onEdit };
     placeTraceAid();
+  }
+
+  // ✎ beside the way to remember a traced character: the learner writes
+  // their own (ownTipDialog.js, the owner, 2026-12-10), shown from then on
+  // in place of the tip. Saved only if it is theirs (ownTips.js): not an
+  // empty box, nor the tip copied in unchanged.
+  async function editCharTip(char, shown, index, aid) {
+    const script = cardScript(shown.word);
+    const idea = ideaOf(aid, char, script);
+    const text = await askOwnTip({ name: char, script, idea, current: aid.own });
+    if (text === null || !(await saveOwnCharTip(char, text, idea))) {
+      return;
+    }
+    // Shown with it at once, if still tracing that character.
+    if (current === shown && flows.writing.isTracing() && flows.writing.tracedChar() === char) {
+      showTraceAid(char, shown, index);
+    }
+  }
+
+  // ✎ beside the word's tip under its link: the learner's own for the word,
+  // kept on the word record (ownTip). The card's copy of the word is
+  // replaced by the one saved, or a later save of it (a leech suspended
+  // when graded) would lose the tip.
+  async function editWordTip(shown, tip) {
+    const script = cardScript(shown.word);
+    const text = await askOwnTip({ name: shown.word[script], script, idea: tip || '', current: shown.word.ownTip || '' });
+    if (text === null) {
+      return;
+    }
+    const saved = await saveOwnWordTip(shown.word, text, tip || '');
+    if (!saved) {
+      return;
+    }
+    shown.word = saved;
+    keepWord(saved);
+    if (wordLink?.shown === shown) {
+      placeWordLink();
+    }
   }
 
   function placeTraceAid() {
     if (!traceAidShown) {
       return;
     }
-    const { char, aid, script, reading: charReading, link, memory } = traceAidShown;
+    const { char, aid, script, reading: charReading, link, memory, onEdit } = traceAidShown;
     const text = document.createElement('p');
     text.className = 'trace-tip-text';
     if (link) {
@@ -823,7 +866,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     } else {
       // Its Chinese can be tapped for the popup, as in a learning note (the
       // owner, 2026-12-08).
-      fillTraceAid(text, aid, char, script, charReading, tappableText, { memory });
+      fillTraceAid(text, aid, char, script, charReading, tappableText, { memory, onEdit });
     }
     // The room: from under the card's top line to the bottom of the meaning
     // and the reading, whichever is lower.
@@ -870,19 +913,23 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       text.setAttribute('role', 'button');
       text.setAttribute('aria-description', t('common.showsAll'));
       // In full: the character's reading and whole definition on a line,
-      // the way to remember it on the next.
+      // the way to remember it on the next. Without ✎, which is no text.
+      const withoutEdit = (element) => {
+        if (!element) {
+          return '';
+        }
+        const copy = element.cloneNode(true);
+        copy.querySelectorAll('.own-tip-edit').forEach((button) => button.remove());
+        return copy.textContent.trim();
+      };
+      const how = withoutEdit(text.querySelector('.trace-how'));
       const full = link
-        ? [
-            [...text.querySelectorAll('.link-part')].map((part) => part.textContent).join(' · '),
-            text.querySelector('.trace-how')?.textContent ?? '',
-          ]
+        ? [[...text.querySelectorAll('.link-part')].map((part) => part.textContent).join(' · '), how]
             .filter(Boolean)
             .join('\n')
         : aid.meaning
-          ? [[charReading, aid.definition].filter(Boolean).join(' '), text.querySelector('.trace-how')?.textContent ?? '']
-              .filter(Boolean)
-              .join('\n')
-          : text.textContent;
+          ? [[charReading, aid.definition].filter(Boolean).join(' '), how].filter(Boolean).join('\n')
+          : withoutEdit(text);
       // Not titled with the character while it is written from memory.
       const title = memory || (link && link.hidden !== null) ? t('write.fromMemory') : char;
       // (A tap on one of its words opens that word's popup instead.)
@@ -936,6 +983,18 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     }
     const { shown, parts, tip, tracing } = wordLink;
     const script = cardScript(shown.word);
+    // Not tracing: the word's own way to remember it, the learner's or its
+    // tip, with ✎ to write one's own.
+    const wordHow = tracing
+      ? null
+      : wordHowSpan({
+          tip,
+          own: shown.word.ownTip || '',
+          name: shown.word[script],
+          script,
+          tappable: tappableText,
+          onEdit: () => editWordTip(shown, tip),
+        });
     traceAidShown = {
       char: shown.word[script],
       script,
@@ -945,7 +1004,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
         parts,
         current: tracing?.index ?? null,
         hidden: tracing?.memory ? tracing.index : null,
-        how: tracing ? tracing.how : tip,
+        how: tracing ? tracing.how : wordHow,
         meaning: wordMeaningLine(shown.word.definition),
       },
     };

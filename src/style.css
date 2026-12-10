@@ -634,6 +634,37 @@ dialog.side-menu::backdrop {
   cursor: default;
 }
 
+/* ✎ before the way to remember it, to write one's own (leechHelp.js,
+   editButton): as tall as the text around it, so the lines placeTraceAid
+   counts stay as they are; an invisible layer over it (below, with
+   button.note-word) makes the area taking a tap 24px tall or more. */
+button.own-tip-edit {
+  position: relative;
+  min-width: 24px;
+  min-height: 0;
+  padding: 0 var(--space-tiny);
+  border: none;
+  border-radius: var(--radius);
+  background: none;
+  font: inherit;
+  line-height: inherit;
+  vertical-align: baseline;
+  color: var(--accent);
+}
+
+button.own-tip-edit::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+/* "Yours", in place of the dashed "AI": written by the learner. Solid, as
+   a box with nothing to doubt. */
+.note-badge.own-badge {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 .counts {
   font-size: var(--size-small);
   color: var(--muted);
@@ -3643,7 +3674,8 @@ button.primary:active {
 .words-panel textarea,
 .setting.stacked input,
 .skritter-list input,
-.skritter-guide textarea {
+.skritter-guide textarea,
+.own-tip-dialog textarea {
   width: 100%;
   min-height: var(--tap-small);
   padding: var(--space-small) var(--space-medium);
@@ -4498,6 +4530,50 @@ button.part.sound .part-role {
 /* The AI box beside "How to remember it" sits on the heading's line. */
 .character-tip-heading .note-badge {
   height: 24px;
+}
+
+/* Your own way to remember it on the word's page (wordPage.js), with
+   "Change" under it; and "✎ Write your own…" where there is none. */
+.character-tip.own-tip .link-button,
+.own-tip-add {
+  margin: var(--space-tiny) 0 0;
+  padding: 0;
+}
+
+.own-tip-add {
+  margin-bottom: var(--space-small);
+}
+
+/* The pop-up for writing your own (ownTipDialog.js): the idea to start
+   from in a box of its own, as a tip on the word's page, then the box to
+   type in. */
+.own-tip-idea {
+  margin: var(--space-small) 0;
+  padding: var(--space-small) var(--space-medium);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.own-tip-idea p {
+  margin: 0;
+}
+
+.own-tip-idea-label {
+  font-size: var(--size-small);
+  color: var(--muted);
+}
+
+.own-tip-idea .link-button {
+  margin: var(--space-tiny) 0 0;
+  padding: 0;
+}
+
+.own-tip-dialog textarea {
+  resize: vertical;
+}
+
+.own-tip-dialog .own-tip-remove {
+  margin-top: var(--space-small);
 }
 
 /* A part of the Decks and Words tabs that the other of the two shows. (A

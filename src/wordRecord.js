@@ -66,6 +66,10 @@ export const WORD_FIELDS = {
   suspended: { role: 'kept', combine: 'withRecord' },
   // When a word whose cards came from Anki or Skritter was brought over.
   importedAt: { role: 'kept', combine: 'withRecord' },
+  // The learner's own way to remember which characters make up the word,
+  // in place of the AI's word tip (ownTips.js). Written in Review or on the
+  // word's page, not in the panel; none until the learner writes one.
+  ownTip: { role: 'kept', combine: 'withRecord' },
   // The IDs it had before its characters or reading were corrected, so that
   // another device's records under an old ID can be matched to it.
   formerIds: { role: 'kept', combine: 'allFormerIds' },

@@ -20,6 +20,7 @@ import { radicalRecord } from '../src/radicals.js';
 import { withStartedOver, markedKnown } from '../src/cardManager.js';
 import { withSuspended } from '../src/leeches.js';
 import { createStudyLog } from '../src/studyLog.js';
+import { withOwnTip } from '../src/ownTips.js';
 
 const NOW = Date.UTC(2026, 11, 2, 12);
 
@@ -42,6 +43,7 @@ const FULL_WORD = {
   startedOverAt: { writing: 400 },
   suspended: ['tone'],
   importedAt: 150,
+  ownTip: 'Practice what you study.',
   formerIds: ['學習|xue2xi1'],
   changedAt: 500,
 };
@@ -98,6 +100,7 @@ test('the words the app makes and changes carry only declared fields', () => {
     withSuspended(word, 'tone'),
     withFormerId({ ...word, id: '學習|xue2xi5' }, word),
     { ...word, importedAt: NOW },
+    withOwnTip(word, 'My own way'),
   ];
   for (const record of made) {
     assert.deepEqual(undeclaredFields(record), [], record.id);
@@ -131,6 +134,7 @@ test('editing carries over the study state and history, and nothing of the form'
     startedOverAt: { writing: 400 },
     suspended: ['tone'],
     importedAt: 150,
+    ownTip: 'Practice what you study.',
     formerIds: ['學習|xue2xi1'],
   });
   // A sentence keeps its kind; fields a word does not have stay away.

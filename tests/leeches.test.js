@@ -188,11 +188,18 @@ test('the leeches can be taken elsewhere as a list and as a prompt', () => {
   // the script the word is shown in.
   assert.equal(
     leechList(leeches, traditional, formatPinyin),
-    'word\tpinyin\tmeaning\tcard\ttimes forgotten\tcharacter missed most\tcause\n' +
-      '学习\txuéxí\tto study; to learn\twriting\t8\t\t\n' +
-      '愛\tài\tto love\ttones\t7\t\t\n' +
-      '愛\tài\tto love\tmeaning\t6\t\t\n',
+    'word\tpinyin\tmeaning\tcard\ttimes forgotten\tcharacter missed most\tcause\tyour way to remember it\n' +
+      '学习\txuéxí\tto study; to learn\twriting\t8\t\t\t\n' +
+      '愛\tài\tto love\ttones\t7\t\t\t\n' +
+      '愛\tài\tto love\tmeaning\t6\t\t\t\n',
   );
+  // Your own ways to remember them (ownTips.js): a word's, and a character's
+  // (of a word of one character, its own).
+  const own = new Map([['愛', 'A heart 心 inside.']]);
+  const withOwn = leeches.map((leech) => (leech.word.id === study.id ? { ...leech, word: { ...leech.word, ownTip: 'Study, then practice' } } : leech));
+  assert.match(leechList(withOwn, traditional, formatPinyin, own), /^学习\t.*\t学习: Study, then practice$/m);
+  assert.match(leechList(withOwn, traditional, formatPinyin, own), /^愛\tài\tto love\ttones\t7\t\t\t愛: A heart 心 inside\.$/m);
+  assert.match(leechPrompt(withOwn, traditional, formatPinyin, own), /\(forgotten 6 times\)\. What I use to remember it now: 愛: A heart 心 inside\.$/m);
   const prompt = leechPrompt(leeches, traditional, formatPinyin);
   // One line per word, with everything forgotten about it.
   assert.match(prompt, /^- 学习 \(xuéxí\): to study; to learn\. I keep forgetting: writing \(forgotten 8 times\)\.$/m);
@@ -203,7 +210,7 @@ test('the leeches can be taken elsewhere as a list and as a prompt', () => {
   const [writing] = leeches;
   writing.cause = 'word';
   assert.equal(describeLeech(writing), 'writing · forgotten 8 times · the word, not its characters');
-  assert.match(leechList([writing], traditional, formatPinyin), /\twriting\t8\t\tthe word, not its characters\n$/);
+  assert.match(leechList([writing], traditional, formatPinyin), /\twriting\t8\t\tthe word, not its characters\t\n$/);
   assert.match(
     leechPrompt([writing], traditional, formatPinyin),
     /I keep forgetting: writing \(forgotten 8 times\): I can write its characters in other words but forget that they make this word\./,

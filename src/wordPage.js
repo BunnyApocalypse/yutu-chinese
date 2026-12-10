@@ -24,6 +24,8 @@ import { parseNotes, noteFor, sentenceWords } from './notes.js';
 import { structureOf, soundClue } from './characters.js';
 import { loadTips, loadCharacters } from './characterAids.js';
 import { wordLinkFor, wordTipFor, fillWordLink } from './leechHelp.js';
+import { loadOwnTips, saveOwnCharTip, saveOwnWordTip, cleanTip } from './ownTips.js';
+import { askOwnTip } from './ownTipDialog.js';
 import { deckTree, readyMadeDeck, isReadyMadeGroup } from './decks.js';
 import { fillDeckSelect } from './decksPanel.js';
 import { deckButtonFor } from './deckChooser.js';
@@ -103,6 +105,7 @@ export function createWordPage({
   likeliestEntry,
   edit,
   remove,
+  ownTipSaved,
   addSentence,
   addEntry,
   learnNow,
@@ -592,7 +595,61 @@ export function createWordPage({
   // (data/word-tips/), { link, tip } from wordLinkFor and wordTipFor; else null.
   // Each character's card is marked with its character (data-char), for the
   // line of the words it is used in, put there later (fillWordsWith).
-  function showCharacters(characters, tips, chars, single, script, wordTip = null) {
+  // Your own way to remember a character or a word (ownTips.js; the owner,
+  // 2026-12-10): a box like a tip's, with "Yours" for the AI box and
+  // "Change" under it; where there is none, a quiet "✎ Write your own way to
+  // remember 學". Either opens the pop-up (ownTipDialog.js), and the part is
+  // drawn again with what was saved.
+  //   name:  the character or word, as shown
+  //   own:   the learner's tip kept now, or ''
+  //   idea:  the AI tip or Make Me a Hanzi's line shown on the page, or ''
+  //   save:  (text) → a promise for the tip as kept now, or null if nothing
+  //          was saved (the same as before, or the default)
+  function ownTipPart({ name, script, own, idea, save }) {
+    const holder = element('div', 'own-tip-holder');
+    const edit = async () => {
+      const text = await askOwnTip({ name, script, idea, current: own });
+      if (text === null) {
+        return;
+      }
+      const kept = await save(text);
+      if (kept !== null) {
+        own = kept;
+        draw();
+      }
+    };
+    const draw = () => {
+      if (own) {
+        const box = element('div', 'character-tip own-tip');
+        const heading = element('p', 'character-tip-heading');
+        const badge = element('span', 'note-badge own-badge', t('ownTip.badge'));
+        badge.title = t('ownTip.badgeLabel');
+        heading.append(element('strong', '', t('page.rememberIt')), badge);
+        const text = element('p', 'character-tip-text');
+        tappableText(text, own, script);
+        const change = element('button', 'link-button', t('ownTip.change'));
+        change.type = 'button';
+        change.setAttribute('aria-label', t('ownTip.edit', { name }));
+        change.addEventListener('click', edit);
+        box.append(heading, text, change);
+        holder.replaceChildren(box);
+      } else {
+        const add = element('button', 'link-button own-tip-add');
+        add.type = 'button';
+        fillMixed(add, `✎ ${t('ownTip.edit', { name })}`, script);
+        add.addEventListener('click', edit);
+        holder.replaceChildren(add);
+      }
+    };
+    draw();
+    return holder;
+  }
+
+  // own: optional, the learner's own ways to remember (ownTipPart):
+  //   { tips }: Map character → their tip (loadOwnTips)
+  //   { word, name }: one of their words of several characters, and how it
+  //   is written here, for the word's own
+  function showCharacters(characters, tips, chars, single, script, wordTip = null, own = null) {
     // Text with Chinese in it, its Chinese words to be tapped for the popup,
     // as in a learning note (the owner, 2026-12-06: the characters a tip or
     // a meaning names, 巾 or 刂, can be looked up where they are).
@@ -603,6 +660,28 @@ export function createWordPage({
     };
     const section = element('section', 'page-section');
     section.append(element('h3', '', t(single ? 'page.howBuilt' : 'page.characters')));
+    // Your own for the word, before its tip: one of your words only, since
+    // it is kept on the word (ownTip).
+    if (own?.word) {
+      let word = own.word;
+      section.append(
+        ownTipPart({
+          name: own.name,
+          script,
+          own: word.ownTip || '',
+          idea: wordTip?.tip || '',
+          save: async (text) => {
+            const saved = await saveOwnWordTip(word, text, wordTip?.tip || '');
+            if (!saved) {
+              return null;
+            }
+            word = saved;
+            ownTipSaved(saved);
+            return saved.ownTip || '';
+          },
+        }),
+      );
+    }
     // A way to remember which characters make up the word, before each
     // character's own (the owner, 2026-12-04): the characters' meanings in
     // one line, as Review shows them for a leech of the word, and the tip
@@ -618,7 +697,7 @@ export function createWordPage({
       box.append(heading, explanation, link, text);
       section.append(box);
     }
-    let any = Boolean(wordTip);
+    let any = Boolean(wordTip || own?.word);
     for (const char of chars) {
       const structure = structureOf(characters, char);
       if (!structure) {
@@ -697,6 +776,20 @@ export function createWordPage({
         const text = mixed('p', 'character-tip-text', [tip.origin, tip.tip].filter(Boolean).join(' '));
         box.append(heading, explanation, text);
         card.append(box);
+      }
+      // Your own, under the tip (or Make Me a Hanzi's line, the idea where
+      // there is no tip).
+      if (own?.tips) {
+        const idea = tip ? [tip.origin, tip.tip].filter(Boolean).join(' ') : KINDS[structure.kind] || '';
+        card.append(
+          ownTipPart({
+            name: char,
+            script,
+            own: own.tips.get(char) || '',
+            idea,
+            save: async (text) => ((await saveOwnCharTip(char, text, idea)) ? cleanTip(text, idea) : null),
+          }),
+        );
       }
       card.dataset.char = char;
       section.append(card);
@@ -1045,7 +1138,15 @@ export function createWordPage({
       }
     }
     const single = chars.length === 1 && Array.from(forms.own).length === 1;
-    const built = showCharacters(characters, tips, chars, single, script, wordTip);
+    // Your own ways to remember: for each character, and for one of your
+    // words of several characters (not a sentence: too long to remember
+    // whole).
+    const ownWord = word && !isSentence(word) && ownChars.length > 1 && ownChars.every(isHan) ? word : null;
+    const built = showCharacters(characters, tips, chars, single, script, wordTip, {
+      tips: await loadOwnTips(),
+      word: ownWord,
+      name: forms.own,
+    });
     // A character's own page lists the words it is used in before how it is
     // built: their place, filled once the lists are there (fillWordsWith).
     const wordsSlot = single ? element('div', 'words-with-slot') : null;

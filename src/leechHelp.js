@@ -18,6 +18,7 @@
 
 import { structureOf, soundClue } from './characters.js';
 import { loadTips, loadCharacters, loadWordTips } from './characterAids.js';
+import { loadOwnTips } from './ownTips.js';
 import { fillWordTip, charSense } from './wordTips.js';
 import { showReading } from './readingStyle.js';
 import { syllableAt } from './pinyinSyllables.js';
@@ -35,8 +36,10 @@ import { t } from './text.js';
 //            ("to honor, to respect, to venerate" for 尊), or ''
 //   definition: all its senses ("to respect, to honor; respectfully"), for
 //            the pop-up of a line cut short
-// null if there is nothing at all to say (a character Make Me a Hanzi
-// doesn't know).
+//   own:     the learner's own way to remember it (ownTips.js), or '':
+//            shown in place of the tip or Make Me a Hanzi's line
+// With nothing at all to say (a character Make Me a Hanzi doesn't know),
+// { kind: null, meaning: '' }, so that the learner can still write their own.
 //
 // The meaning: the owner, 2026-12-01, with 尊敬 ("One way to see it: A hand
 // making an offering of wine" makes sense once you know 尊 means "to honor,
@@ -44,7 +47,12 @@ import { t } from './text.js';
 // 16 letters, 42 at most for 99 in 100 characters, 71 for the longest;
 // the whole definition is in the pop-up.
 export async function traceAidFor(char) {
-  const [tips, characters] = await Promise.all([loadTips(), loadCharacters()]);
+  const [tips, characters, ownTips] = await Promise.all([loadTips(), loadCharacters(), loadOwnTips()]);
+  return { ...builtAidFor(char, tips, characters), own: ownTips.get(char) || '' };
+}
+
+// traceAidFor without the learner's own.
+function builtAidFor(char, tips, characters) {
   const definition = (characters.get(char)?.definition || '').trim();
   const meaning = definition.split(';')[0].trim();
   const tip = tips.get(char);
@@ -61,7 +69,7 @@ export async function traceAidFor(char) {
   if ((structure?.kind === 'meaning' && structure.hint) || structure?.kind === 'picture') {
     return { kind: 'parts', structure, clue: null, meaning, definition };
   }
-  return meaning ? { kind: null, meaning, definition } : null;
+  return { kind: null, meaning, definition };
 }
 
 // A part of a character in its box ("[木]").
@@ -123,7 +131,11 @@ const SOUND_TEXTS = {
 // tapped (mixedSpan). memory: while the character is written from memory
 // after tracing, "～" in its place and no way to remember it (the owner,
 // 2026-12-10: draft B of local/drafts/leech-recall/).
-export function fillTraceAid(element, aid, char, script, reading = null, tappable = null, { memory = false } = {}) {
+// onEdit: optional, called by ✎ before the way to remember it, to write
+// one's own (ownTipDialog.js); with it, a character with no way to
+// remember it gets "✎ Write your own" on that line.
+export function fillTraceAid(element, aid, char, script, reading = null, tappable = null, { memory = false, onEdit = null } = {}) {
+  const hasHow = !memory && Boolean(aid.kind || aid.own || onEdit);
   const bold = boldChar(char, script, tappable, memory);
   const head = [bold, ' '];
   if (aid.meaning) {
@@ -136,31 +148,90 @@ export function fillTraceAid(element, aid, char, script, reading = null, tappabl
     }
     // Marked, as a definition may name a character ("variant of 尊").
     head.push('  ', mixedSpan(aid.meaning, script, tappable));
-    if (aid.kind && !memory) {
+    if (hasHow) {
       head.push(document.createElement('br'));
     }
   }
   const how = document.createElement('span');
   how.className = 'trace-how';
-  fillHow(how, aid, char, script, tappable);
-  element.replaceChildren(...head, ...(aid.kind && !memory ? [how] : []));
+  fillHow(how, aid, char, script, tappable, onEdit);
+  element.replaceChildren(...head, ...(hasHow ? [how] : []));
 }
 
-// The way to remember `char` (fillTraceAid), into `element`.
-function fillHow(element, aid, char, script, tappable = null) {
-  const pieces = [];
-  if (aid.kind === null) {
-    return;
+// The box before a way to remember it: "AI", dashed, for one written by an
+// AI model and checked by no one, as on the word's page (trustBadge in
+// wordPage.js); "Yours", solid, for the learner's own. Before the text, so
+// that it shows even where a long one is cut short.
+function aiBadge(explanation = t('page.tipUnchecked')) {
+  const badge = document.createElement('span');
+  badge.className = 'note-badge unchecked';
+  badge.textContent = t('page.noteBadgeAi');
+  badge.title = explanation;
+  return badge;
+}
+
+function ownBadge() {
+  const badge = document.createElement('span');
+  badge.className = 'note-badge own-badge';
+  badge.textContent = t('ownTip.badge');
+  badge.title = t('ownTip.badgeLabel');
+  return badge;
+}
+
+// ✎, to write one's own way to remember `name` (ownTipDialog.js); with
+// `withText`, "✎ Write your own", where nothing else is on its line.
+function editButton(name, onEdit, withText = false) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'own-tip-edit';
+  const pencil = document.createElement('span');
+  pencil.setAttribute('aria-hidden', 'true');
+  pencil.textContent = '✎';
+  button.append(pencil);
+  if (withText) {
+    button.append(' ', t('ownTip.write'));
+  }
+  // Its name says which: a screen reader hears no "✎".
+  button.setAttribute('aria-label', t('ownTip.edit', { name }));
+  button.title = t('ownTip.edit', { name });
+  button.addEventListener('click', (event) => {
+    // Not a tap on a line cut short, which would show it all (review.js).
+    event.stopPropagation();
+    onEdit();
+  });
+  return button;
+}
+
+// The way to remember `char` the app offers, as text: the tip or Make Me a
+// Hanzi's line as shown, without the learner's own and the AI box; '' if
+// there is none. The idea in the pop-up for writing one's own, and what it
+// may start from (ownTips.js keeps nothing while it is left unchanged).
+export function ideaOf(aid, char, script) {
+  if (!aid?.kind) {
+    return '';
   }
   if (aid.kind === 'tip') {
-    // Written by an AI model and checked by no one: the dashed box, as on
-    // the word's page (trustBadge in wordPage.js). Before the text, so that
-    // it shows even where a long tip is cut short.
-    const badge = document.createElement('span');
-    badge.className = 'note-badge unchecked';
-    badge.textContent = t('page.noteBadgeAi');
-    badge.title = t('page.tipUnchecked');
-    pieces.push(badge, ' ', mixedSpan(aid.text, script, tappable));
+    return aid.text;
+  }
+  const how = document.createElement('span');
+  fillHow(how, { ...aid, own: '' }, char, script);
+  return how.textContent.trim();
+}
+
+// The way to remember `char` (fillTraceAid), into `element`: the learner's
+// own if they wrote one, else the tip or Make Me a Hanzi's line; with
+// onEdit, ✎ first.
+function fillHow(element, aid, char, script, tappable = null, onEdit = null) {
+  const pieces = [];
+  if (onEdit) {
+    pieces.push(editButton(char, onEdit, !aid.kind && !aid.own), ' ');
+  }
+  if (aid.own) {
+    pieces.push(ownBadge(), ' ', mixedSpan(aid.own, script, tappable));
+  } else if (aid.kind === null) {
+    // Nothing to remember it by: only "✎ Write your own", if offered.
+  } else if (aid.kind === 'tip') {
+    pieces.push(aiBadge(), ' ', mixedSpan(aid.text, script, tappable));
   } else if (aid.structure.kind === 'sound-meaning') {
     const { structure, clue, meaningPart, soundPart } = aid;
     if (meaningPart) {
@@ -301,11 +372,7 @@ export function fillWordLink(element, link, script, { current = null, hidden = n
       // Written by an AI model: the dashed box first, as for a character's tip.
       const tip = document.createElement('span');
       tip.className = 'trace-how';
-      const badge = document.createElement('span');
-      badge.className = 'note-badge unchecked';
-      badge.textContent = t('page.noteBadgeAi');
-      badge.title = t('page.tipUnchecked');
-      tip.append(badge, ' ', mixedSpan(how, script, tappable));
+      tip.append(aiBadge(), ' ', mixedSpan(how, script, tappable));
       pieces.push(tip);
     } else {
       pieces.push(how);
@@ -316,13 +383,36 @@ export function fillWordLink(element, link, script, { current = null, hidden = n
 
 // The way to remember a traced character alone (as fillTraceAid gives it
 // from its second line), as a span for fillWordLink; null where there is
-// none. tappable: optional, as for fillTraceAid.
-export function traceHowSpan(aid, char, script, tappable = null) {
-  if (!aid?.kind) {
+// none. tappable, onEdit: optional, as for fillTraceAid.
+export function traceHowSpan(aid, char, script, tappable = null, onEdit = null) {
+  if (!aid?.kind && !aid?.own && !onEdit) {
     return null;
   }
   const how = document.createElement('span');
   how.className = 'trace-how';
-  fillHow(how, aid, char, script, tappable);
+  fillHow(how, aid, char, script, tappable, onEdit);
+  return how;
+}
+
+// The way to remember a word under its link (fillWordLink), as a span:
+// the learner's own (`own`, the word's ownTip) with "Yours", else the word's
+// tip (`tip`, from wordTipFor) with the AI box; with onEdit, ✎ first, for
+// writing one's own, "✎ Write your own" where there is neither. null where
+// there is nothing to show.
+// name: the word as shown, for ✎'s name; tappable: as for fillTraceAid.
+export function wordHowSpan({ tip = null, own = '', name, script, tappable = null, onEdit = null }) {
+  if (!tip && !own && !onEdit) {
+    return null;
+  }
+  const how = document.createElement('span');
+  how.className = 'trace-how';
+  if (onEdit) {
+    how.append(editButton(name, onEdit, !tip && !own), ' ');
+  }
+  if (own) {
+    how.append(ownBadge(), ' ', mixedSpan(own, script, tappable));
+  } else if (tip) {
+    how.append(aiBadge(), ' ', mixedSpan(tip, script, tappable));
+  }
   return how;
 }

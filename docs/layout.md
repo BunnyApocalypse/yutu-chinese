@@ -70,7 +70,7 @@
 - `src/cardManager.js`, `src/cardsPanel.js`: managing cards by hand (`docs/cards.md`): the plain calculation, and its page side in the Decks tab.
 - `src/leeches.js`: which cards are leeches and which are tamed, suspended cards, a tone leech's repeated wrong tone, and the two leech exports (`docs/cards.md`). Plain calculation.
 - `src/weakChars.js`: the characters missed in several words, shown above the leeches, and the word and cue each is practiced with (`docs/cards.md`). Plain calculation.
-- `src/leechHelp.js`: what shows above the writing area for a leech: a traced character's tip or Make Me a Hanzi's line, and the word's link (its characters' meanings side by side, with the word's tip). `src/wordTips.js`: the word tips read and filled in, and a character's sense in a word (`docs/cards.md`).
+- `src/leechHelp.js`: what shows above the writing area for a leech: a traced character's tip or Make Me a Hanzi's line, and the word's link (its characters' meanings side by side, with the word's tip). `src/wordTips.js`: the word tips read and filled in, and a character's sense in a word (`docs/cards.md`). `src/ownTips.js`: your own ways to remember a character or a word, kept and read, nothing kept for the default; `src/ownTipDialog.js`: the pop-up for writing one (`docs/cards.md`, "Your own way to remember it").
 - `src/characterAids.js`: loads the "How to remember it" tips and Make Me a Hanzi's characters once, for the word's page and tracing a leech.
 - `src/merge.js`: combines what is on the device with a backup from another device (`docs/merging.md`). Plain calculation.
 - `src/sync.js`: syncing: sends this device's batch of changes and takes in the other devices', through a storage handed in (`docs/sync.md`).

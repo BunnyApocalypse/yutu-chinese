@@ -56,6 +56,7 @@ import { startSyncTiming, syncIsLate } from './syncTiming.js';
 import { createSyncLateMessage } from './syncLateMessage.js';
 import { applyText, t, formatList, formatNumber } from './text.js';
 import { noteAppUsed, ABOUT_ADDRESS } from './siteVisit.js';
+import { reloadOwnTips } from './ownTips.js';
 
 // The page's own text, in the learner's language (src/text.js), before
 // anything else is set up.
@@ -1311,6 +1312,8 @@ async function startUp() {
   syncControl = createSyncControl({
     onChanged: async () => {
       await settings.reload();
+      // Your own ways to remember characters, kept as settings (ownTips.js).
+      await reloadOwnTips();
       if (tips) {
         await tips.load();
         byId('tips-checkbox').checked = tips.on;

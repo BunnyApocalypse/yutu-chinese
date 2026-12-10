@@ -653,11 +653,30 @@ export function describeSuspended(word) {
 // scriptOf: gives the script a word is shown in (scriptFor in words.js)
 const charactersOf = (leech, scriptOf) => leech.word[leech.script || scriptOf(leech.word)];
 
+// The learner's own ways to remember a leech (ownTips.js), "條件: … · 條: …":
+// the word's, then that of the character missed most (of a word of one
+// character, its own); '' if none.
+//
+// ownTips: Map character → the learner's tip (loadOwnTips), or null
+function ownTipsOf(leech, scriptOf, ownTips) {
+  const name = charactersOf(leech, scriptOf);
+  const char = leech.missedChar?.char || (Array.from(name).length === 1 ? name : null);
+  const parts = [];
+  if (leech.word.ownTip) {
+    parts.push(`${name}: ${leech.word.ownTip}`);
+  }
+  if (char && ownTips?.get(char)) {
+    parts.push(`${char}: ${ownTips.get(char)}`);
+  }
+  return parts.join(' · ');
+}
+
 // The leeches as a list for a spreadsheet: one line each with tabs between
 // the columns, under a line of captions.
 //
 // formatPinyin: turns stored pinyin into tone marks (wordList.js)
-export function leechList(leeches, scriptOf, formatPinyin) {
+// ownTips: as for ownTipsOf; the last column
+export function leechList(leeches, scriptOf, formatPinyin, ownTips = null) {
   const lines = leeches.map((leech) =>
     [
       charactersOf(leech, scriptOf),
@@ -668,6 +687,9 @@ export function leechList(leeches, scriptOf, formatPinyin) {
       leech.lapses,
       leech.missedChar ? leech.missedChar.char : '',
       charsOf(leech.word, leech.script || scriptOf(leech.word)).length > 1 ? causeText(leech.cause) : '',
+      // Kept to one line when saved (cleanTip), but a tab would still break
+      // the columns.
+      ownTipsOf(leech, scriptOf, ownTips).replace(/\s+/g, ' '),
     ].join('\t'),
   );
   return [t('leech.listCaptions'), ...lines].join('\n') + '\n';
@@ -676,7 +698,9 @@ export function leechList(leeches, scriptOf, formatPinyin) {
 // The leeches as a request to put to an AI model, for mnemonics. The app
 // sends nothing anywhere: the text is for the learner to paste where they
 // like.
-export function leechPrompt(leeches, scriptOf, formatPinyin) {
+// ownTips: as for ownTipsOf; what the learner uses to remember a word now
+// is said after it, for the model to build on.
+export function leechPrompt(leeches, scriptOf, formatPinyin, ownTips = null) {
   // One line per word, with everything forgotten about it.
   const byWord = new Map();
   for (const leech of leeches) {
@@ -697,12 +721,15 @@ export function leechPrompt(leeches, scriptOf, formatPinyin) {
           : trouble;
       })
       .join('; ');
-    return t('leech.promptWord', {
+    const line = t('leech.promptWord', {
       word: charactersOf(group[0], scriptOf),
       pinyin: formatPinyin(word.pinyin),
       meaning: word.definition.replace(/\s+/g, ' '),
       trouble,
     });
+    const own = [...new Set(group.flatMap((leech) => ownTipsOf(leech, scriptOf, ownTips).split(' · ')).filter(Boolean))];
+    // (Without a full stop of its own: the text gives one.)
+    return own.length > 0 ? `${line} ${t('leech.promptOwn', { own: own.join(' · ').replace(/[.。!！]$/, '') })}` : line;
   });
   return [t('leech.promptStart'), '', ...lines, '', t('leech.promptAsk')].join('\n') + '\n';
 }

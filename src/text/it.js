@@ -671,6 +671,19 @@ export default {
   'trace.sound.rhyme': 'suono {partReading}: {character} {reading} ci fa rima',
   'trace.sound.close': 'suono {partReading}, un indizio: {character} si legge {reading}',
   'trace.sound.changed': 'un tempo suono {partReading}: ora {character} si legge {reading}',
+  'ownTip.title': 'Il tuo modo di ricordare {name}',
+  'ownTip.why': 'Quello che inventi tu si ricorda meglio: un’immagine o una piccola storia che lega le sue parti al significato.',
+  'ownTip.idea': 'Un’idea da cui partire:',
+  'ownTip.startFrom': 'Parti da questa',
+  'ownTip.placeholder': 'Un’immagine o una storia tutta tua',
+  'ownTip.yours': 'Il tuo modo di ricordarlo',
+  'ownTip.save': 'Salva',
+  'ownTip.remove': 'Togli il tuo',
+  'ownTip.edit': 'Scrivi il tuo modo di ricordare {name}',
+  'ownTip.write': 'Scrivi il tuo',
+  'ownTip.badge': 'Tuo',
+  'ownTip.badgeLabel': 'Scritto da te',
+  'ownTip.change': 'Cambia',
   'review.leech': {
     one: 'Sanguisuga: hai dimenticato questa carta {count} volta. Parole, nel menu, elenca le tue sanguisughe.',
     other: 'Sanguisuga: hai dimenticato questa carta {count} volte. Parole, nel menu, elenca le tue sanguisughe.',
@@ -909,7 +922,7 @@ export default {
   'leech.suspended': 'sospesa',
   'leech.suspendedKinds': 'sospese: {kinds}',
   // The list for a spreadsheet: its line of captions, with tabs between them
-  'leech.listCaptions': 'parola\tpinyin\tsignificato\tcarta\tvolte dimenticata\tcarattere sbagliato più spesso\tcausa',
+  'leech.listCaptions': 'parola\tpinyin\tsignificato\tcarta\tvolte dimenticata\tcarattere sbagliato più spesso\tcausa\til tuo modo di ricordarlo',
   // The request to an AI model
   'leech.promptTrouble': { one: '{kind} (dimenticata {count} volta)', other: '{kind} (dimenticata {count} volte)' },
   'leech.promptTroubleChar': {
@@ -917,6 +930,7 @@ export default {
     other: '{kind} (dimenticata {count} volte, soprattutto il carattere {char})',
   },
   'leech.promptWord': '- {word} ({pinyin}): {meaning}. Continuo a dimenticare: {trouble}.',
+  'leech.promptOwn': 'Per ricordarlo ora uso: {own}.',
   'leech.promptStart':
     'Sto imparando il cinese con le flashcard, e queste sono le parole che continuo a dimenticare. Per ognuna ti dico cosa dimentico: il significato, il pinyin, i toni o come si scrive.',
   'leech.promptAsk':

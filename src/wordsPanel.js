@@ -65,6 +65,7 @@ import {
 import { isSentence } from './sentences.js';
 import { isRadical } from './radicals.js';
 import { differingPairs } from './otherScript.js';
+import { loadOwnTips } from './ownTips.js';
 import { t } from './text.js';
 
 // With thousands of words, building a row for each would make the page slow,
@@ -328,6 +329,9 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
     },
     edit: (word) => wordDialog.open(data.words().find((entry) => entry.id === word.id) || word),
     remove: (word) => wordDialog.remove(data.words().find((entry) => entry.id === word.id) || word),
+    // Your own way to remember the word was saved (ownTips.js): held as
+    // saved, as Review's answers are (studyData.js).
+    ownTipSaved: (word) => data.keep({ words: [word] }),
     // Shown as added once it is saved, while the rest of the app reads it
     // afresh behind the page (2026-11-06: waiting for that took seconds on a
     // tablet). Added by hand: main.js may then offer to add them by itself,
@@ -1075,15 +1079,16 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
 
   const scriptOfWord = (word) => scriptFor(word, getSettings());
 
-  byId('leech-list-button').addEventListener('click', () => {
-    downloadText(leechList(shownLeeches, scriptOfWord, formatPinyin), 'yutu-chinese-leeches.tsv');
+  // With your own ways to remember them (ownTips.js).
+  byId('leech-list-button').addEventListener('click', async () => {
+    downloadText(leechList(shownLeeches, scriptOfWord, formatPinyin, await loadOwnTips()), 'yutu-chinese-leeches.tsv');
   });
 
   // The clipboard is what "copy" fills and "paste" empties. A page may only
   // write to it at an https or localhost address; elsewhere, or if the
   // browser refuses, the prompt is saved as a file instead.
   byId('leech-prompt-button').addEventListener('click', async () => {
-    const prompt = leechPrompt(shownLeeches, scriptOfWord, formatPinyin);
+    const prompt = leechPrompt(shownLeeches, scriptOfWord, formatPinyin, await loadOwnTips());
     try {
       await navigator.clipboard.writeText(prompt);
       listNote.textContent = t('words.copied');

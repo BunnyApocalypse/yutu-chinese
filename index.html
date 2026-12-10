@@ -1127,6 +1127,25 @@
         <button data-same-as="trace-dialog-trace" class="dialog-close" type="button" data-t-aria-label="common.close" data-t-title="common.close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18" /></svg></button>
       </dialog>
 
+      <!-- Your own way to remember a character or a word (ownTipDialog.js):
+           the AI's idea above, to start from if wanted, and an empty box. -->
+      <dialog id="own-tip-dialog" class="settings-panel own-tip-dialog">
+        <h2 id="own-tip-title"></h2>
+        <p class="hint" data-t="ownTip.why"></p>
+        <div id="own-tip-idea" class="own-tip-idea">
+          <p class="own-tip-idea-label" data-t="ownTip.idea"></p>
+          <p id="own-tip-idea-text"></p>
+          <button id="own-tip-start" class="link-button" type="button" data-t="ownTip.startFrom"></button>
+        </div>
+        <textarea id="own-tip-text" rows="4" data-t-placeholder="ownTip.placeholder" data-t-aria-label="ownTip.yours"></textarea>
+        <div class="buttons">
+          <button id="own-tip-save" class="small primary" type="button" data-t="ownTip.save"></button>
+          <button id="own-tip-cancel" class="small" type="button" data-t="common.cancel"></button>
+        </div>
+        <button id="own-tip-remove" class="link-button own-tip-remove" type="button" hidden data-t="ownTip.remove"></button>
+        <button data-same-as="own-tip-cancel" class="dialog-close" type="button" data-t-aria-label="common.close" data-t-title="common.close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18" /></svg></button>
+      </dialog>
+
       <dialog id="sync-late-dialog" class="settings-panel">
         <h2 data-t="syncLate.title"></h2>
         <p id="sync-late-detail"></p>

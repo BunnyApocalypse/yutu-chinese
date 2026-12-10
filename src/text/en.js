@@ -693,6 +693,24 @@ export default {
   'trace.sound.rhyme': '{partReading} sound: {character} {reading} rhymes with it',
   'trace.sound.close': '{partReading} sound, a hint: {character} is {reading}',
   'trace.sound.changed': '{partReading} once the sound: {character} is now {reading}',
+  // Your own way to remember a character or a word (ownTipDialog.js): the pop-up, from ✎ in the leech box above the writing area or on the word's page. {name}: the character or word
+  'ownTip.title': 'Your way to remember {name}',
+  'ownTip.why': 'One you make up yourself sticks best: a picture or a little story tying its parts to what it means.',
+  'ownTip.idea': 'An idea to start from:',
+  'ownTip.startFrom': 'Start from this one',
+  'ownTip.placeholder': 'A picture or a story of your own',
+  'ownTip.yours': 'Your way to remember it',
+  'ownTip.save': 'Save',
+  'ownTip.remove': 'Remove yours',
+  // ✎ before the way to remember it, above the writing area (said to screen readers, and shown on a mouse over it)
+  'ownTip.edit': 'Write your own way to remember {name}',
+  // Above the writing area, where there is no way to remember it at all; after ✎
+  'ownTip.write': 'Write your own',
+  // The box before your own way to remember it, where an AI one has "AI"
+  'ownTip.badge': 'Yours',
+  'ownTip.badgeLabel': 'Written by you',
+  // On the word's page, under your own way to remember it
+  'ownTip.change': 'Change',
   'review.leech': {
     one: 'Leech: you have forgotten this card {count} time. Words, in the menu, lists your leeches.',
     other: 'Leech: you have forgotten this card {count} times. Words, in the menu, lists your leeches.',
@@ -948,7 +966,7 @@ export default {
   'leech.suspended': 'suspended',
   'leech.suspendedKinds': 'suspended: {kinds}',
   // The list for a spreadsheet: its line of captions, with tabs between them
-  'leech.listCaptions': 'word\tpinyin\tmeaning\tcard\ttimes forgotten\tcharacter missed most\tcause',
+  'leech.listCaptions': 'word\tpinyin\tmeaning\tcard\ttimes forgotten\tcharacter missed most\tcause\tyour way to remember it',
   // The request to an AI model
   'leech.promptTrouble': { one: '{kind} (forgotten {count} time)', other: '{kind} (forgotten {count} times)' },
   'leech.promptTroubleChar': {
@@ -956,6 +974,8 @@ export default {
     other: '{kind} (forgotten {count} times, mostly the character {char})',
   },
   'leech.promptWord': '- {word} ({pinyin}): {meaning}. I keep forgetting: {trouble}.',
+  // After a word's line, where you wrote your own way to remember it (ownTips.js)
+  'leech.promptOwn': 'What I use to remember it now: {own}.',
   'leech.promptStart':
     'I am learning Chinese with flashcards, and these are the words I keep forgetting. For each one I say what I forget: its meaning, its pinyin, its tones, or how to write it.',
   'leech.promptAsk':
