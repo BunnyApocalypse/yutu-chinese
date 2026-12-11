@@ -2,7 +2,7 @@
 
 A review of 2026-12-10 (the roadmap's "A review of the app against current learning research"; the page explaining the design comes after it, the owner choosing where). For each part of how the app teaches and schedules: what the research says, whether the app agrees, and where the research is too thin to say. Recommendations and the owner's decisions are at the end; nothing here is built.
 
-**How sources were checked.** "Read in full" means the paper itself was read (five, on 2026-12-11, four of them fetched by the owner). "Checked" means its existence and main finding were confirmed from an abstract, the publisher's page or a summary of the paper. "From memory" means not checked. Numbers from the owner's data are from the backup of 2026-12-04 (counts only; `measure.mjs`, kept outside the repository).
+**How sources were checked.** "Read in full" means the paper itself was read (five, on 2026-12-11, four of them fetched by the owner). "Checked" means its existence and main finding were confirmed from an abstract, the publisher's page or a summary of the paper. "From memory" means not checked. Numbers from the owner's data are from the backup of 2026-12-04 (counts only; the scripts in the git-ignored `local/learning-research/`).
 
 ## The owner's data, first
 
@@ -66,7 +66,7 @@ Three things follow, and they matter more than any single paper below:
 
 ## Recommendations and the owner's decisions
 
-Gone through with the owner on 2026-12-11, after three more measurements on the backup of 2026-12-04 (counts only, scripts kept outside the repository).
+Gone through with the owner on 2026-12-11, after three more measurements on the backup of 2026-12-04 (counts only; `local/learning-research/`).
 
 **Where review time goes** (app reviews, last 30 days): writing 81% (21 s a card), meaning 10%, tone 5%, pinyin 4% (3 to 4 s a card). Over-reviewed meaning and pinyin cards cost perhaps 5% of the time; writing is where scheduling matters.
 
