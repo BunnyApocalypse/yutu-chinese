@@ -1,6 +1,6 @@
 # How the app teaches, checked against learning research
 
-A review of 2026-12-10 (the roadmap's "A review of the app against current learning research"; the page explaining the design comes after it, the owner choosing where). For each part of how the app teaches and schedules: what the research says, whether the app agrees, and where the research is too thin to say. Recommendations are at the end; nothing here is built.
+A review of 2026-12-10 (the roadmap's "A review of the app against current learning research"; the page explaining the design comes after it, the owner choosing where). For each part of how the app teaches and schedules: what the research says, whether the app agrees, and where the research is too thin to say. Recommendations and the owner's decisions are at the end; nothing here is built.
 
 **How sources were checked.** "Read in full" means the paper itself was read (five, on 2026-12-11, four of them fetched by the owner). "Checked" means its existence and main finding were confirmed from an abstract, the publisher's page or a summary of the paper. "From memory" means not checked. Numbers from the owner's data are from the backup of 2026-12-04 (counts only; `measure.mjs`, kept outside the repository).
 
@@ -64,15 +64,17 @@ Three things follow, and they matter more than any single paper below:
 - **Streaks.** The evidence on streaks is almost all Duolingo's own, and correlational (learners with a 7-day streak are more likely to come back; checked). Duolingo also reports that allowing a missed day or two raised daily use slightly. Keeping streaks off-switchable and never mean is the careful position.
 - **Learn's from-memory step comes straight after the outline.** Recall right after seeing an answer is easy and does little; recall after a short gap is harder and helps more (the retrieval effort hypothesis, Pyc and Rawson 2009; from memory). The new cards' 1- and 10-minute steps in Review supply that gap, so this matters little.
 
-## Recommendations, most useful first
+## Recommendations and the owner's decisions
 
-Each would be planned on its own, with the owner, before building.
+Gone through with the owner on 2026-12-11, after three more measurements on the backup of 2026-12-04 (counts only, scripts kept outside the repository).
 
-1. **Fit FSRS weights per card kind** (already planned), and reconsider once the data allows. Meaning and pinyin at 98% are the clearest waste of review time in the app.
-2. **Measure, then decide on, moving a word's other due cards to the next day** for cards past their learning steps. The data above is the first measurement; a second (does the next review after a primed pass fail more often?) would settle it.
-3. **Watch the imported writing cards wash out.** Recount the writing pass rate for imported against app-set intervals with the leech budget's recount (around 2026-12-24); if the imported cards stay far below, consider rebuilding their schedule from their whole history with FSRS (`replay`), which is the app's own model rather than Skritter's.
-4. **A nudge to commit to the answer before revealing** it, and on the pinyin card to check each syllable with its tone against the revealed reading (a line in the cards' first-time help, not a new step). Cheap; the evidence is for longer answers than these cards ask, so a small gain at most.
-5. **For the page explaining the design:** the agreements above, written for learners, with the one honest cost: handwriting is slow, and the app is for learners who want to write.
+**Where review time goes** (app reviews, last 30 days): writing 81% (21 s a card), meaning 10%, tone 5%, pinyin 4% (3 to 4 s a card). Over-reviewed meaning and pinyin cards cost perhaps 5% of the time; writing is where scheduling matters.
+
+1. **Fitting FSRS weights to the learner: not now** (Claude's revised recommendation; the owner asked for the reasoning, not yet decided). Fitted on the Skritter years and scored on the 7,698 app reviews since, fitting helps writing cards (log loss 0.617 → 0.586, calibration 21.5 → 18.4 points off) and not the other kinds, as in November. But the fitted writing weights barely let intervals grow: a writing card answered Good six times comes back after 3, 3, 3, 5, 8, 12 days, against 3, 14, 57, 196, 586, 1559 with the defaults; adopting them would multiply writing reviews several times over for a modest gain in prediction. Most of what they learned from is Skritter's history, graded and scheduled by Skritter, which may not describe memory in the app (cards the app scheduled are at 84%). **Next:** refit on app reviews only once there are several thousand writing reviews made in the app (about 2,900 on 2026-12-04), with a simulation of the daily load before anything changes; checked with the recount around 2026-12-24.
+2. **Moving a word's other due cards to the next day: dropped** (the owner, 2026-12-11). A pass helped by another card of the word earlier that day was not followed by more failures at the card's next review (writing 83% of 66 against 80% of 309; tone 91% against 90%; meaning and pinyin likewise), so the helped passes do not seem to lengthen intervals harmfully.
+3. **Imported writing cards: recounted around 2026-12-24** (the owner, 2026-12-11), with the leech budget's recount: writing pass rate after an interval from Skritter against one the app set (65% and 84% on 2026-12-04). Only if the imported cards stay far behind, a plan for rebuilding their schedule from their whole history with the app's model (`replay`).
+4. **A nudge to commit to the answer before revealing: dropped** (the owner, 2026-12-11): short answers are judged fairly accurately, and these cards are 14% of the time.
+5. **The page explaining the design: later** (the owner, 2026-12-11); where it goes (in the app or on the site) decided then. Its content: the agreements above, written for learners, with the one honest cost: handwriting is slow, and the app is for learners who want to write.
 
 ## Papers read in full, and what is still unread
 
