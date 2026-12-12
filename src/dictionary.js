@@ -100,8 +100,18 @@ export function readDictionary(text, preferredText = '') {
       note(line.slice(firstTab + 1, secondTab), line);
     }
   }
+  // Which entries were chosen there, for isTaiwanChoice: the first entry of
+  // a word is otherwise only the file's order.
+  linesByWord.taiwanChoices = new Set();
   putPreferredFirst(linesByWord, preferredText);
   return linesByWord;
+}
+
+// Whether an entry (from lookUp) is the form preferred-forms.tsv chose for
+// its simplified form and reading (下面 for xià miàn, not 下麵). False for a
+// word that file doesn't name, whatever its order.
+export function isTaiwanChoice(dictionary, entry) {
+  return Boolean(dictionary.taiwanChoices?.has(`${entry.traditional}|${entry.simplified}|${entry.pinyin}`));
 }
 
 // Moves the preferred form's line of each word to the front of its lists
@@ -129,6 +139,7 @@ function putPreferredFirst(linesByWord, preferredText) {
       columns[1] = traditional === simplified ? '' : simplified;
       chosen = columns.join('\t');
     }
+    linesByWord.taiwanChoices.add(`${traditional}|${simplified}|${pinyin}`);
     for (const word of new Set([simplified, traditional])) {
       const lines = (linesByWord.get(word) || []).filter((line) => line !== chosen);
       // The word's own lines first, but a name still comes after (lookUp sorts those).

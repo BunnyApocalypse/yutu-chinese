@@ -33,7 +33,7 @@
 // owner, 2026-10-23).
 
 import { filesInZip, unpack } from './ankiFile.js';
-import { lookUp, proposeMeaning } from './dictionary.js';
+import { lookUp, proposeMeaning, isTaiwanChoice } from './dictionary.js';
 import { checkWord, newWordRecords, scriptFor } from './words.js';
 import { wordId } from './wordList.js';
 import { cardIdFor } from './session.js';
@@ -145,6 +145,16 @@ function answersByItem(activities) {
 // Each narrowing is kept only if something is left: a name (a capital in
 // the pinyin, 王 Wáng) only if the word is nothing else, as Skritter
 // teaches names rarely.
+//
+// Skritter's style never pushes out the form preferred-forms.tsv names as
+// Taiwan's (isTaiwanChoice). Skritter marks some words written the same in
+// both scripts as 'trad' (36 of the owner's, 2026-12-12), and narrowing a
+// word such as 下面 "below" to the forms that differ left only 下麵 "to boil
+// noodles". When
+// the style and that choice disagree, both stay, Taiwan's first, and the
+// learner checks. A word that file doesn't name is narrowed by the style as
+// before: there the dictionary's first entry is only its order (几 "small
+// table" before 幾 "how many").
 export function candidatesFor(characters, styles, traditional, dictionary) {
   const narrow = (entries, keep) => {
     const kept = entries.filter(keep);
@@ -154,10 +164,11 @@ export function candidatesFor(characters, styles, traditional, dictionary) {
   if (traditional) {
     entries = narrow(entries, (entry) => entry.traditional === traditional);
   }
+  const hint = (keep) => narrow(entries, (entry) => isTaiwanChoice(dictionary, entry) || keep(entry));
   if (styles.has('trad') || styles.has('simp')) {
-    entries = narrow(entries, (entry) => entry.traditional !== entry.simplified);
+    entries = hint((entry) => entry.traditional !== entry.simplified);
   } else if (styles.has('both')) {
-    entries = narrow(entries, (entry) => entry.traditional === entry.simplified);
+    entries = hint((entry) => entry.traditional === entry.simplified);
   }
   entries = narrow(entries, (entry) => !/^[A-Z]/.test(entry.pinyin));
   // One entry a word: the dictionary has a line for each reading, and a

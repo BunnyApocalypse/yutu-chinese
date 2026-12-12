@@ -101,6 +101,31 @@ test('a traditional form from a list settles a word, unless the list only repeat
   assert.deepEqual(ids('X'), ['發|fa1', '髮|fa4']);
 });
 
+test("Skritter's script never pushes out the form Taiwan prefers: the learner is asked", () => {
+  // Skritter may mark a word such as 下面 "below" as studied in traditional,
+  // though it is written the same in both; the dictionary also has 下麵.
+  const dictionary = readDictionary(
+    ['下面\t\txia4mian4\tbelow', '下麵\t下面\txia4mian4\tto boil noodles'].join('\n'),
+    ['下面\txia4mian4\t下面\ttocfl'].join('\n'),
+  );
+  const ids = (styles) =>
+    candidatesFor('下面', new Set(styles), undefined, dictionary).map((entry) => `${entry.traditional}|${entry.pinyin}`);
+  assert.deepEqual(ids(['trad']), ['下面|xia4mian4', '下麵|xia4mian4']);
+  assert.deepEqual(ids(['both']), ['下面|xia4mian4']);
+  // A word preferred-forms.tsv doesn't name: the style decides, as the
+  // dictionary's first entry is only its order (几 "small table").
+  const ji = readDictionary(['几\t\tji1\tsmall table', '幾\t几\tji3\thow many'].join('\n'));
+  assert.deepEqual(
+    candidatesFor('几', new Set(['trad']), undefined, ji).map((entry) => entry.traditional),
+    ['幾'],
+  );
+  // A traditional form from a list still settles it.
+  assert.deepEqual(
+    candidatesFor('下面', new Set(['trad']), '下麵', dictionary).map((entry) => entry.traditional),
+    ['下麵'],
+  );
+});
+
 test('every card studied keeps its history and is due when Skritter said', () => {
   const { cards, reviews, words, report } = plan();
   assert.deepEqual(report, {
