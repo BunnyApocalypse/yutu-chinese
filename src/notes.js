@@ -43,10 +43,55 @@ export function parseNotes(text) {
   return notes;
 }
 
+// Words that are found under another word's note but are a different word,
+// as word IDs (traditional|pinyin). A note is found by the simplified form
+// and reading, so 下麵 "to boil noodles" got the note of 下面 "below"
+// (the owner, 2026-12-12: kept by hand, not guessed). Two ways of writing
+// one word (這裡/這裏, 了解/瞭解) are not here: they share the note. Nor is a
+// word whose note already explains it (面's note explains 麵, 表's 錶, 系's
+// 係 and 繫). Drafted from the dictionary's words with the same simplified
+// form and reading but no meaning in common, each note read.
+const NOT_THE_NOTED_WORD = new Set([
+  '下麵|xia4mian4', // to boil noodles; the note is 下面 below
+  '曆年|li4nian2', // calendar year; 歷年 over the years
+  '麵子|mian4zi5', // powder; 面子 face
+  '機製|ji1zhi4', // machine-made; 機制 mechanism
+  '臺風|tai2feng1', // stage presence; 颱風 typhoon
+  '里|li3', // li, neighborhood; 裡 inside
+  '后|hou4', // empress; 後 behind
+  '干|gan1', // to concern; 乾 dry
+  '云|yun2', // to say; 雲 cloud
+  '松|song1', // pine; 鬆 loose
+  '劃|hua2', // to cut; 划 to row
+  '注|zhu4', // to pour, to focus; 註 a note
+  '制|zhi4', // system, to control; 製 to make
+  '采|cai3', // color, looks; 採 to pick
+  '胡|hu2', // reckless, non-Han; 鬍 beard
+  '涂|tu2', // road; 塗 to apply
+  '余|yu2', // I (literary); 餘 left over
+  '遊|you2', // to tour; 游 to swim
+  '鍾|zhong1', // cup, to concentrate; 鐘 bell, clock
+  '弔|diao4', // to condole; 吊 to hang
+  '鬚|xu1', // beard; 須 must
+  '濛|meng2', // drizzle; 蒙 to cover
+  '矇|meng2', // blind; 蒙 to cover
+  '伙|huo3', // meals; 夥 group
+  '彙|hui4', // class, collection; 匯 to remit
+  '穫|huo4', // to harvest; 獲 to obtain
+  '丑|chou3', // clown; 醜 ugly
+  '颱|tai2', // typhoon; 台 machines, platform
+  '檯|tai2', // desk, counter; 台 machines, platform
+  '咸|xian2', // all; 鹹 salty
+  '襬|bai3', // hem; 擺 to put
+]);
+
 // The note for a word record, or null: the one for the word in this
 // reading, else one for its characters whatever the reading (a part of a
-// character).
+// character). None for a word in NOT_THE_NOTED_WORD.
 export function noteFor(notes, word) {
+  if (word.traditional && NOT_THE_NOTED_WORD.has(`${word.traditional}|${word.pinyin}`)) {
+    return null;
+  }
   return notes.get(`${word.simplified} ${word.pinyin}`) || notes.get(`${word.simplified} `) || null;
 }
 

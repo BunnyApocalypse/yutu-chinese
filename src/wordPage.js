@@ -1120,7 +1120,7 @@ export function createWordPage({
     }
 
     const notes = await loadNotes();
-    const note = noteFor(notes, word || { simplified: forms.simplified, pinyin: shown.entries?.[0]?.pinyin || '' });
+    const note = noteFor(notes, word || { simplified: forms.simplified, traditional: forms.traditional, pinyin: shown.entries?.[0]?.pinyin || '' });
     if (note) {
       parts.push(showNote(note, forms, script));
     }

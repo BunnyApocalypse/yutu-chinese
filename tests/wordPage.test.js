@@ -42,6 +42,15 @@ test('a note is found by the word and its reading, or by the character alone for
   assert.deepEqual(noteFor(notes, { simplified: '氵', pinyin: '' }), { note: { simplified: 'The water radical.', traditional: 'The water radical.' }, example: null, checks: [] });
 });
 
+test('a note is not shown for a different word written the same in simplified', () => {
+  const notes = parseNotes('下面\txia4mian4\tBelow.\t\t\t\t\n这里\tzhe4li3\tHere.\t\t\t\t\n');
+  assert.equal(noteFor(notes, { simplified: '下面', traditional: '下面', pinyin: 'xia4mian4' }).note.simplified, 'Below.');
+  // 下麵 "to boil noodles" is another word, not another way of writing 下面.
+  assert.equal(noteFor(notes, { simplified: '下面', traditional: '下麵', pinyin: 'xia4mian4' }), null);
+  // Two ways of writing one word still share the note.
+  assert.equal(noteFor(notes, { simplified: '这里', traditional: '這裏', pinyin: 'zhe4li3' }).note.simplified, 'Here.');
+});
+
 test('a note says how it was checked, from its eighth column', () => {
   const notes = parseNotes('我们\two3men5\tA note.\t我们是同学。\t我們是同學。\tWǒmen shì tóngxué.\tWe are classmates.\tnative\n你\tni3\tAnother.\t你好。\t你好。\tNǐ hǎo.\tHello.\n');
   assert.deepEqual(noteFor(notes, { simplified: '我们', pinyin: 'wo3men5' }).checks, ['native']);
