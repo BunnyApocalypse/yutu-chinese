@@ -65,6 +65,7 @@
 - `src/sentences.js`: sentences as things to study (`docs/word-page.md`). Plain calculation.
 - `src/speechPlan.js`, `src/speech.js`: speaking a word (`docs/word-page.md`): which recordings to play, as plain calculation, and playing them.
 - `scripts/copy-audio.js`, `data/audio-cmn/`: the recordings, and the script that puts them in the git-ignored `public/audio/` under plain file names with an `index.json` listing them.
+- `scripts/cut-recordings.js` (tests: `tests/cutRecordings.test.js`): cuts the native speaker's batch WAVs (git-ignored `local/recording/wav/`) into one cleaned WAV per syllable, word and sentence (`local/recording/cut/`), checked against the recording guide's list; run by hand.
 - `data/makemeahanzi/`: how each character is built (parts, radical, meaning part and sound part), LGPL-3.0; used by the word page.
 - `data/unihan/`: which characters are standard in Taiwan (CNS 11643 planes 1 and 2) and on the mainland (通用规范汉字表), from Unicode's Unihan, Unicode License v3; written by `scripts/build-character-sets.js`, read only by `scripts/build-part-keys.js`.
 - `src/cardManager.js`, `src/cardsPanel.js`: managing cards by hand (`docs/cards.md`): the plain calculation, and its page side in the Decks tab.
