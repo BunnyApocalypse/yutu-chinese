@@ -2,13 +2,14 @@
 
 Spoken Mandarin recorded for this app by 查荣, a native speaker from Inner Mongolia, in standard Putonghua, with simplified characters as the text.
 
-- `syllables/<pinyin><tone>.mp3` (`v` stands for ü; tone 5 is the neutral tone): the 43 syllables whose audio-cmn recording was faulty, cut and joined in the middle of the vowel so that the pitch jumps (`docs/word-page.md`). `scripts/copy-audio.js` plays these in place of audio-cmn's.
+- `syllables/<pinyin><tone>.mp3` (`v` stands for ü; tone 5 is the neutral tone): the 43 syllables whose audio-cmn recording was faulty, cut and joined in the middle of the vowel so that the pitch jumps (`docs/word-page.md`). `scripts/copy-audio.js` plays these in place of audio-cmn's. Also `shuo1.mp3`, a copy of her recording of 说: audio-cmn's shuo1 sounded glitchy to the app's author (2026-12-14).
+- `words/<simplified>_<pinyin>.mp3` (named by the word's ID in the app, `|` written `_`): HSK words that had no recording the app could use. Played for exactly that reading, so a character with several readings (干 gān, gàn) gets the right one.
 
-Words and example sentences are being recorded too, and will be added here once the app can use them.
+Example sentences are being recorded too, and will be added here once the app can use them.
 
 ## Source
 
-Recorded in 2026 for this project with a Blue Yeti microphone in Audacity, in batches of 25 following the project's recording guide. Each batch was cut into one file per syllable by `scripts/cut-recordings.js` (filtered below 80 Hz, leveled to the loudness of the audio-cmn recordings, faded at the ends) and turned into MP3 at 64 kbit/s, 48 kHz, mono by `scripts/encode-recordings.js`. The original batch recordings are kept by the app's author, not in the repository.
+Recorded in 2026 for this project with a Blue Yeti microphone in Audacity, in batches of 25 following the project's recording guide. Each batch was cut into one file per syllable, word or sentence by `scripts/cut-recordings.js` (filtered below 80 Hz, leveled to the loudness of the audio-cmn recordings, faded at the ends) and turned into MP3 at 64 kbit/s, 48 kHz, mono by `scripts/encode-recordings.js`. The original batch recordings are kept by the app's author, not in the repository.
 
 ## License
 

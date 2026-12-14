@@ -20,6 +20,14 @@ import { splitSyllables } from './tones.js';
 export const wordFileName = (word) =>
   Array.from(word, (char) => char.codePointAt(0).toString(16)).join('-');
 
+// A recording of a word in one reading (our own, data/audio-yutu/words):
+// listed in index.json's `readings` as "说话|shuo1hua4" and named like
+// 8bf4-8bdd_shuo1hua4.mp3. The pinyin is compared in small letters, so
+// "Xing1qi1tian1" and "xing1qi1tian1" are one. The same functions are used
+// by scripts/copy-audio.js.
+export const readingKey = (simplified, pinyin) => `${simplified}|${pinyin.toLowerCase()}`;
+export const readingFileName = (simplified, pinyin) => `${wordFileName(simplified)}_${pinyin.toLowerCase()}`;
+
 const toneOf = (syllable) => Number(syllable.at(-1));
 const withTone = (syllable, tone) => syllable.slice(0, -1) + tone;
 
@@ -72,6 +80,13 @@ export function spokenSyllables(chars, syllables) {
 //   { kind: 'voice', text }          the device's voice, reading the characters
 export function planSpeech(word, reading, index) {
   const wanted = reading || word.pinyin;
+  // Recorded for this app (data/audio-yutu/words): named by the word and the
+  // reading spoken, so used for exactly that reading, a character with
+  // several readings (干 gān, gàn) included.
+  const key = readingKey(word.simplified, wanted);
+  if (index.readings?.has(key)) {
+    return { kind: 'word', file: `r/${readingFileName(word.simplified, wanted)}` };
+  }
   // A recording speaks the usual reading. A word with several listed
   // readings ("hai2, huan2") is ambiguous, and one whose reading here is
   // another than the listed one is not what was recorded.

@@ -98,7 +98,7 @@ const DATA = [
   },
   {
     name: 'audio-yutu',
-    description: 'Syllables recorded for this app by a native speaker (data/audio-yutu)',
+    description: 'Syllables and words recorded for this app by a native speaker (data/audio-yutu)',
     version: '2026-12-14',
     licenses: [{ license: { id: 'CC-BY-SA-4.0' } }],
     url: 'https://github.com/BunnyApocalypse/yutu-chinese/tree/main/data/audio-yutu',

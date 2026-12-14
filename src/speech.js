@@ -24,7 +24,7 @@ const AUDIO_CACHE = 'offline-audio';
 // and is kept for next time.
 const NETWORK_WAIT_MS = 1500;
 
-// What recordings there are, read once: { words: Set, syllables: Set }.
+// What recordings there are, read once: { words: Set, syllables: Set, readings: Set }.
 let indexPromise = null;
 function loadIndex() {
   if (!indexPromise) {
@@ -32,12 +32,12 @@ function loadIndex() {
       .then((response) => response.json())
       .then((index) => {
         refreshReplaced(index);
-        return { words: new Set(index.words), syllables: new Set(index.syllables) };
+        return { words: new Set(index.words), syllables: new Set(index.syllables), readings: new Set(index.readings || []) };
       })
       // Without the list (no connection yet, say) only the device's voice is left.
       .catch(() => {
         indexPromise = null;
-        return { words: new Set(), syllables: new Set() };
+        return { words: new Set(), syllables: new Set(), readings: new Set() };
       });
   }
   return indexPromise;

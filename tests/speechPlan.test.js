@@ -77,3 +77,15 @@ test('every recording "Basics of Chinese" plays is in the repository', () => {
     assert.ok(words.has(name) || syllables.has(name), name);
   }
 });
+
+test('a word recorded for this app is played for exactly its reading', () => {
+  const withOwn = { ...index, readings: new Set(['干|gan4', '说话|shuo1hua4', '星期天|xing1qi1tian1']) };
+  // 干 has two readings: the recording of gàn plays for gàn only.
+  assert.deepEqual(planSpeech(word('干', 'gan4', '幹'), null, withOwn), { kind: 'word', file: 'r/5e72_gan4' });
+  assert.notEqual(planSpeech(word('干', 'gan1', '乾'), null, withOwn).file, 'r/5e72_gan4');
+  assert.deepEqual(planSpeech(word('说话', 'shuo1hua4', '說話'), null, withOwn), { kind: 'word', file: 'r/8bf4-8bdd_shuo1hua4' });
+  // A capital in the pinyin makes no difference.
+  assert.equal(planSpeech(word('星期天', 'Xing1qi1tian1'), null, withOwn).kind, 'word');
+  // Another reading asked for (a Taiwan one) is not what was recorded.
+  assert.notEqual(planSpeech(word('说话', 'shuo1hua4', '說話'), 'shuo1hua5', withOwn).file, 'r/8bf4-8bdd_shuo1hua4');
+});

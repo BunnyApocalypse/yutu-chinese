@@ -3,6 +3,7 @@
 //
 //   data/audio-cmn/words/      →  public/audio/w/   one recording per word
 //   data/audio-cmn/syllables/  →  public/audio/s/   one per syllable and tone
+//   data/audio-yutu/words/     →  public/audio/r/   our own, one per word and reading
 //
 // A syllable recorded for this app by the native speaker
 // (data/audio-yutu/syllables/, docs/word-page.md) takes the place of
@@ -21,12 +22,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { readingKey, readingFileName } from '../src/speechPlan.js';
+
 const SOURCE = 'data/audio-cmn';
 const OWN = 'data/audio-yutu';
 const TARGET = 'public/audio';
 // Raise this when the script changes what it writes, or existing copies
 // will not be made again.
-const AUDIO_VERSION = 6;
+const AUDIO_VERSION = 7;
 
 // Syllable recordings that are faulty in the source, each replaced by the
 // recording of a one-character word saying exactly that syllable (the other
@@ -104,6 +107,15 @@ const words = fs
 const syllables = fs
   .readdirSync(`${SOURCE}/syllables`)
   .filter((name) => /^[a-z]+[1-5]$/.test(itemOf(name)));
+// Words recorded for this app, named by their ID: 说话_shuo1hua4.mp3 (the
+// simplified form and the reading). Played for exactly that reading.
+const ownWords = fs.existsSync(`${OWN}/words`)
+  ? fs.readdirSync(`${OWN}/words`).filter((name) => name.endsWith('.mp3')).sort()
+  : [];
+const ownWord = (name) => {
+  const [simplified, pinyin] = path.basename(name, '.mp3').split('_');
+  return { simplified, pinyin };
+};
 
 const indexFile = `${TARGET}/index.json`;
 // `replaced`: the syllables whose file is not audio-cmn's own (ours, or a
@@ -113,6 +125,7 @@ const index = {
   version: AUDIO_VERSION,
   words: words.map(itemOf).sort(),
   syllables: syllables.map(itemOf).sort(),
+  readings: ownWords.map((name) => readingKey(ownWord(name).simplified, ownWord(name).pinyin)),
   replaced: syllables
     .map(itemOf)
     .filter((item) => REPLACED_SYLLABLES[item] || fs.existsSync(`${OWN}/syllables/${item}.mp3`))
@@ -126,7 +139,8 @@ function isUpToDate() {
       existing.version === AUDIO_VERSION &&
       existing.words.length === index.words.length &&
       fs.readdirSync(`${TARGET}/w`).length === words.length &&
-      fs.readdirSync(`${TARGET}/s`).length === syllables.length
+      fs.readdirSync(`${TARGET}/s`).length === syllables.length &&
+      fs.readdirSync(`${TARGET}/r`).length === ownWords.length
     );
   } catch {
     return false;
@@ -139,6 +153,11 @@ if (isUpToDate()) {
   fs.rmSync(TARGET, { recursive: true, force: true });
   fs.mkdirSync(`${TARGET}/w`, { recursive: true });
   fs.mkdirSync(`${TARGET}/s`, { recursive: true });
+  fs.mkdirSync(`${TARGET}/r`, { recursive: true });
+  for (const name of ownWords) {
+    const { simplified, pinyin } = ownWord(name);
+    fs.copyFileSync(`${OWN}/words/${name}`, `${TARGET}/r/${readingFileName(simplified, pinyin)}.mp3`);
+  }
   for (const name of words) {
     fs.copyFileSync(`${SOURCE}/words/${name}`, `${TARGET}/w/${wordFileName(itemOf(name))}.mp3`);
   }
@@ -159,5 +178,5 @@ if (isUpToDate()) {
   fs.copyFileSync(`${SOURCE}/README.md`, `${TARGET}/README.md`);
   fs.copyFileSync(`${OWN}/README.md`, `${TARGET}/README-yutu.md`);
   fs.writeFileSync(indexFile, JSON.stringify(index));
-  console.log(`Copied recordings of ${words.length} words and ${syllables.length} syllables to ${TARGET} (${own} syllables of our own).`);
+  console.log(`Copied recordings of ${words.length} words and ${syllables.length} syllables to ${TARGET} (${own} syllables and ${ownWords.length} words of our own).`);
 }
