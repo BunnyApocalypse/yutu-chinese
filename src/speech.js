@@ -30,7 +30,10 @@ function loadIndex() {
   if (!indexPromise) {
     indexPromise = fetch(address('index.json'))
       .then((response) => response.json())
-      .then((index) => ({ words: new Set(index.words), syllables: new Set(index.syllables) }))
+      .then((index) => {
+        refreshReplaced(index);
+        return { words: new Set(index.words), syllables: new Set(index.syllables) };
+      })
       // Without the list (no connection yet, say) only the device's voice is left.
       .catch(() => {
         indexPromise = null;
@@ -38,6 +41,39 @@ function loadIndex() {
       });
   }
   return indexPromise;
+}
+
+// A recording, once played, is kept and never asked for again, so a syllable
+// whose file was replaced (a faulty one, re-recorded; index.json's
+// `replaced`) would go on playing the old one. When the recordings' version
+// changes, those the device has are fetched again. The version is noted only
+// once all are done, so a failure is tried again at the next start.
+const AUDIO_VERSION_KEY = __CHANNEL__ ? `audio-version-${__CHANNEL__}` : 'audio-version';
+async function refreshReplaced(index) {
+  try {
+    if (!('caches' in window) || !index.replaced || localStorage.getItem(AUDIO_VERSION_KEY) === String(index.version)) {
+      return;
+    }
+    const cache = await caches.open(AUDIO_CACHE);
+    for (const syllable of index.replaced) {
+      const url = address(`s/${syllable}.mp3`);
+      if (!(await cache.match(url))) {
+        continue; // never played here: it will be fetched new when it is
+      }
+      // Taken out first, or the service worker would answer with it again;
+      // 'reload': from the server, not from the browser's own copy. If this
+      // fails, it is fetched new the next time it is played.
+      await cache.delete(url);
+      const response = await fetch(url, { cache: 'reload' });
+      if (!response.ok) {
+        return;
+      }
+      await cache.put(url, response);
+    }
+    localStorage.setItem(AUDIO_VERSION_KEY, String(index.version));
+  } catch {
+    // No connection, or storage refused: tried again at the next start.
+  }
 }
 
 // Fetches a recording, from the device if it was played before. The Cache

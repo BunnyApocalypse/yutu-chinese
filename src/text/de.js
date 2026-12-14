@@ -1372,6 +1372,7 @@ export default {
   'credits.dictionaryAndTonesCc': '<b>Wörterbuch und Töne:</b> <a href="https://cc-cedict.org" target="_blank" rel="noopener">CC-CEDICT</a>. Creative Commons Attribution-ShareAlike 4.0.',
   'credits.measureWords': '<b>Zählwörter:</b> <a href="https://cc-cedict.org" target="_blank" rel="noopener">CC-CEDICT</a> und <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> (über den Auszug von kaikki.org). Creative Commons Attribution-ShareAlike 4.0.',
   'credits.recordingsAudioCmnSyllables': '<b>Aufnahmen:</b> <a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noopener">audio-cmn</a>: Silben gesprochen von Chen Wang, Wörter gesprochen von Yue Tan (Shtooka-Projekt), gesammelt von Hugo Lopez. Creative Commons Attribution-ShareAlike.',
+  'credits.recordingsYutu': '<b>Für diese App gemachte Aufnahmen:</b> Silben, gesprochen von einer Muttersprachlerin aus Festlandchina. Creative Commons Attribution-ShareAlike 4.0.',
   'credits.howCharactersAreBuilt':
     '<b>Aufbau der Schriftzeichen:</b> das Wörterbuch von Make Me a Hanzi (aus Unihan und CJKlib). GNU Lesser General Public License. Mit CC-CEDICT zeigt es auch, welche Teile sich zwischen traditionell und vereinfacht ändern, geprüft an den Standardzeichen Taiwans und Festlandchinas aus Unihan von Unicode (Unicode License).',
   'credits.learningTipsAndExample':

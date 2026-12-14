@@ -4,6 +4,10 @@
 //   data/audio-cmn/words/      →  public/audio/w/   one recording per word
 //   data/audio-cmn/syllables/  →  public/audio/s/   one per syllable and tone
 //
+// A syllable recorded for this app by the native speaker
+// (data/audio-yutu/syllables/, docs/word-page.md) takes the place of
+// audio-cmn's.
+//
 // and writes public/audio/index.json, which lists what there is, so that the
 // app never has to ask for a recording that does not exist.
 //
@@ -18,10 +22,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const SOURCE = 'data/audio-cmn';
+const OWN = 'data/audio-yutu';
 const TARGET = 'public/audio';
 // Raise this when the script changes what it writes, or existing copies
 // will not be made again.
-const AUDIO_VERSION = 5;
+const AUDIO_VERSION = 6;
 
 // Syllable recordings that are faulty in the source, each replaced by the
 // recording of a one-character word saying exactly that syllable (the other
@@ -33,7 +38,8 @@ const AUDIO_VERSION = 5;
 // check of all 1,707 syllables flagged 66 (docs/word-page.md), and these
 // are the ones with a one-character word saying exactly that syllable. The
 // owner listened to the words and found them good; pitch-bent repairs of
-// the syllables sounded bad (2026-12-08). The other 43 are kept as they are.
+// the syllables sounded bad (2026-12-08). The other 43 were recorded again
+// by the native speaker (data/audio-yutu/syllables/, 2026-12-14).
 // 鸟 is left out as a word because the dictionary also gives diǎo, but its
 // recording says niǎo.
 const REPLACED_SYLLABLES = {
@@ -100,10 +106,17 @@ const syllables = fs
   .filter((name) => /^[a-z]+[1-5]$/.test(itemOf(name)));
 
 const indexFile = `${TARGET}/index.json`;
+// `replaced`: the syllables whose file is not audio-cmn's own (ours, or a
+// word saying it). A device keeps every recording it has played, so when
+// `version` changes the app fetches these again if it has them (speech.js).
 const index = {
   version: AUDIO_VERSION,
   words: words.map(itemOf).sort(),
   syllables: syllables.map(itemOf).sort(),
+  replaced: syllables
+    .map(itemOf)
+    .filter((item) => REPLACED_SYLLABLES[item] || fs.existsSync(`${OWN}/syllables/${item}.mp3`))
+    .sort(),
 };
 
 function isUpToDate() {
@@ -129,13 +142,22 @@ if (isUpToDate()) {
   for (const name of words) {
     fs.copyFileSync(`${SOURCE}/words/${name}`, `${TARGET}/w/${wordFileName(itemOf(name))}.mp3`);
   }
+  let own = 0;
   for (const name of syllables) {
+    const ownFile = `${OWN}/syllables/${itemOf(name)}.mp3`;
     const replacement = REPLACED_SYLLABLES[itemOf(name)];
-    const from = replacement ? `${SOURCE}/words/cmn-${replacement}.mp3` : `${SOURCE}/syllables/${name}`;
+    let from = `${SOURCE}/syllables/${name}`;
+    if (fs.existsSync(ownFile)) {
+      from = ownFile;
+      own++;
+    } else if (replacement) {
+      from = `${SOURCE}/words/cmn-${replacement}.mp3`;
+    }
     fs.copyFileSync(from, `${TARGET}/s/${itemOf(name)}.mp3`);
   }
   // The recordings are CC BY-SA, which asks that the credit travels with them.
   fs.copyFileSync(`${SOURCE}/README.md`, `${TARGET}/README.md`);
+  fs.copyFileSync(`${OWN}/README.md`, `${TARGET}/README-yutu.md`);
   fs.writeFileSync(indexFile, JSON.stringify(index));
-  console.log(`Copied recordings of ${words.length} words and ${syllables.length} syllables to ${TARGET}.`);
+  console.log(`Copied recordings of ${words.length} words and ${syllables.length} syllables to ${TARGET} (${own} syllables of our own).`);
 }

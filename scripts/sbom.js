@@ -97,6 +97,13 @@ const DATA = [
     url: 'https://github.com/hugolpz/audio-cmn',
   },
   {
+    name: 'audio-yutu',
+    description: 'Syllables recorded for this app by a native speaker (data/audio-yutu)',
+    version: '2026-12-14',
+    licenses: [{ license: { id: 'CC-BY-SA-4.0' } }],
+    url: 'https://github.com/BunnyApocalypse/yutu-chinese/tree/main/data/audio-yutu',
+  },
+  {
     name: 'OpenDyslexic',
     description: 'Font, a setting',
     version: '1824da5c0e41dc3e13ffc7f3a636dcaf695d61b7',
