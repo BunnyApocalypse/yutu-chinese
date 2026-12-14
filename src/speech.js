@@ -60,10 +60,11 @@ async function refreshReplaced(index) {
       if (!(await cache.match(url))) {
         continue; // never played here: it will be fetched new when it is
       }
-      // Taken out first, or the service worker would answer with it again;
-      // 'reload': from the server, not from the browser's own copy. If this
-      // fails, it is fetched new the next time it is played.
-      await cache.delete(url);
+      // 'reload': from the server, not from the browser's own copy nor the
+      // one kept here (serviceWorker.js lets these through). The kept copy
+      // is only overwritten once the new one has come, never taken out
+      // first: a play reading it at that moment got nothing (the owner,
+      // 2026-12-14, 鳥 silent on its first tap).
       const response = await fetch(url, { cache: 'reload' });
       if (!response.ok) {
         return;

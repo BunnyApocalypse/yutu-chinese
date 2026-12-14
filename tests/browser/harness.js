@@ -137,8 +137,17 @@ export async function startApp() {
 // anything that isn't there. Unlike the dev server this has the service
 // worker, so it is what the offline test uses. Returns the address and a
 // function that stops the server, as if the connection had gone.
+//
+// app.audioDelayMs (0 at first, changed by a test at any time) holds back
+// every recording that long, as a slow phone connection would.
+let builtAlready = false;
 export async function startBuiltApp() {
-  execSync('npm run build', { stdio: 'ignore' });
+  // Built once for a test file, however many of its parts start the app.
+  if (!builtAlready) {
+    execSync('npm run build', { stdio: 'ignore' });
+    builtAlready = true;
+  }
+  const app = { audioDelayMs: 0 };
   const TYPES = {
     '.html': 'text/html; charset=utf-8',
     '.js': 'text/javascript',
@@ -160,18 +169,25 @@ export async function startBuiltApp() {
       response.writeHead(404).end('Not found');
       return;
     }
-    response.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'text/plain; charset=utf-8' });
-    fs.createReadStream(file).pipe(response);
+    const send = () => {
+      response.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'text/plain; charset=utf-8' });
+      fs.createReadStream(file).pipe(response);
+    };
+    if (app.audioDelayMs && file.endsWith('.mp3')) {
+      setTimeout(send, app.audioDelayMs);
+    } else {
+      send();
+    }
   });
   await new Promise((resolve) => server.listen(BUILT_PORT, '127.0.0.1', resolve));
-  return {
+  return Object.assign(app, {
     url: `http://127.0.0.1:${BUILT_PORT}${FOLDER}`,
     close() {
       // Also drops the connections browsers keep open for later requests.
       server.closeAllConnections();
       return new Promise((resolve) => server.close(resolve));
     },
-  };
+  });
 }
 
 // ---- Browsers ----

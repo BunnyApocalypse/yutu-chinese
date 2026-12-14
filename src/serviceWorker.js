@@ -88,6 +88,17 @@ self.addEventListener('fetch', (event) => {
           return page;
         }
       }
+      // A recording asked for afresh (`cache: 'reload'`, refreshReplaced in
+      // speech.js: one replaced in a new version) comes from the server, not
+      // from the copy kept here; the kept one only if the server can't be
+      // reached.
+      if (request.cache === 'reload' && request.url.includes('/audio/')) {
+        try {
+          return await fetch(request);
+        } catch {
+          return (await caches.match(request)) || Response.error();
+        }
+      }
       // caches.match looks in every store.
       return (await caches.match(request)) || fetch(request);
     })(),

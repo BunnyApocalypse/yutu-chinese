@@ -24,6 +24,7 @@ import {
   openDeckPage,
   openSettings,
   waitForReload,
+  openLearn,
 } from './harness.js';
 
 // One browser, and the steps in order: each builds on the one before.
@@ -263,4 +264,79 @@ describe('offline use', { concurrency: false }, () => {
     }
     assert.match(status, /All recordings are saved too\./);
   });
+});
+
+// Recordings over a slow connection, with the service worker (the owner,
+// 2026-12-14: 鳥 played nothing on its first tap after a new release, on
+// mobile data in Firefox on Android, which has no Chinese voice to speak
+// instead: its kept copy was taken out to be fetched again, and the new one
+// came after the 1.5 s a recording is waited for). Every recording is held
+// back 3 s by the test server.
+describe('recordings over a slow connection', { concurrency: false }, () => {
+  let app;
+  let browsers;
+  let page;
+
+  before(async () => {
+    app = await startBuiltApp();
+    browsers = await startBrowsers(app.url, 1);
+    await browsers.use(async (thePage) => {
+      page = thePage;
+    });
+  });
+
+  after(async () => {
+    const errors = browsers?.errors() ?? [];
+    browsers?.close();
+    await app?.close();
+    assert.deepEqual(errors, [], 'the page threw errors');
+  });
+
+  // The size of niao3 as kept on the device, or null if it isn't.
+  const kept = `caches.open('offline-audio').then((c) => c.match(new URL('audio/s/niao3.mp3', location.href).href))
+    .then((r) => r ? r.arrayBuffer().then((b) => b.byteLength) : null)`;
+  // Taps the loudspeaker of the card in Learn; how the word was spoken.
+  const tapListen = async () => {
+    await openLearn(page);
+    await waitUntil(page, `!document.getElementById('listen-button').hidden`, 'the loudspeaker', 15000);
+    await page.evaluate(`delete document.getElementById('listen-button').dataset.spoken`);
+    await tap(page, 'listen-button');
+    await waitUntil(page, `document.getElementById('listen-button').dataset.spoken !== undefined`, 'the word spoken', 15000);
+    return page.evaluate(`document.getElementById('listen-button').dataset.spoken`);
+  };
+
+  it('keeps the old copy of a replaced recording until the new one has come', async () => {
+    await openDeckPage(page);
+    await type(page, 'add-traditional', '鳥');
+    await type(page, 'add-simplified', '鸟');
+    await type(page, 'add-pinyin', 'niao3');
+    await type(page, 'add-definition', 'bird');
+    await page.evaluate(`document.getElementById('add-word-form').requestSubmit()`);
+    await waitUntil(page, `document.querySelectorAll('#word-list li').length === 1`, 'the word');
+    const newSize = await page.evaluate(`fetch('audio/s/niao3.mp3').then((r) => r.arrayBuffer()).then((b) => b.byteLength)`);
+    // An "old" niao3 that plays (ma1's sound), kept under version 5.
+    await page.evaluate(`(async () => {
+      const old = await (await fetch('audio/s/ma1.mp3')).arrayBuffer();
+      const cache = await caches.open('offline-audio');
+      await cache.put(new URL('audio/s/niao3.mp3', location.href).href, new Response(old, { headers: { 'Content-Type': 'audio/mpeg' } }));
+      for (const key of Object.keys(localStorage)) if (key.startsWith('audio-version')) localStorage.removeItem(key);
+      localStorage.setItem('audio-version', '5');
+    })()`);
+    assert.notEqual(await page.evaluate(kept), newSize);
+    app.audioDelayMs = 3000;
+    await reloadApp(page);
+    // The first word spoken reads the list of recordings, which starts the
+    // new one's fetching: the tap plays the old copy, still there.
+    assert.equal(await tapListen(), '鳥|niao3 syllables');
+    // Watched while the new one is fetched: never missing.
+    const seen = new Set();
+    const end = Date.now() + 20000;
+    while (Date.now() < end && (await page.evaluate(`localStorage.getItem('audio-version')`)) === '5') {
+      seen.add(await page.evaluate(kept));
+    }
+    assert.ok(!seen.has(null), 'niao3 was missing from the device for a while');
+    assert.equal(await page.evaluate(kept), newSize);
+    app.audioDelayMs = 0;
+  });
+
 });
