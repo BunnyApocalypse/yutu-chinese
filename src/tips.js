@@ -287,12 +287,14 @@ export function createTips() {
     get on() {
       return on;
     },
-    // For a suggestion that isn't a tip on the screen but a question of its
-    // own (main.js: turning on the example sentences, 2026-11-04): true the
-    // first time it is asked for, while tips are on; it then counts as seen,
-    // like a tip, and comes again after "Show all tips again".
-    async firstTime(name) {
-      if (!on || seen.has(name)) {
+    // For a message that isn't a tip on the screen but a pop-up of its own
+    // (main.js: the first example sentence added by itself, 2026-12-14):
+    // true the first time it is asked for, while tips are on; it then counts
+    // as seen, like a tip, and comes again after "Show all tips again".
+    // evenWhenOff: also while tips are off, for something the app has just
+    // done that would be puzzling unexplained (the owner, 2026-12-14).
+    async firstTime(name, { evenWhenOff = false } = {}) {
+      if ((!on && !evenWhenOff) || seen.has(name)) {
         return false;
       }
       seen.add(name);

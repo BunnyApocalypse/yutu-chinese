@@ -582,6 +582,16 @@ async function openFreePractice(page, appUrl, keepWelcome = false) {
           streaks.dispatchEvent(new Event('change', { bubbles: true }));
           return '';
         }
+        // Likewise example sentences added when a word is learned (on by
+        // default since 2026-12-14): they would add cards, and a pop-up the
+        // first time, to every test learning a word
+        // (exampleSentences.browser.js turns it on).
+        const exampleSentences = document.getElementById('example-sentences-checkbox');
+        if (started && !${keepWelcome} && exampleSentences.checked) {
+          exampleSentences.checked = false;
+          exampleSentences.dispatchEvent(new Event('change', { bubbles: true }));
+          return '';
+        }
         // Likewise the screen asking how many cards to review, so that
         // Review goes straight to the cards as the tests expect
         // (review.browser.js turns it on).

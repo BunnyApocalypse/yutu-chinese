@@ -22,7 +22,6 @@ import { createTips } from './tips.js';
 import { backupFile, buildBackup, describeBackup } from './backup.js';
 import { describeMerge } from './merge.js';
 import { ask, tell } from './confirm.js';
-import { isSentence } from './sentences.js';
 import { clampWithPopup } from './clamp.js';
 import { fitMeaning } from './meaningFit.js';
 import { watchForErrors, showVersion } from './errors.js';
@@ -1448,11 +1447,11 @@ async function startUp() {
 
   // ---- Example sentences added by themselves (the owner, 2026-11-04) ----
   //
-  // With addExampleSentences on (Settings › Daily study, off by default), a
-  // word learned in Learn brings its example sentence along, as the Add
-  // sentence button on its page would add it: into the word's deck
-  // (review.js chooses which), the word as the gap to write. Its cards come
-  // up in Review at once, as any sentence's do.
+  // With addExampleSentences on (Settings › Chinese, Sentences; on by
+  // default since 2026-12-14), a word learned in Learn brings its example
+  // sentence along, as the Add sentence button on its page would add it:
+  // into the word's deck (review.js chooses which), the word as the gap to
+  // write. Its cards come up in Review at once, as any sentence's do.
   document.addEventListener('word-learned', async ({ detail: { word, deckId } }) => {
     if (!settings.addExampleSentences || deckId === null) {
       return;
@@ -1461,7 +1460,7 @@ async function startUp() {
     if (!example) {
       return;
     }
-    await wordsPanel.addSentence(
+    const result = await wordsPanel.addSentence(
       {
         traditional: example.traditional,
         simplified: example.simplified,
@@ -1471,31 +1470,54 @@ async function startUp() {
       },
       deckId,
     );
+    if (result === 'added') {
+      await explainExampleSentence(word, example);
+    }
   });
 
-  // Someone adding example sentences by hand is asked, once, whether to have
-  // them added by themselves (the owner, 2026-11-04), after the third. Only
-  // while tips are on: it is a tip of a kind (tips.firstTime).
-  const SENTENCES_BEFORE_OFFER = 3;
-  document.addEventListener('example-sentence-added', async () => {
-    if (settings.addExampleSentences) {
+  // The first sentence added by itself says what happened, why, and where
+  // to turn it off (the owner, 2026-12-14, when the setting became on by
+  // default). Once per learner (kept with the tips seen, so synced), and
+  // even with tips off: a card turning up unexplained would puzzle anyone.
+  // Not for someone who turned the setting on themselves (the owner,
+  // 2026-12-14): a setting is saved only once it is changed, so one saved
+  // as on was ticked (or the old offer taken), not given by the default.
+  async function explainExampleSentence(word, example) {
+    if ((await getSetting('addExampleSentences', null)) === true) {
       return;
     }
-    // (The words were read afresh before this was sent.)
-    const sentences = studyData.words().filter(isSentence);
-    if (sentences.length < SENTENCES_BEFORE_OFFER || !(await tips.firstTime('exampleSentences'))) {
+    if (!(await tips.firstTime('exampleSentenceAdded', { evenWhenOff: true }))) {
       return;
     }
-    const yes = await ask({
-      question: t('offer.exampleSentences'),
-      detail: t('offer.exampleSentencesDetail'),
-      yes: t('offer.turnOn'),
-      no: t('offer.notNow'),
+    const script = scriptFor(word, settings);
+    const reading = settings.sentenceReading;
+    const writing = settings.sentenceWriting; // 'word', 'sentence' or 'off'
+    // What Review will ask, by the sentence card settings.
+    const inReviewKey = {
+      'true word': 'exampleAdded.readAndGap',
+      'true sentence': 'exampleAdded.readAndWhole',
+      'true off': 'exampleAdded.read',
+      'false word': 'exampleAdded.gap',
+      'false sentence': 'exampleAdded.whole',
+    }[`${Boolean(reading)} ${writing}`];
+    const values = { word: word[script], sentence: example[script], english: example.english };
+    const detail = [
+      t('exampleAdded.sentence', values),
+      ...(inReviewKey ? [t(inReviewKey, values)] : []),
+      t('exampleAdded.why'),
+    ].join(' ');
+    const keep = await ask({
+      question: t('exampleAdded.question', values),
+      detail,
+      yes: t('tips.gotIt'),
+      no: t('exampleAdded.turnOff'),
+      script,
     });
-    if (yes) {
-      await settings.change('addExampleSentences', true);
+    if (!keep) {
+      await settings.change('addExampleSentences', false);
     }
-  });
+  }
+
   // Free practice starts with an example character in the script being learned.
   if (settings.script === 'simplified' && wordInput.value === '學') {
     wordInput.value = '学';

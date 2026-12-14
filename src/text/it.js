@@ -91,9 +91,16 @@ export default {
   'settings.addExampleSentences': "Aggiungi la frase d'esempio di una parola quando la imparo",
   'settings.addExampleSentencesHint':
     'Quando impari una parola in Impara, la sua frase d\'esempio viene aggiunta al mazzo della parola, come farebbe Aggiungi frase sulla pagina della parola, con la parola stessa da completare quando scrivi. Le sue carte arrivano subito nel Ripasso.',
-  'offer.exampleSentences': 'Aggiungere le frasi d\'esempio automaticamente?',
-  'offer.exampleSentencesDetail': "Ogni parola che impari in Impara può portare con sé la sua frase d'esempio, nel mazzo della parola. Puoi cambiarlo in Impostazioni › Studio quotidiano.",
-  'offer.turnOn': 'Attiva',
+  'exampleAdded.question': 'Con {word} è arrivata una frase d\'esempio',
+  'exampleAdded.sentence': '«{sentence}» ({english}) ora è nel tuo mazzo.',
+  'exampleAdded.readAndGap': 'Nel Ripasso la leggerai e scriverai {word} nello spazio vuoto.',
+  'exampleAdded.readAndWhole': 'Nel Ripasso la leggerai e la scriverai per intero.',
+  'exampleAdded.read': 'Nel Ripasso la leggerai.',
+  'exampleAdded.gap': 'Nel Ripasso scriverai {word} nello spazio vuoto.',
+  'exampleAdded.whole': 'Nel Ripasso la scriverai per intero.',
+  'exampleAdded.why':
+    'Vedere una parola usata in una frase aiuta a ricordarla, e a ricordare come si usa. Per non aggiungerne più, disattiva questa opzione in Impostazioni › Cinese, sotto Frasi.',
+  'exampleAdded.turnOff': 'Disattiva',
   'offer.notNow': 'Non ora',
   'settings.lessons': 'Nel Ripasso, insegna prima di verificare',
   'settings.lessonsHint':

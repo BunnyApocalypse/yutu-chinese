@@ -4,6 +4,7 @@
 // do.
 
 import { t } from './text.js';
+import { fillMixed } from './lang.js';
 
 const byId = (id) => document.getElementById(id);
 
@@ -14,17 +15,25 @@ const byId = (id) => document.getElementById(id);
 // yes:      the wording of the button that goes ahead ("Remove")
 // no:       the wording of the one that does not; left out, there is only
 //           the one button (for a message that is not a question)
+// script:   'traditional' or 'simplified' when the text has Chinese in it,
+//           to mark that as Chinese for screen readers and fonts
 //
 // Returns a promise for true if the first button was tapped, false for the
 // other one or the Esc key.
 // The question being asked: { answer, resolve }, until the panel closes.
 let asking = null;
 
-export function ask({ question, detail = '', yes, no = t('common.cancel') }) {
+export function ask({ question, detail = '', yes, no = t('common.cancel'), script = null }) {
   const dialog = byId('confirm-dialog');
   listenOnce(dialog);
-  byId('confirm-question').textContent = question;
-  byId('confirm-detail').textContent = detail;
+  if (script) {
+    // Chinese in the text is marked as Chinese in that script (lang.js).
+    fillMixed(byId('confirm-question'), question, script);
+    fillMixed(byId('confirm-detail'), detail, script);
+  } else {
+    byId('confirm-question').textContent = question;
+    byId('confirm-detail').textContent = detail;
+  }
   byId('confirm-yes').textContent = yes;
   const noButton = byId('confirm-no');
   noButton.textContent = no || '';

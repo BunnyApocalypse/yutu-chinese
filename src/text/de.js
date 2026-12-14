@@ -91,10 +91,16 @@ export default {
   'settings.addExampleSentences': 'Beispielsatz eines Worts hinzufügen, wenn ich es lerne',
   'settings.addExampleSentencesHint':
     'Lernst du ein Wort unter „Lernen“, kommt sein Beispielsatz in den Stapel des Worts, so wie „Satz hinzufügen“ auf der Seite des Worts ihn hinzufügen würde, mit dem Wort als Lücke zum Schreiben. Seine Karten kommen sofort unter „Wiederholen“ dran.',
-  'offer.exampleSentences': 'Beispielsätze automatisch hinzufügen?',
-  'offer.exampleSentencesDetail':
-    'Jedes Wort, das du unter „Lernen“ lernst, kann seinen Beispielsatz in den Stapel des Worts mitbringen. Du kannst das unter Einstellungen › Tägliches Lernen ändern.',
-  'offer.turnOn': 'Einschalten',
+  'exampleAdded.question': 'Mit {word} kam ein Beispielsatz',
+  'exampleAdded.sentence': '„{sentence}“ ({english}) ist jetzt in deinem Stapel.',
+  'exampleAdded.readAndGap': 'Unter „Wiederholen“ liest du ihn und schreibst {word} in die Lücke.',
+  'exampleAdded.readAndWhole': 'Unter „Wiederholen“ liest du ihn und schreibst ihn ganz.',
+  'exampleAdded.read': 'Unter „Wiederholen“ liest du ihn.',
+  'exampleAdded.gap': 'Unter „Wiederholen“ schreibst du {word} in die Lücke.',
+  'exampleAdded.whole': 'Unter „Wiederholen“ schreibst du ihn ganz.',
+  'exampleAdded.why':
+    'Ein Wort in einem Satz zu sehen hilft, es zu behalten und zu wissen, wie man es benutzt. Um keine mehr hinzuzufügen, schalte das unter Einstellungen › Chinesisch bei „Sätze“ aus.',
+  'exampleAdded.turnOff': 'Ausschalten',
   'offer.notNow': 'Nicht jetzt',
   'settings.lessons': 'Beim Wiederholen erst beibringen, dann abfragen',
   'settings.lessonsHint':

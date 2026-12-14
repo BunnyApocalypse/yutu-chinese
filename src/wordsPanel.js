@@ -334,13 +334,9 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
     ownTipSaved: (word) => data.keep({ words: [word] }),
     // Shown as added once it is saved, while the rest of the app reads it
     // afresh behind the page (2026-11-06: waiting for that took seconds on a
-    // tablet). Added by hand: main.js may then offer to add them by itself,
-    // once the words are read.
+    // tablet).
     addSentence: async (sentence, deckId) => {
-      const { result, word, refreshed } = await sentenceForm.saveSentence(sentence, deckId);
-      if (result === 'added') {
-        refreshed.then(() => document.dispatchEvent(new CustomEvent('example-sentence-added')));
-      }
+      const { result, word } = await sentenceForm.saveSentence(sentence, deckId);
       return { result, word };
     },
     addEntry: (entry, deckId) => addEntry(entry, deckId),
