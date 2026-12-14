@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-import { planSpeech, spokenSyllables, wordFileName } from '../src/speechPlan.js';
+import { planSpeech, spokenSyllables, wordFileName, sentenceKey, sentenceRecording } from '../src/speechPlan.js';
 import { wordFileName as copiedFileName, hasOneReading } from '../scripts/copy-audio.js';
 import { BASICS_RECORDINGS } from '../src/basicsSounds.js';
 
@@ -88,4 +88,19 @@ test('a word recorded for this app is played for exactly its reading', () => {
   assert.equal(planSpeech(word('星期天', 'Xing1qi1tian1'), null, withOwn).kind, 'word');
   // Another reading asked for (a Taiwan one) is not what was recorded.
   assert.notEqual(planSpeech(word('说话', 'shuo1hua4', '說話'), 'shuo1hua5', withOwn).file, 'r/8bf4-8bdd_shuo1hua4');
+});
+
+test('a sentence is played only from its own recording, found by its characters', () => {
+  const index = { words: new Set(['说话']), syllables: new Set(['hai2', 'zi5', 'men5', 'dou1', 'zai4', 'shuo1', 'hua4']), sentences: new Set(['孩子们都在说话']) };
+  const sentence = { kind: 'sentence', simplified: '孩子们都在说话。', traditional: '孩子們都在說話。', pinyin: 'Háizimen dōu zài shuōhuà.' };
+  assert.equal(sentenceKey('孩子们 都在说话。'), '孩子们都在说话');
+  assert.equal(sentenceKey('喂，你好！请问王老师在吗？'), '喂你好请问王老师在吗');
+  assert.deepEqual(planSpeech(sentence, sentence.pinyin, index), { kind: 'word', file: `p/${wordFileName('孩子们都在说话')}` });
+  assert.equal(sentenceRecording('孩子们都在说话', index), `p/${wordFileName('孩子们都在说话')}`);
+  // Another sentence: neither its syllables nor the device's voice.
+  const other = { ...sentence, simplified: '他在说话。' };
+  assert.deepEqual(planSpeech(other, other.pinyin, index), { kind: 'none' });
+  assert.equal(sentenceRecording('他在说话。', index), null);
+  // An index without sentences (an older index.json).
+  assert.deepEqual(planSpeech(sentence, sentence.pinyin, { words: new Set(), syllables: new Set() }), { kind: 'none' });
 });

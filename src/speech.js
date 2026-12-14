@@ -6,7 +6,7 @@
 // without a connection. (All of them can be saved at once from Settings;
 // see offline.js.)
 
-import { planSpeech } from './speechPlan.js';
+import { planSpeech, sentenceRecording } from './speechPlan.js';
 
 // BASE_URL is the folder the app is served from.
 const BASE = import.meta.env.BASE_URL;
@@ -24,7 +24,7 @@ const AUDIO_CACHE = 'offline-audio';
 // and is kept for next time.
 const NETWORK_WAIT_MS = 1500;
 
-// What recordings there are, read once: { words: Set, syllables: Set, readings: Set }.
+// What recordings there are, read once: { words, syllables, readings, sentences }, Sets.
 let indexPromise = null;
 function loadIndex() {
   if (!indexPromise) {
@@ -32,12 +32,17 @@ function loadIndex() {
       .then((response) => response.json())
       .then((index) => {
         refreshReplaced(index);
-        return { words: new Set(index.words), syllables: new Set(index.syllables), readings: new Set(index.readings || []) };
+        return {
+          words: new Set(index.words),
+          syllables: new Set(index.syllables),
+          readings: new Set(index.readings || []),
+          sentences: new Set(index.sentences || []),
+        };
       })
       // Without the list (no connection yet, say) only the device's voice is left.
       .catch(() => {
         indexPromise = null;
-        return { words: new Set(), syllables: new Set(), readings: new Set() };
+        return { words: new Set(), syllables: new Set(), readings: new Set(), sentences: new Set() };
       });
   }
   return indexPromise;
@@ -243,6 +248,9 @@ export async function speak(word, reading, region, volume = 1) {
   requests += 1;
   const asked = requests;
   const plan = planSpeech(word, reading, await loadIndex());
+  if (plan.kind === 'none') {
+    return null;
+  }
   if (plan.kind !== 'voice') {
     try {
       const played = await playRecordings(plan.kind === 'word' ? [plan.file] : plan.files, volume, asked);
@@ -258,4 +266,17 @@ export async function speak(word, reading, region, volume = 1) {
   return speakWithVoice(word.simplified === word.traditional ? word.simplified : word[region === 'taiwan' ? 'traditional' : 'simplified'], region, volume)
     ? 'voice'
     : null;
+}
+
+// Whether there is a recording of this sentence (by its simplified
+// characters): the loudspeaker beside an example sentence, and a sentence
+// card's, are shown only then (the owner, 2026-12-14).
+export async function hasSentenceRecording(simplified) {
+  return sentenceRecording(simplified, await loadIndex()) !== null;
+}
+
+// Plays the recording of a sentence. Returns false if it could not be.
+export async function speakSentence(simplified, volume = 1) {
+  const file = sentenceRecording(simplified, await loadIndex());
+  return file ? playRecording(file, volume) : false;
 }

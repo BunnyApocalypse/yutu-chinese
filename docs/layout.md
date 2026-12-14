@@ -64,6 +64,7 @@
 - `src/confirm.js`: the app's own panel for asking before something that cannot be undone.
 - `src/sentences.js`: sentences as things to study (`docs/word-page.md`). Plain calculation.
 - `src/speechPlan.js`, `src/speech.js`: speaking a word (`docs/word-page.md`): which recordings to play, as plain calculation, and playing them.
+- `src/sentenceListen.js`: the loudspeaker at the end of an example sentence (card tip, word page), shown only for a sentence with a recording.
 - `scripts/copy-audio.js`, `data/audio-cmn/`: the recordings, and the script that puts them in the git-ignored `public/audio/` under plain file names with an `index.json` listing them.
 - `scripts/cut-recordings.js` (tests: `tests/cutRecordings.test.js`): cuts the native speaker's batch WAVs (git-ignored `local/recording/wav/`) into one cleaned WAV per syllable, word and sentence (`local/recording/cut/`), checked against the recording guide's list; run by hand. `scripts/encode-recordings.js` makes MP3s of them with ffmpeg into `data/audio-yutu/` (her 43 syllables so far), which `copy-audio.js` prefers to audio-cmn's; `tests/browser/recordingsRefresh.browser.js` checks a replaced recording reaches a device that kept the old one.
 - `data/makemeahanzi/`: how each character is built (parts, radical, meaning part and sound part), LGPL-3.0; used by the word page.

@@ -2593,6 +2593,24 @@ button.slot {
   color: var(--muted);
 }
 
+/* An example sentence with the loudspeaker of its recording at its end
+   (sentenceListen.js; draft A, the owner, 2026-12-14). The sentence keeps
+   its own margins, so nothing moves when there is no recording. */
+.sentence-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-small);
+}
+
+.sentence-row > p {
+  flex: 1;
+  min-width: 0;
+}
+
+.sentence-row > button.sentence-listen {
+  margin-top: var(--space-tiny);
+}
+
 .face-tip-more {
   align-self: flex-start;
   /* Inside the card's face, which cannot grow: as tall as its text. */

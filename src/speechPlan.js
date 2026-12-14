@@ -1,7 +1,8 @@
 // Working out how a word is to be spoken. Plain calculation, no page and no
 // sound; speech.js does the playing.
 //
-// There are three ways, tried in this order:
+// A sentence is spoken only from a recording of it (sentenceRecording below).
+// A word has three ways, tried in this order:
 //   1. A recording of the word itself (data/audio-cmn/words). They are named
 //      by the word's characters, so a recording speaks the word's usual
 //      (mainland) reading, whatever the card says.
@@ -27,6 +28,21 @@ export const wordFileName = (word) =>
 // by scripts/copy-audio.js.
 export const readingKey = (simplified, pinyin) => `${simplified}|${pinyin.toLowerCase()}`;
 export const readingFileName = (simplified, pinyin) => `${wordFileName(simplified)}_${pinyin.toLowerCase()}`;
+
+// A sentence read by the native speaker (data/audio-yutu/sentences, named
+// by the sentence): known by its simplified characters with punctuation and
+// spaces left out, so 孩子们都在说话。 and 孩子们都在说话 are one, whether it
+// is shown as a word's example or is a sentence card of its own. Listed in
+// index.json's `sentences` by this key; the file is p/<wordFileName(key)>.
+// The same function is used by scripts/copy-audio.js.
+export const sentenceKey = (simplified) => simplified.replace(/[\p{P}\p{S}\s]/gu, '');
+export const sentenceFileName = (simplified) => `p/${wordFileName(sentenceKey(simplified))}`;
+
+// The file of a sentence's recording ("p/5b69-…"), or null if it has none.
+// index: as for planSpeech
+export function sentenceRecording(simplified, index) {
+  return index.sentences?.has(sentenceKey(simplified)) ? sentenceFileName(simplified) : null;
+}
 
 const toneOf = (syllable) => Number(syllable.at(-1));
 const withTone = (syllable, tone) => syllable.slice(0, -1) + tone;
@@ -72,13 +88,21 @@ export function spokenSyllables(chars, syllables) {
 // word:    the word record (simplified, traditional, pinyin)
 // reading: the reading to speak, as stored (e.g. the Taiwan reading where
 //          that is the one shown); word.pinyin if left out
-// index:   what recordings there are: { words: Set, syllables: Set }
+// index:   what recordings there are: { words, syllables, readings, sentences }, Sets
 //
 // Returns one of
 //   { kind: 'word', file }           a recording of the word: "w/5b66-4e60"
 //   { kind: 'syllables', files }     its syllables: ["s/xue2", "s/xi2"]
 //   { kind: 'voice', text }          the device's voice, reading the characters
+//   { kind: 'none' }                 a sentence with no recording: not spoken
+//                                    (the owner, 2026-12-14: its syllables one
+//                                    by one sound choppy, and Firefox on
+//                                    Android has no voice)
 export function planSpeech(word, reading, index) {
+  if (word.kind === 'sentence') {
+    const file = sentenceRecording(word.simplified, index);
+    return file ? { kind: 'word', file } : { kind: 'none' };
+  }
   const wanted = reading || word.pinyin;
   // Recorded for this app (data/audio-yutu/words): named by the word and the
   // reading spoken, so used for exactly that reading, a character with

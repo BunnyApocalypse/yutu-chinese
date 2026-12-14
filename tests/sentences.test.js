@@ -63,10 +63,11 @@ test('a sentence is a word record of its own kind', () => {
 test('the rest of the app copes with a sentence\'s pinyin', () => {
   const record = sentenceRecord(example, 0, 'chinese', 1);
   // It is shown as it is, has no syllables to check tones against, and is
-  // left to the device's voice.
+  // spoken only from a recording of it (the owner, 2026-12-14).
   assert.equal(formatPinyin(record.pinyin), 'Wǒmen shì tóngxué.');
   assert.deepEqual(splitSyllables(record.pinyin), []);
-  assert.deepEqual(planSpeech(record, record.pinyin, { words: new Set(), syllables: new Set() }), { kind: 'voice', text: '我们是同学。' });
+  assert.deepEqual(planSpeech(record, record.pinyin, { words: new Set(), syllables: new Set() }), { kind: 'none' });
+  assert.equal(planSpeech(record, record.pinyin, { words: new Set(), syllables: new Set(), sentences: new Set(['我们是同学']) }).kind, 'word');
 });
 
 test('a sentence\'s writing card asks for its cloze word or for all of it', () => {

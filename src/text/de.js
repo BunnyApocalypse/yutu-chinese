@@ -1378,7 +1378,7 @@ export default {
   'credits.dictionaryAndTonesCc': '<b>Wörterbuch und Töne:</b> <a href="https://cc-cedict.org" target="_blank" rel="noopener">CC-CEDICT</a>. Creative Commons Attribution-ShareAlike 4.0.',
   'credits.measureWords': '<b>Zählwörter:</b> <a href="https://cc-cedict.org" target="_blank" rel="noopener">CC-CEDICT</a> und <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> (über den Auszug von kaikki.org). Creative Commons Attribution-ShareAlike 4.0.',
   'credits.recordingsAudioCmnSyllables': '<b>Aufnahmen:</b> <a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noopener">audio-cmn</a>: Silben gesprochen von Chen Wang, Wörter gesprochen von Yue Tan (Shtooka-Projekt), gesammelt von Hugo Lopez. Creative Commons Attribution-ShareAlike.',
-  'credits.recordingsYutu': '<b>Für diese App gemachte Aufnahmen:</b> Silben und Wörter, gesprochen von <span lang="zh-Hans">查荣</span>, Muttersprachlerin aus der Inneren Mongolei. Creative Commons Attribution-ShareAlike 4.0.',
+  'credits.recordingsYutu': '<b>Für diese App gemachte Aufnahmen:</b> Silben, Wörter und Sätze, gesprochen von <span lang="zh-Hans">查荣</span>, Muttersprachlerin aus der Inneren Mongolei. Creative Commons Attribution-ShareAlike 4.0.',
   'credits.howCharactersAreBuilt':
     '<b>Aufbau der Schriftzeichen:</b> das Wörterbuch von Make Me a Hanzi (aus Unihan und CJKlib). GNU Lesser General Public License. Mit CC-CEDICT zeigt es auch, welche Teile sich zwischen traditionell und vereinfacht ändern, geprüft an den Standardzeichen Taiwans und Festlandchinas aus Unihan von Unicode (Unicode License).',
   'credits.learningTipsAndExample':
@@ -1428,6 +1428,7 @@ export default {
   'page.repeatLesson': 'Lektion wiederholen',
   'page.learnItNow': 'Jetzt lernen',
   'page.hearIt': 'Anhören',
+  'sentence.hearIt': 'Satz anhören',
   'page.learningTips': 'Lerntipps',
   'page.noteNativeAndSources': "Von einem KI-Modell geschrieben. Eine Person mit Chinesisch als Muttersprache hat diesen Tipp und seinen Beispielsatz gelesen, und alles, was er über seine Zeichen sagt (Bedeutungen, Lesungen, Bestandteile, Herkunft), wurde in Wiktionary, Make Me a Hanzi oder CC-CEDICT gefunden.",
   'page.noteSources': "Von einem KI-Modell geschrieben. Alles, was dieser Tipp über seine Zeichen sagt (Bedeutungen, Lesungen, Bestandteile, Herkunft), wurde in Wiktionary, Make Me a Hanzi oder CC-CEDICT gefunden. Seine Hinweise zum Gebrauch und der Beispielsatz wurden nicht geprüft. Keine Person hat ihn geprüft, er kann also Fehler enthalten.",

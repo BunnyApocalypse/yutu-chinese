@@ -6,6 +6,7 @@
 // which opens the word's page.
 
 import { t } from './text.js';
+import { withSentenceListen } from './sentenceListen.js';
 
 function paragraph(className, text) {
   const element = document.createElement('p');
@@ -19,9 +20,11 @@ function paragraph(className, text) {
 // onMore(): opens the word's page
 // tappableText(element, text, script): fills the element with the note, its
 //         Chinese words to be tapped for their reading and meaning (wordPage.js)
+// settings: the app's settings ({ sound, volume }), for the sentence's
+//         loudspeaker (sentenceListen.js)
 //
 // Returns the element to put on the card's face.
-export function cardTip(note, script, onMore, tappableText) {
+export function cardTip(note, script, onMore, tappableText, settings) {
   const tip = document.createElement('div');
   tip.className = 'face-tip';
   // A plain word's note may be empty, leaving only the example sentence.
@@ -35,7 +38,7 @@ export function cardTip(note, script, onMore, tappableText) {
     // can (the owner, 2026-12-06); marked with the script's lang meanwhile.
     const sentence = paragraph('face-tip-sentence', '');
     tappableText(sentence, note.example[script], script);
-    tip.append(sentence, paragraph('face-tip-english', note.example.english));
+    tip.append(withSentenceListen(sentence, note.example.simplified, settings), paragraph('face-tip-english', note.example.english));
   }
   const more = document.createElement('button');
   more.type = 'button';

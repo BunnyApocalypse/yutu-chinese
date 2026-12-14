@@ -68,7 +68,7 @@ import {
   leechesMissedToday,
   withinLeechBudget,
 } from './leeches.js';
-import { speak } from './speech.js';
+import { speak, hasSentenceRecording } from './speech.js';
 import { createStudyLog } from './studyLog.js';
 import { ask } from './confirm.js';
 import { isSentence, sentenceWriting, learnedWhenAdded, shortForm } from './sentences.js';
@@ -1085,11 +1085,26 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // from the start on a meaning card (which shows the word) and on a writing
   // card (whose pinyin can be shown at any time without it counting); and on
   // a pinyin or tone card once the answer is given.
+  let listenOffers = 0;
   function offerListen(wanted) {
+    listenOffers += 1;
+    const offer = listenOffers;
     listenButton.classList.remove('no-sound');
     listenButton.title = t('review.hearTheWord');
     // A radical with no reading is not said aloud (see radicals.js).
     listenButton.hidden = !wanted || settings.sound === 'off' || (current !== null && isRadical(current.word));
+    // A sentence only from its recording: hidden until one is known to be
+    // there, and hidden if there is none (the owner, 2026-12-14).
+    if (!listenButton.hidden && current !== null && isSentence(current.word)) {
+      const { word } = current;
+      listenButton.hidden = true;
+      hasSentenceRecording(word.simplified).then((has) => {
+        // Nothing changed meanwhile (the next card, or the step's answer).
+        if (has && offer === listenOffers && current !== null && current.word === word) {
+          listenButton.hidden = false;
+        }
+      });
+    }
   }
 
   // Speaks the word of the card on screen, in the reading shown for it.
@@ -2277,7 +2292,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       .then((note) => {
         if (note && still()) {
           cardFace.classList.add('with-tip');
-          cardFace.append(cardTip(note, script, openAbout, tappableText));
+          cardFace.append(cardTip(note, script, openAbout, tappableText, settings));
           // The note's own "About this word" takes the place of the card's
           // (in Learn too, at a lesson's first look).
           cardAboutButton.hidden = true;

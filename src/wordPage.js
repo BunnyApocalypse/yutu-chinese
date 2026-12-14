@@ -29,7 +29,8 @@ import { askOwnTip } from './ownTipDialog.js';
 import { deckTree, readyMadeDeck, isReadyMadeGroup } from './decks.js';
 import { fillDeckSelect } from './decksPanel.js';
 import { deckButtonFor } from './deckChooser.js';
-import { speak } from './speech.js';
+import { speak, hasSentenceRecording } from './speech.js';
+import { withSentenceListen } from './sentenceListen.js';
 import { isRadical } from './radicals.js';
 import { isSentence, sentenceId } from './sentences.js';
 import { isDictionaryMeaning, proposeMeaning } from './dictionary.js';
@@ -180,6 +181,14 @@ export function createWordPage({
     button.setAttribute('aria-label', t('page.hearIt'));
     // The same picture as the loudspeaker in Review (index.html).
     button.innerHTML = byId('listen-button').innerHTML;
+    // A sentence is spoken only from its recording: no loudspeaker without
+    // one (the owner, 2026-12-14).
+    if (isSentence(word)) {
+      button.hidden = true;
+      hasSentenceRecording(word.simplified).then((has) => {
+        button.hidden = !has;
+      });
+    }
     button.addEventListener('click', async () => {
       const spoken = await speak(word, reading, region(), getSettings().volume);
       // Another word was asked to be spoken meanwhile: that one is heard.
@@ -355,7 +364,7 @@ export function createWordPage({
       ? [settings.script, settings.script === 'traditional' ? 'simplified' : 'traditional']
       : [settings.script];
     const sentences = [...new Set(scripts.map((script) => note.example[script]))];
-    sentences.forEach((sentence) => {
+    sentences.forEach((sentence, index) => {
       const line = element('p', 'page-sentence');
       const traditional = sentence === note.example.traditional;
       line.lang = traditional ? 'zh-Hant-TW' : 'zh-Hans-CN';
@@ -369,7 +378,8 @@ export function createWordPage({
       }
       // Each word of the sentence can be tapped.
       fillSentence(line, sentence, note.example.pinyin);
-      section.append(line);
+      // Its recording's loudspeaker at the end of the first line only.
+      section.append(index === 0 ? withSentenceListen(line, note.example.simplified, settings) : line);
     });
     section.append(element('p', 'page-pinyin', note.example.pinyin), element('p', 'page-english', note.example.english));
 

@@ -22,7 +22,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { readingKey, readingFileName } from '../src/speechPlan.js';
+import { readingKey, readingFileName, sentenceKey, sentenceFileName } from '../src/speechPlan.js';
 
 const SOURCE = 'data/audio-cmn';
 const OWN = 'data/audio-yutu';
@@ -117,6 +117,13 @@ const ownWord = (name) => {
   return { simplified, pinyin };
 };
 
+// Sentences recorded for this app, named by the sentence, punctuation left
+// out (encode-recordings.js): 孩子们都在说话.mp3; copied to p/ under the
+// Unicode numbers of their characters, as words are.
+const ownSentences = fs.existsSync(`${OWN}/sentences`)
+  ? fs.readdirSync(`${OWN}/sentences`).filter((name) => name.endsWith('.mp3')).sort()
+  : [];
+
 const indexFile = `${TARGET}/index.json`;
 // `replaced`: the syllables whose file is not audio-cmn's own (ours, or a
 // word saying it). A device keeps every recording it has played, so when
@@ -126,6 +133,7 @@ const index = {
   words: words.map(itemOf).sort(),
   syllables: syllables.map(itemOf).sort(),
   readings: ownWords.map((name) => readingKey(ownWord(name).simplified, ownWord(name).pinyin)),
+  sentences: ownSentences.map((name) => sentenceKey(path.basename(name, '.mp3'))),
   replaced: syllables
     .map(itemOf)
     .filter((item) => REPLACED_SYLLABLES[item] || fs.existsSync(`${OWN}/syllables/${item}.mp3`))
@@ -140,7 +148,8 @@ function isUpToDate() {
       existing.words.length === index.words.length &&
       fs.readdirSync(`${TARGET}/w`).length === words.length &&
       fs.readdirSync(`${TARGET}/s`).length === syllables.length &&
-      fs.readdirSync(`${TARGET}/r`).length === ownWords.length
+      fs.readdirSync(`${TARGET}/r`).length === ownWords.length &&
+      fs.readdirSync(`${TARGET}/p`).length === ownSentences.length
     );
   } catch {
     return false;
@@ -154,6 +163,10 @@ if (isUpToDate()) {
   fs.mkdirSync(`${TARGET}/w`, { recursive: true });
   fs.mkdirSync(`${TARGET}/s`, { recursive: true });
   fs.mkdirSync(`${TARGET}/r`, { recursive: true });
+  fs.mkdirSync(`${TARGET}/p`, { recursive: true });
+  for (const name of ownSentences) {
+    fs.copyFileSync(`${OWN}/sentences/${name}`, `${TARGET}/${sentenceFileName(path.basename(name, '.mp3'))}.mp3`);
+  }
   for (const name of ownWords) {
     const { simplified, pinyin } = ownWord(name);
     fs.copyFileSync(`${OWN}/words/${name}`, `${TARGET}/r/${readingFileName(simplified, pinyin)}.mp3`);
@@ -178,5 +191,5 @@ if (isUpToDate()) {
   fs.copyFileSync(`${SOURCE}/README.md`, `${TARGET}/README.md`);
   fs.copyFileSync(`${OWN}/README.md`, `${TARGET}/README-yutu.md`);
   fs.writeFileSync(indexFile, JSON.stringify(index));
-  console.log(`Copied recordings of ${words.length} words and ${syllables.length} syllables to ${TARGET} (${own} syllables and ${ownWords.length} words of our own).`);
+  console.log(`Copied recordings of ${words.length} words and ${syllables.length} syllables to ${TARGET} (${own} syllables, ${ownWords.length} words and ${ownSentences.length} sentences of our own).`);
 }

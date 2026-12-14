@@ -1377,7 +1377,7 @@ export default {
   'credits.measureWords':
     '<b>Classificatori:</b> <a href="https://cc-cedict.org" target="_blank" rel="noopener">CC-CEDICT</a> e <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> (tramite l\'estratto di kaikki.org). Creative Commons Attribution-ShareAlike 4.0.',
   'credits.recordingsAudioCmnSyllables': '<b>Registrazioni:</b> <a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noopener">audio-cmn</a>: sillabe pronunciate da Chen Wang, parole pronunciate da Yue Tan (progetto Shtooka), raccolte da Hugo Lopez. Creative Commons Attribution-ShareAlike.',
-  'credits.recordingsYutu': '<b>Registrazioni fatte per questa app:</b> sillabe e parole pronunciate da <span lang="zh-Hans">查荣</span>, madrelingua della Mongolia Interna. Creative Commons Attribution-ShareAlike 4.0.',
+  'credits.recordingsYutu': '<b>Registrazioni fatte per questa app:</b> sillabe, parole e frasi pronunciate da <span lang="zh-Hans">查荣</span>, madrelingua della Mongolia Interna. Creative Commons Attribution-ShareAlike 4.0.',
   'credits.howCharactersAreBuilt': '<b>Come sono costruiti i caratteri:</b> il dizionario di Make Me a Hanzi (da Unihan e CJKlib). GNU Lesser General Public License. Con CC-CEDICT, indica anche quali parti cambiano tra tradizionale e semplificato, verificate sui caratteri standard di Taiwan e della Cina continentale elencati in Unihan di Unicode (Unicode License).',
   'credits.learningTipsAndExample':
     '<b>Consigli di studio e frasi d\'esempio:</b> scritti per questa app da un modello di IA (Claude di Anthropic), con l\'aiuto di <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> per le origini dei caratteri. Creative Commons Attribution-ShareAlike 4.0. Nessun madrelingua li ha controllati riga per riga: potrebbero essere sbagliati. Alcuni sono stati letti da un madrelingua, o le loro affermazioni sui caratteri sono state controllate su Wiktionary, Make Me a Hanzi e CC-CEDICT; per quelli sulle dinastie cinesi, la parte storica è stata controllata su <a href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a>: il riquadro accanto a ogni consiglio indica quale controllo ha avuto.',
@@ -1426,6 +1426,7 @@ export default {
   'page.repeatLesson': 'Ripeti la lezione',
   'page.learnItNow': 'Impara ora',
   'page.hearIt': 'Ascolta',
+  'sentence.hearIt': 'Ascolta la frase',
   'page.learningTips': 'Consigli di studio',
   'page.noteNativeAndSources': "Scritto da un modello di IA. Una persona di madrelingua cinese ha letto questo consiglio e la sua frase d'esempio, e tutto ciò che dice dei suoi caratteri (significati, letture, componenti, origine) è stato trovato in Wiktionary, Make Me a Hanzi o CC-CEDICT.",
   'page.noteSources': "Scritto da un modello di IA. Tutto ciò che questo consiglio dice dei suoi caratteri (significati, letture, componenti, origine) è stato trovato in Wiktionary, Make Me a Hanzi o CC-CEDICT. Le osservazioni sull'uso e la frase d'esempio non sono state verificate. Nessuna persona l'ha verificato, quindi potrebbe essere sbagliato.",
