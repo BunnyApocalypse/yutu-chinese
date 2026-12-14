@@ -1,6 +1,6 @@
 # Recordings made for Yutu Chinese
 
-Spoken Mandarin recorded for this app by 查荣, a native speaker from mainland China, in standard Putonghua, with simplified characters as the text.
+Spoken Mandarin recorded for this app by 查荣, a native speaker from Inner Mongolia, in standard Putonghua, with simplified characters as the text.
 
 - `syllables/<pinyin><tone>.mp3` (`v` stands for ü; tone 5 is the neutral tone): the 43 syllables whose audio-cmn recording was faulty, cut and joined in the middle of the vowel so that the pitch jumps (`docs/word-page.md`). `scripts/copy-audio.js` plays these in place of audio-cmn's.
 
@@ -12,4 +12,4 @@ Recorded in 2026 for this project with a Blue Yeti microphone in Audacity, in ba
 
 ## License
 
-Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), <https://creativecommons.org/licenses/by-sa/4.0/>, as the speaker agreed (2026-12-12). Credit: recorded for Yutu Chinese (玉兔中文) by 查荣, a native speaker from mainland China (credited by this name at her wish, 2026-12-14). The recordings are not covered by the GPL that applies to the app's code; they are kept as separate files that the app plays.
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), <https://creativecommons.org/licenses/by-sa/4.0/>, as the speaker agreed (2026-12-12). Credit: recorded for Yutu Chinese (玉兔中文) by 查荣, a native speaker from Inner Mongolia (credited by this name at her wish, 2026-12-14). The recordings are not covered by the GPL that applies to the app's code; they are kept as separate files that the app plays.
