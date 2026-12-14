@@ -91,9 +91,17 @@ export default {
   'settings.reviewStartHint': 'With many cards to do, Review first asks whether to review all of them or a set number, such as 50, and stops after that many. Turned off, Review starts on all of them at once.',
   'settings.addExampleSentences': "Add a word's example sentence when I learn it",
   'settings.addExampleSentencesHint': "When you learn a word in Learn, its example sentence is added to the word's deck, as Add sentence on the word's page would add it, with the word as the gap to write. Its cards come up in Review at once.",
-  'offer.exampleSentences': 'Add example sentences by themselves?',
-  'offer.exampleSentencesDetail': "Each word you learn in Learn can bring its example sentence along, into the word's deck. You can change this in Settings › Daily study.",
-  'offer.turnOn': 'Turn on',
+  // The first example sentence added by itself (main.js, explainExampleSentence).
+  'exampleAdded.question': 'An example sentence came with {word}',
+  'exampleAdded.sentence': '“{sentence}” ({english}) is now in your deck.',
+  'exampleAdded.readAndGap': 'In Review you will read it, and write {word} in its gap.',
+  'exampleAdded.readAndWhole': 'In Review you will read it, and write it whole.',
+  'exampleAdded.read': 'In Review you will read it.',
+  'exampleAdded.gap': 'In Review you will write {word} in its gap.',
+  'exampleAdded.whole': 'In Review you will write it whole.',
+  'exampleAdded.why':
+    'Seeing a word used in a sentence helps you remember it, and how it is used. To stop adding them, turn this off in Settings › Chinese, under Sentences.',
+  'exampleAdded.turnOff': 'Turn off',
   'offer.notNow': 'Not now',
   'settings.lessons': 'In Review, teach before testing',
   'settings.lessonsHint':

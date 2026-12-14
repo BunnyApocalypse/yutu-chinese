@@ -1,14 +1,15 @@
 // A word's example sentence added by itself when the word is learned (the
-// setting addExampleSentences, off by default), and the offer to turn that
-// on once some sentences have been added by hand (main.js; the owner,
-// 2026-11-04).
+// setting addExampleSentences, on by default since 2026-12-14; the owner,
+// 2026-11-04), and the pop-up explaining the first one (main.js,
+// explainExampleSentence; the owner, 2026-12-14). The harness switches the
+// setting off at start, as for every browser test.
 //
 // Run with: npm run test:browser -- tests/browser/exampleSentences.browser.js
 
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { startApp, startBrowsers, reloadApp, tap, waitUntil, openLearn, openDeckPage, openSettings } from './harness.js';
+import { startApp, startBrowsers, reloadApp, tap, waitUntil, openLearn } from './harness.js';
 
 // Words of HSK 3.0 level 1 with an example sentence in their notes.
 const WORDS = [
@@ -16,6 +17,7 @@ const WORDS = [
   ['朋友', '朋友', 'peng2you5', 'friend', '她是我的好朋友。|sentence'],
   ['老師', '老师', 'lao3shi1', 'teacher', '老師好！|sentence'],
   ['學生', '学生', 'xue2sheng5', 'student', '我們班有二十個學生。|sentence'],
+  ['學校', '学校', 'xue2xiao4', 'school', '我的學校很大。|sentence'],
 ];
 
 describe('example sentences added by themselves', { concurrency: false }, () => {
@@ -84,78 +86,105 @@ describe('example sentences added by themselves', { concurrency: false }, () => 
     assert.deepEqual(errors, [], 'the page threw errors');
   });
 
-  it('adds nothing while the setting is off (the default)', async () => {
+  // The pop-up explaining a sentence added (confirm.js's panel).
+  const explained = `document.getElementById('confirm-dialog').open`;
+
+  // Waits until the sentence with this ID is saved.
+  async function waitForSentence(id) {
+    let ids = [];
+    for (let tries = 0; tries < 50 && !ids.includes(id); tries++) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      ids = await sentenceIds();
+    }
+    assert.ok(ids.includes(id), `${id} added`);
+  }
+
+  // The setting as saved (undefined: never changed, so the default).
+  const savedSetting = async () =>
+    (
+      await inDatabase(`stores.settings.get('addExampleSentences').onsuccess = (event) => {
+        result.setting = event.target.result?.value;
+      };`)
+    ).setting;
+
+  it('adds nothing while the setting is off', async () => {
     await openLearn(page);
     await learnOne('我們');
     await new Promise((resolve) => setTimeout(resolve, 500));
     assert.deepEqual(await sentenceIds(), []);
   });
 
-  it('adds the example sentence of a word learned, in its deck, the word as the gap', async () => {
-    await openSettings(page, 'settings-studying');
-    await page.evaluate(`document.getElementById('example-sentences-checkbox').click()`);
-    await tap(page, 'settings-close');
+  it('is on by default, for a device that never changed it', async () => {
+    await inDatabase(`stores.settings.delete('addExampleSentences');`);
+    await reloadApp(page);
+    assert.equal(await page.evaluate(`document.getElementById('example-sentences-checkbox').checked`), true);
+  });
+
+  it('adds the example sentence of a word learned, in its deck, the word as the gap, and explains the first, even with tips off', async () => {
+    assert.equal(await page.evaluate(`document.getElementById('tips-checkbox').checked`), false);
     await openLearn(page);
     await learnOne('朋友');
-    let ids = [];
-    for (let tries = 0; tries < 50 && ids.length === 0; tries++) {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      ids = await sentenceIds();
-    }
-    assert.deepEqual(ids, ['她是我的好朋友。|sentence']);
+    await waitForSentence('她是我的好朋友。|sentence');
     const { sentence } = await inDatabase(`stores.words.get('她是我的好朋友。|sentence').onsuccess = (event) => {
       result.sentence = event.target.result;
     };`);
     assert.deepEqual(sentence.cloze, { traditional: '朋友', simplified: '朋友' });
     assert.deepEqual(sentence.decks, ['chinese']);
     assert.equal(sentence.definition, 'She is my good friend.');
+
+    await waitUntil(page, explained, 'the pop-up');
+    assert.equal(await page.evaluate(`document.getElementById('confirm-question').textContent`), 'An example sentence came with 朋友');
+    const detail = await page.evaluate(`document.getElementById('confirm-detail').textContent`);
+    assert.match(detail, /“她是我的好朋友。” \(She is my good friend\.\) is now in your deck\./);
+    assert.match(detail, /In Review you will read it, and write 朋友 in its gap\./);
+    assert.match(detail, /Settings › Chinese, under Sentences/);
+    // Its Chinese is marked as Chinese, in the script of the word's cards.
+    assert.equal(await page.evaluate(`document.querySelector('#confirm-detail span[lang]')?.lang`), 'zh-Hant-TW');
+    await tap(page, 'confirm-yes');
+    await waitUntil(page, `!${explained}`, 'the pop-up closed');
+    assert.notEqual(await savedSetting(), false);
   });
 
-  it('offers the setting once, after the third sentence added by hand, while tips are on', async () => {
+  it('explains only the first', async () => {
+    await openLearn(page);
+    await learnOne('老師');
+    await waitForSentence('老師好！|sentence');
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    assert.equal(await page.evaluate(explained), false);
+  });
+
+  it('explains nothing to someone who turned the setting on themselves', async () => {
+    // Saved as on: ticked by the learner, not given by the default.
     await inDatabase(`
-      stores.settings.put({ key: 'addExampleSentences', value: false });
-      stores.settings.put({ key: 'tipsOn', value: true });
-      stores.settings.put({ key: 'tipsSeen', value: ['grades', 'lesson', 'verdict', 'gestures', 'decks', 'deckRows', 'ready', 'wordPage'] });
+      stores.settings.put({ key: 'tipsSeen', value: [] });
+      stores.settings.put({ key: 'addExampleSentences', value: true });
     `);
     await reloadApp(page);
-    // Adds the example sentence of the word with this ID from its page. (Its
-    // row begins with the word; a sentence's row may too, but has a 。 or ！.)
-    const addFromPage = async (wordId) => {
-      await openDeckPage(page);
-      const [traditional] = wordId.split('|');
-      await page.evaluate(`[...document.querySelectorAll('#word-list li button')].find((button) => button.textContent.startsWith('${traditional}') && !/[。！]/.test(button.textContent)).click()`);
-      await waitUntil(page, `document.getElementById('word-page').dataset.shown === '${wordId}'`, 'the word\'s page');
-      await waitUntil(page, `document.querySelector('#word-page-body .page-add-sentence')`, 'Add sentence');
-      await page.evaluate(`document.querySelector('#word-page-body .page-add-sentence button:not(.deck-choice-button)').click()`);
-      await waitUntil(page, `document.querySelector('#word-page-body .page-sentence-studied')`, 'the sentence added');
-    };
-    const offered = `document.getElementById('confirm-dialog').open`;
-    // One sentence already (added when 朋友 was learned): the second added by
-    // hand asks nothing, the third brings the offer.
-    await addFromPage('我們|wo3men5');
+    await openLearn(page);
+    await learnOne('學生');
+    await waitForSentence('我們班有二十個學生。|sentence');
     await new Promise((resolve) => setTimeout(resolve, 500));
-    assert.equal(await page.evaluate(offered), false);
-    await tap(page, 'word-page-close');
-    await addFromPage('學生|xue2sheng5');
-    await waitUntil(page, offered, 'the offer');
-    assert.match(await page.evaluate(`document.getElementById('confirm-dialog').textContent`), /Add example sentences by themselves\?/);
-    await tap(page, 'confirm-yes');
-    await waitUntil(page, `!${offered}`, 'the offer closed');
-    // Saved a moment after the answer.
-    let setting = false;
-    for (let tries = 0; tries < 50 && !setting; tries++) {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      ({ setting } = await inDatabase(`stores.settings.get('addExampleSentences').onsuccess = (event) => {
-        result.setting = event.target.result?.value;
-      };`));
-    }
-    assert.equal(setting, true);
-    await tap(page, 'word-page-close');
-    // Not again: switched off, a fourth added by hand asks nothing.
-    await inDatabase(`stores.settings.put({ key: 'addExampleSentences', value: false });`);
+    assert.equal(await page.evaluate(explained), false);
+  });
+
+  it('"Turn off" switches the setting off', async () => {
+    // Back to the default, the pop-up not yet seen.
+    await inDatabase(`
+      stores.settings.put({ key: 'tipsSeen', value: [] });
+      stores.settings.delete('addExampleSentences');
+    `);
     await reloadApp(page);
-    await addFromPage('老師|lao3shi1');
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    assert.equal(await page.evaluate(offered), false);
+    await openLearn(page);
+    await learnOne('學校');
+    await waitForSentence('我的學校很大。|sentence');
+    await waitUntil(page, explained, 'the pop-up');
+    await tap(page, 'confirm-no');
+    await waitUntil(page, `!${explained}`, 'the pop-up closed');
+    let setting;
+    for (let tries = 0; tries < 50 && setting !== false; tries++) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      setting = await savedSetting();
+    }
+    assert.equal(setting, false);
   });
 });

@@ -78,7 +78,10 @@ const MAX_NEW_WORDS_PER_DAY = 50;
 //                   (review.js; the owner, 2026-10-22)
 //   addExampleSentences: true to make cards from a word's example sentence
 //                   when the word is learned in Learn, in its deck (main.js;
-//                   the owner, 2026-11-04). Off by default.
+//                   the owner, 2026-11-04). On by default since
+//                   2026-12-14 (the owner), for everyone who has not
+//                   changed it; the first sentence added explains itself
+//                   (main.js).
 //   lessons:        true to teach a word before it is first written from
 //                   memory (tones, tracing; see review.js)
 //   traceLeeches:   true to trace a writing leech's missed characters once,
@@ -211,7 +214,7 @@ export async function createSettings(elements, onChange) {
     traceLeeches: await getSetting('traceLeeches', true),
     knownChars: await getSetting('knownChars', []),
     reviewStart: await getSetting('reviewStart', true),
-    addExampleSentences: await getSetting('addExampleSentences', false),
+    addExampleSentences: await getSetting('addExampleSentences', true),
     strokeCountInReview: await getSetting('strokeCountInReview', false),
     mistakeCount: await getSetting('mistakeCount', true),
     hintCountsAs: await getSetting('hintCountsAs', 'missed'),
