@@ -25,6 +25,7 @@ import {
   causeOfAnswer,
   leechesMissedToday,
   withinLeechBudget,
+  countsTowardLeechBudget,
 } from '../src/leeches.js';
 import { gradeOptions, AGAIN, GOOD } from '../src/scheduler.js';
 import { formatPinyin } from '../src/wordList.js';
@@ -402,4 +403,14 @@ test('a leech is within the budget while fewer than the limit were missed today,
   // A limit lowered during the day: the first two are worked on, not the third.
   assert.equal(withinLeechBudget('b', missed, 2), true);
   assert.equal(withinLeechBudget('c', missed, 2), false);
+});
+
+test('only writing leeches count toward the daily budget (the owner, 2026-12-15)', () => {
+  assert.equal(countsTowardLeechBudget(card(study, 'writing', 8)), true);
+  assert.equal(countsTowardLeechBudget(card(study, 'writing', 8, '#simplified')), true);
+  for (const type of ['tone', 'meaning', 'pinyin']) {
+    assert.equal(countsTowardLeechBudget(card(study, type, 8)), false);
+  }
+  // A card not (yet) held.
+  assert.equal(countsTowardLeechBudget(undefined), false);
 });

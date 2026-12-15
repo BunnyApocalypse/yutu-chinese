@@ -118,9 +118,9 @@ export default {
     'Wenn du ein Zeichen einer Schreibkarte verfehlst, die eine Problemkarte ist, fährst du es einmal am Umriss nach, mit einer Merkhilfe, und schreibst es dann einmal auswendig, bevor du bewertest. An der Karte ändert sich nichts.',
   'settings.leechBudget': 'An höchstens',
   'settings.leechBudgetAfter': 'Problemkarten am Tag arbeiten',
-  'settings.leechesPerDayInput': 'An wie vielen Problemkarten am Tag gearbeitet wird',
+  'settings.leechesPerDayInput': 'An wie vielen Schreib-Problemkarten am Tag gearbeitet wird',
   'settings.leechBudgetHint':
-    'Hast du an einem Tag so viele Problemkarten verfehlt, warten die übrigen, bis deine anderen Karten fertig sind, und werden nicht nachgefahren. Jede Karte, die du verfehlst, kommt später in derselben Sitzung wieder, bis du sie richtig hast.',
+    'Zählt nur Schreibkarten, die Problemkarten sind. Hast du an einem Tag so viele davon verfehlt, warten die übrigen, bis deine anderen Karten fertig sind, und werden nicht nachgefahren. Jede Karte, die du verfehlst, kommt später in derselben Sitzung wieder, bis du sie richtig hast.',
   'settings.streaks': 'Serie der gelernten Tage zählen',
   'settings.streaksHint': 'Ein Hinweis, wenn du an einem Tag zum ersten Mal genug gelernt hast, und eine Zeile am Ende des Wiederholens.',
   // The streak's goal is one sentence with two number boxes in it, in three pieces.

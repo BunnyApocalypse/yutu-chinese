@@ -96,6 +96,16 @@ export const DEFAULT_LEECHES_PER_DAY = 10;
 export const MIN_LEECHES_PER_DAY = 3;
 export const MAX_LEECHES_PER_DAY = 30;
 
+// Whether a card is one the budget counts and holds back: writing cards only
+// (the owner, 2026-12-15). The time above is a writing leech's, and tracing,
+// which pays off only when the card comes back in the sitting, is for
+// writing; a tone, meaning or pinyin leech takes seconds. Counting them too
+// let them take writing leeches' places: on the owner's backup of
+// 2026-12-12 tone leeches did on 17 of 43 days.
+export function countsTowardLeechBudget(card) {
+  return card?.type === 'writing';
+}
+
 // The leeches missed since `dayStart`, each once, in the order first missed
 // that day: an array of card IDs.
 // reviews:     whole reviews or the few fields Review keeps of each

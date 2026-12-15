@@ -67,6 +67,7 @@ import {
   causeOfAnswer,
   leechesMissedToday,
   withinLeechBudget,
+  countsTowardLeechBudget,
 } from './leeches.js';
 import { speak, hasSentenceRecording } from './speech.js';
 import { createStudyLog } from './studyLog.js';
@@ -517,6 +518,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
 
   // ---- The daily leech budget (leeches.js, the owner, 2026-12-10) ----
   //
+  // Only writing leeches are counted and held back (countsTowardLeechBudget);
+  // other kinds come in the usual order whatever the count.
+  //
   // The leeches missed today, in order (leechesMissedToday): worked out from
   // the reviews held once, and again when they change or a new study day
   // begins. Until the reviews are first read, from the cards: those forgotten
@@ -526,13 +530,19 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   let missedLeeches = null; // { from, count, day, ids }
   function leechesMissed() {
     const day = startOfStudyDay(Date.now());
-    const isLeechCard = (id) => lapsesOf(data.cards().get(id)) >= settings.leechLapses;
+    const isLeechCard = (id) => {
+      const card = data.cards().get(id);
+      return countsTowardLeechBudget(card) && lapsesOf(card) >= settings.leechLapses;
+    };
     if (!reviewsRead) {
       return data
         .cardList()
         .filter(
           (card) =>
-            card.fsrsState?.state === RELEARNING && lastReviewOf(card) >= day && lapsesOf(card) >= settings.leechLapses,
+            countsTowardLeechBudget(card) &&
+            card.fsrsState?.state === RELEARNING &&
+            lastReviewOf(card) >= day &&
+            lapsesOf(card) >= settings.leechLapses,
         )
         .sort((a, b) => lastReviewOf(a) - lastReviewOf(b))
         .map((card) => card.id);
@@ -555,7 +565,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       return () => false;
     }
     return (card) =>
-      isLeech(card, settings.leechLapses, lastMissOfCard(card)) && !withinLeechBudget(card.id, missed, limit);
+      countsTowardLeechBudget(card) &&
+      isLeech(card, settings.leechLapses, lastMissOfCard(card)) &&
+      !withinLeechBudget(card.id, missed, limit);
   }
 
   // What makes the writing leech just answered a leech (leechCause in
