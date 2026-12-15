@@ -13,6 +13,42 @@ import { formatDate } from './text.js';
 
 export const CHANGES = [
   {
+    id: '2026-12-15',
+    items: [
+      'Cards you miss now come back later in the same sitting, about ten minutes on, until you get them right.',
+      'A daily limit on writing leeches: once you have missed 10 in a day, the other writing leeches wait until your other cards are done and aren\'t traced. Tone, meaning and pinyin leeches don\'t count toward it. Change the number or turn it off in Settings › Daily study.',
+      'Tracing a leech now ends with writing the characters once from memory; after "Show outline", you write it again.',
+      'Write your own way to remember a word or character: tap ✎ beside its tip while tracing, or on the word\'s page. Yours is shown in place of the AI one.',
+      'Words › Leeches lists the characters you miss in several words, to practice in a round of their own; "I know 學" leaves one out.',
+      'New recordings by 查荣, a native speaker from Inner Mongolia: the 43 syllables that sounded glitchy, 75 HSK words, and 74 example sentences, played from a loudspeaker beside the sentence. More of her recordings are on the way.',
+      'When you learn a word, its example sentence is now added by default; a pop-up explains the first one. Turn it off in Settings › Chinese.',
+      'Fix: Skritter import keeps Taiwan forms (下面, not 下麵).',
+      'Fix: learning notes no longer mix up words written alike in simplified.',
+    ],
+    it: [
+      'Le carte che sbagli ora tornano più avanti nella stessa sessione, dopo una decina di minuti, finché non le azzecchi.',
+      'Un limite giornaliero per le sanguisughe di scrittura: dopo che ne hai sbagliate 10 in un giorno, le altre sanguisughe di scrittura aspettano che tu abbia finito le altre carte e non vengono ricalcate. Le sanguisughe di toni, significato e pinyin non contano. Cambia il numero o disattivalo in Impostazioni › Studio quotidiano.',
+      'Ricalcare una sanguisuga ora finisce scrivendo i caratteri una volta a memoria; dopo «Contorno», lo riscrivi.',
+      'Scrivi il tuo modo di ricordare una parola o un carattere: tocca ✎ accanto al suo consiglio mentre ricalchi, o nella pagina della parola. Il tuo appare al posto di quello dell\'IA.',
+      'Parole › Sanguisughe elenca i caratteri che sbagli in più parole, da esercitare in un giro a parte; «Conosco 學» ne toglie uno.',
+      'Nuove registrazioni di 查荣, madrelingua della Mongolia Interna: le 43 sillabe che suonavano a scatti, 75 parole HSK e 74 frasi d\'esempio, da ascoltare con l\'altoparlante accanto alla frase. Altre sue registrazioni sono in arrivo.',
+      'Quando impari una parola, ora la sua frase d\'esempio viene aggiunta in automatico; un pop-up spiega la prima. Disattivalo in Impostazioni › Cinese.',
+      'Correzione: l\'importazione da Skritter mantiene le forme di Taiwan (下面, non 下麵).',
+      'Correzione: le note di studio non confondono più parole scritte uguali in semplificato.',
+    ],
+    de: [
+      'Karten, die du verpasst, kommen jetzt in derselben Sitzung wieder, nach etwa zehn Minuten, bis du sie richtig hast.',
+      'Ein Tageslimit für Problemkarten beim Schreiben: Hast du an einem Tag 10 verpasst, warten die anderen Problemkarten beim Schreiben, bis deine übrigen Karten erledigt sind, und werden nicht nachgefahren. Problemkarten zu Ton, Bedeutung und Pinyin zählen nicht mit. Die Zahl änderst oder das Limit ausschaltest du unter Einstellungen › Tägliches Lernen.',
+      'Eine Problemkarte nachfahren endet jetzt damit, die Zeichen einmal auswendig zu schreiben; nach „Umriss“ schreibst du es noch einmal.',
+      'Schreib deine eigene Eselsbrücke für ein Wort oder Zeichen: Tippe beim Nachfahren auf ✎ neben dem Tipp oder auf der Seite des Wortes. Deine wird statt der KI-Eselsbrücke gezeigt.',
+      'Wörter › Problemkarten listet die Zeichen, die dir in mehreren Wörtern entgleiten, zum Üben in einer eigenen Runde; „Ich kann 學“ nimmt eines heraus.',
+      'Neue Aufnahmen von 查荣, Muttersprachlerin aus der Inneren Mongolei: die 43 Silben, die abgehackt klangen, 75 HSK-Wörter und 74 Beispielsätze, abzuspielen über den Lautsprecher neben dem Satz. Weitere Aufnahmen von ihr folgen.',
+      'Lernst du ein Wort, kommt sein Beispielsatz jetzt von selbst dazu; ein Pop-up erklärt den ersten. Ausschalten unter Einstellungen › Chinesisch.',
+      'Behoben: Der Skritter-Import behält die Formen aus Taiwan (下面, nicht 下麵).',
+      'Behoben: Lernnotizen verwechseln keine Wörter mehr, die vereinfacht gleich geschrieben werden.',
+    ],
+  },
+  {
     id: '2026-12-10',
     items: [
       'A word\'s page now lists its measure words ("Measure words: 個 gè · 位 wèi"), and a meaning card shows up to two after you answer. Tap one to look it up.',
