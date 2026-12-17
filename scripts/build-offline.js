@@ -77,9 +77,9 @@ const bigFiles = filesUnder('assets').filter(
 // are packed like the stroke data, but as they are (sound is not text): a
 // pack is the files one after another, and the list says how long each is.
 const FILES_PER_AUDIO_PACK = 400;
-// The test copy of the app (see db.js) goes without the packs: it would put
-// another 125 MB on the site for something that is tried on the stable copy.
-// There a recording is still kept once it has been played.
+// The test copy of the app (see db.js) goes without the packs, and without
+// the recordings themselves (below, under "The service worker"): it plays
+// the stable copy's, and keeps each once it has been played.
 const CHANNEL = process.env.VITE_CHANNEL || '';
 const audioFiles = CHANNEL ? [] : filesUnder('audio').filter((file) => file.endsWith('.mp3'));
 const audioPacks = [];
@@ -121,6 +121,20 @@ const appFiles = fs
 const version = fingerprint(
   appFiles.map((file) => file + fingerprint(fs.readFileSync(path.join(DIST, file)))).join('\n'),
 );
+
+// The test copy has no recordings of its own: it plays the stable copy's, one
+// folder up (src/speech.js), so that the site holds two copies of them, not
+// three (GitHub Pages allows 1 GB). Its service worker saves the list and
+// the basics' recordings from there, and dist/audio/ goes. (They still
+// counted in the version above: a new list there means a new version.)
+if (CHANNEL) {
+  for (let index = 0; index < appFiles.length; index++) {
+    if (appFiles[index].startsWith('audio/')) {
+      appFiles[index] = `../${appFiles[index]}`;
+    }
+  }
+  fs.rmSync(path.join(DIST, 'audio'), { recursive: true, force: true });
+}
 // The test copy is named as such where the phone shows an installed app's name.
 if (CHANNEL) {
   const manifestFile = path.join(DIST, 'manifest.webmanifest');

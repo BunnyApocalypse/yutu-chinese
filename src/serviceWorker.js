@@ -99,8 +99,13 @@ self.addEventListener('fetch', (event) => {
           return (await caches.match(request)) || Response.error();
         }
       }
-      // caches.match looks in every store.
-      return (await caches.match(request)) || fetch(request);
+      // Its own app files first: the list of recordings (audio/index.json)
+      // is saved by both copies at the same address (the test copy plays
+      // the stable copy's recordings, speech.js), and the other copy's may
+      // be older. Then every store (caches.match looks in all of them).
+      return (
+        (await caches.match(request, { cacheName: APP_CACHE })) || (await caches.match(request)) || fetch(request)
+      );
     })(),
   );
 });

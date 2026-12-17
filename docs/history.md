@@ -8,6 +8,8 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 
 **Each session adds its handover just below this list** (what was built, tests, what is open); the next cleanup folds them back into the list.
 
+**Handover, 2026-12-17: the test copy plays stable's recordings; deploys in two jobs** (branch `worktree-test-copy-shares-recordings`, committed, not pushed). With all of 查荣's planned recordings the site would have reached about 975 MB of Pages' 1 GB, each recording being there three times; the test copy now has none of its own (`docs/offline.md`, "The two copies"): site 437 MB instead of 555, with room for the planned ones. Each service worker answers from its own app store first. Both workflows split into `build` and `deploy` jobs against "Fetching artifact metadata failed". Tested: `npm test` (589), the sound, offline, recordings-refresh, sentence-listen and basics browser files (24), and a check by hand in Chromium of both copies laid out as on the site (the list saved by the test copy's service worker from `/app/audio/`, 中文 fetched from there and kept, both answered with the server gone). **To do with the push:** copy `site-repo/deploy.yml` to `BunnyApocalypse/yutuchinese-site`. **For the owner to check on the tablet** (Firefox PWA, test copy): a word plays, and again offline. Not checked in Firefox.
+
 **Coming up:**
 
 - **Around 2026-12-24: the leech budget's recount** (`docs/cards.md`, "The daily leech budget"; `docs/learning-research.md`): the same counts on a fresh backup, writing leeches only (`local/learning-research/leech-budget-kinds.mjs`), with the imported writing cards recounted and the writing reviews made in the app counted, to decide whether fitting FSRS's weights is worth a look again.

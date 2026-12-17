@@ -64,12 +64,14 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Two jobs, GitHub's own layout for Pages: "build" makes the files and
+# uploads them, "deploy" publishes them. In one job the publishing step asked
+# for the upload a second after it was made, and now and then GitHub had not
+# listed it yet ("Fetching artifact metadata failed", 5 runs of 10 from
+# 2026-12-14 to 17); a second job starts some seconds later.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       # Each action is named by its exact commit (the long number), with its
       # version beside it: a version name like "v7" can be moved to other
@@ -98,6 +100,14 @@ jobs:
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist-move
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         # It waits at most 10 minutes for Pages to put the files in place (a

@@ -27,12 +27,14 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Two jobs, GitHub's own layout for Pages: "build" makes the site and uploads
+# it, "deploy" publishes it. In one job the publishing step asked for the
+# upload a second after it was made, and now and then GitHub had not listed
+# it yet ("Fetching artifact metadata failed"); a second job starts some
+# seconds later.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       # Actions named by their exact commit, as in the app's own workflow
       # (docs/supply-chain.md there).
@@ -90,11 +92,22 @@ jobs:
           mv stable/dist site/app
           mv test/dist site/app/test
           cp -a stable/dist-site/. site/
-          # Fail here, not live, if a part is missing.
+          # Fail here, not live, if a part is missing. The test copy plays the
+          # stable copy's recordings (app/audio/), having none of its own.
           test -f site/index.html -a -f site/import-from-skritter/index.html -a -f site/app/index.html
+          test -f site/app/audio/index.json
+          du -sh site site/app site/app/test
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

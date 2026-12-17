@@ -8,9 +8,15 @@
 
 import { planSpeech, sentenceRecording } from './speechPlan.js';
 
-// BASE_URL is the folder the app is served from.
+// BASE_URL is the folder the app is served from. The test copy, served from
+// the stable copy's test/ folder, has no recordings of its own and plays the
+// stable copy's, one folder up (scripts/build-offline.js leaves them out of
+// its build: three copies of every recording would not fit in the 1 GB
+// GitHub Pages allows). They are the same addresses stable keeps them by, so
+// a recording kept by either copy is there for both.
 const BASE = import.meta.env.BASE_URL;
-const address = (file) => new URL(`${BASE}audio/${file}`, window.location.href).href;
+const AUDIO_FOLDER = __CHANNEL__ ? '../audio/' : 'audio/';
+const address = (file) => new URL(`${BASE}${AUDIO_FOLDER}${file}`, window.location.href).href;
 
 // The store recordings are kept in. The service worker answers from it as
 // from the others (see serviceWorker.js); offline.js fills it too.
