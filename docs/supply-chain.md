@@ -66,7 +66,9 @@ Before merging one:
 4. `npm ci`, `npm audit signatures`, `npm test`, and the browser suite. **Not in a worktree** (`.claude/worktrees/…`): its `node_modules` is often a link to the main copy's, and `npm ci` empties that through the link (it happened on 2026-11-08); check with `ls -ld node_modules` first.
 5. Merge into `main`, which publishes the test copy; it reaches `stable` with the next release.
 
-**Security alerts** (Dependabot alerts, `npm audit`):
+**The security alarm** (the owner, 2026-12-17, after a critical Vite alert about the dev server sat unseen for a day): `.github/workflows/security-check.yml` runs `scripts/security-check.js` every day at 06:17 UTC, on every change to `package-lock.json` on `main`, and by hand (`npm run security-check` here, or the Actions tab). It asks `npm audit` about the lockfile alone (nothing installed) and **fails on any advisory, every severity**. A failed scheduled run is the alarm: GitHub emails the person who last changed the workflow's schedule, and shows it in GitHub Mobile (the owner's notification settings, "Actions": failed workflows only). It stays red each day until fixed. An advisory decided not to affect us and not fixable yet goes in the script's `KNOWN` list, with its entry below; remove both once fixed. Dependabot's own alerts find the same problems: whether they also email depends on the owner's GitHub notification settings ("Dependabot alerts"), not on the repository. GitHub turns off scheduled workflows in a repository with no activity for 60 days; a push turns it back on.
+
+**Security alerts** (Dependabot alerts, `npm audit`, the security alarm):
 
 - In a **shipped package**, in code the app uses: fixed within a week, released to `stable` without waiting for other work.
 - In **Vite or its tools** only: these run on the development computer, not in the app. Taken with the next weekly round, unless the alert is about the dev server, which `npm run dev` makes reachable on the Wi-Fi: then right away.
@@ -74,7 +76,7 @@ Before merging one:
 
 **Known alerts, not fixable yet** (check each when Dependabot proposes a Vite update, and at least monthly: `npm audit`, then `npm view <package> versions` for a fixed release):
 
-- **`picomatch` ≤ 4.0.7, ReDoS** ([GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf), "high", published 2026-10-19; found 2026-11-17). Picomatch turns file patterns ("globs") into regular expressions; a pattern like `+(*)` makes matching a crafted name take so long that Node freezes. It comes in only through Vite (and its `tinyglobby`), on the development computer and in the build: **not in the app** (not in the SBOM, nothing in `dist/`). **Doesn't affect us:** the danger is in the *pattern*, and every pattern is written by us (`vite.config.js`'s `watch.ignored`, `import.meta.glob` in `src/wordPage.js`) or fixed inside Vite, none of the `+(…)` kind; a request to the dev server only supplies the name being matched, never a pattern. No fixed `picomatch` exists yet (4.0.7 is the newest); GitHub shows no Dependabot alert for it, only `npm audit` does. **Done when** a fixed `picomatch` is out and `npm audit` is clean after the next lockfile update (Vite's range `^4.0.7` takes it by itself); then remove this entry.
+None (2026-12-17). The last one, `picomatch` ≤ 4.0.7 (GHSA-fc5q-39xc-vjpf, through Vite), was withdrawn by GitHub on 2026-11-18.
 
 ## When a dependency goes wrong
 

@@ -4,6 +4,7 @@
 
 - `index.html`: the single page.
 - `src/main.js`: entry point; the four tabs (Review, Learn, Decks, Words) and Free practice, backup buttons.
+- `src/errors.js`: errors nothing else caught, shown in a line at the bottom of the page with details to copy; `src/oldBuiltInWords.js`: the IDs of the 109 trial words the app used to add, removed once per device (`removeOldBuiltInWords` in `src/main.js`).
 - `src/wordsPanel.js`: the Decks and Words tabs: what each tab shows, a deck's page with its words, the list of words with its filters and order, the dictionary's words under yours while searching, the panel "+ Add to deck" with its three tabs, and "Learn it now". It sets up the files below and hands each what it needs.
 - `src/addWordForm.js`: adding one word (the dictionary filling in as you type, the entries to choose from, a word chosen by its pinyin); `src/addListForm.js`: adding a list of words; `src/addSentenceForm.js`: adding a sentence; `src/readyDecks.js`: the Ready-made decks section (HSK, TOCFL, the radicals); `src/ankiImportForm.js`: the Import from Anki pop-up.
 - `src/ankiFile.js`: reading an Anki file (zip, zstd, both database layouts) with sql.js and fzstd; `src/ankiImport.js`: plain calculation for the import (guesses, words, decks, copied reviews, imported schedules; `docs/anki.md`); `src/pinyinSyllables.js`: the syllables of Mandarin, to tell a field of pinyin from text that only looks like it. Tested in `tests/ankiImport.test.js` on the files in `tests/fixtures/anki/` (made by Anki itself, see its README) and in `tests/browser/anki.browser.js`.
@@ -17,6 +18,7 @@
 - `scripts/build-preferred-forms.js`, `data/cedict/preferred-forms.tsv`: Taiwan's traditional form for words the dictionary writes several ways (run by hand after the dictionary is rebuilt; `docs/words.md`). `scripts/build-part-keys.js` (with `scripts/partKeyPairs.js`, which characters), `data/script-keys/part-keys.tsv`: each part change between the scripts checked both ways against CC-CEDICT's characters in Taiwan's standard forms (run by hand after a source is updated; a unit test fails while the file is out of date; `docs/cards.md`, "Reading the other script"). `scripts/audit-script-forms.js`: read-only audit of the other-script lookup and the keys of `src/scriptKeys.js`, into `local/audit/`.
 - `src/review.js`: Review and Learn. Picks the next card or the next word to learn, hands it to the code for its kind, runs the lesson, shows the grade buttons, saves the result.
 - `src/recallCard.js`: meaning and pinyin cards (see the word, tap to reveal, grade yourself).
+- `src/cardTip.js`: a word's learning tip on the face of a card (a new word's first look, under the answer of a meaning or pinyin card); `src/clamp.js`: long text cut to one line, all of it shown on a tap; `src/freshTap.js`: telling a new tap from the end of the touch that finished a step; `src/tips.js`: the one-time tips.
 - `src/toneFlow.js`: tone cards (one tone per character, by button or drawn mark, checked automatically).
 - `src/faceArrow.js`: the ‹ and › arrows on a card's face (tone, meaning and pinyin cards, a card looked back at).
 - `src/pastCard.js`: the face of a card already graded, looked back at from Review (a writing card with the raw input on each character).
@@ -30,6 +32,7 @@
 - `src/scheduler.js`: the only file that imports `ts-fsrs`. `gradeOptions(fsrsState, now)` returns what each of the four grades would do to a card.
 - `src/session.js`: plain calculation, no page or database: which card is next (`planSession`), card IDs (`cardIdFor` and the helpers beside it), the suggested grade for writing (`suggestGrade`, `judgeChar`), the 4:00 day boundary, the daily new-word limit, the hold between cards of one word.
 - `src/otherScriptForms.js`: the learner's forms in the other script, held in one place: the change table, which words still have forms to learn and in what order, where else each change is, and the word page's check (`docs/cards.md`, "Reading the other script"); tested in `tests/otherScriptForms.test.js`.
+- `src/otherScript.js` (plain calculation), `src/formsLoader.js` (character data and list pairs it needs, fetched once from the app's own files), `src/formsFlow.js` (what the card shows at each step): learning the forms of the other script (`docs/cards.md`, "Reading the other script").
 - `src/cardCatalog.js`: the card catalog: which cards a word can have, for Review, the lesson and the Progress tab alike (`docs/cards.md`, "The card catalog"); tested in `tests/cardCatalog.test.js`.
 - `src/studyLog.js`: the study log: what is saved when the learner answers (a grade, a correction, a word known or learned, forms learned, a leech suspended, a card started over), through a small store, handing back what was saved (`docs/cards.md`, "The card catalog"); tested in `tests/studyLog.test.js`.
 - `src/wordRecord.js`: every field of a word record declared once (form, kept, bookkeeping) with its rule for combining devices; what editing carries over, comparing without `changedAt` (`docs/merging.md`); tested in `tests/wordRecord.test.js`.
@@ -88,6 +91,7 @@
 - `src/syncLateMessage.js`: the pop-up when syncing has been failing too long, put away for a day by "Not now" (`docs/sync.md`).
 - `src/syncNote.js`: "Synced 2 minutes ago. Sync now" at the foot of the start and end of Review and the end of Learn, while sync is on.
 - `scripts/sbom.js`, `.github/dependabot.yml`: the bill of materials written with every build (`dist/sbom.cdx.json`), and Dependabot's weekly updates (`docs/supply-chain.md`).
+- `scripts/security-check.js`, `.github/workflows/security-check.yml`: the security alarm, a daily `npm audit` that fails, and so emails the owner, when a package has a known security problem (`npm run security-check`; `docs/supply-chain.md`).
 - `deploy/`: Ansible playbooks for the sync server (`setup.yml`, `deploy.yml`, `update.yml`, `status.yml`, `usage.yml`), their templates and settings (`group_vars/all.yml`), the owner's server (`inventory.yml`) and an example for others; `deploy/README.md`.
 - `server/server.js`: the sync server, plain Node with no dependencies; `server/README.md` (running it, its settings), `server/package.json`.
 - `src/syncCode.js`: the sync code (made, typed in, checked) and the keys and encryption it gives, with WebCrypto (`docs/sync.md`).
@@ -117,6 +121,7 @@
 - `scripts/icon.html`, `scripts/make-icons.js`, `data/icon/`: the app's icon as an SVG, the script that draws it into `public/icons/` (run by hand), and the calligraphy and photos it is made of, each under its own license (see "Icons" in `docs/offline.md`).
 - `scripts/build-tone-table.js`, `data/cedict/`: the tone table extracted from CC-CEDICT (run by hand; `docs/words.md`).
 - `scripts/convert-notes.js`: writes each learning note in the other script and lists those it can't be sure of (run by hand after adding notes; `data/notes/README.md`).
+- `scripts/character-facts.js`: how each character of a list's level is built (structure, glyph origin), as reference for writing its learning notes; `scripts/wiktionary-glyph-origins.js`: picks the glyph origins out of Wiktionary's data for it (both run by hand; data in `local/`, `local/README.md`).
 - `scripts/build-word-lists.js`, `data/wordlists/`: the ready-made word lists (run by hand, uses the internet; `docs/word-lists.md`).
 - `data/animcjk/`: the animCJK traditional stroke data, copied unchanged from that project at a pinned commit. Its README records the source, license and how to update. This is vendored data, not an npm dependency.
 - `tests/logic.test.js`, `tests/shortcuts.test.js`, `tests/standardOrders.test.js`, `tests/strokeOrder.test.js`, `tests/innerBox.test.js`, `tests/toneMark.test.js`, `tests/frame.test.js`, `tests/storageAdvice.test.js`: tests for the plain-calculation code.
@@ -144,3 +149,4 @@
 - `tests/merge.test.js`, `tests/browser/merge.browser.js`: combining backups, as a calculation and in the app.
 - `tests/words.test.js`, `tests/dictionary.test.js`: tests for `src/words.js` and `src/dictionary.js`; the second also checks every line of the real dictionary.
 - `tests/wordsWithCharacter.test.js`: tests for `src/wordsWithCharacter.js`, on made-up lists and the real HSK and TOCFL lists.
+- The other tests are named after what they test: `tests/<file or feature>.test.js` for the plain calculation (e.g. `sync.test.js`, `syncServer.test.js`, `weakChars.test.js`), `tests/browser/<feature>.browser.js` in the app (e.g. `accessibility`, `backButton`, `sync`, `zhuyin`); `tests/browser/run.js` starts them all (`tests/browser/CLAUDE.md`).

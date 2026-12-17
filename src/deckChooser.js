@@ -20,7 +20,7 @@
 //
 // Review's chooser has tickboxes instead (the owner, 2026-11-10): as many
 // decks as wanted, and the cards in the other script with them. A deck
-// ticked includes the decks inside it, shown ticked and greyed; "All words"
+// ticked includes the decks inside it, shown ticked and grayed; "All words"
 // is ticked when nothing else is. The panel stays open while ticking, and
 // the choice is made when it closes, by "Done" or any other way.
 
@@ -135,7 +135,7 @@ function finishClosedPanel() {
   }
 }
 
-// Whether the row is inside a deck ticked: then it is ticked too, and greyed.
+// Whether the row is inside a deck ticked: then it is ticked too, and grayed.
 function insideTicked(row) {
   return [...ancestorsOf(panel.rows, row.id)].some((id) => panel.ticked.has(id));
 }

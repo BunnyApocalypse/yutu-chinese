@@ -63,7 +63,7 @@ dialog.addEventListener('close', () => {
 });
 
 // Opens the pop-up. Returns a promise for the text written ('' after
-// "Remove yours"), or null if it was cancelled.
+// "Remove yours"), or null if it was canceled.
 //
 // name:    the character or word, in the heading ("Your way to remember 學")
 // script:  the script it is written in, to mark its Chinese (lang.js)

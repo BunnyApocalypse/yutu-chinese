@@ -90,7 +90,7 @@ export function beginCharacter(details) {
 // or pointercancel when the browser or Android takes it away (to scroll the
 // page, say). Each pointer has a number (pointerId) for as long as it is down.
 // Hanzi Writer itself listens to the older touch and mouse events, which come
-// just after these; it ignores a cancelled touch, so a stroke after one can be
+// just after these; it ignores a canceled touch, so a stroke after one can be
 // lost without a mistake being counted.
 //
 // For each touch that lands on the writing area, a contact is noted:
