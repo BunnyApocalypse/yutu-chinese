@@ -1,0 +1,168 @@
+{#
+  How the sync server is used: the page usage.yml writes on this computer.
+  Made from the lines the server printed (usage_lines), one fact a line,
+  its kind first. Counts and dates only: no account, device or address.
+  The charts are drawn here as SVG (pictures made of shapes, written in the
+  page), so the page needs nothing else and opens offline.
+#}
+{% set accounts = usage_lines | select('match', '^account ') | map('split') | list %}
+{% set weeks = usage_lines | select('match', '^week ') | map('split') | list %}
+{% set days = usage_lines | select('match', '^day ') | map('split') | list %}
+{% set hours = usage_lines | select('match', '^hour ') | map('split') | list %}
+{% set kinds = usage_lines | select('match', '^kind ') | map('split') | list %}
+{% set limits = usage_lines | select('match', '^limit ') | list %}
+{% set batches = usage_lines | select('match', '^batches ') | map('split') | list %}
+{% set now = (usage_lines | first).split() %}
+{% set logstart = (usage_lines | select('match', '^logstart ') | first).split() %}
+{% set group_names = {
+  'regular': 'Regular',
+  'quiet': 'Gone quiet',
+  'short': 'A few days',
+  'once': 'One day',
+  'newback': 'New, came back',
+  'new': 'New',
+} %}
+{% set group_notes = {
+  'regular': 'in use a week or more, used in the last 7 days',
+  'quiet': 'in use a week or more, not in the last 7 days',
+  'short': 'in use 1 to 6 days, then stopped',
+  'once': 'used on one day only',
+  'newback': 'started this week, used again on a later day',
+  'new': 'started this week, not used again yet',
+} %}
+{#
+  A bar chart: items are lines split into [kind, label, value]; every bar has a tooltip
+  (its <title>), and the same numbers are in a table below it.
+#}
+{% macro bar_chart(items, what, short_labels=false) %}
+{% set values = items | map('last') | map('int') | list %}
+{% set top = [values | max if values else 0, 1] | max %}
+{% set width = 720 %}{% set height = 200 %}{% set left = 44 %}{% set bottom = 26 %}{% set right = 8 %}{% set over = 10 %}
+{% set plot_w = width - left - right %}{% set plot_h = height - bottom - over %}
+{% set slot = plot_w / (items | length if items else 1) %}
+{% set bar_w = [[slot - 2, 1] | max, 48] | min %}
+{% set every = ((items | length) / 12) | round(0, 'ceil') | int %}
+<svg viewBox="0 0 {{ width }} {{ height }}" role="img" aria-label="{{ what }}">
+  {% for fraction in [0, 0.5, 1] %}
+  {% set y = over + plot_h - fraction * plot_h %}
+  <line class="grid" x1="{{ left }}" x2="{{ width - right }}" y1="{{ y }}" y2="{{ y }}"/>
+  <text class="axis" x="{{ left - 6 }}" y="{{ y + 4 }}" text-anchor="end">{{ (top * fraction) | round | int }}</text>
+  {% endfor %}
+  {% for _kind, label, value in items %}
+  {% set h = (value | int) / top * plot_h %}
+  {% set x = left + loop.index0 * slot + (slot - bar_w) / 2 %}
+  {% set y = over + plot_h - h %}
+  {% set r = [4, bar_w / 2, h] | min %}
+  <g class="mark">
+    <rect class="hit" x="{{ left + loop.index0 * slot }}" y="{{ over }}" width="{{ slot }}" height="{{ plot_h }}"/>
+    {% if h > 0 %}
+    <path class="bar" d="M{{ x }},{{ over + plot_h }}V{{ y + r }}Q{{ x }},{{ y }} {{ x + r }},{{ y }}H{{ x + bar_w - r }}Q{{ x + bar_w }},{{ y }} {{ x + bar_w }},{{ y + r }}V{{ over + plot_h }}Z"/>
+    {% endif %}
+    <title>{{ label }}: {{ value }}</title>
+  </g>
+  {% if loop.index0 % every == 0 %}
+  <text class="axis" x="{{ x + bar_w / 2 }}" y="{{ height - 8 }}" text-anchor="middle">{{ label[5:] if short_labels else label }}</text>
+  {% endif %}
+  {% endfor %}
+</svg>
+<details><summary>Table</summary>
+<table class="small"><tr><th></th><th class="num">{{ what }}</th></tr>
+{% for _kind, label, value in items %}<tr><td>{{ label }}</td><td class="num">{{ value }}</td></tr>
+{% endfor %}</table></details>
+{% endmacro %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sync server usage, {{ now[1] }}</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --surface: #ffffff; --raised: #f6f6f6; --text: #191919; --text-2: #666666;
+    --grid: #e7e7e7; --bar: #257de0; --bar-hover: #1a65bb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface: #191919; --raised: #232323; --text: #efefef; --text-2: #9c9c9c;
+      --grid: #303030; --bar: #338ced; --bar-hover: #63a8f3;
+    }
+  }
+  body { margin: 0 auto; max-width: 760px; padding: 24px 16px 48px; background: var(--surface);
+    color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 32px 0 4px; }
+  p, .note { color: var(--text-2); margin: 0 0 8px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 16px 0; }
+  .tile { background: var(--raised); border-radius: 8px; padding: 10px 12px; }
+  .tile b { display: block; font-size: 26px; line-height: 1.2; }
+  .tile span { color: var(--text-2); font-size: 13px; }
+  svg { width: 100%; height: auto; display: block; }
+  svg .grid { stroke: var(--grid); stroke-width: 1; }
+  svg .axis { fill: var(--text-2); font-size: 11px; }
+  svg .bar { fill: var(--bar); }
+  svg .hit { fill: transparent; }
+  svg .mark:hover .bar { fill: var(--bar-hover); }
+  details { margin: 4px 0 0; color: var(--text-2); }
+  summary { cursor: pointer; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; color: var(--text); }
+  th, td { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--grid); font-size: 13px; }
+  th { color: var(--text-2); font-weight: 600; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.small { width: auto; }
+</style>
+</head>
+<body>
+<h1>Sync server usage</h1>
+<p>{{ now[2] }} {{ now[3] }} {{ now[4] }}. Counts and dates only: no account, device or address.
+An account is one sync code, not one person (yours is among them); learners who never sync don’t show.</p>
+
+<div class="tiles">
+  <div class="tile"><b>{{ accounts | length }}</b><span>accounts, on {{ accounts | map(attribute=4) | map('int') | sum }} devices</span></div>
+  {% for key in ['regular', 'quiet', 'short', 'once', 'newback', 'new'] %}
+  <div class="tile" title="{{ group_notes[key] }}"><b>{{ accounts | selectattr(8, 'equalto', key) | list | length }}</b><span>{{ group_names[key] }}: {{ group_notes[key] }}</span></div>
+  {% endfor %}
+</div>
+
+<h2>New accounts a week</h2>
+<p class="note">By ISO week; an account starts when its first file is saved.</p>
+{{ bar_chart(weeks, 'New accounts') }}
+
+<h2>Requests a day</h2>
+<p class="note">Since {{ logstart[1] }}: the log is kept in memory only and emptied by a restart of the machine. Health checks left out.</p>
+{% if days %}
+{{ bar_chart(days, 'Requests', short_labels=true) }}
+{% else %}<p>No requests since then.</p>{% endif %}
+
+<h2>Requests by hour of day (UTC)</h2>
+{% if days %}
+{{ bar_chart(hours, 'Requests') }}
+{% else %}<p>No requests since {{ logstart[1] }}.</p>{% endif %}
+
+<h2>Batches each device ever sent</h2>
+<p class="note">A batch is a few minutes of study sent at once; a device numbers its own, so its highest number counts them all.</p>
+{{ bar_chart(batches, 'Devices') }}
+
+<h2>Accounts</h2>
+<p class="note">Oldest first. Used: the last time any of its devices asked the server; saved to: its newest file.</p>
+<table>
+<tr><th>Started</th><th>Saved to</th><th>Used</th><th class="num">Devices</th><th class="num">Batches</th><th class="num">Snapshots</th><th class="num">KB</th><th>Group</th></tr>
+{% for a in accounts %}
+<tr><td>{{ a[1] }}</td><td>{{ a[2] }}</td><td>{{ a[3] }}</td><td class="num">{{ a[4] }}</td><td class="num">{{ a[5] }}</td><td class="num">{{ a[6] }}</td><td class="num">{{ a[7] }}</td><td>{{ group_names[a[8]] }}</td></tr>
+{% endfor %}
+</table>
+
+<h2>Requests by kind and answer</h2>
+{% if kinds %}
+<table class="small">
+<tr><th class="num">Count</th><th>Method</th><th>What</th><th>Answer</th></tr>
+{% for k in kinds %}<tr><td class="num">{{ k[1] }}</td><td>{{ k[2] }}</td><td>{{ k[3] }}</td><td>{{ k[4] }}</td></tr>
+{% endfor %}</table>
+{% else %}<p>None since {{ logstart[1] }}.</p>{% endif %}
+
+<h2>Limits hit, accounts deleted for disuse</h2>
+{% if limits %}
+<table class="small">{% for l in limits %}<tr><td>{{ l[6:] }}</td></tr>{% endfor %}</table>
+{% else %}<p>None since {{ logstart[1] }}.</p>{% endif %}
+</body>
+</html>

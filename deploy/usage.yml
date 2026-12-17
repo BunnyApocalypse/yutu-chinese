@@ -1,7 +1,10 @@
-# How the sync server is used, changing nothing: a row per account and a
-# few counts, from what the server keeps anyway (docs/sync.md, "The
+# How the sync server is used, changing nothing on it: a page with charts
+# and a row per account, written on this computer (templates/usage.html.j2;
+# by default local/sync-usage/usage-<date>.html, which git ignores), and a
+# short summary here. From what the server keeps anyway (docs/sync.md, "The
 # server"). Counts and dates only: never an account, a device or an address.
 #   ansible-playbook usage.yml
+#   ansible-playbook usage.yml -e usage_report_dir=/some/folder
 #
 # What it can and can't tell:
 # - An account is one sync code, not one person: someone who turns syncing
@@ -13,24 +16,30 @@
 # - An account's start is when its folder was made. Not its oldest file:
 #   once a device writes a snapshot, the batches it covers are deleted, so
 #   the oldest file left can be weeks younger than the account.
-# - The request log is kept at most 14 days, and a restart may shorten it.
+# - The request log is kept in memory only, at most 14 days, and emptied by
+#   a restart of the machine (docs/sync.md, "The log").
 
 - name: How the sync server is used
   hosts: all
   become: true
+  vars:
+    usage_report_dir: "{{ playbook_dir }}/../local/sync-usage"
 
   tasks:
+    # The server prints one fact a line, its kind first (account, week,
+    # batches, day, hour, kind, limit), for the page to read.
     - name: Look
       ansible.builtin.shell: |
         set -o pipefail
         dir={{ sync_data_dir }}
         now=$(date +%s)
+        echo "now $(date -u +%F) $(date -u '+%F %H:%M') UTC"
         day() { if [ -n "$1" ] && [ "$1" != 0 ]; then date -u -d "@$1" +%F; else echo "-"; fi; }
 
-        # One row per account: started (the folder's birth time, or its
-        # oldest file where the disk keeps no birth times), last saved
-        # to (newest file), last used (.access), how many devices (the IDs
-        # in file names, counted, not shown), batches, snapshots, size.
+        # One row per account: started (the folder birth time, or its
+        # oldest file where the disk keeps no birth times), last saved to
+        # (newest file), last used (.access), how many devices (the IDs in
+        # file names, counted, not shown), batches, snapshots, size.
         rows=$(for folder in "$dir"/*/; do
           [ -d "$folder" ] || continue
           names=$(find "$folder" -maxdepth 1 -type f ! -name '.*' -printf '%f\n')
@@ -45,72 +54,70 @@
           echo "${born:-0} ${saved:-0} ${used:-0} $devices $batches $snapshots $(du -sk "$folder" | cut -f1)"
         done | sort -n)
 
-        echo "Accounts, one row each, oldest first:"
-        echo "  started     saved to    used        devices batches snapshots KB"
+        # Each account sorted into a group by how long it was in use (from
+        # its start to its last use or save) and how long ago that was.
         echo "$rows" | while read -r born saved used devices batches snapshots size; do
           [ -n "$born" ] || continue
-          printf '  %-11s %-11s %-11s %7s %7s %9s %s\n' "$(day "$born")" "$(day "$saved")" "$(day "$used")" "$devices" "$batches" "$snapshots" "$size"
+          last=$(( saved > used ? saved : used ))
+          span=$(( (last - born) / 86400 )); idle=$(( (now - last) / 86400 )); age=$(( (now - born) / 86400 ))
+          if (( age < 7 )); then group=$( (( span >= 1 )) && echo newback || echo new )
+          elif (( span >= 7 )); then group=$( (( idle < 7 )) && echo regular || echo quiet )
+          elif (( span < 1 )); then group=once
+          else group=short; fi
+          echo "account $(day "$born") $(day "$saved") $(day "$used") $devices $batches $snapshots $size $group"
         done
 
-        # Sorted into groups by how long each was in use (from its start to
-        # its last use or save) and whether it was used in the last 7 days.
-        echo "$rows" | awk -v now="$now" '
-          NF { n++
-            last = ($2 > $3 ? $2 : $3)
-            span = (last - $1) / 86400; idle = (now - last) / 86400; age = (now - $1) / 86400
-            if (age < 7) { if (span >= 1) newBack++; else newOnce++ }
-            else if (span >= 7) { if (idle < 7) regular++; else quiet++ }
-            else if (span < 1) tried++
-            else short++
-            if (idle < 7) recent++
-            if ($4 > 1) multi++
-            devices += $4 }
-          END {
-            print ""
-            printf "Accounts: %d (%d devices; %d accounts on more than one)\n", n, devices, multi
-            printf "  regular (in use a week or more, used in the last 7 days): %d\n", regular
-            printf "  gone quiet (in use a week or more, not in the last 7 days): %d\n", quiet
-            printf "  in use 1 to 6 days, then stopped: %d\n", short
-            printf "  used on one day only: %d\n", tried
-            printf "  started in the last 7 days: %d came back on a later day, %d not yet\n", newBack, newOnce
-            printf "  used in the last 7 days, all together: %d\n", recent }'
+        echo "$rows" | while read -r born rest; do [ -n "$born" ] && date -u -d "@$born" +%G-W%V; done | sort | uniq -c | awk '{ print "week", $2, $1 }'
 
-        echo
-        echo "New accounts a week (ISO week: count):"
-        echo "$rows" | while read -r born rest; do [ -n "$born" ] && date -u -d "@$born" +%G-W%V; done | sort | uniq -c | awk '{printf "  %s: %s\n", $2, $1}'
-
-        # A device's batches are numbered 1, 2, 3…; its highest number is
-        # how many it has ever sent, even after older ones were tidied away.
-        echo
-        echo "Batches ever sent, a device each (most first):"
+        # A device batches are numbered 1, 2, 3 and so on; its highest number
+        # is how many it ever sent, even after older ones were tidied away.
         for folder in "$dir"/*/; do
           find "$folder" -maxdepth 1 -type f -name 'batch-*' -printf '%f\n' |
             sed 's/^batch-\([0-9a-f]*\)-0*\([0-9]*\)$/\1 \2/' |
             awk '$2 > most[$1] { most[$1] = $2 } END { for (d in most) print most[d] }'
-        done | sort -rn | tr '\n' ' ' | fold -s -w 76 | sed 's/^/  /'
-        echo
+        done | awk '{ b = $1 < 2 ? "1" : $1 < 5 ? "2-4" : $1 < 10 ? "5-9" : $1 < 30 ? "10-29" : $1 < 100 ? "30-99" : "100+"; n[b]++ }
+          END { split("1 2-4 5-9 10-29 30-99 100+", order, " "); for (i = 1; i <= 6; i++) print "batches", order[i], n[order[i]] + 0 }'
 
         # The log: one line a request (method, kind, answer), with its time.
-        # The journal on this server is kept in memory, so a restart of the
-        # machine empties it.
         log=$(journalctl -u yutu-sync --no-pager -o short-iso)
         requests=$(echo "$log" | awk '$4 ~ /^(GET|PUT|DELETE|OPTIONS|HEAD|POST)$/ && $5 != "health"')
-        counted() { sort | uniq -c | awk '{ printf "    %s: %s\n", $2, $1 }'; }
-        echo
-        echo "Log since $(echo "$log" | head -1 | cut -c1-10), health checks left out:"
-        echo "  requests a day:"
-        echo "$requests" | awk 'NF { print substr($1, 1, 10) }' | counted
-        echo "  requests by hour of day (UTC):"
-        echo "$requests" | awk 'NF { print substr($1, 12, 2) }' | counted
-        echo "  by kind and answer:"
-        echo "$requests" | awk 'NF { print $4, $5, $6 }' | sort | uniq -c | sort -rn | sed 's/^ */    /'
-        echo "  limits hit and accounts deleted for disuse (without addresses):"
-        echo "$log" | awk '$4 == "LIMIT" || $4 == "Deleted"' | cut -d' ' -f4- | sed 's/ from .*//' | sort | uniq -c | sed 's/^ */    /'
+        echo "logstart $(echo "$log" | head -1 | cut -c1-10)"
+        echo "$requests" | awk 'NF { print substr($1, 1, 10) }' | sort | uniq -c | awk '{ print "day", $2, $1 }'
+        echo "$requests" | awk 'NF { n[substr($1, 12, 2) + 0]++ } END { for (h = 0; h < 24; h++) print "hour", h, n[h] + 0 }'
+        echo "$requests" | awk 'NF { print $4, $5, $6 }' | sort | uniq -c | sort -rn | awk '{ print "kind", $1, $2, $3, $4 }'
+        echo "$log" | awk '$4 == "LIMIT" || $4 == "Deleted"' | cut -d' ' -f4- | sed 's/ from .*//' | sort | uniq -c | sed 's/^ */limit /'
       args:
         executable: /bin/bash
       register: look
       changed_when: false
 
-    - name: Said
-      ansible.builtin.debug:
-        msg: "{{ look.stdout_lines }}"
+    # One page, even with more than one server (no "free" strategy here).
+    - name: The page, on this computer # noqa: run-once[task]
+      delegate_to: localhost
+      become: false
+      run_once: true
+      vars:
+        usage_lines: "{{ look.stdout_lines }}"
+        usage_date: "{{ (look.stdout_lines | first).split()[1] }}"
+      block:
+        - name: Its folder
+          ansible.builtin.file:
+            path: "{{ usage_report_dir }}"
+            state: directory
+            mode: "0755"
+
+        - name: The page
+          ansible.builtin.template:
+            src: usage.html.j2
+            dest: "{{ usage_report_dir }}/usage-{{ usage_date }}.html"
+            mode: "0644"
+
+        - name: Said
+          ansible.builtin.debug:
+            msg:
+              - "Page: {{ (usage_report_dir ~ '/usage-' ~ usage_date ~ '.html') | realpath }}"
+              - "{{ usage_lines | select('match', '^account ') | list | length }} accounts:
+                {{ usage_lines | select('match', '^account .* regular$') | list | length }} regular,
+                {{ usage_lines | select('match', '^account .* quiet$') | list | length }} gone quiet,
+                {{ usage_lines | select('match', '^account .* (short|once)$') | list | length }} stopped within a week,
+                {{ usage_lines | select('match', '^account .* new(back)?$') | list | length }} new this week"
