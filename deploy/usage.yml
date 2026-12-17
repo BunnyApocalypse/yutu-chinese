@@ -1,0 +1,116 @@
+# How the sync server is used, changing nothing: a row per account and a
+# few counts, from what the server keeps anyway (docs/sync.md, "The
+# server"). Counts and dates only: never an account, a device or an address.
+#   ansible-playbook usage.yml
+#
+# What it can and can't tell:
+# - An account is one sync code, not one person: someone who turns syncing
+#   off and on again makes a new one; the owner's own counts too. Learners
+#   who never sync don't show.
+# - "Used" is any request with the account's secret (the time on its
+#   .access file, renewed at most once a day): the app syncing when opened,
+#   not necessarily studying. The files are encrypted; no reviews are seen.
+# - An account's start is when its folder was made. Not its oldest file:
+#   once a device writes a snapshot, the batches it covers are deleted, so
+#   the oldest file left can be weeks younger than the account.
+# - The request log is kept at most 14 days, and a restart may shorten it.
+
+- name: How the sync server is used
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Look
+      ansible.builtin.shell: |
+        set -o pipefail
+        dir={{ sync_data_dir }}
+        now=$(date +%s)
+        day() { if [ -n "$1" ] && [ "$1" != 0 ]; then date -u -d "@$1" +%F; else echo "-"; fi; }
+
+        # One row per account: started (the folder's birth time, or its
+        # oldest file where the disk keeps no birth times), last saved
+        # to (newest file), last used (.access), how many devices (the IDs
+        # in file names, counted, not shown), batches, snapshots, size.
+        rows=$(for folder in "$dir"/*/; do
+          [ -d "$folder" ] || continue
+          names=$(find "$folder" -maxdepth 1 -type f ! -name '.*' -printf '%f\n')
+          times=$(find "$folder" -maxdepth 1 -type f ! -name '.*' -printf '%T@\n' | cut -d. -f1 | sort -n)
+          born=$(stat -c %W "$folder")
+          [ "$born" = 0 ] && born=$(echo "$times" | head -1)
+          saved=$(echo "$times" | tail -1)
+          used=$(stat -c %Y "$folder.access" 2>/dev/null || echo "$saved")
+          devices=$(echo "$names" | sed -n -e 's/^batch-\([0-9a-f]*\)-.*/\1/p' -e 's/^snapshot-[0-9]*-\([0-9a-f]*\)$/\1/p' | sort -u | grep -c . || true)
+          batches=$(echo "$names" | grep -c '^batch-' || true)
+          snapshots=$(echo "$names" | grep -c '^snapshot-' || true)
+          echo "${born:-0} ${saved:-0} ${used:-0} $devices $batches $snapshots $(du -sk "$folder" | cut -f1)"
+        done | sort -n)
+
+        echo "Accounts, one row each, oldest first:"
+        echo "  started     saved to    used        devices batches snapshots KB"
+        echo "$rows" | while read -r born saved used devices batches snapshots size; do
+          [ -n "$born" ] || continue
+          printf '  %-11s %-11s %-11s %7s %7s %9s %s\n' "$(day "$born")" "$(day "$saved")" "$(day "$used")" "$devices" "$batches" "$snapshots" "$size"
+        done
+
+        # Sorted into groups by how long each was in use (from its start to
+        # its last use or save) and whether it was used in the last 7 days.
+        echo "$rows" | awk -v now="$now" '
+          NF { n++
+            last = ($2 > $3 ? $2 : $3)
+            span = (last - $1) / 86400; idle = (now - last) / 86400; age = (now - $1) / 86400
+            if (age < 7) { if (span >= 1) newBack++; else newOnce++ }
+            else if (span >= 7) { if (idle < 7) regular++; else quiet++ }
+            else if (span < 1) tried++
+            else short++
+            if (idle < 7) recent++
+            if ($4 > 1) multi++
+            devices += $4 }
+          END {
+            print ""
+            printf "Accounts: %d (%d devices; %d accounts on more than one)\n", n, devices, multi
+            printf "  regular (in use a week or more, used in the last 7 days): %d\n", regular
+            printf "  gone quiet (in use a week or more, not in the last 7 days): %d\n", quiet
+            printf "  in use 1 to 6 days, then stopped: %d\n", short
+            printf "  used on one day only: %d\n", tried
+            printf "  started in the last 7 days: %d came back on a later day, %d not yet\n", newBack, newOnce
+            printf "  used in the last 7 days, all together: %d\n", recent }'
+
+        echo
+        echo "New accounts a week (ISO week: count):"
+        echo "$rows" | while read -r born rest; do [ -n "$born" ] && date -u -d "@$born" +%G-W%V; done | sort | uniq -c | awk '{printf "  %s: %s\n", $2, $1}'
+
+        # A device's batches are numbered 1, 2, 3…; its highest number is
+        # how many it has ever sent, even after older ones were tidied away.
+        echo
+        echo "Batches ever sent, a device each (most first):"
+        for folder in "$dir"/*/; do
+          find "$folder" -maxdepth 1 -type f -name 'batch-*' -printf '%f\n' |
+            sed 's/^batch-\([0-9a-f]*\)-0*\([0-9]*\)$/\1 \2/' |
+            awk '$2 > most[$1] { most[$1] = $2 } END { for (d in most) print most[d] }'
+        done | sort -rn | tr '\n' ' ' | fold -s -w 76 | sed 's/^/  /'
+        echo
+
+        # The log: one line a request (method, kind, answer), with its time.
+        # The journal on this server is kept in memory, so a restart of the
+        # machine empties it.
+        log=$(journalctl -u yutu-sync --no-pager -o short-iso)
+        requests=$(echo "$log" | awk '$4 ~ /^(GET|PUT|DELETE|OPTIONS|HEAD|POST)$/ && $5 != "health"')
+        counted() { sort | uniq -c | awk '{ printf "    %s: %s\n", $2, $1 }'; }
+        echo
+        echo "Log since $(echo "$log" | head -1 | cut -c1-10), health checks left out:"
+        echo "  requests a day:"
+        echo "$requests" | awk 'NF { print substr($1, 1, 10) }' | counted
+        echo "  requests by hour of day (UTC):"
+        echo "$requests" | awk 'NF { print substr($1, 12, 2) }' | counted
+        echo "  by kind and answer:"
+        echo "$requests" | awk 'NF { print $4, $5, $6 }' | sort | uniq -c | sort -rn | sed 's/^ */    /'
+        echo "  limits hit and accounts deleted for disuse (without addresses):"
+        echo "$log" | awk '$4 == "LIMIT" || $4 == "Deleted"' | cut -d' ' -f4- | sed 's/ from .*//' | sort | uniq -c | sed 's/^ */    /'
+      args:
+        executable: /bin/bash
+      register: look
+      changed_when: false
+
+    - name: Said
+      ansible.builtin.debug:
+        msg: "{{ look.stdout_lines }}"
