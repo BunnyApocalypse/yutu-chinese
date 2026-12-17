@@ -110,6 +110,10 @@
   th { color: var(--text-2); font-weight: 600; }
   .num { text-align: right; font-variant-numeric: tabular-nums; }
   table.small { width: auto; }
+  th button { all: inherit; cursor: pointer; min-height: 24px; padding: 0; }
+  th button:hover, th button:focus-visible { color: var(--text); text-decoration: underline; }
+  th[aria-sort] button::after { content: " ▼"; }
+  th[aria-sort="ascending"] button::after { content: " ▲"; }
 </style>
 </head>
 <body>
@@ -139,17 +143,19 @@ An account is one sync code, not one person (yours is among them); learners who 
 {{ bar_chart(hours, 'Requests') }}
 {% else %}<p>No requests since {{ logstart[1] }}.</p>{% endif %}
 
-<h2>Batches each device ever sent</h2>
-<p class="note">A batch is a few minutes of study sent at once; a device numbers its own, so its highest number counts them all.</p>
+<h2>How much each device has studied</h2>
+<p class="note">Devices by how many batches they ever sent. A device sends a batch 30 seconds after you stop changing things, or every 5 minutes while you keep going, so one batch is roughly one stretch of study. Devices on the left tried syncing and left; those on the right study often.</p>
 {{ bar_chart(batches, 'Devices') }}
 
 <h2>Accounts</h2>
-<p class="note">Oldest first. Used: the last time any of its devices asked the server; saved to: its newest file.</p>
-<table>
-<tr><th>Started</th><th>Saved to</th><th>Used</th><th class="num">Devices</th><th class="num">Batches</th><th class="num">Snapshots</th><th class="num">KB</th><th>Group</th></tr>
+<p class="note">Oldest first; click a column heading to sort by it, again to reverse. Used: the last time any of its devices asked the server; saved to: its newest file. Batches: those still on the server (older ones are tidied away after a snapshot).</p>
+<table class="sortable">
+<thead><tr><th>Started</th><th>Saved to</th><th>Used</th><th class="num">Devices</th><th class="num">Batches</th><th class="num">Snapshots</th><th class="num">KB</th><th>Group</th></tr></thead>
+<tbody>
 {% for a in accounts %}
-<tr><td>{{ a[1] }}</td><td>{{ a[2] }}</td><td>{{ a[3] }}</td><td class="num">{{ a[4] }}</td><td class="num">{{ a[5] }}</td><td class="num">{{ a[6] }}</td><td class="num">{{ a[7] }}</td><td>{{ group_names[a[8]] }}</td></tr>
+<tr><td>{{ a[1] }}</td><td>{{ a[2] }}</td><td>{{ a[3] }}</td><td class="num">{{ a[4] }}</td><td class="num">{{ a[5] }}</td><td class="num">{{ a[6] }}</td><td class="num">{{ a[7] }}</td><td data-sort="{{ ['regular', 'quiet', 'short', 'once', 'newback', 'new'].index(a[8]) }}">{{ group_names[a[8]] }}</td></tr>
 {% endfor %}
+</tbody>
 </table>
 
 <h2>Requests by kind and answer</h2>
@@ -164,5 +170,41 @@ An account is one sync code, not one person (yours is among them); learners who 
 {% if limits %}
 <table class="small">{% for l in limits %}<tr><td>{{ l[6:] }}</td></tr>{% endfor %}</table>
 {% else %}<p>None since {{ logstart[1] }}.</p>{% endif %}
+<script>
+// Sorting the account table: each column heading becomes a button; a click
+// sorts the rows by that column, a second click reverses. Numbers and dates
+// sort largest or newest first; a cell's data-sort, where set, is sorted by
+// instead of its text (the groups, from regular to new).
+for (const table of document.querySelectorAll('table.sortable')) {
+  const headings = [...table.tHead.rows[0].cells];
+  const body = table.tBodies[0];
+  const valueOf = (row, column) => {
+    const cell = row.cells[column];
+    const text = cell.dataset.sort ?? cell.textContent.trim();
+    return /^\d+$/.test(text) ? Number(text) : text;
+  };
+  headings.forEach((heading, column) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = heading.textContent;
+    heading.replaceChildren(button);
+    button.addEventListener('click', () => {
+      const numeric = heading.classList.contains('num') || column < 3;
+      const wasDescending = heading.getAttribute('aria-sort') === 'descending';
+      const wasSorted = heading.hasAttribute('aria-sort');
+      // First click: numbers and dates largest first, words in order.
+      const ascending = wasSorted ? wasDescending : !numeric;
+      const rows = [...body.rows].sort((a, b) => {
+        const x = valueOf(a, column), y = valueOf(b, column);
+        const order = x < y ? -1 : x > y ? 1 : 0;
+        return ascending ? order : -order;
+      });
+      body.append(...rows);
+      for (const other of headings) other.removeAttribute('aria-sort');
+      heading.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+    });
+  });
+}
+</script>
 </body>
 </html>
