@@ -18,7 +18,7 @@ Run everything from this folder: `cd deploy`.
 
 | Command | What it does | When |
 |---|---|---|
-| `ansible-playbook setup.yml` | Everything, from nothing: an admin account and key-only logins, updates (security ones and Caddy's daily by themselves, then a restart of the sync server, Caddy and SSH if an update replaced their files; a weekly restart of the machine if one is needed), the firewall, the log kept at most 14 days, Node, Caddy (HTTPS), the program as a service. Safe to run again: it puts back whatever drifted. | Once, then after changing `setup.yml` or its templates |
+| `ansible-playbook setup.yml` | Everything, from nothing: an admin account and key-only logins, updates (security ones and Caddy's daily by themselves, then a restart of the sync server, Caddy and SSH if an update replaced their files; a weekly restart of the machine if one is needed), the firewall, the log kept in memory only and at most 14 days, and kept out of rsyslog's files, Node, Caddy (HTTPS), the program as a service. Safe to run again: it puts back whatever drifted. | Once, then after changing `setup.yml` or its templates |
 | `ansible-playbook deploy.yml` | The program from `server/` and its settings, restarting it if anything changed. | After changing `server/server.js` or a setting |
 | `ansible-playbook update.yml` | Every update, and a restart now if one is needed. | Monthly |
 | `ansible-playbook status.yml` | How it is doing: the program, Caddy, the disk, how many accounts and how many were used and saved to in the last 7 and 30 days, updates waiting, the limits hit today (without addresses), the last log lines. Changes nothing. | Whenever |
@@ -52,7 +52,7 @@ Set `healthcheck_url` to a ping URL from [Healthchecks](https://healthchecks.io)
 
     sudo journalctl -u yutu-sync --grep '^LIMIT ' --since today
 
-Each line says which limit, how many refusals in that minute and, for the limits one address went over, which address (an IPv6 one as its /64 block). The log is kept at most 14 days, as the privacy page promises; on ours it is kept in memory only, so a restart (such as the weekly one after updates) empties it sooner: look before then. A school's address that keeps hitting the limits for new accounts can be given ten times as many: `sync_generous_addresses` in the inventory, then `deploy.yml`.
+Each line says which limit, how many refusals in that minute and, for the limits one address went over, which address (an IPv6 one as its /64 block). The log is kept at most 14 days, as the privacy page promises; it is kept in memory only, and out of rsyslog's files on disk, so a restart (such as the weekly one after updates) empties it sooner: look before then. A school's address that keeps hitting the limits for new accounts can be given ten times as many: `sync_generous_addresses` in the inventory, then `deploy.yml`.
 
 ## How they were tested
 

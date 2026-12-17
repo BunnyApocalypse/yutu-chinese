@@ -12,6 +12,10 @@ EnvironmentFile=/etc/yutu-sync.env
 ExecStart=/usr/bin/node {{ sync_code_dir }}/server.js
 Restart=on-failure
 RestartSec=5
+# The name its lines carry in the log, so that rsyslog can be told to leave
+# them out (deploy/templates/rsyslog-yutu.conf): they stay in the journal
+# only, deleted within 14 days as the privacy page promises.
+SyslogIdentifier=yutu-sync
 
 # What the program may touch: only its own files. systemd keeps it from the
 # rest of the machine even if it were made to misbehave.

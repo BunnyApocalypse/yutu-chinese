@@ -1,8 +1,15 @@
-# How long the server's log (the journal) is kept. The sync server's LIMIT
+# How the server's log (the journal) is kept. The sync server's LIMIT
 # lines name the addresses that went over a limit, and the privacy page
-# promises they are deleted within 14 days: the log is kept in files of a
-# day each, and a file is deleted once its newest line is older than this.
+# promises they are deleted within 14 days.
+# - Kept in memory only (the owner, 2026-12-17: nothing saved by default),
+#   so a restart of the machine empties it.
+# - And while the machine runs, kept in files of a day each, a file deleted
+#   once its newest line is older than journal_keep_days (13): no line is
+#   older than 14 days.
+# rsyslog, if installed, would copy the journal to files on disk kept for
+# weeks: deploy/templates/rsyslog-yutu.conf keeps the sync server out of it.
 # Written by Ansible (deploy/setup.yml).
 [Journal]
+Storage=volatile
 MaxFileSec=1day
 MaxRetentionSec={{ journal_keep_days }}day
