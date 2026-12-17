@@ -66,9 +66,9 @@ Before merging one:
 4. `npm ci`, `npm audit signatures`, `npm test`, and the browser suite. **Not in a worktree** (`.claude/worktrees/…`): its `node_modules` is often a link to the main copy's, and `npm ci` empties that through the link (it happened on 2026-11-08); check with `ls -ld node_modules` first.
 5. Merge into `main`, which publishes the test copy; it reaches `stable` with the next release.
 
-**The security alarm** (the owner, 2026-12-17, after a critical Vite alert about the dev server sat unseen for a day): `.github/workflows/security-check.yml` runs `scripts/security-check.js` every day at 06:17 UTC, on every change to `package-lock.json` on `main`, and by hand (`npm run security-check` here, or the Actions tab). It asks `npm audit` about the lockfile alone (nothing installed) and **fails on any advisory, every severity**. A failed scheduled run is the alarm: GitHub emails the person who last changed the workflow's schedule, and shows it in GitHub Mobile (the owner's notification settings, "Actions": failed workflows only). It stays red each day until fixed. An advisory decided not to affect us and not fixable yet goes in the script's `KNOWN` list, with its entry below; remove both once fixed. Dependabot's own alerts find the same problems: whether they also email depends on the owner's GitHub notification settings ("Dependabot alerts"), not on the repository. GitHub turns off scheduled workflows in a repository with no activity for 60 days; a push turns it back on.
+**Alerts reach the owner by email**: Dependabot alerts, switched on in the owner's GitHub notification settings on 2026-12-17, after a critical Vite alert about the dev server sat unseen for a day. A daily `npm audit` workflow was tried the same day and dropped as a duplicate (the owner: same advisory database). `npm audit` by hand can still list an advisory Dependabot leaves out.
 
-**Security alerts** (Dependabot alerts, `npm audit`, the security alarm):
+**Security alerts** (Dependabot alerts, `npm audit`):
 
 - In a **shipped package**, in code the app uses: fixed within a week, released to `stable` without waiting for other work.
 - In **Vite or its tools** only: these run on the development computer, not in the app. Taken with the next weekly round, unless the alert is about the dev server, which `npm run dev` makes reachable on the Wi-Fi: then right away.
