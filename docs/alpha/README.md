@@ -10,4 +10,4 @@ What the project's owner needs to run testing with other people. Written on 2026
 | `feedback-questions.md` | Testers | The questions to answer after a week |
 | `observation-sheet.md` | The owner | What to write down while watching someone use the app |
 
-The testers' copy is the stable one, https://bunnyapocalypse.github.io/yutu-chinese/; feedback goes to the email alias through "Send feedback" in the app's menu.
+The testers' copy is the stable one, https://yutuchinese.com/app/ (since 2026-11-10; before, https://bunnyapocalypse.github.io/yutu-chinese/, which now shows a moving page); feedback goes to the email alias through "Send feedback" in the app's menu.

@@ -6,7 +6,7 @@ This is an early test version made by one person. I am asking you to use it for 
 
 ## Getting it
 
-Open this address in your phone's or tablet's own browser (Chrome, Safari, Firefox and so on): **https://bunnyapocalypse.github.io/yutu-chinese/**
+Open this address in your phone's or tablet's own browser (Chrome, Safari, Firefox and so on): **https://yutuchinese.com/app/**
 
 If you tap the link inside another app (Discord, WhatsApp, an email app), it may open in that app's own little browser, which keeps the app's data apart and may lose it. Please copy the address into your real browser instead.
 
@@ -16,7 +16,7 @@ It then works without a connection. You can install it from the browser's menu (
 
 ## Three things to know
 
-- **Your data stays on your device.** Nothing you enter is sent anywhere. That also means I cannot see it, and cannot get it back if it is lost.
+- **Your data stays on your device.** Nothing you enter is sent anywhere unless you turn on sync between devices, and then it is encrypted on your device first. Either way I cannot see it, and cannot get it back if it is lost.
 - **Make a backup now and then.** In the app: the menu button (☰ at the top left), then Settings at the bottom, then "Your data and backups", then "Export backup". It saves one file. Keep it somewhere safe.
 - **It changes while you use it.** After an update, a short "What's new" tells you what changed. I try hard not to lose anyone's progress, but this is a test version, and it could happen that an update asks you to start again.
 

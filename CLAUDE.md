@@ -84,6 +84,8 @@ Each area's file in `docs/` (index `docs/README.md`) has the names in the code, 
 - Writing a character (raw input, shortcuts, the frame, stroke orders, gestures): `docs/writing.md`
 - **Before touching the study area, `src/quiz.js`, `src/wordFlow.js`, Hanzi Writer, or anything that changes heights on the review screen: `docs/pitfalls.md`**
 - Service worker, offline packs, the two deployed copies: `docs/offline.md`
+- How the app teaches, checked against learning research: `docs/learning-research.md`
+- The Italian and German texts: `docs/translations.md`
 - Introduction, tips, menu, Settings, looks, shared sizes, accessibility: `docs/interface.md`; the pass over the looks: `docs/ux-review.md` (pictures of every screen: `node scripts/ux-atlas.js`)
 - Every file, one line each: `docs/layout.md`
 - Long-term goals, testers: `docs/goals.md`

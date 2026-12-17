@@ -11,7 +11,7 @@ CLAUDE.md keeps the rules and points here. Each file has what an area does now, 
 | `anki.md` | Importing from Anki: reading the file, the guesses, keeping schedules |
 | `skritter.md` | Importing from Skritter: what its export holds, the words to check, keeping schedules and history |
 | `merging.md` | What is kept for merging, combining backups |
-| `sync.md` | Syncing between devices: the plan (not built), batches of changes, encryption, a server of our own |
+| `sync.md` | Syncing between devices: batches of changes, snapshots, encryption and the sync code, the server, what is built |
 | `supply-chain.md` | What the app and the sync server take from others: the SBOM, how far each package is trusted, taking updates, when one goes wrong |
 | `word-page.md` | The word page, sentences, hearing a word |
 | `writing.md` | Raw input, shortcuts, following the frame, two stroke orders, the stroke count, gestures |
@@ -23,7 +23,7 @@ CLAUDE.md keeps the rules and points here. Each file has what an area does now, 
 | `ux-review.md` | The screenshot atlas, and what the review of 2026-10-16 led to |
 | `layout.md` | Every file, one line each |
 | `goals.md` | Long-term goals, sharing the app, translations |
-| `history.md` | The latest handover, the roadmap, the testing sessions |
+| `history.md` | Where the work stands, the roadmap, the testing sessions |
 
 Also: `alpha/` (what testers were given), `agents/` (where the engineering skills keep issues, triage labels and domain docs), `../tests/browser/CLAUDE.md` (browser tests), `../data/notes/CLAUDE.md` (writing learning notes).
 
