@@ -13,6 +13,21 @@ import { formatDate } from './text.js';
 
 export const CHANGES = [
   {
+    id: '2026-12-19',
+    items: [
+      'Traditional 晒 (shài, to dry in the sun) is now written 曬, the usual form in Taiwan, also in words already added from a TOCFL deck.',
+      'Basics of Chinese: the step counter is shown in your language.',
+    ],
+    it: [
+      'In tradizionale 晒 (shài, asciugare al sole) ora si scrive 曬, la forma più comune a Taiwan, anche nelle parole già aggiunte da un mazzo TOCFL.',
+      'Basi del cinese: il contatore dei passi è nella tua lingua.',
+    ],
+    de: [
+      'Im traditionellen Chinesisch wird 晒 (shài, in der Sonne trocknen) jetzt 曬 geschrieben, die übliche Form in Taiwan, auch in Wörtern, die schon aus einem TOCFL-Stapel hinzugefügt wurden.',
+      'Grundlagen des Chinesischen: Der Schrittzähler steht in deiner Sprache, und die Hinweise auf Deutsch klingen natürlicher.',
+    ],
+  },
+  {
     id: '2026-12-15',
     items: [
       'Cards you miss now come back later in the same sitting, about ten minutes on, until you get them right.',

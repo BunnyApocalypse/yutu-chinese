@@ -4,7 +4,7 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 
 ## Where the work stands
 
-**As of 2026-12-17:** `stable` and `main` hold the same app, the last "What's new" `2026-12-15`. `main` adds Dependabot's PR #5 (vite 8.4.1 and sql.js 1.17.0, merged 2026-12-17 for a critical Vite advisory: the dev server open to remote code execution), which reaches the test copy at its next deploy and `stable` with the next release (nothing a learner sees, no "What's new" line). Dependabot's alert emails are on (`docs/supply-chain.md`). The sync server was updated on 2026-12-17; its log is kept in memory only, and `deploy/usage.yml` writes a page of how it is used (`docs/sync.md`, `deploy/README.md`).
+**As of 2026-12-19:** `stable` and `main` hold the same app, released together (the owner), the last "What's new" `2026-12-19` (曬 for traditional 晒, Basics' step counter translated and its German hints), with notes batches 104 to 107, phase 3 of the move, the test copy playing stable's recordings, and vite 8.4.1 and sql.js 1.17.0 (Dependabot's PR #5, a critical Vite advisory). yutuchinese.com is published by this repository on a push to `main`. Dependabot's alert emails are on (`docs/supply-chain.md`). The sync server was updated on 2026-12-17; its log is kept in memory only, and `deploy/usage.yml` writes a page of how it is used (`docs/sync.md`, `deploy/README.md`).
 
 **Each session adds its handover just below this list** (what was built, tests, what is open); the next cleanup folds them back into the list.
 
