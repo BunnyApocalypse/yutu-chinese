@@ -14,7 +14,7 @@
 # Claude's choice. Not changed: 账 alone stays 賬 (the ministry has both; CC-CEDICT's 帳
 # means only "curtain; tent"), nor 計劃 and 倒霉 (both forms equal at the ministry).
 #
-# Columns: list ("hsk" is both HSK lists), simplified, reading, form the script picks, form meant, why.
+# Columns: list ("hsk" is both HSK lists, "tocfl" the TOCFL list), simplified, reading, form the script picks, form meant, why.
 # The script stops if a line no longer changes anything, so a stale line is noticed.
 # The app reads this file too (src/readingFixes.js): a device that added one of these
 # words before the correction has it renamed to the form meant at its next start.
@@ -47,3 +47,4 @@ hsk	身份	shen1fen4	身份	身分	the ministry has 身分 only
 hsk	身份证	shen1fen4zheng4	身份證	身分證	the ministry has 身分證 only
 hsk	想象	xiang3xiang4	想象	想像	the ministry has 想像 only
 hsk	难以想象	nan2yi3xiang3xiang4	難以想象	難以想像	the ministry has 難以想像 only
+tocfl	晒	shai4	晒	曬	the ministry and the TOCFL list have 晒, but a native Taiwan speaker confirms 曬 is the usual form (the owner, 2026-12-19)

@@ -609,7 +609,7 @@ for (const levelName of TOCFL_LEVELS) {
   }
 }
 fs.mkdirSync(TOCFL_FOLDER, { recursive: true });
-writeList('tocfl.tsv', 'TOCFL (2023): Novice 1 and 2, levels 1 to 5', TOCFL_SOURCE, withGroups(corrected('tocfl', tocfl), 'tocfl', TOCFL_FOLDER), TOCFL_FOLDER);
+writeList('tocfl.tsv', 'TOCFL (2023): Novice 1 and 2, levels 1 to 5', TOCFL_SOURCE, withGroups(withFormFixes('tocfl', corrected('tocfl', tocfl)), 'tocfl', TOCFL_FOLDER), TOCFL_FOLDER);
 console.log(`  ${tocflLeftOut.length} left out, not being in the dictionary with that reading: ${tocflLeftOut.join(', ')}`);
 
 // A correction that matched nothing is out of date: the source or the
