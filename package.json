@@ -16,7 +16,6 @@
     "dev:site": "vite --config vite.site.config.js",
     "prebuild:site": "node scripts/copy-char-data.js",
     "build:site": "vite build --config vite.site.config.js",
-    "build:move": "vite build --config vite.move.config.js && node scripts/finish-move.js",
     "test": "node --test 'tests/*.test.js'",
     "pretest:browser": "node scripts/copy-char-data.js && node scripts/copy-audio.js",
     "test:browser": "node tests/browser/run.js",

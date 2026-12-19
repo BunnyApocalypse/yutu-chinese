@@ -77,18 +77,6 @@ function readLanguage() {
   }
 }
 
-// The language chosen in Settings, or null if none was (the browser's is
-// used): handed to the app at its new address (move.js), since the choice is
-// kept per site, outside the database.
-export function savedLanguage() {
-  try {
-    const saved = globalThis.localStorage?.getItem(LANGUAGE_KEY);
-    return LANGUAGES.includes(saved) ? saved : null;
-  } catch {
-    return null;
-  }
-}
-
 // The language in use for this visit. Changing it reloads the page
 // (setLanguage), so it never changes while the app runs.
 export const language = readLanguage();
