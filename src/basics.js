@@ -61,7 +61,7 @@ export function createBasics(settings) {
     steps.forEach((section, index) => {
       section.hidden = index !== step;
     });
-    progress.textContent = `${step + 1} of ${steps.length}`;
+    progress.textContent = t('basics.stepOf', { step: step + 1, steps: steps.length });
     backButton.hidden = step === 0;
     nextButton.textContent = t(step === steps.length - 1 ? 'basics.done' : 'basics.next');
     // Each screen starts at its top.

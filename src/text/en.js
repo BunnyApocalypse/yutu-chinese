@@ -1890,6 +1890,7 @@ export default {
   'basics.everySyllableHasA': 'Every syllable has a tone: its pitch stays high, rises, dips or falls. Another tone makes another word, so the tone is part of learning each word.',
   'basics.aFewTonesChange': 'A few tones change beside others: two third tones in a row are said as a second and a third, so nǐ hǎo sounds like ní hǎo. Pinyin writes the tone each syllable has on its own.',
   'basics.writing': 'Writing',
+  'basics.stepOf': '{step} of {steps}',
   'basics.theAppChecksEach': 'The app checks each stroke as you write. Stuck? Hold your finger or pen still on the writing area for a hint. Gone wrong? Swipe up quickly to start the character again.',
   'basics.youDontHaveTo': "You don't have to be neat: your writing stays as you drew it, and the usual shortcuts of handwriting are accepted.",
   'basics.fourKindsOfCard': 'Four kinds of card',

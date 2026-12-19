@@ -1832,6 +1832,7 @@ export default {
   'basics.everySyllableHasA': 'Ogni sillaba ha un tono: l’altezza della voce resta alta, sale, scende e risale o scende. Un altro tono dà un’altra parola, quindi il tono fa parte dell’imparare ogni parola.',
   'basics.aFewTonesChange': 'Alcuni toni cambiano accanto ad altri: due terzi toni di seguito si pronunciano come un secondo e un terzo, quindi nǐ hǎo suona come ní hǎo. Il pinyin scrive il tono che ogni sillaba ha da sola.',
   'basics.writing': 'Scrittura',
+  'basics.stepOf': '{step} di {steps}',
   'basics.theAppChecksEach': 'L’app controlla ogni tratto mentre scrivi. Sei bloccato? Tieni il dito o la penna fermi sull’area di scrittura per un suggerimento. Hai sbagliato? Scorri rapidamente verso l’alto per ricominciare il carattere.',
   'basics.youDontHaveTo': 'Non serve scrivere in modo ordinato: la tua scrittura resta com’è stata tracciata, e le scorciatoie abituali della scrittura a mano sono accettate.',
   'basics.fourKindsOfCard': 'Quattro tipi di carta',
