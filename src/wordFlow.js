@@ -1129,11 +1129,18 @@ export function createWordFlow(elements) {
       // Punctuation (，。？) is never written: left out without a word.
       const skipped = typed.filter((char, index) => data[index] === null && !/\p{P}/u.test(char));
 
-      noteElement.textContent =
-        skipped.length > 0 ? t('write.noStrokeData', { chars: skipped.join(' ') }) : '';
       if (usable.length === 0) {
+        // Nothing to write (Free practice with 䶮): the word before's status
+        // ("Write the first stroke") and slots go too, so nothing asks for
+        // a stroke on the empty area. Review passes such a card over unseen.
+        noteElement.textContent = skipped.length > 0 ? t('write.noStrokeDataAtAll', { chars: skipped.join(' ') }) : '';
+        statusElement.textContent = '';
+        strokeCountElement.textContent = '';
+        wordRow.replaceChildren();
         return false;
       }
+      noteElement.textContent =
+        skipped.length > 0 ? t('write.noStrokeData', { chars: skipped.join(' ') }) : '';
 
       options = newOptions;
       practicing = false;

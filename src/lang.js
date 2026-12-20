@@ -48,8 +48,20 @@ export function fillMixed(element, text, script) {
 
 // Fills `element` with a reading as readingStyle.js shows it ("xuéxiào",
 // "ㄒㄩㄝˊ ㄒㄧㄠˋ"), or a line with one in it, its zhuyin marked.
+//
+// A long name's pinyin has no spaces ("ZhōnghuáRénmínGònghéguó", as
+// readings are stored), so nothing let it wrap and it ran off a phone's
+// screen: it may now break before each capital inside it (a <wbr>, which
+// shows nothing).
 export function fillReading(element, text) {
   fillMixed(element, text, 'traditional');
+  for (const node of [...element.childNodes]) {
+    if (node.nodeType !== Node.TEXT_NODE || !/\p{Ll}\p{Lu}/u.test(node.textContent)) {
+      continue;
+    }
+    const pieces = node.textContent.split(/(?<=\p{Ll})(?=\p{Lu})/u);
+    node.replaceWith(...pieces.flatMap((piece, index) => (index === 0 ? [piece] : [document.createElement('wbr'), piece])));
+  }
 }
 
 // Marks where Chinese was left out of a meaning until the box takes its

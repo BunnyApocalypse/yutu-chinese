@@ -659,6 +659,7 @@ export default {
   'review.knowWeakCharLabel': 'Conosco {char}: toglilo dai caratteri che sbaglio e non farmelo ricalcare nelle sanguisughe',
   'review.knowChar': 'Conosco {char}: non farmelo più ricalcare',
   'page.knownChar': 'Hai segnato {char} come noto, quindi non viene ricalcato nelle sanguisughe.',
+  'page.meaningShowAll': 'Mostra tutto',
   'page.traceAgain': 'Ricalcalo di nuovo',
   'page.tracedAgain': '{char} verrà di nuovo ricalcato nelle sanguisughe.',
   'trace.title': 'Ricalcare una sanguisuga',
@@ -859,6 +860,7 @@ export default {
   'write.wordDoneAlone': 'Parola finita',
   'write.hideOutline': 'Togli contorno',
   'write.noStrokeData': 'Nessun dato sui tratti per {chars}, quindi saltato.',
+  'write.noStrokeDataAtAll': 'Nessun dato sui tratti per {chars}, quindi non si può scrivere.',
 
   // Tone cards (toneFlow.js)
   'tone.skip': 'Salta questo carattere (conta come giusto)',

@@ -679,6 +679,7 @@ export default {
   'review.knowChar': 'I know {char}: don’t trace it again',
   // On a character's own page, under its meanings, after "I know 大" while tracing a leech; then a link to undo it
   'page.knownChar': 'You marked {char} as known, so it isn’t traced in leeches.',
+  'page.meaningShowAll': 'Show all',
   'page.traceAgain': 'Trace it again',
   // The same line once undone
   'page.tracedAgain': '{char} will be traced again in leeches.',
@@ -897,6 +898,7 @@ export default {
   'write.wordDoneAlone': 'Word done',
   'write.hideOutline': 'Hide outline',
   'write.noStrokeData': 'No stroke data for {chars}, so skipped.',
+  'write.noStrokeDataAtAll': 'No stroke data for {chars}, so it can’t be written.',
 
   // Tone cards (toneFlow.js)
   'tone.skip': 'Skip this character (counts as right)',

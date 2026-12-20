@@ -660,6 +660,7 @@ export default {
   'review.knowWeakCharLabel': 'Ich kann {char}: nicht mehr bei den Zeichen zeigen, die mir entgleiten, und bei Problemkarten nicht nachzeichnen',
   'review.knowChar': '{char} kann ich: nicht mehr nachfahren',
   'page.knownChar': 'Du hast {char} als bekannt markiert, deshalb wird es bei Problemkarten nicht nachgefahren.',
+  'page.meaningShowAll': 'Alles zeigen',
   'page.traceAgain': 'Wieder nachfahren',
   'page.tracedAgain': '{char} wird bei Problemkarten wieder nachgefahren.',
   'trace.title': 'Eine Problemkarte nachfahren',
@@ -862,6 +863,7 @@ export default {
   'write.wordDoneAlone': 'Wort fertig',
   'write.hideOutline': 'Ohne Umriss',
   'write.noStrokeData': 'Keine Strichdaten für {chars}, daher übersprungen.',
+  'write.noStrokeDataAtAll': 'Keine Strichdaten für {chars}, daher kann es nicht geschrieben werden.',
 
   // Tone cards (toneFlow.js)
   'tone.skip': 'Dieses Zeichen überspringen (zählt als richtig)',

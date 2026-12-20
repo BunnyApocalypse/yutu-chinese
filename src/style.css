@@ -4098,6 +4098,12 @@ html:has(main.focused) {
   text-align: center;
 }
 
+/* The first line keeps clear of the ✕ at the top right, on both sides to
+   stay centered: a sentence's first line ran under it. */
+.page-heading > .page-word:first-child {
+  padding-inline: var(--space-huge);
+}
+
 .page-word {
   margin: 0;
   font-size: 3rem;
@@ -4130,6 +4136,21 @@ html:has(main.focused) {
 .page-meaning {
   margin: var(--space-small) 0;
   font-size: var(--size-large);
+}
+
+/* A very long meaning on a word's page, cut after five lines until "Show
+   all" under it is tapped. */
+.page-meaning.cut {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+}
+
+.page-meaning-more {
+  display: block;
+  margin: 0 auto var(--space-small);
 }
 
 /* The meaning of one of your words, under its pinyin: part of the top

@@ -201,6 +201,15 @@ export function createWordPage({
     return button;
   }
 
+  // The text between two words of a sentence, in three: punctuation that
+  // must not begin a line (closing marks, at the start), the rest, and
+  // opening quotes and brackets that must not end one (at the end).
+  const NO_BREAK_AROUND = /^([，。、；：？！…）」』”’》〉】,.;:?!)\]]*)([\s\S]*?)([（「『“‘《〈【(\[]*)$/;
+
+  // A meaning longer than this, in letters, is cut on a word's page until
+  // "Show all" is tapped: about five lines on a phone.
+  const LONG_MEANING = 160;
+
   // A word of yours written like this, in either script, if there is one.
   const wordWritten = (text) =>
     getWords().find((word) => word.simplified === text || word.traditional === text) || null;
@@ -211,16 +220,50 @@ export function createWordPage({
   // the word's popup (peek); punctuation is plain text. `pinyin` is the
   // sentence's, which says where its words begin and end and how each is
   // read there (sentenceWords).
+  //
+  // Punctuation never begins a line, nor does an opening quote end one, as
+  // in any Chinese text: "，" or "。" is kept on one line with the word
+  // before it, and "「" with the word after it (a span that doesn't wrap).
+  // Without this the browser may break between a word's button and the
+  // punctuation after it.
   function fillSentence(line, sentence, pinyin) {
+    // An opening quote or bracket, waiting for the word after it.
+    let opening = '';
     for (const piece of sentenceWords(sentence, pinyin)) {
       if (Array.from(piece.text).some(isHan)) {
         const button = element('button', 'sentence-word', piece.text);
         button.type = 'button';
         button.addEventListener('click', () => peek(button, piece));
-        line.append(button);
-      } else {
-        line.append(piece.text);
+        if (opening) {
+          const together = element('span', 'nowrap', opening);
+          together.append(button);
+          line.append(together);
+          opening = '';
+        } else {
+          line.append(button);
+        }
+        continue;
       }
+      const [, closing, rest, opens] = piece.text.match(NO_BREAK_AROUND);
+      if (closing && line.lastChild?.nodeType === Node.ELEMENT_NODE) {
+        // The word before and the punctuation after it, in one span.
+        const previous = line.lastChild;
+        const together = previous.classList.contains('nowrap') ? previous : element('span', 'nowrap');
+        if (together !== previous) {
+          previous.replaceWith(together);
+          together.append(previous);
+        }
+        together.append(closing);
+      } else if (closing) {
+        line.append(closing);
+      }
+      if (rest) {
+        line.append(rest);
+      }
+      opening += opens;
+    }
+    if (opening) {
+      line.append(opening);
     }
   }
 
@@ -1083,6 +1126,19 @@ export function createWordPage({
       // Its Chinese ("as in 忘不了") can be tapped, as in a note.
       tappableText(meaning, word.definition, script);
       parts.push(meaning);
+      // A very long meaning (some of CC-CEDICT's run to 500 letters, two
+      // screens on a phone) is cut after a few lines, as on a card, with a
+      // button to show it all.
+      if ((word.definition || '').length > LONG_MEANING) {
+        meaning.classList.add('cut');
+        const more = element('button', 'link-button page-meaning-more', t('page.meaningShowAll'));
+        more.type = 'button';
+        more.addEventListener('click', () => {
+          meaning.classList.remove('cut');
+          more.remove();
+        });
+        parts.push(more);
+      }
       const measures = measureLine(await measuring, word, script);
       if (measures) {
         parts.push(measures);
