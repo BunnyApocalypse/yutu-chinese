@@ -481,8 +481,14 @@ export function createToneFlow(elements) {
       return;
     }
     // Keeps the rest of this stroke coming to the card even if the finger
-    // slides off its edge.
-    cardFace.setPointerCapture(event.pointerId);
+    // slides off its edge. The browser refuses (throws) when the pointer is
+    // already gone, as with a tap made up by a script; the stroke is then
+    // drawn without capture rather than lost.
+    try {
+      cardFace.setPointerCapture(event.pointerId);
+    } catch {
+      // no capture: the stroke still counts while it stays on the card
+    }
     clearTimeout(clearInkTimer);
     drawing = [pointOf(event)];
     showInk(drawing);
