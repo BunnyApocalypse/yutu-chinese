@@ -35,12 +35,19 @@ test('pinyin is tidied to one way of writing it', () => {
   assert.equal(tidyPinyin('lu:4'), 'lv4');
   assert.equal(tidyPinyin('Zhong1guo2'), 'Zhong1guo2');
   assert.equal(tidyPinyin('di4fang5,di4fang1'), 'di4fang5, di4fang1');
+  // Capitals said by their names have no tone, and no apostrophe before them.
+  assert.equal(tidyPinyin('ka3 la1 O K'), 'ka3la1OK');
+  assert.equal(tidyPinyin('A A zhi4'), 'AAzhi4');
+  assert.equal(tidyPinyin('T xu4'), 'Txu4');
 });
 
 test('pinyin without tone numbers is refused', () => {
   assert.equal(tidyPinyin('xuexi'), null);
   assert.equal(tidyPinyin('xuéxí'), null);
   assert.equal(tidyPinyin('xue2xi'), null);
+  // Capitals alone are no reading, nor do they make one of a toneless word.
+  assert.equal(tidyPinyin('O K'), null);
+  assert.equal(tidyPinyin('XUEXI'), null);
   assert.equal(tidyPinyin('xue6'), null);
   assert.equal(tidyPinyin(''), null);
 });

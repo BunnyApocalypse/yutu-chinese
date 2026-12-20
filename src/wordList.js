@@ -11,6 +11,8 @@
 // Pinyin in these lists is written with tone numbers and "v" for ü, for
 // example "nv3'er2" for nǚ'ér. Tone 5 is the neutral tone.
 
+import { SYLLABLES } from './pinyinSyllables.js';
+
 // Turns the text of a word list into a list of word objects. Lines that don't
 // have all four columns are left out.
 export function parseWordList(text) {
@@ -75,13 +77,41 @@ function markSyllable(syllable, tone) {
   );
 }
 
+// Whether letters without a tone are one syllable of Mandarin, perhaps with
+// an r after it (the r of an erhua ending).
+function isOneSyllable(letters) {
+  const lower = letters.toLowerCase().replace(/ü/g, 'v');
+  return SYLLABLES.has(lower) || (lower.endsWith('r') && SYLLABLES.has(lower.slice(0, -1)));
+}
+
+// Splits a run of letters before a tone number into the Latin letters in
+// front and the syllable the tone belongs to: "AAzhi" (AA制) → ["AA", "zhi"],
+// "Apian" (A片) → ["A", "pian"]. Letters said by their names have no tone
+// number of their own, so they run into the next syllable. A run that is a
+// syllable already, or has none at its end, stays whole.
+function splitLetters(run) {
+  if (isOneSyllable(run)) {
+    return ['', run];
+  }
+  for (let start = 1; start < run.length; start++) {
+    // A syllable with a vowel, to carry the mark: not the n or ng that end
+    // many other syllables ("ging", an odd reading in CC-CEDICT, stays whole).
+    if (/[aeiouvü]/i.test(run.slice(start)) && isOneSyllable(run.slice(start))) {
+      return [run.slice(0, start), run.slice(start)];
+    }
+  }
+  return ['', run];
+}
+
 // Turns numbered pinyin into pinyin with tone marks: "xue2xiao4" → "xuéxiào".
 export function formatPinyin(numbered) {
   return numbered
     .replace(/u:|v/g, 'ü')
     .replace(/U:|V/g, 'Ü')
-    // Each run of letters followed by a tone number is one syllable.
-    .replace(/([a-zA-ZüÜ]+)([1-5])/g, (match, syllable, tone) =>
-      tone === '5' ? syllable : markSyllable(syllable, Number(tone)),
-    );
+    // Each run of letters followed by a tone number is one syllable, after
+    // any Latin letters said by their names (AA制, "AAzhi4" → "AAzhì").
+    .replace(/([a-zA-ZüÜ]+)([1-5])/g, (match, run, tone) => {
+      const [letters, syllable] = splitLetters(run);
+      return letters + (tone === '5' ? syllable : markSyllable(syllable, Number(tone)));
+    });
 }

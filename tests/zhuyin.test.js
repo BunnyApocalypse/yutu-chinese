@@ -136,3 +136,11 @@ test('a syllable\'s final, the same however pinyin spells it', () => {
   assert.equal(finalOf('shi'), '');
   assert.equal(finalOf('bv'), null);
 });
+
+test("a sentence's punctuation keeps to its syllable", () => {
+  assert.equal(toZhuyin('wo3 hen3 hao3.'), 'ㄨㄛˇ ㄏㄣˇ ㄏㄠˇ.');
+  assert.equal(toZhuyin('Ni3 hao3 ma5?'), 'ㄋㄧˇ ㄏㄠˇ ˙ㄇㄚ?');
+  // An opening quote goes with the syllable after it, and doesn't swallow it.
+  assert.equal(toZhuyin('Ta1 shuo1: "Ni3 hao3!"'), 'ㄊㄚ ㄕㄨㄛ: "ㄋㄧˇ ㄏㄠˇ!"');
+  assert.equal(toZhuyin('Ta1 shuo1: “Ni3 hao3!”'), 'ㄊㄚ ㄕㄨㄛ: “ㄋㄧˇ ㄏㄠˇ!”');
+});

@@ -12,8 +12,12 @@ import { readTypedPinyin } from './dictionary.js';
 import { isSyllables } from './pinyinSyllables.js';
 
 // One reading in numbered pinyin: syllables of letters each followed by a
-// tone number, with an optional apostrophe between them (nv3'er2).
-const READING_PATTERN = /^(?:[a-zA-Z]+[1-5]'?)+$/;
+// tone number, with an optional apostrophe between them (nv3'er2). Latin
+// capitals said by their names have no tone (卡拉OK, CC-CEDICT's "ka3 la1 O
+// K"), so capitals without a number count too, as long as the reading has a
+// syllable with one.
+const READING_PATTERN = /^(?:[a-zA-Z]+[1-5]'?|[A-Z]+'?)+$/;
+const PIECES = /[a-zA-Z]+[1-5]|[A-Z]+/g;
 
 const pinyinHelp = () => t('check.pinyinHelp');
 
@@ -27,14 +31,16 @@ export function tidyPinyin(text) {
   const readings = text
     .split(',')
     .map((reading) => reading.replace(/u:|ü/g, 'v').replace(/U:|Ü/g, 'V').replace(/[\s-]+/g, ''));
-  if (readings.some((reading) => !READING_PATTERN.test(reading))) {
+  if (readings.some((reading) => !READING_PATTERN.test(reading) || !/[a-zA-Z][1-5]/.test(reading))) {
     return null;
   }
   return readings
     .map((reading) =>
       reading
-        .match(/[a-zA-Z]+[1-5]/g)
-        .map((syllable, index) => (index > 0 && /^[aeo]/i.test(syllable) ? `'${syllable}` : syllable))
+        .match(PIECES)
+        // The apostrophe goes before a syllable only, not before letters
+        // said by their names (卡拉OK is ka3la1OK).
+        .map((piece, index) => (index > 0 && /^[aeo]/i.test(piece) && /[1-5]$/.test(piece) ? `'${piece}` : piece))
         .join(''),
     )
     .join(', ');

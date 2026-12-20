@@ -139,7 +139,8 @@ function withLettersBefore(letters, tone) {
 // the syllable before it, after its tone mark: "ㄧ ㄒㄧㄚˋㄦ", as Taiwan's
 // dictionaries and Wiktionary write it.
 // What isn't a syllable with a tone number ("O K" in "ka3 la1 O K") stays
-// as it is; so does a syllable zhuyin has no spelling for, shown in
+// as it is, and a sentence's punctuation keeps to its syllable ("ㄏㄠˇ.",
+// "“ㄋㄧˇ"); so does a syllable zhuyin has no spelling for, shown in
 // pinyin by `pinyinOf` (wordList.js' formatPinyin, passed in to keep this
 // file free of others).
 export function toZhuyin(numbered, pinyinOf = (syllable) => syllable) {
@@ -149,15 +150,29 @@ export function toZhuyin(numbered, pinyinOf = (syllable) => syllable) {
       const parts = [];
       // Whether the last part is a syllable an r can be joined to.
       let afterSyllable = false;
-      for (const [whole, letters, tone] of reading.matchAll(/([a-zA-ZüÜêÊ:^]+?)([1-5])|[^\s'0-9]+/g)) {
+      // An opening quote or bracket, waiting for the syllable it goes with.
+      let opening = '';
+      for (const { 0: whole, 1: letters, 2: tone, index } of reading.matchAll(/([a-zA-ZüÜêÊ:^]+?)([1-5])|[a-zA-ZüÜêÊ]+|[^\s'0-9a-zA-ZüÜêÊ]+/g)) {
         const symbols = letters === undefined ? null : withLettersBefore(letters, Number(tone));
         if (afterSyllable && letters?.toLowerCase() === 'r' && tone === '5') {
           parts[parts.length - 1] += 'ㄦ';
           afterSyllable = false;
+        } else if (letters === undefined && /^\p{P}+$/u.test(whole) && (index === 0 || /\s/.test(reading[index - 1]))) {
+          // After a space (or first): an opening quote or bracket.
+          opening += whole;
+        } else if (letters === undefined && /^\p{P}+$/u.test(whole) && parts.length > 0) {
+          // A sentence's punctuation goes with the syllable before it, as in
+          // its pinyin: "ㄏㄠˇ." and not "ㄏㄠˇ .".
+          parts[parts.length - 1] += whole;
+          afterSyllable = false;
         } else {
-          parts.push(symbols ?? (letters === undefined ? whole : pinyinOf(whole)));
+          parts.push(opening + (symbols ?? (letters === undefined ? whole : pinyinOf(whole))));
+          opening = '';
           afterSyllable = symbols !== null;
         }
+      }
+      if (opening) {
+        parts.push(opening);
       }
       return parts.join(' ');
     })

@@ -860,6 +860,15 @@ test('numbered pinyin is shown with tone marks', () => {
   assert.equal(formatPinyin('yi1dian3r5'), 'yīdiǎnr');
   assert.equal(formatPinyin('Zhong1guo2'), 'Zhōngguó');
   assert.equal(formatPinyin('E2'), 'É');
+  // Latin letters said by their names run into the next syllable, whose tone
+  // it is (CC-CEDICT's AA制, A片, 阿Q正傳, 哆啦A夢).
+  assert.equal(formatPinyin('AAzhi4'), 'AAzhì');
+  assert.equal(formatPinyin('Apian4'), 'Apiàn');
+  assert.equal(formatPinyin('A1QZheng4zhuan4'), 'ĀQZhèngzhuàn');
+  assert.equal(formatPinyin("Duo1la1'Ameng4"), "Duōlā'Amèng");
+  assert.equal(formatPinyin('Txu4'), 'Txù');
+  // An odd reading that is no syllable keeps its mark where it was.
+  assert.equal(formatPinyin('ging1'), 'gīng');
 });
 
 test('the test word list is well formed', () => {

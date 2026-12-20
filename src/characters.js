@@ -116,6 +116,13 @@ export function soundClue(characters, character) {
   return best;
 }
 
+// One reading as Make Me a Hanzi gives it ("gǔ") as the app stores readings
+// ("gu3"), so that it can be shown as the learner chose (showReading); null
+// for anything but a single syllable.
+export function storedReading(text) {
+  return syllable(text)?.stored ?? null;
+}
+
 // One reading as Make Me a Hanzi gives it ("gǔ") taken apart: its letters
 // ("gu", v for ü), its tone (5 for none) and the reading as the app stores
 // it ("gu3"). Null for anything but a single syllable.

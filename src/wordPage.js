@@ -21,7 +21,7 @@ import { t } from './text.js';
 import { closeOnTapBeside } from './dialogs.js';
 import { readingsFor, describeReading } from './tones.js';
 import { parseNotes, noteFor, sentenceWords } from './notes.js';
-import { structureOf, soundClue } from './characters.js';
+import { structureOf, soundClue, storedReading } from './characters.js';
 import { loadTips, loadCharacters } from './characterAids.js';
 import { wordLinkFor, wordTipFor, fillWordLink } from './leechHelp.js';
 import { loadOwnTips, saveOwnCharTip, saveOwnWordTip, cleanTip } from './ownTips.js';
@@ -720,7 +720,12 @@ export function createWordPage({
         big.type = 'button';
         big.lang = langFor(script);
         big.addEventListener('click', () => go({ text: char }));
-        const about = mixed('p', '', `${structure.pinyin.join(', ')}  ${structure.definition}`);
+        // Make Me a Hanzi's readings ("zhōng"), in zhuyin too if so chosen.
+        const readings = structure.pinyin.map((reading) => {
+          const stored = storedReading(reading);
+          return stored ? showReading(stored) : reading;
+        });
+        const about = mixed('p', '', `${readings.join(', ')}  ${structure.definition}`);
         const top = element('div', 'character-top');
         top.append(big, about);
         card.append(top);
