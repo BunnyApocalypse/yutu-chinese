@@ -19,6 +19,8 @@
 // nothing is measured after a resize a real device would not have.
 //
 // SIZES=phone node scripts/ux-atlas.js runs one size only.
+// LANGUAGE=it (or de) walks the app in Italian or German, as chosen in
+// Settings; LOOKS=light takes the light pictures only.
 // README=1 also adds 兔子 (the same in both scripts), first to learn and the
 // writing card in Review, for the README's pictures: docs/images/
 // writing-light.png and writing-dark.png are 16-review-writing-grades.
@@ -57,6 +59,8 @@ const ALL_SIZES = {
   phone: { width: 390, height: 844, mobile: true },
   // A small phone (the iPhone SE's size), where room is shortest.
   small: { width: 375, height: 667, mobile: true },
+  // A small Android phone, narrower still.
+  android: { width: 360, height: 640, mobile: true },
   tablet: { width: 820, height: 1180, mobile: true },
   desktop: { width: 1440, height: 900, mobile: false },
   // Held sideways (since 2026-10-17, for the layout in two columns).
@@ -220,6 +224,10 @@ if (process.env.README) TEST_WORDS.push(README_WORD);
 async function walk(page, sizeName, size, shots) {
   const log = (text) => console.log(`[${sizeName}] ${text}`);
   await page.send('Emulation.setDeviceMetricsOverride', { ...size, deviceScaleFactor: 1 });
+  if (process.env.LANGUAGE) {
+    // As Settings keeps it (src/text.js; the dev server has no channel).
+    await page.evaluate(`localStorage.setItem('language', ${JSON.stringify(process.env.LANGUAGE)})`);
+  }
   if (process.env.TRY_CSS) {
     // From the page's first moment too, for what the app measures as it
     // starts (the writing area's size, say).
@@ -258,7 +266,7 @@ async function walk(page, sizeName, size, shots) {
     await sleep(350); // animations of pop-ups and Hanzi Writer settle
     const measures = await page.evaluate(MEASURE);
     const pictures = {};
-    for (const look of ['light', 'dark']) {
+    for (const look of process.env.LOOKS ? process.env.LOOKS.split(',') : ['light', 'dark']) {
       // The look is changed as theme.js changes it, with its event: the
       // writing area's colors are values, set again on that event. Without
       // it, the outline kept the browser's own look (dark in headless
@@ -387,7 +395,7 @@ async function walk(page, sizeName, size, shots) {
     await shoot('09-word-page-cards', "A word's page, Cards unfolded (the card manager)");
     // Its Edit button: the pop-up panel with the word's form.
     const edited = await page.evaluate(`(() => {
-      const edit = [...document.querySelectorAll('#word-page button')].find((b) => b.textContent.trim() === 'Edit' && b.offsetParent);
+      const edit = document.getElementById('word-page-edit')?.offsetParent ? document.getElementById('word-page-edit') : null;
       if (edit) edit.click();
       return Boolean(edit);
     })()`);
@@ -411,7 +419,8 @@ async function walk(page, sizeName, size, shots) {
     await openLearn(page);
     for (let number = 1; number <= 8; number++) {
       const label = await page.evaluate(`document.getElementById('card-type').textContent`);
-      const match = label.match(/step (\d+) of (\d+)/);
+      // "… · step 1 of 5" in any language: the last two numbers.
+      const match = label.match(/(\d+)\D+(\d+)$/);
       if (!match) break;
       await sleep(400);
       const word = await currentWord();
@@ -426,7 +435,9 @@ async function walk(page, sizeName, size, shots) {
           await page.evaluate(`document.querySelector('#tone-buttons [data-tone="${tone}"]').click()`);
           await sleep(200);
         }
-        await waitUntil(page, `document.getElementById('status').textContent === 'All tones right'`, 'the tones');
+        // In the app's language (LANGUAGE).
+        const allRight = await page.evaluate(`import('/src/text.js').then((text) => text.t('tone.allRight'))`);
+        await waitUntil(page, `document.getElementById('status').textContent === ${JSON.stringify(allRight)}`, 'the tones');
         await tap(page, 'lesson-next-button');
       } else {
         await writeWord(word, async (index, strokeIndex, last) => {
@@ -461,7 +472,7 @@ async function walk(page, sizeName, size, shots) {
     // skipped leaves its place to the next, so opening Learn again, with
     // today's five learned, brings the summary.
     for (let skipped = 0; skipped < 4; skipped++) {
-      await waitUntil(page, `document.getElementById('card-type').textContent.includes('step 1 of')`, 'the next word');
+      await waitUntil(page, `/\\D1\\D+\\d+$/.test(document.getElementById('card-type').textContent)`, 'the next word');
       const before = await page.evaluate(`document.getElementById('card-face').textContent`);
       await tap(page, 'skip-lesson-button');
       await waitUntil(page, `document.getElementById('card-face').textContent !== ${JSON.stringify(before)}`, 'the word skipped');
@@ -621,7 +632,7 @@ function writeIndex(shots) {
     const m = shot.measures;
     const fold = ALL_SIZES[shot.size].height;
     return `<td>
-      <div class="pics">${['light', 'dark']
+      <div class="pics">${Object.keys(shot.pictures)
         .map((look) => `<a href="${shot.pictures[look]}"><span class="pic" style="--fold:${fold}px"><img loading="lazy" src="${shot.pictures[look]}" alt="${escape(shot.title)}, ${shot.size}, ${look}"><span class="fold"></span></span></a>`)
         .join('')}</div>
       <details><summary>${m.controls} controls · ${m.belowFold.length} below the fold · ${m.under44.length} under 44px${m.sidewaysScroll > 0 ? ' · <b>scrolls sideways ' + m.sidewaysScroll + 'px</b>' : ''}${m.writing ? ' · writing area ' + m.writing.size + ' (' + m.writing.shareOfWidth + '% of the width)' + (m.writing.belowFold ? ' <b>below the fold</b>' : '') : ''}</summary>

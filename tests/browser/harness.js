@@ -695,8 +695,11 @@ export async function openDeckPage(page) {
 // Learn button, which is there either way (hidden once all are learned).
 export async function openLearn(page) {
   await openDeckPage(page);
+  // The title in the app's language (an atlas walk in Italian or German);
+  // the built app has no src/ to ask, and is always walked in English.
+  const title = await page.evaluate(`import('/src/text.js').then((text) => text.t('menu.learn')).catch(() => 'Learn')`);
   await tap(page, 'deck-learn-button');
-  await waitUntil(page, `document.getElementById('place-title').textContent === 'Learn'`, 'Learn');
+  await waitUntil(page, `document.getElementById('place-title').textContent === ${JSON.stringify(title)}`, 'Learn');
 }
 
 // The app starts with no words. This gives it the test word list
