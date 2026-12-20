@@ -879,6 +879,7 @@ export default {
   'write.slotTitle': '{char}: {verdict}. Tap to change.',
   'write.right': 'right',
   'write.backToCard': 'Go back to the card before',
+  'write.writingArea': 'Writing area: draw the character here',
   'write.backToCharacter': 'Go back to the character before',
   'write.firstStroke': 'Write the first stroke',
   'write.practice': 'Practice',

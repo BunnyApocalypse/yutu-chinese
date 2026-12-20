@@ -845,6 +845,7 @@ export default {
   'write.slotTitle': '{char}: {verdict}. Tocca per cambiare.',
   'write.right': 'giusto',
   'write.backToCard': 'Torna alla carta precedente',
+  'write.writingArea': 'Area di scrittura: disegna qui il carattere',
   'write.backToCharacter': 'Torna al carattere precedente',
   'write.firstStroke': 'Scrivi il primo tratto',
   'write.practice': 'Esercizio',

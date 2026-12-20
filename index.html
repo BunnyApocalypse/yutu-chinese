@@ -129,7 +129,9 @@
         <p id="review-notice" role="status" class="note" hidden></p>
         <!-- Which kind of card this is: Writing, Tone, Pinyin or Meaning -->
         <div class="type-row">
-          <p id="card-type" class="card-type"></p>
+          <!-- A heading for screen readers, so that moving by headings finds
+               the card (run-through pass 7): "Writing", "New word · step 1 of 5". -->
+          <p id="card-type" class="card-type" role="heading" aria-level="2"></p>
           <!-- In Learn: today's words, learned, the one being learned (with
                the lesson's steps under it) and those to come (review.js,
                "Today's words in Learn"). It takes the kind of card's place,
@@ -186,6 +188,9 @@
 
       <!-- Free practice mode: type a character or word and choose a kind of card -->
       <form id="word-form" class="word-form" hidden>
+        <!-- The screen's name for screen readers only; it is in sight in the
+             menu (run-through pass 7). -->
+        <h2 class="for-screen-readers" data-t="place.practice"></h2>
         <input
           id="word-input"
           type="text"
@@ -683,7 +688,7 @@
         <div id="writing-row" class="writing-row">
           <!-- Beside the writing area: go back to a character skipped by accident, and skip the current character. -->
           <button id="back-button" class="side-arrow" type="button" data-t-aria-label="write.backToCharacter" data-t-title="write.backToCharacter"><svg class="side-arrow-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19" /></svg></button>
-          <svg id="writing-area" class="writing-area"></svg>
+          <svg id="writing-area" class="writing-area" role="img" data-t-aria-label="write.writingArea"></svg>
           <!-- Set into the area's top edge while a leech is traced (review.js). -->
           <span id="trace-label" class="trace-label" hidden></span>
           <button id="skip-button" class="side-arrow" type="button" data-t-aria-label="study.skipThisCharacter" data-t-title="study.skipThisCharacterCounts"><svg class="side-arrow-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19" /></svg></button>

@@ -564,6 +564,10 @@ export async function createSettings(elements, onChange) {
     fillPanel();
     showGroup(wide.matches ? groups[0].id : null);
     panel.showModal();
+    // Focus on the first group, not on Done at the top, so that a keyboard
+    // user's Enter just after opening doesn't close the panel again
+    // (run-through pass 7). A tap doesn't show a focus ring for it.
+    navButtons[0].focus();
   });
   closeButton.addEventListener('click', () => panel.close());
   // A tap beside the panel closes it too (dialogs.js).

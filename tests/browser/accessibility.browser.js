@@ -160,6 +160,23 @@ const CHECK = `(() => {
       failures.push('pop-up with no name for screen readers: ' + describe(dialog).slice(0, 40));
     }
   }
+  // The writing area, when in sight, is named (run-through pass 7: it was an
+  // image with no name).
+  const area = document.getElementById('writing-area');
+  if (area.getClientRects().length > 0 && !(area.getAttribute('role') === 'img' && area.getAttribute('aria-label')?.trim())) {
+    failures.push('the writing area has no name for screen readers');
+  }
+  // What is in front, the top pop-up or the screen, has a heading with text,
+  // so that moving by headings finds something (run-through pass 7: Free
+  // practice, a lesson and a card in Review had none). Hidden from sight
+  // (.for-screen-readers) still counts; not rendered at all does not.
+  // The menu is a list of places, named, with no heading of its own.
+  const front = [...document.querySelectorAll('dialog[open]')].at(-1);
+  const headings = [...(front ?? document).querySelectorAll('h1, h2, h3, h4, [role=heading]')].filter((heading) =>
+    (front || !heading.closest('dialog')) && heading.getClientRects().length > 0 && heading.textContent.trim());
+  if (headings.length === 0 && front?.id !== 'side-menu') {
+    failures.push('no heading on ' + (front ? 'the pop-up ' + front.id : 'the screen'));
+  }
   return failures;
 })()`;
 
@@ -220,11 +237,23 @@ describe('accessibility', { concurrency: false }, () => {
     await check("a deck's page");
     // The panel for adding to it, each of its three forms.
     await tap(page, 'add-to-deck-button');
+    // Focus on "One word", not on Done at the top (run-through pass 7).
+    assert.equal(await page.evaluate(`document.activeElement === document.querySelector('#add-choices button')`), true);
     for (const form of ['add-word-fold', 'add-list-fold', 'add-sentence-fold']) {
       await useAddForm(page, form);
       await check(`adding to a deck, ${form}`);
     }
-    await tap(page, 'add-close');
+    // Closed with Escape, it gives focus back to the button that opened it,
+    // still on screen (not to ☰, which takes it only from nowhere).
+    await page.evaluate(`document.getElementById('add-close').click()`);
+    await page.evaluate(`document.getElementById('add-to-deck-button').focus(); document.getElementById('add-to-deck-button').click()`);
+    await waitUntil(page, `document.getElementById('add-dialog').open`, '+ Add to deck');
+    for (const type of ['rawKeyDown', 'keyUp']) {
+      await page.send('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    }
+    await waitUntil(page, `!document.getElementById('add-dialog').open`, '+ Add to deck closed');
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    assert.equal(await page.evaluate(`document.activeElement?.id`), 'add-to-deck-button');
   });
 
   // The credits: links and Chinese names (the TOCFL list, the Taiwan
@@ -432,6 +461,25 @@ describe('accessibility', { concurrency: false }, () => {
     await openSettings(page, 'settings-learning');
     await choose('pinyin');
     await tap(page, 'settings-close');
+  });
+
+  // Settings and "+ Add to deck" opened with focus on Done at the top, so
+  // Enter just after opening closed them (run-through pass 7). And a pop-up
+  // opened from the menu left focus nowhere when it closed, the menu having
+  // closed; ☰ gets it now.
+  it('opens Settings on its first group, and gives focus to ☰ after', async () => {
+    // From the Decks tab (with a card up, focus stays put: Enter answers it),
+    // through the menu as a keyboard would: Settings focused, then chosen.
+    await tap(page, 'decks-tab');
+    await tap(page, 'menu-button');
+    await waitUntil(page, `document.getElementById('side-menu').open`, 'the menu');
+    await page.evaluate(`document.getElementById('settings-button').focus(); document.getElementById('settings-button').click()`);
+    await waitUntil(page, `document.getElementById('settings-panel').open`, 'Settings');
+    assert.equal(await page.evaluate(`document.activeElement === document.querySelector('#settings-nav button')`), true);
+    for (const type of ['rawKeyDown', 'keyUp']) {
+      await page.send('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    }
+    await waitUntil(page, `!document.getElementById('settings-panel').open && document.activeElement?.id === 'menu-button'`, 'focus on ☰');
   });
 
   it('Settings and the introduction', async () => {

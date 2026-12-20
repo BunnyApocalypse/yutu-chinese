@@ -280,8 +280,12 @@ export function createWordPage({
       const characters = element('p', index === 0 ? 'page-word' : 'page-word second');
       // The first form names the pop-up for a screen reader (its
       // aria-labelledby in index.html); only one heading is up at a time.
+      // It is also the page's heading, so that a screen reader moving by
+      // headings finds the word before "Learning tips" (run-through pass 7).
       if (index === 0) {
         characters.id = 'word-page-title';
+        characters.setAttribute('role', 'heading');
+        characters.setAttribute('aria-level', '2');
       }
       if (sentencePinyin === null) {
         characters.textContent = form;

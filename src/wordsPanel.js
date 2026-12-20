@@ -498,6 +498,9 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
     addWordForm.clearNote();
     showAddForm('add-word-fold');
     addDialog.showModal();
+    // Focus on "One word", not on Done at the top (run-through pass 7). Not
+    // on the word box: on a phone or tablet that would bring the keyboard up.
+    addTabs[0].focus();
   }
   byId('add-to-deck-button').addEventListener('click', openAdding);
   byId('deck-add-button').addEventListener('click', openAdding);

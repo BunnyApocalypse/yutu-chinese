@@ -848,6 +848,7 @@ export default {
   'write.slotTitle': '{char}: {verdict}. Tippen zum Ändern.',
   'write.right': 'richtig',
   'write.backToCard': 'Zurück zur vorherigen Karte',
+  'write.writingArea': 'Schreibfeld: Schreib das Zeichen hier hinein',
   'write.backToCharacter': 'Zurück zum vorherigen Zeichen',
   'write.firstStroke': 'Erster Strich',
   'write.practice': 'Üben',

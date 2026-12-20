@@ -479,6 +479,31 @@ sideMenu.addEventListener('click', (event) => {
   }
 });
 
+// A pop-up gives focus back to what opened it when it closes. When that was
+// in the menu (Basics, Settings, Send feedback), the menu has closed, so
+// focus was left nowhere and a keyboard user had to start again from the top
+// (run-through pass 7, 2026-12-20). So when a pop-up closes and focus is on
+// the page itself, ☰ gets it, as the way back into the menu. Not while a card
+// is up: there Enter and Space with nothing focused answer the card. The ring
+// shows only after a key, not after a tap (`focusVisible`).
+let lastInputWasKey = false;
+document.addEventListener('keydown', () => { lastInputWasKey = true; }, true);
+document.addEventListener('pointerdown', () => { lastInputWasKey = false; }, true);
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.addEventListener('close', () => {
+    setTimeout(() => {
+      // Chromium sends `close` before focus has left the closed pop-up, so
+      // focus still inside a closed one counts as nowhere too.
+      const focused = document.activeElement;
+      const nowhere = !focused || focused === document.body || (focused.closest('dialog') && !focused.closest('dialog').open);
+      const cardUp = document.querySelector('main').classList.contains('focused');
+      if (nowhere && !cardUp && !document.querySelector('dialog[open]')) {
+        byId('menu-button').focus({ focusVisible: lastInputWasKey });
+      }
+    }, 0);
+  });
+}
+
 // The name of each screen, in the top bar.
 const PLACE_TITLES = {
   review: t('menu.review'),
