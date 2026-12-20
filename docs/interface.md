@@ -117,6 +117,8 @@ Reviewed on 2026-10-15 at the owner's request; keys 1 to 4 for the grades (`docs
 - **Chinese is marked as Chinese** with `lang` (`zh-Hant-TW` or `zh-Hans-CN`, `langFor` in `src/lang.js`), or a screen reader uses an English voice and the phone may pick the wrong regional font. Mixed text goes through `fillMixed`. Where the script isn't known (a deck's name, a note), `settings.script` is taken. Not marked: drop-down options and text boxes.
 - **Messages are read out:** the status line under the writing area (`#status`, not the stroke count) and the notes after an action have `role="status"`.
 - **The menu marks the place shown** with `aria-current="page"`.
+- **Every pop-up has a name** a screen reader says as it opens (run-through pass 7, 2026-12-20): `aria-labelledby` its heading in `index.html` (a word's page its word, `word-page-title`, set in `src/wordPage.js`; the confirm question its question), or `data-t-aria-label` (the menu, Basics). A new `<dialog>` needs one; `accessibility.browser.js` checks it.
+- **Every card can be answered from the keyboard**: Enter or Space as a tap on the card (a meaning or pinyin card's answer, `src/recallCard.js`, since 2026-12-20; writing and tone cards, `docs/cards.md`), then 1 to 4 for the grades.
 - **A cut-off meaning opens by keyboard**: `clampWithPopup` makes it a button while it has more.
 - **Contrast:** text 4.5:1 (3:1 when large) in both looks; a field's edge 3:1 (`--field-border`). Green text is `--success-text`; white on red is on `--danger-fill`.
 - **Everything tapped is at least 24px** (WCAG 2.2 AA); buttons 44px or more (`--tap-small`). A small button whose row must not grow gets an invisible layer (`::after`) instead of padding; words inside text may be as narrow as the word.

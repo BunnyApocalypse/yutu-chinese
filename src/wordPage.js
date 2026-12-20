@@ -278,6 +278,11 @@ export function createWordPage({
       : [forms.own];
     shownForms.forEach((form, index) => {
       const characters = element('p', index === 0 ? 'page-word' : 'page-word second');
+      // The first form names the pop-up for a screen reader (its
+      // aria-labelledby in index.html); only one heading is up at a time.
+      if (index === 0) {
+        characters.id = 'word-page-title';
+      }
       if (sentencePinyin === null) {
         characters.textContent = form;
       } else {

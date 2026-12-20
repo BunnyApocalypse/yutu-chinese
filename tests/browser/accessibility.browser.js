@@ -151,6 +151,15 @@ const CHECK = `(() => {
       }
     }
   }
+  // Every open pop-up has a name a screen reader says as it opens (run-
+  // through pass 7, 2026-12-20: most were announced as just "dialog").
+  for (const dialog of document.querySelectorAll('dialog[open]')) {
+    const named = (dialog.getAttribute('aria-label') || '').trim() ||
+      (dialog.getAttribute('aria-labelledby') || '').split(/\\s+/).map((id) => document.getElementById(id)?.textContent.trim() ?? '').join('');
+    if (!named) {
+      failures.push('pop-up with no name for screen readers: ' + describe(dialog).slice(0, 40));
+    }
+  }
   return failures;
 })()`;
 
@@ -187,6 +196,17 @@ describe('accessibility', { concurrency: false }, () => {
     await page.evaluate(`delete document.documentElement.dataset.theme`);
     assert.deepEqual(failures, [], `on ${screen}`);
   }
+
+  // Every pop-up, open or not, is given a name: its own, or its heading's
+  // (a word's page names its heading once filled, wordPage.js).
+  it('gives every pop-up a name', async () => {
+    const unnamed = await page.evaluate(`[...document.querySelectorAll('dialog')].filter((dialog) => {
+      if (dialog.getAttribute('aria-label')?.trim()) return false;
+      const ids = (dialog.getAttribute('aria-labelledby') || '').split(/\\s+/).filter(Boolean);
+      return ids.length === 0 || ids.some((id) => id !== 'word-page-title' && !document.getElementById(id));
+    }).map((dialog) => dialog.id || dialog.className)`);
+    assert.deepEqual(unnamed, []);
+  });
 
   it('Free practice', async () => {
     await check('Free practice');

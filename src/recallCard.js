@@ -75,6 +75,33 @@ export function createRecallCard(cardFace) {
     }
   });
 
+  // On a keyboard, as on a writing or tone card (wordFlow.js, toneFlow.js):
+  // Enter or Space as a tap on the card, first showing the answer, then
+  // moving on. Without it a keyboard had no way to see the answer, and so
+  // never reached the grades (run-through pass 7, 2026-12-20). Only while
+  // the card is on screen, no pop-up is open, nothing is being typed and no
+  // button has the focus (there Enter and Space press it).
+  document.addEventListener('keydown', (event) => {
+    if (!current || cardFace.hidden || cardFace.offsetParent === null) {
+      return;
+    }
+    if (event.key !== 'Enter' && event.key !== ' ') {
+      return;
+    }
+    if (event.ctrlKey || event.altKey || event.metaKey || event.repeat || document.querySelector('dialog[open]')) {
+      return;
+    }
+    if (event.target.closest?.('input, select, textarea, button, a, [contenteditable]')) {
+      return;
+    }
+    event.preventDefault(); // Space would scroll the page
+    if (!revealed) {
+      reveal();
+    } else {
+      current.onContinue();
+    }
+  });
+
   return {
     // Shows a card.
     //

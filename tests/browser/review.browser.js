@@ -300,6 +300,30 @@ describe('grading in Review', { concurrency: false }, () => {
     assert.equal(review.suggestedGrade, 3);
   });
 
+  // Run-through pass 7 (2026-12-20): a meaning card showed its answer only
+  // on a tap, so Review stopped there for a keyboard. Enter or Space shows
+  // it, as on the other cards; then a digit grades.
+  it('shows a meaning card\'s answer with Enter, and grades it with a key', async () => {
+    await makeDue(['小|xiao3#meaning', '小|xiao3', 'meaning']);
+    await waitUntil(page, `!document.getElementById('card-face').hidden && document.getElementById('card-face').textContent.includes('小')`, 'the card');
+    await page.evaluate(`document.activeElement?.blur()`);
+    const key = async (name, code, keyCode, text) => {
+      await page.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: name, code, windowsVirtualKeyCode: keyCode });
+      if (text) {
+        await page.send('Input.dispatchKeyEvent', { type: 'char', key: name, code, windowsVirtualKeyCode: keyCode, text });
+      }
+      await page.send('Input.dispatchKeyEvent', { type: 'keyUp', key: name, code, windowsVirtualKeyCode: keyCode });
+    };
+    await key('Enter', 'Enter', 13, '\r');
+    await waitUntil(page, `!document.getElementById('grade-row').hidden`, 'the grades');
+    assert.match(await textOf(page, 'card-face'), /small/);
+    await key('2', 'Digit2', 50, '2');
+    await waitUntil(page, `document.getElementById('grade-row').hidden`, 'the card graded');
+    const review = await lastReview();
+    assert.equal(review.cardId, '小|xiao3#meaning');
+    assert.equal(review.grade, 2);
+  });
+
   it("shows two of the word's measure words under a meaning card's answer, and a tap on one leaves the card", async () => {
     await inDatabase(`
       stores.words.put({ id: '老師|lao3shi1', traditional: '老師', simplified: '老师', pinyin: 'lao3shi1', definition: 'teacher', order: 0, addedAt: 1, learnedAt: 1 });
