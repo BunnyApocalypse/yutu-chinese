@@ -1019,7 +1019,7 @@ export default {
   'decks.allWords': 'Tutte le parole',
   'decks.leechesCardsIKeep': 'Sanguisughe: carte che continuo a dimenticare',
   'decks.wordsWithASuspended': 'Parole con una carta sospesa',
-  'decks.learningOrder': 'Ordine di apprendimento',
+  'decks.learningOrder': 'Di studio',
   'decks.nextDueFirst': 'Prima le prossime in scadenza',
   'decks.mostForgottenFirst': 'Prima le più dimenticate',
   'decks.selectWordsButton': 'Seleziona parole',

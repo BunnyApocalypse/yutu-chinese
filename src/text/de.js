@@ -763,7 +763,7 @@ export default {
   'reviewOther.entrySimplified': '简体字-Karten',
   'reviewOther.entryTraditional': '繁體字-Karten',
   'reviewOther.due': '{count} fällig',
-  'review.summaryCards': 'Ihre Karten kommen jetzt unter „Wiederholen“ dran.',
+  'review.summaryCards': 'Die Karten dazu kommen jetzt unter „Wiederholen“ dran.',
   'review.reviewNow': 'Jetzt wiederholen',
   'review.learnMore': { one: 'Noch 1 lernen', other: 'Noch {count} lernen' },
   'review.learnCounts': 'Heute {learned} von {goal} gelernt · {waiting} warten',
@@ -1279,7 +1279,7 @@ export default {
     other: '{count} Wörter ausgewählt. Tippe Wörter in der Liste an, um sie auszuwählen.',
   },
   'cards.markedKnown':
-    { one: '{count} Wort als bekannt markiert: Seine neuen Karten wurden mit „Einfach“ beantwortet und kommen in einigen Tagen unter „Wiederholen“ dran.', other: '{count} Wörter als bekannt markiert: Ihre neuen Karten wurden mit „Einfach“ beantwortet und kommen in einigen Tagen unter „Wiederholen“ dran.' },
+    { one: '{count} Wort als bekannt markiert: Seine neuen Karten wurden mit „Einfach“ beantwortet und kommen in einigen Tagen unter „Wiederholen“ dran.', other: '{count} Wörter als bekannt markiert: Die neuen Karten dieser Wörter wurden mit „Einfach“ beantwortet und kommen in einigen Tagen unter „Wiederholen“ dran.' },
   'cards.suspendedAll': { one: 'Alle Karten von {count} Wort ausgesetzt.', other: 'Alle Karten von {count} Wörtern ausgesetzt.' },
   'cards.resumedAll': {
     one: 'Die ausgesetzten Karten von {count} Wort fortgesetzt.',
@@ -1295,7 +1295,7 @@ export default {
     one: '{count} Wort ganz aus deinen Wörtern entfernen?',
     other: '{count} Wörter ganz aus deinen Wörtern entfernen?',
   },
-  'cards.removeDetail': 'Ihre Karten werden ebenfalls entfernt. Ihre Wiederholungen bleiben im Verlauf erhalten.',
+  'cards.removeDetail': 'Die Karten werden ebenfalls entfernt, die Wiederholungen bleiben im Verlauf erhalten.',
   'cards.removed': { one: '{count} Wort entfernt.', other: '{count} Wörter entfernt.' },
 
   // Checking a word as it is added (words.js)
