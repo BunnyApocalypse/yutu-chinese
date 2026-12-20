@@ -115,3 +115,11 @@ The two sources of `data/measure-words/measure-words.tsv` (`scripts/build-measur
 ## measure-words-claude/ (the pilot answered by Claude, 2026-12-08; `docs/words.md`, "Measure words")
 
 - `judge-a.json`, `judge-b.json`: two Claude judges' answers to the 100 pilot pairs, made apart and before the reviewer started, to the reviewer's instructions (`brief.md`); `pilot-simplified.csv` is the Sheet's copy as they saw it. Never put into the Sheet. These answer the first draw (`measure-words/pilot-old.json`), not the Sheet's pairs since 2026-12-08. Not redone: the owner dropped Claude judges (2026-12-08; a native speaker checks the pairs).
+
+## learning-research/ (measurements for `docs/learning-research.md`, 2026-12-10 and -11)
+
+Counts only, from the owner's backup; run each with `node <script> local/backups/<backup>.json` (`intervals.mjs` takes `fit-results-2026-12-04.jsonl` instead). For the recount around 2026-12-24, run them on a fresh backup.
+- `measure.mjs`: pass rate by card kind, split by imported or app-set interval and by another card of the word earlier that day.
+- `primed.mjs`: whether a pass helped by such a card fails more at the card's next review.
+- `time.mjs`: review time by card kind, last 30 days.
+- `intervals.mjs`: intervals of a writing card answered Good, default against fitted weights. `fit-results-2026-12-04.jsonl` is `local/fsrs-fit/fit.mjs` run on the backup of 2026-12-04 (`no-skritter-same-day FSRS-6`).
