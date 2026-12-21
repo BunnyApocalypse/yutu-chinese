@@ -13,6 +13,27 @@ import { formatDate } from './text.js';
 
 export const CHANGES = [
   {
+    id: '2026-12-21',
+    items: [
+      'Review from the keyboard: on a Meaning or Pinyin card, Enter or Space shows the answer and goes on, and 1 to 4 grade it as before.',
+      'Easier with a screen reader: every pop-up, the writing area and each study screen now has a name. Settings opens on its first choice, and closing a pop-up opened from ☰ brings you back to ☰.',
+      'Word pages fit better: long example sentences keep clear of the ✕ and never start a line with punctuation, long names wrap, and a very long meaning is cut short with "Show all".',
+      'Fixes: words with Latin letters show their pinyin right (AA制 is AAzhì); in zhuyin, the "Characters" rows on a word\'s page show zhuyin too, and punctuation in sentences sits right; Free practice says when a character has no stroke data, so it can\'t be written.',
+    ],
+    it: [
+      'Ripasso da tastiera: su una carta Significato o Pinyin, Invio o Spazio mostrano la risposta e vanno avanti, e da 1 a 4 la valuti come prima.',
+      'Più facile con un lettore di schermo: ogni pop-up, l\'area di scrittura e ogni schermata di studio ora hanno un nome. Le Impostazioni si aprono sulla prima scelta, e chiudendo un pop-up aperto da ☰ torni a ☰.',
+      'Le pagine delle parole stanno meglio: le frasi d\'esempio lunghe non finiscono sotto la ✕ e nessuna riga inizia con la punteggiatura, i nomi lunghi vanno a capo, e un significato molto lungo si accorcia con «Mostra tutto».',
+      'Correzioni: le parole con lettere latine mostrano il pinyin giusto (AA制 è AAzhì); in zhuyin, le righe «Caratteri» nella pagina di una parola sono anch\'esse in zhuyin, e la punteggiatura nelle frasi è al suo posto; Esercizio libero dice quando un carattere non ha dati sui tratti e quindi non si può scrivere.',
+    ],
+    de: [
+      'Wiederholen per Tastatur: Bei einer Bedeutungs- oder Pinyin-Karte zeigen Eingabe oder Leertaste die Antwort und gehen weiter, mit 1 bis 4 bewertest du wie bisher.',
+      'Einfacher mit einem Screenreader: Jedes Pop-up, das Schreibfeld und jeder Lernbildschirm haben jetzt einen Namen. Die Einstellungen öffnen bei der ersten Auswahl, und wenn du ein Pop-up schließt, das du über ☰ geöffnet hast, bist du wieder bei ☰.',
+      'Wortseiten passen besser: Lange Beispielsätze bleiben frei vom ✕ und keine Zeile beginnt mit einem Satzzeichen, lange Namen werden umbrochen, und eine sehr lange Bedeutung wird mit „Alles zeigen“ gekürzt.',
+      'Korrekturen: Wörter mit lateinischen Buchstaben zeigen das richtige Pinyin (AA制 ist AAzhì); in Zhuyin stehen auch die Zeilen unter „Zeichen“ auf der Seite eines Wortes in Zhuyin, und die Satzzeichen in Sätzen sitzen richtig; Freies Üben sagt, wenn ein Zeichen keine Strichdaten hat und daher nicht geschrieben werden kann.',
+    ],
+  },
+  {
     id: '2026-12-19',
     items: [
       'Traditional 晒 (shài, to dry in the sun) is now written 曬, the usual form in Taiwan, also in words already added from a TOCFL deck.',
