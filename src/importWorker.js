@@ -87,9 +87,11 @@ self.addEventListener('message', async ({ data: message }) => {
     self.postMessage({
       type: 'failed',
       id: message.id,
-      message: String(error.message || error),
-      textKey: error.textKey,
-      values: error.values,
+      // "?.": a canceled transaction can fail without an error (null), and
+      // failing here would leave the page waiting for an answer for good.
+      message: String(error?.message || error),
+      textKey: error?.textKey,
+      values: error?.values,
     });
   }
 });

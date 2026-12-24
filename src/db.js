@@ -199,7 +199,9 @@ async function transaction(storeNames, mode, work) {
     const tx = database.transaction(storeNames, mode);
     let result;
     tx.oncomplete = () => resolve(result);
-    tx.onerror = () => reject(tx.error);
+    // The error of the request that failed: the transaction's own is still
+    // empty at this point (it is set just before "abort").
+    tx.onerror = (event) => reject(event.target.error);
     tx.onabort = () => reject(tx.error);
     result = work(tx);
   });

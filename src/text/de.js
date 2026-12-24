@@ -560,7 +560,10 @@ export default {
   'import.saving': 'Speichern: {saved} von {total} Einträgen. Lass die App offen, bis es fertig ist.',
   'import.unfinishedQuestion': 'Der letzte Import wurde nicht fertig',
   'import.unfinishedDetail':
-    'Die App wurde geschlossen, während eine Sicherung gespeichert wurde, deshalb ist nur ein Teil davon auf diesem Gerät: Wörter, Karten oder Wiederholungen können fehlen. Importiere die Sicherung noch einmal (Einstellungen, Deine Daten und Sicherungen) und lass die App offen, bis es fertig ist.',
+    'Die App wurde geschlossen oder etwas ging schief, während eine Sicherung gespeichert wurde, deshalb ist nur ein Teil davon auf diesem Gerät: Wörter, Karten oder Wiederholungen können fehlen. Importiere die Sicherung noch einmal (Einstellungen, Deine Daten und Sicherungen) und lass die App offen, bis es fertig ist. Wolltest du zusammenführen, importiere zuerst die Datei mit der Endung „-before-combining“ aus deinen Downloads und wähle Ersetzen: Sie enthält, was auf diesem Gerät war.',
+  'import.failed': 'Der Import ist fehlgeschlagen',
+  'import.failedUnchanged': 'Auf diesem Gerät wurde nichts geändert. Der angegebene Grund: {reason}',
+  'import.failedPartly': 'Es wurde nicht alles gespeichert. Die App startet jetzt neu. Der angegebene Grund: {reason}',
   'common.close': 'Schließen',
   'common.cancel': 'Abbrechen',
   // The study screen: Review, Learn and Free practice (index.html)

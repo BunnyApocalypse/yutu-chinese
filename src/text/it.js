@@ -559,7 +559,10 @@ export default {
   'import.saving': 'Salvataggio: {saved} di {total} elementi. Tieni l\'app aperta finché non ha finito.',
   'import.unfinishedQuestion': 'L\'ultima importazione non è finita',
   'import.unfinishedDetail':
-    'L\'app è stata chiusa mentre salvava un backup, quindi su questo dispositivo ce n\'è solo una parte: potrebbero mancare parole, carte o ripassi. Importa di nuovo il backup (Impostazioni, I tuoi dati e i backup) e tieni l\'app aperta finché non ha finito.',
+    'L\'app è stata chiusa, o qualcosa è andato storto, mentre salvava un backup, quindi su questo dispositivo ce n\'è solo una parte: potrebbero mancare parole, carte o ripassi. Importa di nuovo il backup (Impostazioni, I tuoi dati e i backup) e tieni l\'app aperta finché non ha finito. Se stavi unendo, importa prima dai tuoi download il file che finisce con «-before-combining» e scegli Sostituisci: contiene ciò che c\'era su questo dispositivo.',
+  'import.failed': 'L\'importazione non è riuscita',
+  'import.failedUnchanged': 'Su questo dispositivo non è cambiato nulla. Il motivo indicato: {reason}',
+  'import.failedPartly': 'Non è stato salvato tutto. Ora l\'app si riavvia. Il motivo indicato: {reason}',
   'common.close': 'Chiudi',
   'common.cancel': 'Annulla',
   // The study screen: Review, Learn and Free practice (index.html)

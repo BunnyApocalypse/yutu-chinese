@@ -1009,9 +1009,13 @@ importDialog.addEventListener('close', () => {
 // While the backup is being saved, the panel stays open with its buttons off,
 // and says how far it has got: a big backup takes a while on a slow device.
 let importSaving = false;
+// Whether any of it has been saved: the first progress comes once what was on
+// the device is cleared and the settings are in (replaceEverything in db.js).
+let importSavedSome = false;
 const IMPORT_BUTTONS = ['import-combine-button', 'import-replace-button', 'import-cancel-button'];
 function startSaving() {
   importSaving = true;
+  importSavedSome = false;
   for (const id of IMPORT_BUTTONS) {
     byId(id).disabled = true;
   }
@@ -1022,7 +1026,25 @@ function startSaving() {
   byId('import-note').textContent = t('import.preparing');
 }
 function showSaving(saved, total) {
+  importSavedSome = true;
   byId('import-note').textContent = t('import.saving', { saved: formatNumber(saved), total: formatNumber(total) });
+}
+// Combining or replacing failed (the storage is full, say). The panel is closed
+// and its buttons made ready for the next file, then the learner is told. With
+// part of it saved, the app starts again, as what the page holds is no longer
+// what is on the device; startUp then says how to put it right.
+async function importFailed(error) {
+  importSaving = false;
+  for (const id of IMPORT_BUTTONS) {
+    byId(id).disabled = false;
+  }
+  importDialog.querySelector('.dialog-close').hidden = false;
+  importDialog.close();
+  const reason = error.textKey ? t(error.textKey, error.values) : error.message;
+  await tell(t('import.failed'), t(importSavedSome ? 'import.failedPartly' : 'import.failedUnchanged', { reason }));
+  if (importSavedSome) {
+    reloadPage();
+  }
 }
 // Esc would close the panel; the "cancel" event lets the app say no to that.
 importDialog.addEventListener('cancel', (event) => {
@@ -1033,9 +1055,14 @@ importDialog.addEventListener('cancel', (event) => {
 
 byId('import-combine-button').addEventListener('click', async () => {
   startSaving();
-  // What is on the device is saved as a file first: combining cannot be undone.
-  downloadBackup(await askImportWorker({ type: 'safetyCopy' }), '-before-combining');
-  await askImportWorker({ type: 'combine', outboxOn: isOutboxOn() }, showSaving);
+  try {
+    // What is on the device is saved as a file first: combining cannot be undone.
+    downloadBackup(await askImportWorker({ type: 'safetyCopy' }), '-before-combining');
+    await askImportWorker({ type: 'combine', outboxOn: isOutboxOn() }, showSaving);
+  } catch (error) {
+    await importFailed(error);
+    return;
+  }
   // Start afresh from the combined data.
   reloadPage();
 });
@@ -1050,7 +1077,12 @@ byId('import-replace-button').addEventListener('click', async () => {
     return;
   }
   startSaving();
-  await askImportWorker({ type: 'replace', outboxOn: isOutboxOn() }, showSaving);
+  try {
+    await askImportWorker({ type: 'replace', outboxOn: isOutboxOn() }, showSaving);
+  } catch (error) {
+    await importFailed(error);
+    return;
+  }
   // Start afresh from the restored data.
   reloadPage();
 });

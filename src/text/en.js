@@ -563,7 +563,10 @@ export default {
   'import.saving': 'Saving: {saved} of {total} records. Keep the app open until it is done.',
   'import.unfinishedQuestion': 'The last import did not finish',
   'import.unfinishedDetail':
-    'The app was closed while a backup was being saved, so only part of it is on this device: words, cards or reviews may be missing. Import the backup again (Settings, Your data and backups) and keep the app open until it is done.',
+    'The app was closed, or something went wrong, while a backup was being saved, so only part of it is on this device: words, cards or reviews may be missing. Import the backup again (Settings, Your data and backups) and keep the app open until it is done. If you were combining, first import the file ending in “-before-combining” from your downloads and choose Replace: it holds what was on this device.',
+  'import.failed': 'The import failed',
+  'import.failedUnchanged': 'Nothing on this device was changed. The reason given: {reason}',
+  'import.failedPartly': 'Not everything was saved. The app now starts again. The reason given: {reason}',
   'common.close': 'Close',
   'common.cancel': 'Cancel',
 

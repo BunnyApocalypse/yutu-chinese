@@ -8,6 +8,8 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 
 **Each session adds its handover just below this list** (what was built, tests, what is open); the next cleanup folds them back into the list.
 
+**Handover, 2026-12-24: an import that fails says so** (committed on `main`, not pushed; no "What's new" yet). Combine or Replace failing in "Import backup" left the panel frozen without a message; now it closes and gives the reason, and with part of it saved the app starts again (`importFailed` in `src/main.js`, `docs/merging.md`). Also: a failed request in `src/db.js`'s `transaction` passed on an empty error, which the import's worker then failed on without answering; and the "did not finish" message says to import the `-before-combining` file first after a cut-off Combine. Tested: `npm test` (590) and the full browser suite, with a new test in `merge.browser.js` whose failure is made up. Not checked: a really full disk, Firefox. **Next:** a release with its "What's new", when the owner asks.
+
 **Handover, 2026-12-24: notes batches 120 to 123, released to stable** (the owner: "run 4 more enrichment tasks then push", then "push to stable"; content only, so no "What's new"). 200 HSK 3.0 7-9 words (菩薩 to 刪), run as batches 116 to 119: 200 notes (none example only), 28 character tips, 187 word tips (48 with a tip), no `ask`. The judges' points were settled by hand, then judged again (nothing left). Dropped as unsourced region claims: 合同 as the everyday word for a contract beside 契约, 千军万马过独木桥 as "a mainland saying" about the college entrance exam. Kept against the judge: 驱动程序 (CC-CEDICT has it, with no region label). `npm test` passes (590); not looked at in the app. Details: `local/study-aids/README.md`, "Batches 120 to 123" (this computer's copy).
 - **For the owner:** read a sample (`local/study-aids/batch-120` to `batch-123`, `sample.md`).
 
@@ -75,7 +77,6 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 
 **Open, small:**
 
-- **A failed import says nothing** (2026-12-03): Replace and Combine in `src/main.js` (`import-combine-button`, `import-replace-button`) have no `catch`, so a worker answering "failed" leaves the panel with its buttons off and no message, looking frozen. Small fix: say "The import failed: …" and turn the buttons back on. Why Replace's last write stalled in busy test runs before the lost-reload fix: only if it is ever seen on a device.
 - **Sound lines:** 摻/掺's page may give càn though the card reads chān (a judge's remark, not checked); 啥's reads "舍 she3 → 啥 sha4" (Make Me a Hanzi gives shà) though the word is shá.
 - **Word lists:** HSK 3.0 has 于|yu2 twice, traditional 于 and 於 (`data/wordlists/hsk/hsk-3.0.tsv`, checked 2026-12-17); Taiwan writes 於, so the 于 row may belong in `form-fixes.tsv`. 8 declined radicals and variants for `radicals.tsv` (氺 镸 旡 爫 攴 彑 襾 阜); Taiwan forms of parts in tips (房's tip names 户).
 - **Form cards:** Make Me a Hanzi builds some traditional characters from simplified parts (錚 from 争), so the keys taught for such a character are its decomposition's (錚 teaches only 釒 → 钅).

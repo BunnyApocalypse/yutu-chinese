@@ -211,6 +211,74 @@ describe('importing a backup', { concurrency: false }, () => {
     assert.equal(await page.evaluate(`document.getElementById('import-combine-button').disabled`), true);
   });
 
+  // The worker's answer to Combine or Replace is made up: a full disk can't be
+  // had on demand. withProgress: failing after part of it was saved.
+  const failSaving = (withProgress) =>
+    page.evaluate(`(() => {
+      window.realPostMessage ??= Worker.prototype.postMessage;
+      Worker.prototype.postMessage = function (message) {
+        if (message.type !== 'combine' && message.type !== 'replace') {
+          window.realPostMessage.call(this, message);
+          return;
+        }
+        const say = (data) => this.dispatchEvent(new MessageEvent('message', { data }));
+        setTimeout(() => {
+          if (${withProgress}) {
+            say({ type: 'progress', saved: 1, total: 2 });
+          }
+          say({ type: 'failed', id: message.id, message: 'The disk is full.' });
+        }, 0);
+      };
+    })()`);
+
+  it('says so when saving fails, and can be tried again', async () => {
+    // The panel is open from the step before.
+    await failSaving(false);
+    await tap(page, 'import-replace-button');
+    await waitUntil(page, `document.getElementById('confirm-dialog').open`, 'the question');
+    await tap(page, 'confirm-yes');
+    await waitUntil(page, `document.getElementById('confirm-question').textContent === 'The import failed'`, 'the message');
+    assert.equal(
+      await textOf(page, 'confirm-detail'),
+      'Nothing on this device was changed. The reason given: The disk is full.',
+    );
+    await tap(page, 'confirm-yes');
+    await waitUntil(page, `!document.getElementById('confirm-dialog').open`, 'the message to close');
+    assert.equal(await page.evaluate(`document.getElementById('import-dialog').open`), false);
+    assert.equal((await stored(page, 'words')).length, 2);
+
+    // Chosen again, the panel can be used. This time part of it is saved
+    // before it fails, and the app starts again.
+    await failSaving(true);
+    await chooseBackup(page, backup);
+    await waitUntil(page, `document.getElementById('import-dialog').open`, 'the import panel');
+    assert.equal(await page.evaluate(`document.getElementById('import-replace-button').disabled`), false);
+    assert.equal(await page.evaluate(`document.getElementById('import-cancel-button').disabled`), false);
+    assert.equal(await page.evaluate(`document.querySelector('#import-dialog .dialog-close').hidden`), false);
+    await page.evaluate('window.loadedBefore = true');
+    await tap(page, 'import-replace-button');
+    await waitUntil(page, `document.getElementById('confirm-dialog').open`, 'the question');
+    await tap(page, 'confirm-yes');
+    await waitUntil(page, `document.getElementById('confirm-question').textContent === 'The import failed'`, 'the message');
+    assert.match(await textOf(page, 'confirm-detail'), /^Not everything was saved\./);
+    await tap(page, 'confirm-yes');
+    await waitForRestart(page);
+
+    // Combine fails the same way: told, not left waiting.
+    await failSaving(false);
+    await chooseBackup(page, { ...backup, words: [...backup.words, { ...backup.words[0], id: '狗|gou3', traditional: '狗', simplified: '狗', pinyin: 'gou3' }] });
+    await waitUntil(page, `document.getElementById('import-dialog').open`, 'the import panel');
+    await tap(page, 'import-combine-button');
+    await waitUntil(page, `document.getElementById('confirm-dialog').open`, 'the message');
+    assert.equal(await textOf(page, 'confirm-question'), 'The import failed');
+    await tap(page, 'confirm-yes');
+    await page.evaluate('Worker.prototype.postMessage = window.realPostMessage');
+
+    // For the next step: the panel open, and saving working again.
+    await chooseBackup(page, backup);
+    await waitUntil(page, `document.getElementById('import-dialog').open`, 'the import panel');
+  });
+
   it('replaces everything when asked to', async () => {
     // The pop-up that asks before everything is replaced: answer OK.
     await page.evaluate(`${ANSWER_YES}; window.loadedBefore = true`);
