@@ -42,6 +42,14 @@
   - **The Sheet's layout** (2026-12-08): Pairs columns # · Noun · Measure word · "Where Wikipedia used it 例句" (a formula joining the three sentences as ①②③, wrapped) · Verdict (dropdown) · "Feels regional? 有地方色彩？" (checkbox) · Note · Pinyin · Reading · Meaning · Already in dictionaries · Times on Wikipedia · Sentence 1–3 (collapsed group). The sentences sit beside the pair, and the checkbox replaced the Taiwan/mainland/both column, because a reviewer who is not a linguist can't answer that one. "How to check" counts the Verdict column.
 - **Not built yet:** filling the words without any (how: the owner to choose); a card for practicing them; a list of the measure words themselves (the plan agreed 2026-12-06, step by step).
 
+## Parts of speech
+
+- **A label beside a word's meaning, "noun", "verb  noun"** (the owner's idea, 2026-12-24; style B of the pictures in `local/drafts/parts-of-speech/`: a tinted oval holding the word itself, so nothing is told by color alone). Noun blue, verb plum, adjective ochre, adverb teal, the rest gray (`--pos-…` in `src/style.css`, 5:1 or better in both looks). **Only the label is tinted, never the characters or the pinyin**: colors there would be taken for tones, as in Pleco.
+- **Where:** in front of the meaning above a writing, tone or pinyin card and in the lesson (`labelMeaning` in `src/review.js`); above the meaning on a new word's first look and on a meaning card **only with the answer** (`addPartOfSpeech`), since "verb" would give some of it away; on the word page above the meaning, one for each reading of a dictionary word (`labelLine` in `src/wordPage.js`). Sentences and radicals have none.
+- **Setting:** Chinese › "Show parts of speech" (`partsOfSpeech`, on by default; the owner), kept with the learner, not the device.
+- **The data:** `data/parts-of-speech/parts-of-speech.tsv`, from the HSK 3.0 list, else the TOCFL's (the owner allowed its column), else Wiktionary; its README has the numbers. 1.4 MB (530 KB sent), fetched once when the app starts and searched as text, not taken apart (`partsOfSpeechIn` in `src/partsOfSpeech.js`; `src/partOfSpeechLabel.js` fetches it and draws the label). The label's name is drawn by the style sheet, so the meaning's own text stays as it was (`clamp.js`, the tests).
+- **For the whole word, not each meaning** (the owner: the simple version first, edge cases later): 影響 is "verb  noun" without saying which meaning is which. Not built: a label for each meaning; words the learner added under a reading the dictionary doesn't have.
+
 ## Fitting the interface to what is learned
 
 - **Script:** "Traditional only", "Simplified only", "Both, cards in traditional", "Both, cards in simplified" (`script` plus `bothScripts`). `script` is what cards are shown and written in, unless the word has its own; `bothScripts` only decides what the Decks tab asks for and shows.
