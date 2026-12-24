@@ -123,3 +123,7 @@ Counts only, from the owner's backup; run each with `node <script> local/backups
 - `primed.mjs`: whether a pass helped by such a card fails more at the card's next review.
 - `time.mjs`: review time by card kind, last 30 days.
 - `intervals.mjs`: intervals of a writing card answered Good, default against fitted weights. `fit-results-2026-12-04.jsonl` is `local/fsrs-fit/fit.mjs` run on the backup of 2026-12-04 (`no-skritter-same-day FSRS-6`).
+
+## `synced/`
+
+The owner's synced data, brought up to date by `node local/synced/pull.mjs` (read-only) instead of from backups exported by hand (the owner, 2026-12-24). Run it before a task that needs the owner's data, and read `synced/README.md` first.

@@ -43,7 +43,7 @@ Three things follow, and they matter more than any single paper below:
 
 **"I know this word" is checked.** An Easy answer brings the card back in about 8 days, so a wrong claim is caught soon. Learners overrate what they know (below), so this check matters.
 
-**Not too much leech work in one day.** Studying the hardest items past a point gives little ("labor in vain", Nelson and Leonesio 1988, from memory). The budget of 10 is a reasonable answer; its own evidence (37 light days in the owner's data) is thin, and the recount on 2026-12-24 is the right next step.
+**Not too much leech work in one day.** Studying the hardest items past a point gives little ("labor in vain", Nelson and Leonesio 1988, from memory). The budget of 10 is a reasonable answer; its own evidence (37 light days in the owner's data) is thin, and the recount of 2026-12-24 (below) did not settle it.
 
 ## Where the app and the research part
 
@@ -68,9 +68,20 @@ Three things follow, and they matter more than any single paper below:
 
 Gone through with the owner on 2026-12-11, after three more measurements on the backup of 2026-12-04 (counts only; `local/learning-research/`).
 
+**The recount of 2026-12-24** (the owner's synced data; to be repeated around 2027-01-24):
+
+- **Missed writing cards come back the same day:** with 10 or more minutes of study left, 70% of 135 within 3 hours since 2026-12-11, 7% of 586 before.
+- **Writing leeches right at their next review on a later day** (words in the decks ticked in Review): 66% of 58 for misses of 2 to 10 December, 77% of 104 since the 11th. Tracing, writing from memory, the same-day return and shorter days came close together, so the cause can't be told.
+- **The limit of 10** was passed on 3 of 14 days, and leeches beyond the first 10 did no worse (82% of 33, against 75% of 71): no evidence for or against 10.
+- **Cards missed last time still lead the day:** 29% of the first 30 cards, 11% before.
+- **Imported writing cards have caught up:** last 30 days, 80% of 100 right after an imported interval, 75% of 1,342 after one the app set.
+- **Leeches in decks not ticked wait:** 942 writing cards due there, 626 with 6 or more lapses; none in the ticked decks is over 7 days late.
+- **Weights fitted on app reviews predict worse than the defaults.** Writing, scored on the last 1,261 app reviews (from 2026-12-06): log loss 0.574 with the defaults, 0.611 fitted on the app reviews before, 0.576 fitted on everything before. The defaults are too hopeful at short gaps (1 to 3 days: 72% expected, 61% right). FSRS-7 was not scored on this split; fitted on the Skritter years it helps writing a little (0.555 to 0.543 on all app reviews).
+- **The simulated load** (849 writing cards of the ticked decks, 90 days, no new words, memory as the app fit has it): the defaults 88 reviews a day in the first month, the app fit 122, for 767 and 792 cards known at the end.
+
 **Where review time goes** (app reviews, last 30 days): writing 81% (21 s a card), meaning 10%, tone 5%, pinyin 4% (3 to 4 s a card). Over-reviewed meaning and pinyin cards cost perhaps 5% of the time; writing is where scheduling matters.
 
-1. **Fitting FSRS weights to the learner: not now, looked at again around 2026-12-24** (the owner, 2026-12-11, after Claude's reasoning). Fitted on the Skritter years and scored on the 7,698 app reviews since, fitting helps writing cards (log loss 0.617 → 0.586, calibration 21.5 → 18.4 points off) and not the other kinds, as in November. But the fitted writing weights barely let intervals grow: a writing card answered Good six times comes back after 3, 3, 3, 5, 8, 12 days, against 3, 14, 57, 196, 586, 1559 with the defaults; adopting them would multiply writing reviews several times over for a modest gain in prediction. Most of what they learned from is Skritter's history, graded and scheduled by Skritter, which may not describe memory in the app (cards the app scheduled are at 84%). **Next:** refit on app reviews only once there are several thousand writing reviews made in the app (about 2,900 on 2026-12-04), with a simulation of the daily load before anything changes; checked with the recount around 2026-12-24.
+1. **Fitting FSRS weights to the learner: not now, looked at again around 2027-01-24** (tried 2026-12-24, no gain: the recount above) (the owner, 2026-12-11, after Claude's reasoning). Fitted on the Skritter years and scored on the 7,698 app reviews since, fitting helps writing cards (log loss 0.617 → 0.586, calibration 21.5 → 18.4 points off) and not the other kinds, as in November. But the fitted writing weights barely let intervals grow: a writing card answered Good six times comes back after 3, 3, 3, 5, 8, 12 days, against 3, 14, 57, 196, 586, 1559 with the defaults; adopting them would multiply writing reviews several times over for a modest gain in prediction. Most of what they learned from is Skritter's history, graded and scheduled by Skritter, which may not describe memory in the app (cards the app scheduled are at 84%). **Next:** refit on app reviews only once there are several thousand writing reviews made in the app (about 2,900 on 2026-12-04), with a simulation of the daily load before anything changes; checked with the recount around 2026-12-24.
 2. **Moving a word's other due cards to the next day: dropped** (the owner, 2026-12-11). A pass helped by another card of the word earlier that day was not followed by more failures at the card's next review (writing 83% of 66 against 80% of 309; tone 91% against 90%; meaning and pinyin likewise), so the helped passes do not seem to lengthen intervals harmfully.
 3. **Imported writing cards: recounted around 2026-12-24** (the owner, 2026-12-11), with the leech budget's recount: writing pass rate after an interval from Skritter against one the app set (65% and 84% on 2026-12-04). Only if the imported cards stay far behind, a plan for rebuilding their schedule from their whole history with the app's model (`replay`).
 4. **A nudge to commit to the answer before revealing: dropped** (the owner, 2026-12-11): short answers are judged fairly accurately, and these cards are 14% of the time.
