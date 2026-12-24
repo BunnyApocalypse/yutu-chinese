@@ -37,6 +37,7 @@ import { isDictionaryMeaning, proposeMeaning } from './dictionary.js';
 import { wordsWithCharacter } from './wordsWithCharacter.js';
 import { measureWordsOf } from './measureWords.js';
 import { loadMeasureWords } from './measureWordsLoader.js';
+import { loadPartsOfSpeech, partOfSpeechLabel } from './partOfSpeechLabel.js';
 
 // Every notes file there is: { path: address }. ("?url" makes Vite hand us
 // each file's address instead of its contents.)
@@ -1037,6 +1038,9 @@ export function createWordPage({
     if (found('.measure-words') || shownParts.some((part) => part.matches?.('.measure-words'))) {
       lines.push(t('page.sourcesMeasureWords'));
     }
+    if (shownParts.some((part) => part.matches?.('.page-pos'))) {
+      lines.push(t('page.sourcesPartsOfSpeech'));
+    }
     if (found('.character-card')) {
       lines.push(t('page.sourcesCharacters'));
     }
@@ -1090,6 +1094,18 @@ export function createWordPage({
     const settings = getSettings();
     // Fetched meanwhile (the first time): the line under the meaning.
     const measuring = loadMeasureWords();
+    const labeling = getSettings().partsOfSpeech ? loadPartsOfSpeech() : null;
+    // The word's part of speech on a line of its own above its meaning, or null.
+    const labelLine = async (id) => {
+      await labeling;
+      const label = labeling && partOfSpeechLabel(id);
+      if (!label) {
+        return null;
+      }
+      const line = element('p', 'page-pos');
+      line.append(label);
+      return line;
+    };
     // What goes in the bar for adding a dictionary word, if it is one.
     let adding = null;
     // The word as it is stored now: what this was called with may be a copy
@@ -1134,6 +1150,11 @@ export function createWordPage({
       const meaning = element('p', 'page-meaning own');
       // Its Chinese ("as in 忘不了") can be tapped, as in a note.
       tappableText(meaning, word.definition, script);
+      const label = await labelLine(word.id);
+      if (label) {
+        label.classList.add('own');
+        parts.push(label);
+      }
       parts.push(meaning);
       // A very long meaning (some of CC-CEDICT's run to 500 letters, two
       // screens on a phone) is cut after a few lines, as on a card, with a
@@ -1178,6 +1199,10 @@ export function createWordPage({
         const meaning = element('p', 'page-meaning');
         // Its Chinese ("variant of 爲") can be tapped, as in a note.
         tappableText(meaning, `${showReading(entry.pinyin, Array.from(entry.traditional || ''))}: ${entry.meanings.join('; ')}`, script);
+        const label = await labelLine(wordId(entry));
+        if (label) {
+          parts.push(label);
+        }
         parts.push(meaning);
         const measures = measureLine(table, { id: wordId(entry) }, script);
         if (measures) {

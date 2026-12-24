@@ -79,6 +79,10 @@ export default {
   'settings.meaningDetailHint':
     'Wie viel eines Wörterbucheintrags beim Hinzufügen eines Worts als Bedeutung eingetragen wird. Du kannst es vor dem Speichern noch ändern.<br /><b>Nur die erste:</b> nur die erste Bedeutung.<br /><b>Alltägliche:</b> jede Bedeutung außer denen, die für ein Fachgebiet markiert sind, wie „(Math.)“ oder „(Recht)“.<br /><b>Alle:</b> alles, was das Wörterbuch aufführt.',
 
+  'settings.partsOfSpeech': 'Wortarten zeigen',
+  'settings.partsOfSpeechHint':
+    'Ein Etikett neben der Bedeutung eines Worts, etwa „Nomen“ oder „Verb“, auf Karten und auf der Seite des Worts. Eine Bedeutungskarte zeigt es mit der Antwort.',
+
   'settings.newWordsPerDay': 'Neue Wörter pro Tag (Ziel)',
   'settings.gradeButtons': 'Bewertungsknöpfe',
   'settings.gradeButtonsFour': 'Nochmal, Schwer, Gut, Einfach',
@@ -1383,6 +1387,8 @@ export default {
   'credits.readingAnkiFilesSql': '<b>Anki-Dateien lesen:</b> <a href="https://github.com/sql-js/sql.js" target="_blank" rel="noopener">sql.js</a> (SQLite im Browser), MIT License; <a href="https://github.com/101arrowz/fzstd" target="_blank" rel="noopener">fzstd</a> von Arjun Barrett, MIT License. SQLite selbst ist gemeinfrei.',
   'credits.dictionaryAndTonesCc': '<b>Wörterbuch und Töne:</b> <a href="https://cc-cedict.org" target="_blank" rel="noopener">CC-CEDICT</a>. Creative Commons Attribution-ShareAlike 4.0.',
   'credits.measureWords': '<b>Zählwörter:</b> <a href="https://cc-cedict.org" target="_blank" rel="noopener">CC-CEDICT</a> und <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> (über den Auszug von kaikki.org). Creative Commons Attribution-ShareAlike 4.0.',
+  'credits.partsOfSpeech':
+    '<b>Wortarten (Nomen, Verb):</b> die HSK-3.0-Liste (<a href="https://github.com/ivankra/hsk30" target="_blank" rel="noopener">ivankra/hsk30</a>, MIT-Lizenz), die <a href="https://tocfl.edu.tw/" target="_blank" rel="noopener">TOCFL</a>-Wortliste und <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> (über den Auszug von kaikki.org; Creative Commons Attribution-ShareAlike 4.0).',
   'credits.recordingsAudioCmnSyllables': '<b>Aufnahmen:</b> <a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noopener">audio-cmn</a>: Silben gesprochen von Chen Wang, Wörter gesprochen von Yue Tan (Shtooka-Projekt), gesammelt von Hugo Lopez. Creative Commons Attribution-ShareAlike.',
   'credits.recordingsYutu': '<b>Für diese App gemachte Aufnahmen:</b> Silben, Wörter und Sätze, gesprochen von <span lang="zh-Hans">查荣</span>, Muttersprachlerin aus der Inneren Mongolei. Creative Commons Attribution-ShareAlike 4.0.',
   'credits.howCharactersAreBuilt':
@@ -1481,9 +1487,25 @@ export default {
   'page.picture': 'Als Bild gesehen.',
   'page.sourcesMeanings': 'Bedeutungen aus CC-CEDICT.',
   'page.sourcesCharacters': 'Zeichen und ihre Teile aus Make Me a Hanzi.',
+  // The label beside a meaning (partOfSpeechLabel.js).
+  'pos.noun': 'Nomen',
+  'pos.verb': 'Verb',
+  'pos.adjective': 'Adjektiv',
+  'pos.adverb': 'Adverb',
+  'pos.measureWord': 'Zählwort',
+  'pos.number': 'Zahl',
+  'pos.pronoun': 'Pronomen',
+  'pos.determiner': 'Artikelwort',
+  'pos.conjunction': 'Konjunktion',
+  'pos.preposition': 'Präposition',
+  'pos.particle': 'Partikel',
+  'pos.interjection': 'Interjektion',
+  'pos.prefix': 'Präfix',
+  'pos.suffix': 'Suffix',
   'page.measureWord': 'Zählwort:',
   'page.measureWords': 'Zählwörter:',
   'page.sourcesMeasureWords': 'Zählwörter aus CC-CEDICT und Wiktionary.',
+  'page.sourcesPartsOfSpeech': 'Wortarten aus den HSK- und TOCFL-Listen und Wiktionary.',
   'page.sourcesTips': 'Lerntipps und „So merkst du es dir“ von einem KI-Modell geschrieben. Das KI-Kästchen neben jedem Tipp sagt, ob dieser Tipp geprüft wurde, und wie.',
   'page.sourcesTipsAnyBox': 'Lerntipps und „So merkst du es dir“ von einem KI-Modell geschrieben. Das Kästchen neben jedem Tipp sagt, ob dieser Tipp geprüft wurde, und wie.',
   'page.allCredits': 'Alle Danksagungen und Lizenzen',

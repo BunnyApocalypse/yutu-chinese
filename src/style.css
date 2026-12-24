@@ -70,6 +70,19 @@
      violet, told apart from the jade by color-blind eyes too (checked with a
      color-vision simulation, 2026-10-19; amber and blue were too close). */
   --chart-second: #6a4fa0;
+  /* Parts of speech (the owner, 2026-12-24): the label's text and what is
+     behind it. The other kinds are gray. Always with the word itself, so
+     nothing is told by color alone. */
+  --pos-noun: #2f5f8f;
+  --pos-noun-bg: #d9e5ef;
+  --pos-verb: #8a3f6b;
+  --pos-verb-bg: #f1dde7;
+  --pos-adjective: #7a4f00;
+  --pos-adjective-bg: #f3e2b8;
+  --pos-adverb: #17616a;
+  --pos-adverb-bg: #d0e7e6;
+  --pos-other: #575548;
+  --pos-other-bg: #e4dcc6;
 }
 
 /* The dark look. The same values twice: once for "Dark", once for "Follow
@@ -120,6 +133,16 @@
   --reference-missed: #c4624a;
   --reference-retried: #8a6a24;
   --chart-second: #b9a3e6;
+  --pos-noun: #a9c8e8;
+  --pos-noun-bg: #2b3d4f;
+  --pos-verb: #eab4d0;
+  --pos-verb-bg: #4f2f41;
+  --pos-adjective: #e8c885;
+  --pos-adjective-bg: #4a3b1c;
+  --pos-adverb: #97d3d6;
+  --pos-adverb-bg: #1f4346;
+  --pos-other: #cbc6b0;
+  --pos-other-bg: #3d4441;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -160,6 +183,16 @@
     --reference-missed: #c4624a;
     --reference-retried: #8a6a24;
     --chart-second: #b9a3e6;
+    --pos-noun: #a9c8e8;
+    --pos-noun-bg: #2b3d4f;
+    --pos-verb: #eab4d0;
+    --pos-verb-bg: #4f2f41;
+    --pos-adjective: #e8c885;
+    --pos-adjective-bg: #4a3b1c;
+    --pos-adverb: #97d3d6;
+    --pos-adverb-bg: #1f4346;
+    --pos-other: #cbc6b0;
+    --pos-other-bg: #3d4441;
   }
 }
 
@@ -4159,6 +4192,69 @@ html:has(main.focused) {
 .page-meaning.own {
   text-align: center;
   font-size: var(--size-title);
+}
+
+/* A word's part of speech, "noun", beside its meaning (partOfSpeechLabel.js;
+   the owner, 2026-12-24, style B of three pictures). */
+.pos-label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-tiny);
+  /* In front of big bold text: small, and level with the middle of its letters. */
+  vertical-align: 0.16em;
+  font-size: var(--size-small);
+  font-weight: 400;
+}
+
+.pos {
+  padding: 0 var(--space-small);
+  border-radius: var(--radius-round);
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--pos-other);
+  background: var(--pos-other-bg);
+}
+
+.pos::before {
+  content: attr(data-name);
+}
+
+.pos[data-kind='noun'] {
+  color: var(--pos-noun);
+  background: var(--pos-noun-bg);
+}
+
+.pos[data-kind='verb'] {
+  color: var(--pos-verb);
+  background: var(--pos-verb-bg);
+}
+
+.pos[data-kind='adjective'] {
+  color: var(--pos-adjective);
+  background: var(--pos-adjective-bg);
+}
+
+.pos[data-kind='adverb'] {
+  color: var(--pos-adverb);
+  background: var(--pos-adverb-bg);
+}
+
+#prompt-meaning .pos-label {
+  margin-right: var(--space-small);
+}
+
+.pos-label.face-pos {
+  display: flex;
+  margin-bottom: var(--space-tiny);
+}
+
+.page-pos {
+  margin: 0 0 var(--space-tiny);
+}
+
+.page-pos.own {
+  text-align: center;
 }
 
 /* A word's measure words, under its meaning on the word page, a meaning

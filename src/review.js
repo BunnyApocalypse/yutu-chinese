@@ -45,6 +45,7 @@ import { scriptFor, scriptFlagFor } from './words.js';
 import { changedFields } from './wordRecord.js';
 import { fillMixed, fillReading, langFor, fillWithoutChinese as fillMeaning } from './lang.js';
 import { readingStyle, showReading } from './readingStyle.js';
+import { loadPartsOfSpeech, partsOfSpeechLoaded, partOfSpeechLabel } from './partOfSpeechLabel.js';
 
 // The button that shows the reading on a writing card, named by how readings
 // are shown (readingStyle.js).
@@ -303,6 +304,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     meaningElement.classList.toggle('with-sentence', Boolean(sentence));
     if (!sentence) {
       fillWithoutChinese(meaningElement, word);
+      labelMeaning(word);
       return;
     }
     const meaning = document.createElement('span');
@@ -314,6 +316,56 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     line.lang = script === 'traditional' ? 'zh-Hant-TW' : 'zh-Hans-CN';
     line.textContent = sentence;
     meaningElement.replaceChildren(meaning, line);
+    labelMeaning(word);
+  }
+
+  // Puts the word's part of speech ("noun", partOfSpeechLabel.js) in front of
+  // the meaning above the card, just filled in. At once if the file is there,
+  // so that nothing moves; the first time, when it has come, if the same
+  // meaning still shows. A word with none known, a sentence, gets nothing.
+  let labeledWord = null;
+  // Fetched from the start, so that it is there for the first card.
+  if (settings.partsOfSpeech) {
+    loadPartsOfSpeech();
+  }
+  function labelMeaning(word) {
+    labeledWord = word;
+    if (!settings.partsOfSpeech) {
+      return;
+    }
+    const put = () => {
+      const label = partOfSpeechLabel(word.id);
+      if (label && labeledWord === word && meaningElement.textContent !== '' && !meaningElement.querySelector('.pos-label')) {
+        (meaningElement.querySelector('.prompt-text') ?? meaningElement).prepend(label);
+      }
+    };
+    if (partsOfSpeechLoaded()) {
+      put();
+    } else {
+      loadPartsOfSpeech().then(put);
+    }
+  }
+
+  // The same on the card's face, on a line above the meaning: with a meaning
+  // card's answer, never before it ("verb" would give some of it away), and
+  // at a new word's first look.
+  function addPartOfSpeech(word, still) {
+    if (!settings.partsOfSpeech) {
+      return;
+    }
+    const put = () => {
+      const label = partOfSpeechLabel(word.id);
+      const meaning = cardFace.querySelector('.face-meaning');
+      if (label && meaning && still() && !cardFace.querySelector('.pos-label')) {
+        label.classList.add('face-pos');
+        meaning.before(label);
+      }
+    };
+    if (partsOfSpeechLoaded()) {
+      put();
+    } else {
+      loadPartsOfSpeech().then(put);
+    }
   }
 
   // A meaning without its Chinese (fillWithoutChinese in lang.js), the
@@ -1321,6 +1373,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       // (Above a writing card, and a tone or pinyin card not yet answered.)
       if (current.type === 'writing' || (current.type !== 'meaning' && meaningElement.textContent !== '')) {
         fillWithoutChinese(meaningElement, after);
+        labelMeaning(after);
       }
       flows.recall.update(after);
       flows.tone.update(after);
@@ -1610,6 +1663,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     } else if (entry.type === 'tone') {
       meaningElement.classList.remove('with-sentence');
       meaningElement.textContent = entry.word.definition;
+      labelMeaning(entry.word);
     } else {
       meaningElement.textContent = '';
     }
@@ -2265,6 +2319,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       onAnswerShown: () => {
         const still = () => current && current.word === word && current.type === ask;
         if (ask === 'meaning') {
+          addPartOfSpeech(word, still);
           addMeasureLine(word, script, still);
         }
         if (current.other) {
@@ -2287,6 +2342,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   function showAskedMeaning(word) {
     meaningElement.classList.remove('with-sentence');
     fillWithoutChinese(meaningElement, word);
+    labelMeaning(word);
   }
 
   // A meaning card shows the reading under the word only when another of
@@ -2504,6 +2560,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       } else {
         meaningElement.classList.remove('with-sentence');
         meaningElement.textContent = word.definition;
+        labelMeaning(word);
       }
     };
     if (step === 'test') {
@@ -2582,6 +2639,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       // met (cardTip.js).
       const lessonNow = lesson;
       const stillMeeting = () => lesson === lessonNow && lesson.steps[lesson.index] === 'meet';
+      addPartOfSpeech(word, stillMeeting);
       addMeasureLine(word, script, stillMeeting);
       addTip(word, script, stillMeeting);
       lessonNextButton.hidden = false;
@@ -3623,6 +3681,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     // As at a new word's first look (showLessonStep): the meaning and reading
     // above take their room, invisible, so that the card doesn't move.
     pinyinButton.hidden = true;
+    labeledWord = null;
     meaningElement.textContent = word.definition;
     showPinyin();
     meaningElement.classList.add('ghost');

@@ -324,6 +324,44 @@ describe('grading in Review', { concurrency: false }, () => {
     assert.equal(review.grade, 2);
   });
 
+  it("labels a word's part of speech beside its meaning, on a meaning card only with the answer", async () => {
+    const labels = (where) => page.evaluate(`[...document.querySelectorAll('${where} .pos')].map((part) => part.getAttribute('aria-label')).join(' ')`);
+    await inDatabase(`
+      stores.words.put({ id: '影響|ying3xiang3', traditional: '影響', simplified: '影响', pinyin: 'ying3xiang3', definition: 'influence; to affect', order: 0, addedAt: 1, learnedAt: 1 });
+    `);
+    await makeDue(['影響|ying3xiang3#meaning', '影響|ying3xiang3', 'meaning']);
+    await waitUntil(page, `!document.getElementById('card-face').hidden && document.getElementById('card-face').textContent.includes('影響')`, 'the card');
+    assert.equal(await page.evaluate(`document.querySelectorAll('#review-header .pos, #card-face .pos').length`), 0);
+    await page.evaluate(`['pointerdown', 'pointerup'].forEach((type) => document.getElementById('card-face').dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true })))`);
+    await waitUntil(page, `document.querySelector('#card-face .pos')`, 'the label');
+    assert.equal(await labels('#card-face'), 'verb noun');
+    assert.equal(await page.evaluate(`document.querySelector('#card-face .pos-label').nextElementSibling.matches('.face-meaning')`), true);
+
+    await inDatabase(`
+      stores.cards.delete('影響|ying3xiang3#meaning');
+      stores.cards.delete('影響|ying3xiang3#writing');
+    `);
+    // A writing card shows it from the start, in front of the meaning, and
+    // the meaning's own text stays as it is.
+    await makeDue(['影響|ying3xiang3#writing', '影響|ying3xiang3', 'writing']);
+    await waitUntil(page, `document.querySelector('#prompt-meaning .pos')`, 'the label above the writing card');
+    assert.equal(await labels('#prompt-meaning'), 'verb noun');
+    assert.equal(await textOf(page, 'prompt-meaning'), 'influence; to affect');
+
+    // Switched off in Settings: none.
+    await page.evaluate(`document.getElementById('parts-of-speech-checkbox').click()`);
+    await waitUntil(page, `!document.getElementById('parts-of-speech-checkbox').checked`, 'the switch off');
+    await makeDue(['影響|ying3xiang3#writing', '影響|ying3xiang3', 'writing']);
+    await waitUntil(page, `document.getElementById('prompt-meaning').textContent === 'influence; to affect'`, 'the card again');
+    assert.equal(await page.evaluate(`document.querySelectorAll('.pos').length`), 0);
+    await page.evaluate(`document.getElementById('parts-of-speech-checkbox').click()`);
+    await inDatabase(`
+      stores.cards.delete('影響|ying3xiang3#meaning');
+      stores.cards.delete('影響|ying3xiang3#writing');
+      stores.words.delete('影響|ying3xiang3');
+    `);
+  });
+
   it("shows two of the word's measure words under a meaning card's answer, and a tap on one leaves the card", async () => {
     await inDatabase(`
       stores.words.put({ id: '老師|lao3shi1', traditional: '老師', simplified: '老师', pinyin: 'lao3shi1', definition: 'teacher', order: 0, addedAt: 1, learnedAt: 1 });

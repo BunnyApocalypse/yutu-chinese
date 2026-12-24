@@ -32,7 +32,7 @@ const MAX_NEW_WORDS_PER_DAY = 50;
 //   panel, openButton, closeButton, scriptSelect, pronunciationSelect,
 //   readingStyleSelect,
 //   handwritingSelect, themeRadios (the three choices of look), lessonsCheckbox, traceLeechesCheckbox, strokeCountCheckbox,
-//   mistakeCountCheckbox, fontSelect, languageSelect, reviewStartCheckbox,
+//   mistakeCountCheckbox, partsOfSpeechCheckbox, fontSelect, languageSelect, reviewStartCheckbox,
 //   exampleSentencesCheckbox,
 //   hintSelect, newWordsInput, gradeButtonsSelect, retentionSelect,
 //   meaningDetailSelect,
@@ -82,6 +82,9 @@ const MAX_NEW_WORDS_PER_DAY = 50;
 //                   2026-12-14 (the owner), for everyone who has not
 //                   changed it; the first sentence added explains itself
 //                   (main.js).
+//   partsOfSpeech:  true (the default) to show whether a word is a noun, a
+//                   verb … beside its meaning (partOfSpeechLabel.js; the
+//                   owner, 2026-12-24)
 //   lessons:        true to teach a word before it is first written from
 //                   memory (tones, tracing; see review.js)
 //   traceLeeches:   true to trace a writing leech's missed characters once,
@@ -168,6 +171,7 @@ export async function createSettings(elements, onChange) {
     traceLeechesCheckbox,
     strokeCountCheckbox,
     mistakeCountCheckbox,
+    partsOfSpeechCheckbox,
     fontSelect,
     languageSelect,
     reviewStartCheckbox,
@@ -216,6 +220,7 @@ export async function createSettings(elements, onChange) {
     reviewStart: await getSetting('reviewStart', true),
     addExampleSentences: await getSetting('addExampleSentences', true),
     strokeCountInReview: await getSetting('strokeCountInReview', false),
+    partsOfSpeech: await getSetting('partsOfSpeech', true),
     mistakeCount: await getSetting('mistakeCount', true),
     hintCountsAs: await getSetting('hintCountsAs', 'missed'),
     gradeButtons: await getSetting('gradeButtons', 'four'),
@@ -263,6 +268,7 @@ export async function createSettings(elements, onChange) {
     exampleSentencesCheckbox.checked = settings.addExampleSentences;
     strokeCountCheckbox.checked = settings.strokeCountInReview;
     mistakeCountCheckbox.checked = settings.mistakeCount;
+    partsOfSpeechCheckbox.checked = settings.partsOfSpeech;
     fontSelect.value = settings.font;
     hintSelect.value = settings.hintCountsAs;
     gradeButtonsSelect.value = settings.gradeButtons;
@@ -368,6 +374,8 @@ export async function createSettings(elements, onChange) {
   );
 
   mistakeCountCheckbox.addEventListener('change', () => change('mistakeCount', mistakeCountCheckbox.checked));
+
+  partsOfSpeechCheckbox.addEventListener('change', () => change('partsOfSpeech', partsOfSpeechCheckbox.checked));
 
   fontSelect.addEventListener('change', () => change('font', fontSelect.value));
 

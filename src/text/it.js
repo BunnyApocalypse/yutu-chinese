@@ -79,6 +79,10 @@ export default {
   'settings.meaningDetailHint':
     'Quanto di una voce del dizionario viene inserito come significato quando aggiungi una parola. Puoi comunque modificarlo prima di salvare.<br /><b>Solo il primo:</b> solo il primo significato.<br /><b>Quotidiani:</b> tutti i significati tranne quelli indicati per un campo specialistico, come "(mat.)" o "(dir.)".<br /><b>Tutti:</b> tutto ciò che il dizionario elenca.',
 
+  'settings.partsOfSpeech': 'Mostra le parti del discorso',
+  'settings.partsOfSpeechHint':
+    'Un\'etichetta accanto al significato di una parola, come "nome" o "verbo", sulle carte e nella pagina della parola. Una carta Significato la mostra con la risposta.',
+
   'settings.newWordsPerDay': 'Parole nuove al giorno (obiettivo)',
   'settings.gradeButtons': 'Pulsanti di valutazione',
   'settings.gradeButtonsFour': 'Ripeti, Difficile, Bene, Facile',
@@ -1382,6 +1386,8 @@ export default {
   'credits.dictionaryAndTonesCc': '<b>Dizionario e toni:</b> <a href="https://cc-cedict.org" target="_blank" rel="noopener">CC-CEDICT</a>. Creative Commons Attribution-ShareAlike 4.0.',
   'credits.measureWords':
     '<b>Classificatori:</b> <a href="https://cc-cedict.org" target="_blank" rel="noopener">CC-CEDICT</a> e <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> (tramite l\'estratto di kaikki.org). Creative Commons Attribution-ShareAlike 4.0.',
+  'credits.partsOfSpeech':
+    '<b>Parti del discorso (nome, verbo):</b> la lista HSK 3.0 (<a href="https://github.com/ivankra/hsk30" target="_blank" rel="noopener">ivankra/hsk30</a>, licenza MIT), la lista di parole <a href="https://tocfl.edu.tw/" target="_blank" rel="noopener">TOCFL</a> e <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> (dall\'estratto di kaikki.org; Creative Commons Attribuzione-Condividi allo stesso modo 4.0).',
   'credits.recordingsAudioCmnSyllables': '<b>Registrazioni:</b> <a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noopener">audio-cmn</a>: sillabe pronunciate da Chen Wang, parole pronunciate da Yue Tan (progetto Shtooka), raccolte da Hugo Lopez. Creative Commons Attribution-ShareAlike.',
   'credits.recordingsYutu': '<b>Registrazioni fatte per questa app:</b> sillabe, parole e frasi pronunciate da <span lang="zh-Hans">查荣</span>, madrelingua della Mongolia Interna. Creative Commons Attribution-ShareAlike 4.0.',
   'credits.howCharactersAreBuilt': '<b>Come sono costruiti i caratteri:</b> il dizionario di Make Me a Hanzi (da Unihan e CJKlib). GNU Lesser General Public License. Con CC-CEDICT, indica anche quali parti cambiano tra tradizionale e semplificato, verificate sui caratteri standard di Taiwan e della Cina continentale elencati in Unihan di Unicode (Unicode License).',
@@ -1478,9 +1484,25 @@ export default {
   'page.picture': "Visto come un'immagine.",
   'page.sourcesMeanings': 'Significati da CC-CEDICT.',
   'page.sourcesCharacters': 'Caratteri e loro parti da Make Me a Hanzi.',
+  // The label beside a meaning (partOfSpeechLabel.js).
+  'pos.noun': 'nome',
+  'pos.verb': 'verbo',
+  'pos.adjective': 'aggettivo',
+  'pos.adverb': 'avverbio',
+  'pos.measureWord': 'classificatore',
+  'pos.number': 'numero',
+  'pos.pronoun': 'pronome',
+  'pos.determiner': 'determinante',
+  'pos.conjunction': 'congiunzione',
+  'pos.preposition': 'preposizione',
+  'pos.particle': 'particella',
+  'pos.interjection': 'interiezione',
+  'pos.prefix': 'prefisso',
+  'pos.suffix': 'suffisso',
   'page.measureWord': 'Classificatore:',
   'page.measureWords': 'Classificatori:',
   'page.sourcesMeasureWords': 'Classificatori da CC-CEDICT e Wiktionary.',
+  'page.sourcesPartsOfSpeech': 'Parti del discorso dalle liste HSK e TOCFL e da Wiktionary.',
   'page.sourcesTips': 'Consigli di studio e «Come ricordarlo» scritti da un modello di IA. Il riquadro IA accanto a ogni consiglio dice se quel consiglio è stato controllato, e come.',
   'page.sourcesTipsAnyBox': 'Consigli di studio e «Come ricordarlo» scritti da un modello di IA. Il riquadro accanto a ogni consiglio dice se quel consiglio è stato controllato, e come.',
   'page.allCredits': 'Tutti i crediti e le licenze',

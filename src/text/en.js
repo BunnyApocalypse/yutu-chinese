@@ -80,6 +80,10 @@ export default {
   'settings.meaningDetailHint':
     'How much of a dictionary entry is filled in as the meaning when you add a word. You can still edit it before saving.<br /><b>First only:</b> just the first meaning.<br /><b>Everyday:</b> every meaning except those marked for a specialist field, such as "(math.)" or "(law)".<br /><b>All:</b> everything the dictionary lists.',
 
+  'settings.partsOfSpeech': 'Show parts of speech',
+  'settings.partsOfSpeechHint':
+    'A label beside a word\'s meaning, such as "noun" or "verb", on cards and on the word\'s page. A meaning card shows it with the answer.',
+
   'settings.newWordsPerDay': 'New words per day (goal)',
   'settings.gradeButtons': 'Grade buttons',
   'settings.gradeButtonsFour': 'Four: Again, Hard, Good, Easy',
@@ -1431,6 +1435,8 @@ export default {
   'credits.readingAnkiFilesSql': '<b>Reading Anki files:</b> <a href="https://github.com/sql-js/sql.js" target="_blank" rel="noopener">sql.js</a> (SQLite in the browser), MIT License; <a href="https://github.com/101arrowz/fzstd" target="_blank" rel="noopener">fzstd</a> by Arjun Barrett, MIT License. SQLite itself is in the public domain.',
   'credits.dictionaryAndTonesCc': '<b>Dictionary and tones:</b> <a href="https://cc-cedict.org" target="_blank" rel="noopener">CC-CEDICT</a>. Creative Commons Attribution-ShareAlike 4.0.',
   'credits.measureWords': "<b>Measure words:</b> <a href=\"https://cc-cedict.org\" target=\"_blank\" rel=\"noopener\">CC-CEDICT</a> and <a href=\"https://en.wiktionary.org\" target=\"_blank\" rel=\"noopener\">Wiktionary</a> (through kaikki.org's extract of it). Creative Commons Attribution-ShareAlike 4.0.",
+  'credits.partsOfSpeech':
+    '<b>Parts of speech (noun, verb):</b> the HSK 3.0 list (<a href="https://github.com/ivankra/hsk30" target="_blank" rel="noopener">ivankra/hsk30</a>, MIT License), the <a href="https://tocfl.edu.tw/" target="_blank" rel="noopener">TOCFL</a> word list, and <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> (through kaikki.org\'s extract of it; Creative Commons Attribution-ShareAlike 4.0).',
   'credits.recordingsAudioCmnSyllables': '<b>Recordings:</b> <a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noopener">audio-cmn</a>: syllables spoken by Chen Wang, words spoken by Yue Tan (Shtooka project), collected by Hugo Lopez. Creative Commons Attribution-ShareAlike.',
   'credits.recordingsYutu': '<b>Recordings made for this app:</b> syllables, words and sentences spoken by <span lang="zh-Hans">查荣</span>, a native speaker from Inner Mongolia. Creative Commons Attribution-ShareAlike 4.0.',
   'credits.howCharactersAreBuilt': '<b>How characters are built:</b> the dictionary of Make Me a Hanzi (from Unihan and CJKlib). GNU Lesser General Public License. With CC-CEDICT, it also gives which parts change between traditional and simplified, checked on the standard characters of Taiwan and the mainland as listed in Unicode\'s Unihan (Unicode License).',
@@ -1527,9 +1533,25 @@ export default {
   // Where the page's content comes from, at its end (the owner, 2026-12-05).
   'page.sourcesMeanings': 'Meanings from CC-CEDICT.',
   'page.sourcesCharacters': 'Characters and their parts from Make Me a Hanzi.',
+  // The label beside a meaning (partOfSpeechLabel.js).
+  'pos.noun': 'noun',
+  'pos.verb': 'verb',
+  'pos.adjective': 'adjective',
+  'pos.adverb': 'adverb',
+  'pos.measureWord': 'measure word',
+  'pos.number': 'number',
+  'pos.pronoun': 'pronoun',
+  'pos.determiner': 'determiner',
+  'pos.conjunction': 'conjunction',
+  'pos.preposition': 'preposition',
+  'pos.particle': 'particle',
+  'pos.interjection': 'interjection',
+  'pos.prefix': 'prefix',
+  'pos.suffix': 'suffix',
   'page.measureWord': 'Measure word:',
   'page.measureWords': 'Measure words:',
   'page.sourcesMeasureWords': 'Measure words from CC-CEDICT and Wiktionary.',
+  'page.sourcesPartsOfSpeech': 'Parts of speech from the HSK and TOCFL lists and Wiktionary.',
   'page.sourcesTips': 'Learning tips and “How to remember it” written by an AI model. The AI box beside each tip says whether that tip was checked, and how.',
   // The same where a tip's box is ✓ (read by a native speaker), not "AI".
   'page.sourcesTipsAnyBox': 'Learning tips and “How to remember it” written by an AI model. The box beside each tip says whether that tip was checked, and how.',

@@ -1248,6 +1248,7 @@ async function startUp() {
       traceLeechesCheckbox: byId('trace-leeches-checkbox'),
       strokeCountCheckbox: byId('stroke-count-checkbox'),
       mistakeCountCheckbox: byId('mistake-count-checkbox'),
+      partsOfSpeechCheckbox: byId('parts-of-speech-checkbox'),
       fontSelect: byId('font-select'),
       languageSelect: byId('language-select'),
       reviewStartCheckbox: byId('review-start-checkbox'),
