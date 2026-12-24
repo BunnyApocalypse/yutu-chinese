@@ -114,6 +114,7 @@
 三角	san1jiao3	-	three|corner
 三角形	san1jiao3xing2	-	three|angle|shape
 上下	shang4xia4	-	up|down
+上任	shang4ren4	-	step up to|post
 上來	shang4lai2	-	up|come
 上個月	shang4ge4yue4	-	last|measure word|month
 上升	shang4sheng1	-	up|to rise
@@ -143,6 +144,7 @@
 上火	shang4huo3	Picture {2} heat inside your body starting to {1} rise until you snap or break out in sores.	to rise|inner heat
 上班	shang4ban1	-	to go to|shift
 上當	shang4dang4	Stepping {1} onto a hidden {2} trap: getting fooled.	onto|trap
+上癮	shang4yin3	-	get into|addiction
 上空	shang4kong1	-	above|sky
 上級	shang4ji2	-	above|rank
 上網	shang4wang3	-	to go on|net
@@ -154,6 +156,7 @@
 上路	shang4lu4	-	to get on|road
 上車	shang4che1	-	to get on|vehicle
 上述	shang4shu4	-	above|stated
+上進	shang4jin4	-	upward|advance
 上邊	shang4bian5	-	above|side
 上門	shang4men2	-	to go to|door
 上限	shang4xian4	-	upper|limit
@@ -332,6 +335,7 @@
 不難	bu4nan2	-	not|difficult
 不顧	bu4gu4	-	not|to care for
 世事	shi4shi4	-	world|affair
+世代	shi4dai4	-	generation|generation
 世故	shi4gu5	Picture someone who has seen the {1} world and all its tangled {2} affairs: now sophisticated and worldly-wise.	world|affairs
 世界	shi4jie4	All the {1} generations of people, within every {2} boundary there is: the world.	generation|boundary
 世界杯	Shi4jie4bei1	-	world|realm|cup
@@ -339,6 +343,7 @@
 世紀	shi4ji4	Picture the {1} ages of the world cut into {2} periods of a hundred years each: a century.	age|period
 世襲	shi4xi2	-	generations|carry on
 世間	shi4jian1	-	world|space within
+丘陵	qiu1ling2	-	mound|hill
 丟三落四	diu1san1la4si4	-	lose|three|leave behind|four
 丟人	diu1ren2	You {1} lose standing in front of {2} people: loss of face.	to lose|people
 丟失	diu1shi1	-	to lose|to be lost
@@ -443,6 +448,7 @@
 乘坐	cheng2zuo4	-	ride|sit
 乘客	cheng2ke4	-	ride|guest
 乘車	cheng2che1	-	ride|vehicle
+乞丐	qi3gai4	-	beg|beggar
 乞求	qi3qiu2	-	to beg|to seek
 乞討	qi3tao3	-	to beg|to ask for
 也好	ye3hao3	-	also|fine
@@ -454,6 +460,7 @@
 乾淨	gan1jing4	-	dry|clean
 乾燥	gan1zao4	-	dry|dry
 乾脆	gan1cui4	A {1} dry, {2} crisp snap with no fuss: simply, to the point.	dry|crisp
+亂七八糟	luan4qi1ba1zao1	Picture {1} disorder with {2} seven things here, {3} eight there, all one {4} mess: chaotic.	disorder|seven|eight|mess
 了不起	liao3bu5qi3	So big you're {2} not {1} able to lift it {3} up: amazing.	able|not|up
 了卻	liao3que4	Think of {1} finishing with a worry and waving it {2} away: settled and gone.	to finish|off, away
 了結	liao3jie2	-	finish|tie up
@@ -489,6 +496,7 @@
 互補	hu4bu3	-	mutual|to make up
 互訪	hu4fang3	-	mutual|visit
 五星級	wu3xing1ji2	-	five|star|level
+五花八門	wu3hua1ba1men2	Picture {1} five kinds of {2} flowers and {3} eight kinds of {4} gates: all sorts of things.	five|flower|eight|gate
 五金	wu3jin1	Picture {1} five kinds of {2} metal in a toolbox: hardware.	five|metal
 五顏六色	wu3yan2liu4se4	{1} Five {2} hues and {3} six {4} colors, more than you can count: multicolored.	five|hue|six|color
 亞洲	Ya4zhou1	-	Asia|continent
@@ -543,6 +551,7 @@
 人工	ren2gong1	-	human|work
 人工智能	ren2gong1zhi4neng2	-	human|work|wisdom|ability
 人心	ren2xin1	-	people|heart
+人性	ren2xing4	-	human|nature
 人情	ren2qing2	-	human|feeling
 人情味	ren2qing2wei4	-	human|feeling|flavor
 人情味兒	ren2qing2wei4r5	-	human|feeling|flavor|-r suffix
@@ -552,17 +561,21 @@
 人文	ren2wen2	-	human|culture
 人格	ren2ge2	-	person|character
 人權	ren2quan2	-	human|rights
+人次	ren2ci4	-	person|times
 人民	ren2min2	-	person|people
 人民幣	ren2min2bi4	-	person|the people|currency
 人氣	ren2qi4	A place full of {1} people has their warm {2} breath in the air: liveliness, popularity.	people|breath
+人為	ren2wei2	-	human|make
 人物	ren2wu4	-	person|thing
 人生	ren2sheng1	-	person|life
 人禍	ren2huo4	-	human|disaster
 人緣兒	ren2yuan2r5	-	people|fateful tie|noun suffix
 人群	ren2qun2	-	people|group
 人行道	ren2xing2dao4	-	person|walk|road
+人質	ren2zhi4	A {1} person held as a living {2} pledge until demands are met: a hostage.	person|pledge
 人身	ren2shen1	-	person|body
 人造	ren2zao4	-	person|to make
+人道	ren2dao4	-	human|moral way
 人選	ren2xuan3	-	person|to select
 人間	ren2jian1	-	people|among
 人際	ren2ji4	-	people|between
@@ -571,6 +584,7 @@
 什麼	shen2me5	-	what|word ending
 什麼樣	shen2me5yang4	-	what|suffix|kind
 仁愛	ren2'ai4	-	kindness|love
+仁慈	ren2ci2	-	kind|loving
 仇人	chou2ren2	-	enemy|person
 仇恨	chou2hen4	-	enemy|to hate
 今天	jin1tian1	-	this|day
@@ -625,9 +639,12 @@
 任人宰割	ren4ren2zai3ge1	You {1} let other {2} people {3} butcher and {4} carve you up: trampled on.	to let|people|to butcher|to cut
 任何	ren4he2	-	no matter|what
 任務	ren4wu5	-	assign|duty
+任命	ren4ming4	-	appoint|order
 任性	ren4xing4	Someone who {1} lets their own {2} nature have its way: willful.	let|nature
+任意	ren4yi4	-	as one likes|wish
 任期	ren4qi1	-	post|period
 任職	ren4zhi2	-	take up|post
+任重道遠	ren4zhong4dao4yuan3	-	load|heavy|road|long
 份兒	fen4r5	-	share|-r suffix
 份額	fen4'e2	-	share|amount
 仿冒	fang3mao4	To {1} imitate a brand and {2} pass the copy off as real: a counterfeit.	imitate|pass off
@@ -654,6 +671,7 @@
 伴侶	ban4lv3	-	companion|mate
 伴奏	ban4zou4	-	to accompany|to play music
 伴隨	ban4sui2	-	accompany|follow
+伶俐	ling2li4	-	clever|sharp
 伸張	shen1zhang1	Picture {1} stretching out and {2} spreading wide until justice reaches everyone: to uphold it.	to stretch|to spread
 伸手	shen1shou3	-	stretch|hand
 伸縮	shen1suo1	-	to stretch|to shrink
@@ -736,11 +754,13 @@
 併購	bing4gou4	-	to merge|to buy
 使勁	shi3jin4	-	to use|strength
 使勁兒	shi3jin4r5	-	use|strength|-r suffix
+使命	shi3ming4	You are {1} sent out under {2} orders that you give your all to: a mission.	sent out|orders
 使喚	shi3huan5	Someone who can {1} use you and {2} call you over whenever they like: ordering around.	to use|to call
 使得	shi3de5	-	to cause|verb suffix
 使用	shi3yong4	-	to employ|to use
 使節	shi3jie2	Picture an {1} envoy holding up a {2} token that proves who sent him: a diplomatic envoy.	envoy|token
 使者	shi3zhe3	-	send on a mission|one who
+侃侃而談	kan3kan3'er2tan2	-	confident|confident|linking word|talk
 侃大山	kan3da4shan1	Let people {1} chat on and on, with {2} big talk piled into a {3} mountain: idle chatter.	to chat|big|mountain
 來不及	lai2bu5ji2	-	to come|not|in time
 來信	lai2xin4	-	come|letter
@@ -751,6 +771,7 @@
 來往	lai2wang3	-	come|go
 來得	lai2de5	Think of how a thing {1} comes {2} out when set beside another: it comes out as simpler, better, more so.	to come|linker
 來得及	lai2de5ji2	-	to come|can|in time
+來歷	lai2li4	-	come|history
 來源	lai2yuan2	-	to come|source
 來源於	lai2yuan2yu2	-	come|source|from
 來臨	lai2lin2	-	come|arrive
@@ -786,8 +807,10 @@
 侵害	qin1hai4	-	invade|harm
 侵權	qin1quan2	-	invade|rights
 侵犯	qin1fan4	-	invade|violate
+侵略	qin1lve4	-	invade|seize
 侵蝕	qin1shi2	-	to invade|to eat away
 侵襲	qin1xi2	-	to invade|to attack
+侷限	ju2xian4	-	narrow|limit
 便利	bian4li4	-	convenient|benefit
 便利店	bian4li4dian4	-	convenient|benefit|shop
 便宜	pian2yi5	{1} Convenient and {2} suitable for your wallet: cheap.	convenient|suitable
@@ -888,6 +911,7 @@
 倒車	dao4che1	-	reverse|vehicle
 倒閉	dao3bi4	-	to fall|to shut
 倒霉	dao3mei2	Luck that {1} falls into {2} mildew: bad luck.	fall|mildew
+倔強	jue2jiang4	-	stubborn|unyielding
 倖免	xing4mian3	-	lucky|to escape
 倖存	xing4cun2	-	lucky|to survive
 倘若	tang3ruo4	-	if|if
@@ -917,8 +941,11 @@
 假象	jia3xiang4	-	fake|appearance
 偉大	wei3da4	-	great|big
 偏偏	pian1pian1	-	contrary|contrary
+偏僻	pian1pi4	-	out of the way|secluded
 偏向	pian1xiang4	-	lean|toward
+偏差	pian1cha1	-	off-center|error
 偏方	pian1fang1	Think of an off-center {1} prescription {2} that no clinic wrote: a folk remedy.	off-center|prescription
+偏見	pian1jian4	-	slanted|view
 偏遠	pian1yuan3	-	out-of-the-way|far
 偏食	pian1shi2	-	partial|food
 做主	zuo4zhu3	Picture it: to {1} act as the {2} master of the matter, whose word is final: to decide.	act as|master
@@ -1012,6 +1039,8 @@
 傻瓜	sha3gua1	Picture a {1} silly person with a head like a {2} melon: a fool.	silly|melon
 傾向	qing1xiang4	-	lean|toward
 傾家蕩產	qing1jia1dang4chan3	{1} Tip out all the {2} family has and {3} squander every bit of {4} property: a family fortune lost.	tip|family|squander|property
+傾斜	qing1xie2	-	lean|slanting
+傾聽	qing1ting1	-	lean in|listen
 傾訴	qing1su4	-	pour out|tell
 傾銷	qing1xiao1	-	dump|sell
 僅僅	jin3jin3	-	only|only
@@ -1033,6 +1062,7 @@
 儀式	yi2shi4	-	ceremony|form
 儀表	yi2biao3	{1} Bearing shown on the {2} outside: appearance; an {1} instrument with a {2} meter face: a gauge.	bearing; instrument|outside; meter
 儒學	Ru2xue2	-	Confucian|learning
+儒家	Ru2jia1	-	scholar|school of thought
 儘快	jin3kuai4	-	as far as possible|fast
 儘早	jin3zao3	-	to the utmost|early
 儘管	jin3guan3	{2} Mind it {1} all you like, it happens anyway: despite.	all you like|mind
@@ -1102,12 +1132,14 @@
 光芒	guang1mang2	Picture {1} light shooting out in thin points, like the {2} bristles on an ear of wheat: rays.	light|bristle
 光輝	guang1hui1	-	light|radiance
 光顧	guang1gu4	An {1} honored visitor coming to {2} look in on the shop: a customer's visit.	honored|look in on
+克制	ke4zhi4	-	overcome|restrain
 克服	ke4fu2	-	to conquer|to submit
 克隆	ke4long2	-	sound only|sound only
 兌換	dui4huan4	-	exchange|change
 兌現	dui4xian4	-	exchange|cash
 免不了	mian3bu4liao3	-	avoid|not|be able to
 免得	mian3de5	-	avoid|verb suffix
+免疫	mian3yi4	-	be spared|epidemic
 免稅	mian3shui4	-	to exempt|tax
 免職	mian3zhi2	-	dismiss|post
 免費	mian3fei4	-	free of|fee
@@ -1137,9 +1169,11 @@
 內外	nei4wai4	-	inside|outside
 內存	nei4cun2	-	inside|to store
 內容	nei4rong2	What a thing {2} holds {1} inside: content.	inside|hold
+內幕	nei4mu4	What goes on {1} inside, behind a {2} curtain where the public can't see: the inside story.	inside|curtain
 內心	nei4xin1	-	inner|heart
 內戰	nei4zhan4	-	internal|war
 內政	nei4zheng4	-	internal|government
+內涵	nei4han2	-	inner|contain
 內科	nei4ke1	-	internal|department
 內行	nei4hang2	Someone on the {1} inside of a {2} trade knows it well: an expert.	inside|trade
 內衣	nei4yi1	-	inside|clothes
@@ -1149,9 +1183,11 @@
 內需	nei4xu1	-	inside|demand
 全世界	quan2shi4jie4	-	whole|world|realm
 全力	quan2li4	-	whole|strength
+全力以赴	quan2li4yi3fu4	Gather your {1} whole {2} strength and, {3} with all of it, {4} rush at the task: an all-out effort.	whole|strength|with|rush
 全國	quan2guo2	-	whole|country
 全場	quan2chang3	-	whole|venue
 全家	quan2jia1	-	whole|family
+全局	quan2ju2	-	whole|situation
 全年	quan2nian2	-	whole|year
 全心全意	quan2xin1quan2yi4	-	all|heart|all|mind
 全文	quan2wen2	-	whole|text
@@ -1269,7 +1305,9 @@
 再生	zai4sheng1	-	again|live
 再見	zai4jian4	-	again|to see
 再說	zai4shuo1	-	again|say
+冒充	mao4chong1	-	falsely|pose as
 冒昧	mao4mei4	You {1} dare to step forward while still in the {2} dark about how it will be taken: forgive my boldness.	to dare|dark
+冒犯	mao4fan4	-	rashly|offend
 冒險	mao4xian3	-	brave|danger
 冗長	rong3chang2	-	superfluous|long
 冠軍	guan4jun1	-	first|team
@@ -1286,6 +1324,7 @@
 冰雪	bing1xue3	-	ice|snow
 冰雹	bing1bao2	-	ice|hail
 冷凍	leng3dong4	-	cold|to freeze
+冷卻	leng3que4	-	cool|off
 冷戰	leng3zhan4	-	cold|war
 冷氣	leng3qi4	-	cold|air
 冷氣機	leng3qi4ji1	-	cold|air|machine
@@ -1295,6 +1334,8 @@
 冷清	leng3qing1	A {1} cold, {2} quiet street with nobody on it: deserted.	cold|quiet
 冷漠	leng3mo4	-	cold|unconcerned
 冷笑	leng3xiao4	-	cold|laugh
+冷落	leng3luo4	-	cold|deserted
+冷酷	leng3ku4	-	cold|cruel
 冷酷無情	leng3ku4wu2qing2	-	cold|harsh|without|feeling
 冷門	leng3men2	-	cold|category
 冷靜	leng3jing4	-	cool|still
@@ -1304,7 +1345,10 @@
 凋零	diao1ling2	-	to wither|to fall
 凌晨	ling2chen2	-	close to|dawn
 凍結	dong4jie2	-	freeze|solidify
+凝固	ning2gu4	-	congeal|solid
 凝結	ning2jie2	-	to congeal|to bind
+凝聚	ning2ju4	-	congeal|gather
+凝視	ning2shi4	-	fixed|look
 凡是	fan2shi4	-	every|to be
 凱歌	kai3ge1	-	triumph|song
 凳子	deng4zi5	-	stool|noun suffix
@@ -1424,6 +1468,8 @@
 切磋	qie1cuo1	{1} Cut and {2} polish a gem together, as friends sharpen each other's skills: learning from one another.	to cut|to polish
 切身	qie4shen1	-	close to|oneself
 切除	qie1chu2	-	cut|remove
+刊物	kan1wu4	-	publication|thing
+刊登	kan1deng1	-	print|publish
 刑事	xing2shi4	-	punishment|matter
 刑法	xing2fa3	-	punishment|law
 划不來	hua2bu5lai2	After you {1} reckon it up, it does {2} not {3} come out ahead: not worth it.	to reckon|not|come out
@@ -1433,6 +1479,7 @@
 列入	lie4ru4	-	to list|to enter
 列國	lie4guo2	-	various|country
 列為	lie4wei2	-	to list|as
+列舉	lie4ju3	-	list|cite
 列車	lie4che1	A {1} line of {2} vehicles linked together: a train.	line|vehicle
 初中	chu1zhong1	-	junior|middle school
 初期	chu1qi1	-	initial|period
@@ -1443,6 +1490,7 @@
 初衷	chu1zhong1	The {1} first wish held in your {2} inner feelings: your original intention.	first|inner feelings
 判定	pan4ding4	-	judge|settle
 判斷	pan4duan4	-	to judge|to decide
+判決	pan4jue2	-	judge|decide
 判處	pan4chu3	-	judge|punish
 別人	bie2ren5	-	other|person
 別具匠心	bie2ju4jiang4xin1	Something {1} other: it {2} has a {3} craftsman's {4} mind behind it: a clever, original design.	other|to have|craftsman|mind
@@ -1452,6 +1500,7 @@
 別看	bie2kan4	{1} Don't let what you {2} look at fool you: don't be fooled by the fact that.	don't|to look
 別緻	bie2zhi4	-	special|fine
 別說	bie2shuo1	{1} Don't even {2} say the bigger thing: the smaller one already fails, so the bigger is out of the question: let alone.	don't|to say
+利害	li4hai4	-	benefit|harm
 利弊	li4bi4	-	benefit|harm
 利息	li4xi1	The {1} profit that keeps {2} growing on money lent: interest.	profit|growth
 利潤	li4run4	{1} Gains that {2} moisten the business like rain on dry ground: profit.	gain|moisten
@@ -1483,6 +1532,7 @@
 刺繡	ci4xiu4	-	to prick|embroidery
 刺耳	ci4'er3	-	piercing|ear
 刺骨	ci4gu3	-	piercing|bone
+刻不容緩	ke4bu4rong2huan3	-	moment|not|allow|delay
 刻意	ke4yi4	Picture {1} carving with all your {2} intention on each cut: done deliberately.	to carve|intention
 刻畫	ke4hua4	Picture {1} carving and {2} drawing, line by line: to portray something vividly.	to carve|to draw
 刻舟求劍	ke4zhou1qiu2jian4	He {1} carves a notch in the {2} boat to {3} seek his dropped {4} sword there: clinging to old methods after things change.	to carve|boat|to seek|sword
@@ -1519,6 +1569,7 @@
 前院	qian2yuan4	-	front|courtyard
 前面	qian2mian4	-	front|side
 前頭	qian2tou5	-	front|noun suffix
+剎車	sha1che1	-	brake|vehicle
 剎那	cha4na4	-	sound only|sound only
 剔除	ti1chu2	-	to pick out|to remove
 剛剛	gang1gang5	-	just|just
@@ -1558,7 +1609,10 @@
 力不從心	li4bu4cong2xin1	Your {4} heart wants to go on, but your {1} strength will {2} not {3} follow it: unable to do what you wish.	strength|not|to follow|heart
 力學	li4xue2	-	force|study
 力度	li4du4	-	force|degree
+力所能及	li4suo3neng2ji2	-	strength|what|can|reach
 力氣	li4qi5	-	strength|energy
+力求	li4qiu2	-	effort|seek
+力爭	li4zheng1	-	effort|strive
 力行	li4xing2	-	effort|to do
 力量	li4liang5	-	strength|amount
 功利	gong1li4	-	achievement|gain
@@ -1602,6 +1656,7 @@
 勇敢	yong3gan3	-	brave|daring
 勇於	yong3yu2	-	brave|toward
 勇氣	yong3qi4	-	brave|spirit
+勉勵	mian3li4	-	urge on|encourage
 勉強	mian3qiang3	-	effort|force
 勒索	le4suo3	-	to force|to demand
 動不動	dong4bu5dong4	Whether you {1} move or {2} don't {3} move, it happens: at the drop of a hat.	to move|not|to move
@@ -1630,6 +1685,7 @@
 動詞	dong4ci2	-	action|word
 動身	dong4shen1	You {1} get moving, {2} body and all: to set off on a trip.	to move|body
 動靜	dong4jing4	Any {1} movement that breaks the {2} stillness: a sign that something is going on.	movement|stillness
+勘探	kan1tan4	-	survey|probe
 務實	wu4shi2	You {1} attend to what is {2} real, not to daydreams: pragmatic.	to attend to|real
 務必	wu4bi4	Picture a {1} duty that {2} must be done, no excuses: be sure to.	duty|must
 勛章	xun1zhang1	-	merit|badge
@@ -1652,6 +1708,7 @@
 勢力	shi4li5	-	power|strength
 勢必	shi4bi4	Picture the {1} momentum of events rolling on and the result {2} certain: bound to happen.	momentum|certainly
 勢頭	shi4tou2	-	momentum|noun suffix
+勤儉	qin2jian3	-	diligent|thrifty
 勤勞	qin2lao2	-	diligent|labor
 勤奮	qin2fen4	-	diligent|to strive
 勤工儉學	qin2gong1jian3xue2	{1} Hardworking at your {2} work and {3} thrifty with money, you pay for your {4} studies: working your way through school.	hardworking|work|thrifty|studies
@@ -1710,6 +1767,7 @@
 十足	shi2zu2	-	full|enough
 千克	qian1ke4	-	thousand|gram
 千家萬戶	qian1jia1wan4hu4	Picture {1} a thousand {2} homes and {3} ten thousand {4} households, all with their lights on: every family.	thousand|home|ten thousand|household
+千方百計	qian1fang1bai3ji4	-	thousand|way|hundred|plan
 千萬	qian1wan4	A {1} thousand times, a {2} ten thousand times, to make sure: by all means.	thousand|ten thousand
 千變萬化	qian1bian4wan4hua4	A cloud goes through {1} a thousand {2} changes and {3} ten thousand {4} new forms: endless variation.	thousand|change|ten thousand|transform
 千軍萬馬	qian1jun1wan4ma3	A {1} thousand {2} armies and {3} ten thousand {4} horses charging at once: a mighty, surging force.	thousand|army|ten thousand|horse
@@ -1753,6 +1811,7 @@
 南極	nan2ji2	-	south|pole
 南極洲	Nan2ji2zhou1	-	south|pole|continent
 南瓜	nan2gua1	Picture a truck up from the {1} south with one giant orange {2} melon on board: a pumpkin.	south|melon
+南轅北轍	nan2yuan2bei3zhe2	The cart's {2} shafts point {1} south while its wheel {4} ruts head {3} north: working against your own aim.	south|shafts|north|ruts
 南邊	nan2bian5	-	south|side
 南部	nan2bu4	-	south|part
 博士	bo2shi4	-	learned|scholar
@@ -1762,6 +1821,7 @@
 博覽會	bo2lan3hui4	A {3} gathering where you {2} view {1} wide displays: an expo.	wide|view|gathering
 占卜	zhan1bu3	-	to divine|to divine
 卡子	qia3zi5	-	clip, fastener|noun suffix
+卡片	ka3pian4	-	card|flat piece
 卡車	ka3che1	-	sound only|vehicle
 卡通	ka3tong1	-	sound only|sound only
 印刷	yin4shua1	-	stamp|brush
@@ -1878,6 +1938,7 @@
 取消	qu3xiao1	{1} Take it away until it {2} vanishes: to cancel.	to take|to vanish
 取笑	qu3xiao4	-	take|laugh
 取經	qu3jing1	Picture pilgrims traveling far to {1} fetch holy {2} scriptures: you go to others to learn from their experience.	fetch|scriptures
+取締	qu3di4	{1} Take hold of a shady business and {2} bind it so tight it has to stop: to crack down on, to ban.	take hold of|bind
 取而代之	qu3'er2dai4zhi1	A newcomer {1} takes the seat {2} and so {3} replaces whoever had {4} it: to take its place.	take|and so|replace|it
 受不了	shou4bu4liao3	-	to bear|not|able
 受傷	shou4shang1	-	receive|injury
@@ -1911,11 +1972,13 @@
 口碑	kou3bei1	Every {1} mouth that praises a shop adds a stone to its {2} monument: its public reputation.	mouth|monument
 口紅	kou3hong2	-	mouth|red
 口罩	kou3zhao4	-	mouth|cover
+口腔	kou3qiang1	-	mouth|cavity
 口號	kou3hao4	-	mouth|call
 口袋	kou3dai4	The {1} opening of a {2} bag you carry on you: a pocket.	opening|bag
 口試	kou3shi4	-	mouth|test
 口語	kou3yu3	-	mouth|language
 口音	kou3yin5	-	mouth|sound
+口頭	kou3tou2	-	mouth|noun suffix
 口香糖	kou3xiang1tang2	A {2} fragrant {3} candy that stays in your {1} mouth while you chew: chewing gum.	mouth|fragrant|candy
 古人	gu3ren2	-	ancient|person
 古今中外	gu3jin1zhong1wai4	-	ancient|present|China|abroad
@@ -1952,6 +2015,7 @@
 可乘之機	ke3cheng2zhi1ji1	-	can|exploit|linking word|opportunity
 可以	ke3yi3	You {1} may, and you have the {2} means: you can.	may|by means of
 可信	ke3xin4	-	worth|trust
+可口	ke3kou3	-	suit|mouth
 可喜	ke3xi3	-	worth|joy
 可怕	ke3pa4	-	worth|to fear
 可恥	ke3chi3	-	worth|shame
@@ -1968,7 +2032,9 @@
 可疑	ke3yi2	-	worth|doubt
 可笑	ke3xiao4	-	worth|laugh
 可能	ke3neng2	-	may|can
+可行	ke3xing2	-	can|carry out
 可見	ke3jian4	-	can|to see
+可觀	ke3guan1	An amount big enough to be {1} worth stopping to {2} look at: considerable.	worth|look at
 可謂	ke3wei4	-	can|be called
 可貴	ke3gui4	-	worthy|precious
 可靠	ke3kao4	-	can|to rely on
@@ -2056,11 +2122,13 @@
 名下	ming2xia4	-	name|below
 名人	ming2ren2	-	famous|person
 名利	ming2li4	-	fame|profit
+名副其實	ming2fu4qi2shi2	-	name|match|its|reality
 名勝	ming2sheng4	-	famous|fine sight
 名勝古跡	ming2sheng4gu3ji4	-	famous|scenic spot|ancient|remains
 名單	ming2dan1	-	name|list
 名堂	ming2tang5	A {1} name hung in a {2} hall hides what goes on inside: a trick, or a result worth showing.	name|hall
 名字	ming2zi5	-	name|written word
+名次	ming2ci4	-	name|rank
 名氣	ming2qi5	A {1} name with a certain {2} aura around it: a reputation.	name|aura
 名片	ming2pian4	-	name|card
 名牌	ming2pai2	-	famous|brand
@@ -2079,6 +2147,9 @@
 向來	xiang4lai2	-	all along|since
 向前	xiang4qian2	-	toward|forward
 向著	xiang4zhe5	-	to face|ongoing
+君子	jun1zi3	Picture a {1} lord's {2} son, brought up to behave well: a person of noble character.	lord|son
+吝嗇	lin4se4	-	stingy|stingy
+吞吞吐吐	tun1tun1tu3tu3	Words get {1} swallowed, {2} swallowed again, then {3} spat and {4} spat out in bits: humming and hawing.	swallow|swallow|spit|spit
 否則	fou3ze2	-	if not|then
 否定	fou3ding4	-	no|to settle
 否決	fou3jue2	-	not|decide
@@ -2128,6 +2199,7 @@
 味精	wei4jing1	-	taste|essence
 味道	wei4dao5	Food leaves a {2} trail of {1} taste behind, and you follow it: its flavor.	taste|way
 呵護	he1hu4	Give it {1} warm breath and {2} guard it from harm: to cherish and take good care.	warm breath|to guard
+呻吟	shen1yin2	-	groan|moan
 呼吸	hu1xi1	-	to exhale|to inhale
 呼喚	hu1huan4	-	call|call out
 呼嘯	hu1xiao4	-	cry out|howl
@@ -2138,8 +2210,10 @@
 呼風喚雨	hu1feng1huan4yu3	Someone who can {1} call the {2} wind and {3} summon the {4} rain wields huge power.	call|wind|summon|rain
 命中	ming4zhong4	A {1} life-or-death shot that {2} hits home: to hit the target.	life|hit
 命令	ming4ling4	-	order|command
+命名	ming4ming2	-	give|name
 命運	ming4yun4	-	life|fortune
 命題	ming4ti2	-	assign|topic
+咀嚼	ju3jue2	-	chew|chew
 和好	he2hao3	-	harmony|good
 和尚	he2shang5	-	monk|monk
 和平	he2ping2	A land in {1} harmony, {2} calm as still water: peace.	harmony|calm
@@ -2157,6 +2231,7 @@
 哀求	ai1qiu2	-	grief|beg
 品位	pin3wei4	Think of someone's taste being given a grade {1} and a position {2} on a ladder: how refined it is.	grade|position
 品味	pin3wei4	-	to sample|taste
+品嘗	pin3chang2	-	savor|taste
 品德	pin3de2	-	character|virtue
 品牌	pin3pai2	-	goods|brand
 品種	pin3zhong3	-	product|kind
@@ -2175,6 +2250,7 @@
 哪知道	na3zhi1dao4	A shrug at a surprise: how {1} was anyone to know {2} the way {3} this would go? Who would have thought.	how|to know|way
 哪裏	na3li3	-	which|place
 哪裡	na3li3	-	which|place
+哭泣	ku1qi4	-	cry|sob
 哭笑不得	ku1xiao4bu4de2	To {1} cry or to {2} laugh? You can {3} not {4} manage either: funny and awkward at once.	to cry|to laugh|not|to manage
 哲學	zhe2xue2	-	wise|study
 哺乳	bu3ru3	-	feed|milk
@@ -2212,6 +2288,9 @@
 啟事	qi3shi4	{1} Opening up a {2} matter to the public: a notice.	open|matter
 啟動	qi3dong4	-	to open|to move
 啟發	qi3fa1	{1} Opening the mind so new ideas {2} spring forth: to inspire.	open|bring forth
+啟示	qi3shi4	-	enlighten|show
+啟程	qi3cheng2	-	start|journey
+啟蒙	qi3meng2	{1} Open a mind that was shut in {2} ignorance: to teach and enlighten.	open|ignorance
 啟迪	qi3di2	-	to open|to enlighten
 啤酒	pi2jiu3	-	sound only|alcohol
 啦啦隊	la1la1dui4	-	rah|rah|team
@@ -2223,9 +2302,11 @@
 喘息	chuan3xi1	Your {1} panting slows and your {2} breath settles: a gasp, or a breather.	to pant|breath
 喘氣	chuan3qi4	-	pant|breath
 喚起	huan4qi3	Your {1} call makes a feeling {2} rise up: to evoke or rouse.	to call|to rise
+喜事	xi3shi4	-	joyful|event
 喜出望外	xi3chu1wang4wai4	Picture {1} joy so big it {2} goes out past all you {3} hoped for and spills {4} outside: overjoyed.	joy|to go out|to hope|outside
 喜劇	xi3ju4	-	happy|drama
 喜好	xi3hao4	-	to like|to be fond of
+喜怒哀樂	xi3nu4'ai1le4	-	joy|anger|sorrow|happiness
 喜悅	xi3yue4	-	joy|pleased
 喜愛	xi3'ai4	-	to enjoy|to love
 喜慶	xi3qing4	-	joy|to celebrate
@@ -2267,6 +2348,7 @@
 嘈雜	cao2za2	-	din|mixed
 嘉年華	jia1nian2hua2	-	sound only|sound only|sound only
 嘉賓	jia1bin1	-	fine|guest
+嘔吐	ou3tu4	-	vomit|spit out
 嘗試	chang2shi4	{1} Taste it first, then {2} try it out: to attempt.	taste|try
 嘩變	hua2bian4	Picture troops first in {1} noisy uproar, then a {2} revolt: a mutiny.	noisy|revolt
 嘮叨	lao2dao5	-	chat|chatter
@@ -2296,6 +2378,7 @@
 嚴肅	yan2su4	-	strict|solemn
 嚴謹	yan2jin3	-	strict|careful
 嚴重	yan2zhong4	-	severe|heavy
+囉唆	luo1suo5	-	wordy|wordy
 囉嗦	luo1suo5	-	sound only|sound only
 囊括	nang2kuo4	Picture a {1} bag so big it can {2} include everything on offer: to sweep it all up.	bag|to include
 囑咐	zhu3fu5	-	to tell|to instruct
@@ -2313,6 +2396,7 @@
 回升	hui2sheng1	-	back|to rise
 回去	hui2qu5	-	back|to go
 回合	hui2he2	Two sides {2} meet, then {1} return to the start and meet again: round after round.	to return|to meet
+回味	hui2wei4	Something so good that it {1} returns to you, and you {2} taste it again in your mind: to ponder; aftertaste.	return|taste
 回國	hui2guo2	-	return|country
 回報	hui2bao4	-	back|to repay
 回家	hui2jia1	-	back|home
@@ -2329,6 +2413,7 @@
 回絕	hui2jue2	Your {1} reply comes back, and {2} cuts the matter off: a refusal.	to reply|to cut off
 回落	hui2luo4	-	back|fall
 回電	hui2dian4	-	to return|phone call
+回響	hui2xiang3	-	return|sound
 回頭	hui2tou2	-	turn|head
 回顧	hui2gu4	-	back|look
 回饋	hui2kui4	-	back|give
@@ -2348,6 +2433,7 @@
 固有	gu4you3	-	originally|to have
 固然	gu4ran2	-	surely|adverb ending
 固體	gu4ti3	-	solid|matter
+圈套	quan1tao4	Picture stepping into a {1} loop of rope that pulls tight like a {2} noose: a trap.	loop|noose
 圈子	quan1zi5	-	circle|noun suffix
 國中	guo2zhong1	-	national|middle
 國內	guo2nei4	-	country|inside
@@ -2470,6 +2556,10 @@
 垃圾桶	la1ji1tong3	-	garbage|garbage|bucket
 型態	xing2tai4	Picture the {1} mold something is cast in and the {2} state it ends up in: its form.	type|state
 型號	xing2hao4	-	model|number
+埋伏	mai2fu2	Picture soldiers who {1} bury themselves under leaves and {2} crouch low until you pass: an ambush.	bury|crouch
+埋怨	man2yuan4	-	grumble|blame
+埋沒	mai2mo4	-	bury|submerge
+埋葬	mai2zang4	-	bury|bury the dead
 埋藏	mai2cang2	-	bury|hide
 城區	cheng2qu1	-	city|district
 城堡	cheng2bao3	-	city wall|fort
@@ -2581,6 +2671,7 @@
 增進	zeng1jin4	-	increase|advance
 增長	zeng1zhang3	-	to increase|to grow
 墨水	mo4shui3	-	ink|liquid
+墨水兒	mo4shui3r5	-	ink|liquid|-r suffix
 墮胎	duo4tai1	-	to drop|fetus
 墮落	duo4luo4	-	fall|fall
 墳墓	fen2mu4	-	grave|tomb
@@ -2597,6 +2688,7 @@
 壞人	huai4ren2	-	bad|person
 壞處	huai4chu5	-	bad|aspect
 壞蛋	huai4dan4	-	bad|egg
+壟斷	long3duan4	Picture a {1} ridge that {2} cuts off every rival from the field, leaving it all to one owner: to monopolize.	ridge|cut off
 士兵	shi4bing1	-	soldier|troops
 士氣	shi4qi4	-	soldiers|spirit
 壯大	zhuang4da4	-	strong|big
@@ -2678,6 +2770,7 @@
 多雲	duo1yun2	-	many|cloud
 多餘	duo1yu2	-	extra|surplus
 多麼	duo1me5	-	how|suffix
+夜以繼日	ye4yi3ji4ri4	The {1} night is {2} used to {3} carry on the {4} day's work: night and day without a break.	night|use|carry on|day
 夜市	ye4shi4	-	night|market
 夜晚	ye4wan3	-	night|evening
 夜景	ye4jing3	-	night|view
@@ -2691,6 +2784,7 @@
 夢幻	meng4huan4	-	dream|illusion
 夢想	meng4xiang3	-	dream|to think
 夢見	meng4jian4	-	dream|to see
+夥伴	huo3ban4	-	companion|partner
 大不了	da4bu5liao3	However {1} big the trouble looks, it is {2} not {3} able to grow any further: at worst, if worst comes to worst.	big|not|able to
 大事	da4shi4	-	big|matter
 大人	da4ren5	-	big|person
@@ -2778,6 +2872,7 @@
 大量	da4liang4	-	large|quantity
 大門	da4men2	-	big|gate
 大陸	da4lu4	-	big|land
+大隊	da4dui4	-	big|team
 大雁	da4yan4	-	big|wild goose
 大面積	da4mian4ji1	-	big|surface|extent
 大顯身手	da4xian3shen1shou3	{1} Greatly {2} show what your {3} body and {4} hands can do: displaying your skill to the full.	greatly|to show|body|hands
@@ -2822,6 +2917,7 @@
 夫妻	fu1qi1	-	husband|wife
 夫婦	fu1fu4	-	husband|wife
 央求	yang1qiu2	-	to beg|to request
+失事	shi1shi4	A flight or voyage where you {1} lose control and there is a grave {2} mishap: a crash or wreck.	lose|mishap
 失傳	shi1chuan2	-	to lose|to pass on
 失利	shi1li4	-	to lose|advantage
 失去	shi1qu4	-	to lose|away
@@ -2838,6 +2934,7 @@
 失眠	shi1mian2	-	lose|sleep
 失落	shi1luo4	-	to lose|to drop
 失誤	shi1wu4	-	slip|error
+失蹤	shi1zong1	-	lose|tracks
 失靈	shi1ling2	-	to lose|responsiveness
 夾子	jia1zi5	-	clip|noun suffix
 夾雜	jia1za2	-	squeeze in|mix
@@ -2858,9 +2955,11 @@
 奔跑	ben1pao3	-	to rush|to run
 奔馳	ben1chi2	-	hurry|speed
 奔騰	ben1teng2	-	rush|leap
+套房	tao4fang2	Everything comes as one {1} set with this {2} room, its own bathroom too: a suite or small apartment.	set|room
 套裝	tao4zhuang1	-	set|clothing
 套餐	tao4can1	-	set|meal
 奠定	dian4ding4	-	lay|fix
+奢侈	she1chi3	-	extravagant|extravagant
 奢望	she1wang4	-	excessive|hope
 奧妙	ao4miao4	-	profound|wonderful
 奧祕	ao4mi4	-	profound|secret
@@ -2881,10 +2980,12 @@
 女方	nv3fang1	-	female|side
 女朋友	nv3peng2you5	-	female|friend|friend
 女生	nv3sheng1	-	female|student, young person
+奴隸	nu2li4	-	slave|servant
 奶奶	nai3nai5	-	grandma|grandma
 奶牛	nai3niu2	-	milk|cow
 奶粉	nai3fen3	-	milk|powder
 奶茶	nai3cha2	-	milk|tea
+奸詐	jian1zha4	-	crafty|deceitful
 她們	ta1men5	-	she|plural
 好不容易	hao3bu4rong2yi4	-	so|not|allow|easy
 好久	hao3jiu3	-	very|long time
@@ -2981,11 +3082,13 @@
 婚紗	hun1sha1	-	wedding|gauze
 婦人	fu4ren2	-	married woman|person
 婦女	fu4nv3	-	married woman|woman
+媒介	mei2jie4	-	go-between|intermediary
 媒體	mei2ti3	A {2} body that acts as a {1} go-between carrying news to people: media.	go-between|body
 媲美	pi4mei3	Think of a newcomer that can match {1} even a famous beauty {2}: it is every bit as good.	match|beauty
 媳婦	xi2fu4	-	daughter-in-law|wife
 媽媽	ma1ma5	-	mother|mother
 嫁妝	jia4zhuang5	The {2} adornments and goods a bride brings when she leaves home to {1} marry: her dowry.	to marry|adornment
+嫂子	sao3zi5	-	sister-in-law|noun suffix
 嫉妒	ji2du4	-	jealous|jealous
 嫌棄	xian2qi4	-	dislike|cast off
 嫌疑	xian2yi2	-	suspicion|to doubt
@@ -3167,8 +3270,12 @@
 家長	jia1zhang3	-	home|head
 家電	jia1dian4	-	household|electric
 容光煥發	rong2guang1huan4fa1	Picture a {1} face whose {2} light is so {3} bright that it {4} sends out rays in every direction: radiant.	face|light|bright|to send out
+容器	rong2qi4	-	hold|vessel
+容忍	rong2ren3	-	tolerate|endure
 容易	rong2yi4	-	to allow|easy
+容納	rong2na4	-	hold|take in
 容許	rong2xu3	-	to tolerate|to permit
+容貌	rong2mao4	-	looks|appearance
 容量	rong2liang4	-	to hold|amount
 容顏	rong2yan2	-	looks|face
 宿舍	su4she4	-	to lodge|house
@@ -3177,6 +3284,8 @@
 寄託	ji4tuo1	-	lodge|entrust
 密不可分	mi4bu4ke3fen1	-	close|not|can|separate
 密切	mi4qie4	-	dense|close
+密封	mi4feng1	-	tight|seal
+密度	mi4du4	-	dense|degree
 密碼	mi4ma3	-	secret|code
 密集	mi4ji2	-	dense|to gather
 富人	fu4ren2	-	rich|person
@@ -3198,6 +3307,7 @@
 寡婦	gua3fu5	-	widowed|woman
 寢室	qin3shi4	-	sleep|room
 寥寥無幾	liao2liao2wu2ji3	The crowd is so {1} sparse, so very {2} sparse, that there is {3} no need to ask {4} how many came: very few.	sparse|sparse|no|how many
+實事求是	shi2shi4qiu2shi4	-	real|facts|seek|truth
 實例	shi2li4	-	real|example
 實力	shi2li4	-	real|strength
 實在	shi2zai4	-	real|to exist
@@ -3213,6 +3323,7 @@
 實話	shi2hua4	-	real|talk
 實話實說	shi2hua4shi2shuo1	-	truthful|words|truthfully|say
 實證	shi2zheng4	-	real|proof
+實質	shi2zhi4	-	real|nature
 實踐	shi2jian4	-	real|carry out
 實際	shi2ji4	What is {1} real at the {2} edge where idea meets the world: reality.	real|boundary
 實際上	shi2ji4shang4	-	real|actual|in terms of
@@ -3220,13 +3331,17 @@
 實驗室	shi2yan4shi4	-	real|test|room
 實體	shi2ti3	Picture something {1} real with a {2} body you can touch, not just an idea or a web page: an entity, the physical thing.	real|body
 寧可	ning4ke3	-	rather|acceptable
+寧肯	ning4ken3	-	rather|be willing
 寧靜	ning2jing4	-	peaceful|still
 寧願	ning4yuan4	-	rather|willing
+審判	shen3pan4	-	examine|judge
 審定	shen3ding4	-	to examine|to decide
 審慎	shen3shen4	-	to examine|careful
 審批	shen3pi1	-	to examine|to sign off
 審查	shen3cha2	-	examine|check
 審核	shen3he2	-	to examine|to check
+審理	shen3li3	-	examine|handle
+審美	shen3mei3	-	judge|beauty
 審視	shen3shi4	-	to examine|to look at
 審議	shen3yi4	-	to examine|to discuss
 寫作	xie3zuo4	-	to write|composing
@@ -3235,9 +3350,11 @@
 寫實	xie3shi2	-	to portray|reality
 寫照	xie3zhao4	Picture an artist who {1} draws a {2} likeness of life exactly as it is: a portrayal.	to draw|likeness
 寬厚	kuan1hou4	-	broad|kind
+寬容	kuan1rong2	-	broad|tolerate
 寬度	kuan1du4	-	wide|measure
 寬廣	kuan1guang3	-	broad|wide
 寬恕	kuan1shu4	-	lenient|forgive
+寬敞	kuan1chang5	-	broad|roomy
 寬泛	kuan1fan4	-	broad|extensive
 寬闊	kuan1kuo4	-	broad|wide
 寬鬆	kuan1song1	-	roomy|loose
@@ -3372,6 +3489,7 @@
 少量	shao3liang4	-	small|amount
 尖端	jian1duan1	-	sharp|tip
 尖銳	jian1rui4	-	pointed|sharp
+尚且	shang4qie3	-	still|even
 尚未	shang4wei4	-	still|not yet
 尤其	you2qi2	{1} Standing out from all {2} of them: especially.	standing out|of them
 尤為	you2wei2	-	especially|adverb ending
@@ -3398,6 +3516,7 @@
 尾巴	wei3ba5	-	tail|noun suffix
 尾氣	wei3qi4	The {2} gas puffing out of a car's {1} tail: exhaust.	tail|gas
 尾聲	wei3sheng1	The last {2} sound at the {1} tail of a piece of music: the close, the end.	tail|sound
+局勢	ju2shi4	-	situation|trend
 局部	ju2bu4	-	section|part
 局長	ju2zhang3	-	bureau|head
 局面	ju2mian4	The {2} face of a {1} game at this moment: the situation.	game|face
@@ -3408,8 +3527,12 @@
 居然	ju1ran2	-	to be|adverb ending
 居高臨下	ju1gao1lin2xia4	{1} Perched {2} high up, {3} looking over all that lies {4} below: a commanding, even haughty, position.	to be at|high|to look over|below
 屆時	jie4shi2	When the {2} time {1} arrives: at that moment.	arrive|time
+屈服	qu1fu2	-	bend|submit
 屋子	wu1zi5	-	room|noun suffix
+屋頂	wu1ding3	-	house|top
+屍體	shi1ti3	-	corpse|body
 屏幕	ping2mu4	-	screen|curtain
+屏障	ping2zhang4	-	screen|block
 展出	zhan3chu1	-	display|out
 展望	zhan3wang4	-	to unfold|to look far
 展現	zhan3xian4	-	unfold|appear
@@ -3418,10 +3541,12 @@
 展覽會	zhan3lan3hui4	-	put on display|view|gathering
 展開	zhan3kai1	Unroll it: {1} spread it out, then {2} open it up: to unfold.	to spread out|to open
 屠殺	tu2sha1	-	slaughter|kill
+屢次	lv3ci4	-	repeatedly|times
 層出不窮	ceng2chu1bu4qiong2	-	layer|come out|not|used up
 層次	ceng2ci4	-	layer|order
 層面	ceng2mian4	-	layer|side
 履歷	lv3li4	-	to tread|past record
+履行	lv3xing2	-	fulfill|carry out
 屬性	shu3xing4	-	belong|quality
 屬於	shu3yu2	-	to belong|to
 山區	shan1qu1	-	mountain|area
@@ -3432,6 +3557,7 @@
 山峰	shan1feng1	-	mountain|peak
 山嶺	shan1ling3	-	mountain|ridge
 山川	shan1chuan1	-	mountain|river
+山脈	shan1mai4	Picture {1} mountains running across the land like {2} veins under skin: a mountain range.	mountain|veins
 山谷	shan1gu3	-	mountain|valley
 山路	shan1lu4	-	mountain|road
 山頂	shan1ding3	-	mountain|top
@@ -3527,6 +3653,7 @@
 師母	shi1mu3	-	teacher|mother
 師父	shi1fu5	A {1} teacher you treat like a {2} father: master.	teacher|father
 師生	shi1sheng1	-	teacher|student
+師範	shi1fan4	A {1} teacher is meant to be a {2} model for others, so this school trains them: teacher-training.	teacher|model
 師資	shi1zi1	-	teacher|resources
 師長	shi1zhang3	-	teacher; army division|senior; chief
 席位	xi2wei4	-	seat|place
@@ -3574,6 +3701,7 @@
 平安	ping2'an1	A {1} smooth road and a {2} safe arrival: safe and sound.	smooth|safe
 平常	ping2chang2	-	plain|usual
 平常心	ping2chang2xin1	A mind {3} that stays level {1} and treats even a big day as ordinary {2}: calm and even-tempered.	level|ordinary|mind
+平庸	ping2yong1	-	flat|ordinary
 平息	ping2xi1	-	calm|stop
 平方	ping2fang1	-	flat|square
 平方米	ping2fang1mi3	-	flat|square|meter
@@ -3584,8 +3712,10 @@
 平穩	ping2wen3	-	smooth|steady
 平等	ping2deng3	-	even|rank
 平臺	ping2tai2	-	flat|platform
+平行	ping2xing2	Two lines {2} go on side by side, staying {1} level with each other and never meeting: parallel.	level|go
 平衡	ping2heng2	Sitting {1} level, like a steady {2} scale: balance.	level|scale
 平靜	ping2jing4	-	calm|still
+平面	ping2mian4	-	flat|surface
 年代	nian2dai4	-	year|era
 年初	nian2chu1	-	year|start
 年前	nian2qian2	-	year|before
@@ -3633,6 +3763,7 @@
 底線	di3xian4	-	bottom|line
 底蘊	di3yun4	Everything {2} stored away at the {1} bottom of a thing: its inside details and hidden depth.	bottom|stored
 店員	dian4yuan2	-	shop|staff
+度假	du4jia4	-	spend|vacation
 度過	du4guo4	-	to spend|to pass
 度量衡	du4liang4heng2	-	length|volume|weight
 座位	zuo4wei4	-	seat|place
@@ -3646,6 +3777,7 @@
 廉價	lian2jia4	-	cheap|price
 廉政	lian2zheng4	-	incorrupt|government
 廉正	lian2zheng4	-	incorrupt|upright
+廉潔	lian2jie2	-	honest|clean
 廚師	chu2shi1	-	kitchen|master
 廚房	chu2fang2	-	cooking|room
 廟會	miao4hui4	-	temple|gathering
@@ -3709,12 +3841,14 @@
 弟子	di4zi3	Picture the master's pupils as {1} younger brothers and {2} children of one household: disciples.	junior|child
 弟弟	di4di5	-	younger brother|younger brother
 弱勢	ruo4shi4	-	weak|position
+弱點	ruo4dian3	-	weak|point
 張揚	zhang1yang2	Think of someone who will {1} spread open a banner and {2} wave it high for all to see: showing off, making it public.	spread open|wave high
 張燈結彩	zhang1deng1jie2cai3	Picture neighbors {1} hanging up {2} lanterns and {3} tying bright {4} colored silk: a street decked out to celebrate.	hang up|lantern|tie|colored silk
 張貼	zhang1tie1	-	to put up|to stick
 張開	zhang1kai1	-	spread|open
 強人	qiang2ren2	-	strong|person
 強佔	qiang2zhan4	-	force|occupy
+強制	qiang2zhi4	-	force|control
 強加	qiang2jia1	-	force|add
 強勁	qiang2jing4	-	strong|powerful
 強勢	qiang2shi4	-	strong|force
@@ -3734,6 +3868,8 @@
 彆扭	bie4niu5	-	contrary|twist
 彈性	tan2xing4	A {1} springy thing with the {2} quality of bouncing back: elasticity.	springy|quality
 彈鋼琴	tan2gang1qin2	To {1} play the {2} steel-stringed {3} instrument: to play the piano.	to play|steel|instrument
+彌漫	mi2man4	-	fill|overflow
+彌補	mi2bu3	-	fill|mend
 彎曲	wan1qu1	-	to bend|crooked
 彎腰	wan1yao1	-	bend|waist
 彗星	hui4xing1	A {2} star trailing a {1} broom of light across the sky: a comet.	broom|star
@@ -3828,6 +3964,7 @@
 得知	de2zhi1	-	to get|to know
 得罪	de2zui5	-	to get|offense
 得體	de2ti3	-	fitting|form
+徘徊	pai2huai2	-	pace|linger
 從不	cong2bu4	-	ever|not
 從中	cong2zhong1	-	from|among
 從事	cong2shi4	Picture {1} following a line of {2} work: to engage in it.	to follow|work
@@ -3838,6 +3975,7 @@
 從容	cong2rong2	-	at ease|manner
 從容不迫	cong2rong2bu4po4	An {1} unhurried walk, a calm {2} bearing, {3} not once {4} pressed: calm and unruffled.	unhurried|bearing|not|pressed
 從小	cong2xiao3	-	from|young
+從早到晚	cong2zao3dao4wan3	-	from|early|until|late
 從未	cong2wei4	{1} From any time until now it has {2} not yet happened: never.	from|not yet
 從業	cong2ye4	-	to engage in|trade
 從此	cong2ci3	-	from|this
@@ -3997,9 +4135,11 @@
 怪異	guai4yi4	-	strange|different
 恍惚	huang3hu1	-	hazy|confused
 恍然大悟	huang3ran2da4wu4	-	in a flash|adverb ending|fully|realize
+恐嚇	kong3he4	-	frighten|scare
 恐怕	kong3pa4	-	to fear|to dread
 恐怖	kong3bu4	-	fear|dread
 恐慌	kong3huang1	-	fear|panic
+恐懼	kong3ju4	-	fear|fear
 恐龍	kong3long2	A {1} fearsome {2} dragon from long ago: a dinosaur.	fearsome|dragon
 恢復	hui1fu4	-	restore|return
 恥笑	chi3xiao4	-	shame|laugh at
@@ -4015,8 +4155,10 @@
 恭敬	gong1jing4	-	respectful|respect
 恭維	gong1wei5	Be {1} respectful while you {2} hold someone up high: that is praising them.	respectful|to hold up
 息息相關	xi1xi1xiang1guan1	Picture two who share {1} breath after {2} breath with {3} each other, so what {4} concerns one concerns both.	breath|breath|each other|to concern
+恰到好處	qia4dao4hao3chu4	Stop {1} exactly when you {2} reach the {3} good {4} spot, no more and no less: just right.	exactly|reach|good|spot
 恰好	qia4hao3	-	just|right
 恰如其分	qia4ru2qi2fen4	A serving that is {1} exactly {2} as big as {3} its proper {4} share: just right.	exactly|as|its|due share
+恰巧	qia4qiao3	-	just|by chance
 恰恰	qia4qia4	-	exactly|exactly
 恰恰相反	qia4qia4xiang1fan3	-	just|just|each other|opposite
 恰當	qia4dang4	-	just|fitting
@@ -4040,6 +4182,7 @@
 情不自禁	qing2bu4zi4jin1	A {1} feeling you can {2} not, by your {3} self, {4} hold in: you can't help it.	feeling|not|self|hold in
 情人	qing2ren2	-	love|person
 情侶	qing2lv3	-	love|companion
+情報	qing2bao4	-	situation|report
 情婦	qing2fu4	-	love|woman
 情形	qing2xing5	-	situation|form
 情感	qing2gan3	-	emotion|feeling
@@ -4048,6 +4191,7 @@
 情景	qing2jing3	-	feeling|scene
 情書	qing2shu1	-	love|letter
 情況	qing2kuang4	-	conditions|situation
+情理	qing2li3	-	feelings|reason
 情節	qing2jie2	-	situation|episode
 情結	qing2jie2	Picture an {1} emotion tied into a tight {2} knot deep inside: a complex.	emotion|knot
 情緒	qing2xu4	{1} Feelings tangled with {2} threads of thought: your mood.	feelings|threads
@@ -4061,6 +4205,7 @@
 惡性	e4xing4	-	evil|nature
 惡意	e4yi4	-	evil|intent
 惦記	dian4ji4	-	think of|remember
+惱火	nao3huo3	-	annoyed|temper
 惱羞成怒	nao3xiu1cheng2nu4	Caught out, annoyance {1} and shame {2} boil until they turn into {3} rage {4}: fury born of humiliation.	annoyance|shame|turn into|rage
 想不到	xiang3bu5dao4	-	think|not|reach
 想像	xiang3xiang4	-	to think|image
@@ -4071,6 +4216,7 @@
 想起	xiang3qi3	-	to think|up
 想開	xiang3kai1	Your {1} thinking {2} opens up the stuck place in your mind, so you let go: to get over it.	to think|to open up
 惶恐	huang2kong3	-	fear|dread
+惹禍	re3huo4	-	provoke|trouble
 愁眉苦臉	chou2mei2ku3lian3	-	worry|eyebrow|bitter|face
 愈來愈	yu4lai2yu4	Picture {1} more, then {2} onward to {3} more again: more and more.	more|onward|more
 愈演愈烈	yu4yan3yu4lie4	The {1} more the drama {2} plays out, the {3} more {4} fierce it gets: ever more intense.	the more|play out|the more|fierce
@@ -4135,6 +4281,7 @@
 慘白	can3bai2	-	ghastly|white
 慘重	can3zhong4	-	tragic|heavy
 慚愧	can2kui4	-	ashamed|ashamed
+慢性	man4xing4	-	slow|nature
 慢慢	man4man4	-	slow|slow
 慢慢來	man4man4lai2	-	slowly|slowly|proceed
 慢用	man4yong4	-	slowly|to eat
@@ -4149,6 +4296,7 @@
 慶幸	qing4xing4	You {1} celebrate your {2} good luck: being glad it turned out well.	celebrate|luck
 慶祝	qing4zhu4	-	celebrate|wish well
 慶賀	qing4he4	-	celebrate|congratulate
+慷慨	kang1kai3	-	generous|fervent
 慾望	yu4wang4	-	desire|to long for
 憂愁	you1chou2	-	worry|gloom
 憂慮	you1lv4	-	worry|to ponder
@@ -4162,6 +4310,7 @@
 憲法	xian4fa3	-	constitution|law
 懂事	dong3shi4	-	understand|affairs
 懂得	dong3de5	-	to understand|to get
+懇切	ken3qie4	-	earnest|eager
 懇求	ken3qiu2	-	earnest|beg
 應付	ying4fu5	-	respond|handle
 應對	ying4dui4	-	respond|answer
@@ -4181,6 +4330,7 @@
 懲罰	cheng2fa2	-	punish|penalize
 懲處	cheng2chu3	-	punish|deal with
 懶得	lan3de5	-	lazy|verb suffix
+懶惰	lan3duo4	-	lazy|lazy
 懶散	lan3san3	-	lazy|loose
 懷孕	huai2yun4	-	to carry|pregnancy
 懷念	huai2nian4	-	to cherish|to think of
@@ -4278,6 +4428,7 @@
 手勢	shou3shi4	-	hand|posture
 手套	shou3tao4	-	hand|cover
 手工	shou3gong1	-	hand|work
+手帕	shou3pa4	-	hand|cloth
 手指	shou3zhi3	-	hand|finger
 手指頭	shou3zhi3tou5	-	hand|finger|noun suffix
 手掌	shou3zhang3	-	hand|palm
@@ -4355,11 +4506,13 @@
 扣留	kou4liu2	-	to seize|to keep
 扣除	kou4chu2	-	to deduct|to remove
 扭曲	niu3qu1	-	to twist|bent
+扭轉	niu3zhuan3	-	twist|turn
 扭頭	niu3tou2	-	to turn|head
 扮演	ban4yan3	-	dress up|perform
 扶持	fu2chi2	-	to support|to hold
 批准	pi1zhun3	Sign off with a {1} mark and the request is {2} allowed: to approve.	to mark|to allow
 批判	pi1pan4	-	criticize|judge
+批發	pi1fa1	Picture goods leaving by the whole {1} batch, {2} sent out to the shops: wholesale.	batch|send out
 批評	pi1ping2	-	to criticize|to comment
 找出	zhao3chu1	-	to look for|out
 找到	zhao3dao4	-	to look for|to reach
@@ -4428,6 +4581,7 @@
 抵禦	di3yu4	-	to resist|to defend
 抵觸	di3chu4	Two things {1} push against each other and {2} bump: they conflict.	to push against|to bump
 抵達	di3da2	-	to reach|to arrive
+抹殺	mo3sha1	-	wipe|kill
 押金	ya1jin1	-	to pledge|money
 抽屜	chou1ti5	-	to pull|tray
 抽查	chou1cha2	-	to pick out|to check
@@ -4445,6 +4599,7 @@
 拉肚子	la1du4zi5	-	to discharge|belly|noun suffix
 拉鎖	la1suo3	A {2} lock that you {1} pull to close: a zipper.	to pull|lock
 拉開	la1kai1	-	to pull|to open
+拋棄	pao1qi4	-	throw away|discard
 拋開	pao1kai1	-	throw|away
 拍子	pai1zi5	Something you {1} clap or swat with, or the rhythm you clap to; {2} just makes it a noun: a beat, a racket.	to clap|noun suffix
 拍戲	pai1xi4	-	shoot film|drama
@@ -4489,6 +4644,7 @@
 拯救	zheng3jiu4	-	save|rescue
 拳頭	quan2tou5	-	fist|noun suffix
 拼命	pin1ming4	To {1} stake your {2} life on it: to give it everything.	stake|life
+拼搏	pin1bo2	-	go all out|fight
 拼音	pin1yin1	-	piece together|sound
 拿出	na2chu1	-	to hold|out
 拿到	na2dao4	-	to hold|arrive
@@ -4549,6 +4705,7 @@
 挽回	wan3hui2	-	to pull|back
 挽救	wan3jiu4	Pull {1} someone back from the edge to rescue {2} them: to save.	to pull|to rescue
 挾持	xie2chi2	Picture a captor who {1} clamps you under one arm and {2} holds on tight: taken hostage.	to clamp|to hold
+捆綁	kun3bang3	-	bundle|tie up
 捉迷藏	zhuo1mi2cang2	Picture a seeker, {2} lost among the trees, trying to {1} catch friends who {3} hide behind them: hide-and-seek.	to catch|lost|to hide
 捍衛	han4wei4	-	defend|guard
 捐助	juan1zhu4	-	donate|help
@@ -4578,8 +4735,10 @@
 排列	pai2lie4	-	to line up|to arrange
 排名	pai2ming2	People {1} lined up in a row, each given a {2} place: a ranking.	to line up|place
 排擠	pai2ji3	-	to push aside|to squeeze
+排放	pai2fang4	-	expel|release
 排斥	pai2chi4	-	push away|expel
 排球	pai2qiu2	Players in a {1} row hit a {2} ball over the net: volleyball.	row|ball
+排練	pai2lian4	-	rehearse|drill
 排行榜	pai2hang2bang3	Picture a {3} posted list where the names {1} line up, one {2} row under another, best on top: the charts.	line up|row|posted list
 排除	pai2chu2	-	push aside|remove
 排隊	pai2dui4	-	to form|line
@@ -4590,6 +4749,7 @@
 掛號	gua4hao4	{1} Hang your name on a {2} number: to register.	to hang|number
 掛號信	gua4hao4xin4	A {3} letter with a {2} number on file, like a tag you {1} hang on it: a registered letter.	to hang|number|letter
 掛鉤	gua4gou1	Something {1} hangs on a {2} hook: tied to it, so it moves with it.	to hang|hook
+掠奪	lve4duo2	-	seize|snatch
 採光	cai3guang1	-	to gather|light
 採取	cai3qu3	-	to pick|to take
 採用	cai3yong4	-	to pick|to use
@@ -4660,6 +4820,7 @@
 措手不及	cuo4shou3bu4ji2	No way to {1} handle it, no {2} hand free, {3} not {4} in time: caught unprepared.	to handle|hand|not|in time
 措施	cuo4shi1	-	to arrange|to carry out
 描寫	miao2xie3	-	to depict|to write
+描繪	miao2hui4	-	trace|paint
 描述	miao2shu4	-	to depict|to state
 提交	ti2jiao1	-	put forward|hand in
 提供	ti2gong1	-	to put forward|to supply
@@ -4716,6 +4877,7 @@
 搖籃	yao2lan2	-	rock|basket
 搖頭	yao2tou2	-	shake|head
 搗亂	dao3luan4	-	stir up|disorder
+搜尋	sou1xun2	-	search|seek
 搜救	sou1jiu4	-	search|rescue
 搜查	sou1cha2	-	search|examine
 搜索	sou1suo3	-	to search|to seek
@@ -4729,6 +4891,7 @@
 搭建	da1jian4	-	to put up|to build
 搭檔	da1dang4	Picture two performers who {1} team up to share one {2} slot in the show: partners.	team up|slot
 搭配	da1pei4	-	put together|match
+搶劫	qiang3jie2	-	snatch|rob
 搶奪	qiang3duo2	-	grab|seize
 搶救	qiang3jiu4	{1} Seize someone out of danger and {2} save them: to rescue in an emergency.	to seize|to save
 搶眼	qiang3yan3	-	grab|eye
@@ -4740,7 +4903,9 @@
 摩托	mo2tuo1	-	sound only|sound only
 摩托車	mo2tuo1che1	-	sound only|sound only|vehicle
 摩擦	mo2ca1	-	to rub|to rub
+摸索	mo1suo5	-	grope|search
 撐腰	cheng1yao1	Picture standing behind a friend, {1} propping up their {2} waist so they stay upright: backing someone up.	prop up|waist
+撒謊	sa1huang3	-	let out|a lie
 撞擊	zhuang4ji1	-	to bump|to strike
 撤回	che4hui2	Take away {1} what was put out and bring it back {2}: to withdraw.	to remove|to return
 撤換	che4huan4	-	remove|replace
@@ -4767,6 +4932,8 @@
 擁擠	yong1ji3	-	crowd|squeeze
 擁有	yong1you3	-	hold|have
 擁護	yong1hu4	-	embrace|protect
+擅自	shan4zi4	-	without authority|by oneself
+擅長	shan4chang2	-	be good at|strong point
 擊落	ji1luo4	-	strike|fall
 操作	cao1zuo4	-	to handle|to do
 操勞	cao1lao2	-	manage|toil
@@ -4782,20 +4949,27 @@
 擔憂	dan1you1	-	to carry|worry
 擔當	dan1dang1	-	to carry|to act as
 擔負	dan1fu4	-	to carry|to bear
+據悉	ju4xi1	-	according to|learn
 據此	ju4ci3	-	based on|this
 據說	ju4shuo1	-	according to|to say
 擠壓	ji3ya1	-	to squeeze|to press
+擬定	ni3ding4	-	draft|settle
 擱淺	ge1qian3	A boat you {1} leave sitting in {2} shallow water cannot move: run aground.	to leave|shallow
 擱置	ge1zhi4	-	to put aside|to place
+擴充	kuo4chong1	-	enlarge|fill
 擴大	kuo4da4	-	to enlarge|big
 擴展	kuo4zhan3	-	to enlarge|to spread
 擴建	kuo4jian4	-	to enlarge|to build
+擴張	kuo4zhang1	-	expand|stretch
+擴散	kuo4san4	-	expand|scatter
 擺動	bai3dong4	-	to swing|to move
 擺平	bai3ping2	{1} Arrange things until they sit {2} flat and level: the trouble is settled.	to arrange|flat
 擺放	bai3fang4	-	to arrange|to put
 擺脫	bai3tuo1	-	to shake off|to take off
 擺設	bai3she5	Things you {1} arrange and {2} set up on a shelf just to be looked at: ornaments.	to arrange|to set up
+擾亂	rao3luan4	-	disturb|disorder
 攀升	pan1sheng1	-	climb|rise
+攀登	pan1deng1	-	climb|go up
 攜帶	xie2dai4	-	to carry|to bring along
 攜手	xie2shou3	Picture {1} taking a friend along by the {2} hand: joining hands to work together.	to take along|hand
 攝像	she4xiang4	-	capture|image
@@ -4805,6 +4979,7 @@
 攝影師	she4ying3shi1	-	capture|image|expert
 攝影機	she4ying3ji1	-	to capture|image|machine
 攝氏	She4shi4	-	sound only|name suffix
+攝氏度	She4shi4du4	-	sound only|name suffix|degree
 攤位	tan1wei4	-	stall|place
 攤子	tan1zi5	-	stall|noun suffix
 攪和	jiao3huo5	-	to stir|to mix
@@ -4908,6 +5083,8 @@
 效率	xiao4lv4	-	effect|rate
 效益	xiao4yi4	-	effect|benefit
 敏感	min3gan3	-	quick|to feel
+敏捷	min3jie2	-	quick|nimble
+敏銳	min3rui4	-	quick|sharp
 救助	jiu4zhu4	-	rescue|help
 救命	jiu4ming4	-	to save|life
 救援	jiu4yuan2	-	rescue|aid
@@ -4944,8 +5121,10 @@
 敞開	chang3kai1	-	wide|open
 敢情	gan3qing5	Once you {1} dare to look at the {2} situation, you see it as it is: so it turns out.	to dare|situation
 敢於	gan3yu2	-	to dare|to
+散佈	san4bu4	-	scatter|spread
 散文	san3wen2	-	loose|writing
 散步	san4bu4	Wander {1} leisurely with no goal, taking easy {2} steps: a walk.	leisurely|step
+散發	san4fa1	-	scatter|send out
 敦促	dun1cu4	-	earnestly|to urge
 敦厚	dun1hou4	-	sincere|kind
 敬佩	jing4pei4	-	to respect|to admire
@@ -5045,7 +5224,9 @@
 方針	fang1zhen1	A {2} needle that points in one {1} direction: a policy.	direction|needle
 方面	fang1mian4	Each {1} side shows a different {2} face: an aspect.	side|face
 於是	yu2shi4	{1} At {2} this point, the next step follows: thereupon.	at|this
+施加	shi1jia1	-	apply|add
 施壓	shi1ya1	-	apply|pressure
+施展	shi1zhan3	Take your skills, {1} put them to work and {2} spread them out wide: to use them fully.	put to work|spread out
 施工	shi1gong1	-	carry out|work
 施肥	shi1fei2	-	to apply|fertilizer
 施行	shi1xing2	-	to put into effect|to carry out
@@ -5055,6 +5236,7 @@
 旁邊	pang2bian1	-	beside|side
 旅客	lv3ke4	-	trip|guest
 旅店	lv3dian4	-	travel|shop
+旅程	lv3cheng2	-	travel|journey
 旅行	lv3xing2	-	trip|to go
 旅行社	lv3xing2she4	-	travel|trip|agency
 旅費	lv3fei4	-	trip|cost
@@ -5065,6 +5247,7 @@
 旋渦	xuan2wo1	-	spinning|eddy
 旋轉	xuan2zhuan3	-	whirl|turn
 旗子	qi2zi5	-	flag|noun suffix
+旗幟	qi2zhi4	-	banner|flag
 旗袍	qi2pao2	-	banner|robe
 既然	ji4ran2	-	already|so
 日光燈	ri4guang1deng1	A {3} lamp that gives off {2} light like the {1} sun: a fluorescent light.	sun|light|lamp
@@ -5076,10 +5259,12 @@
 日常	ri4chang2	-	day|usual
 日後	ri4hou4	-	day|later
 日復一日	ri4fu4yi1ri4	-	day|again|one|day
+日新月異	ri4xin1yue4yi4	-	day|new|month|different
 日曆	ri4li4	-	day|calendar
 日期	ri4qi1	-	day|time
 日本	Ri4ben3	Picture the land at the {1} sun's {2} root, where it comes up: Japan.	sun|root
 日用品	ri4yong4pin3	-	daily|use|goods
+日益	ri4yi4	-	day|more
 日程	ri4cheng2	-	day|course
 日記	ri4ji4	-	day|record
 日語	Ri4yu3	-	Japan|language
@@ -5110,6 +5295,7 @@
 明日	ming2ri4	-	next|day
 明明	ming2ming2	-	clear|clear
 明星	ming2xing1	-	bright|star
+明智	ming2zhi4	-	clear-sighted|wise
 明朗	ming2lang3	-	bright|clear
 明理	ming2li3	-	to understand|reason
 明白	ming2bai5	When it is {1} bright and {2} clear in your head, you see it: to understand.	bright|clear
@@ -5222,7 +5408,9 @@
 曖昧	ai4mei4	-	dim|murky
 曙光	shu3guang1	-	dawn|light
 曝光	bao4guang1	-	expose|light
+曠課	kuang4ke4	-	skip|class
 曬太陽	shai4tai4yang2	You {1} bask under the {2} great {3} sun up in the sky: sitting in the sun.	bask|great|sun
+曲子	qu3zi5	-	tune|noun suffix
 曲折	qu1zhe2	-	bent|turn
 曲線	qu1xian4	-	curved|line
 更加	geng4jia1	-	even|add
@@ -5423,6 +5611,8 @@
 果然	guo3ran2	Plant a tree and the {1} fruit comes, {2} just so: sure enough.	fruit|so
 果真	guo3zhen1	The {1} result came out {2} real, just as you guessed: sure enough.	result|real
 果醬	guo3jiang4	-	fruit|paste
+枯燥	ku1zao4	-	dull|dry
+枯萎	ku1wei3	-	withered|wilt
 架勢	jia4shi5	The {1} frame of your body set in a {2} posture: your stance.	frame|posture
 架子	jia4zi5	-	frame|noun suffix
 架構	jia4gou4	-	frame|to build
@@ -5430,6 +5620,7 @@
 柏樹	bai3shu4	-	cypress|tree
 某些	mou3xie1	-	certain|some
 染料	ran3liao4	-	to dye|material
+柔和	rou2he2	-	soft|mild
 柔軟	rou2ruan3	-	soft|soft
 查出	cha2chu1	-	check|out
 查找	cha2zhao3	-	to check|to look for
@@ -5472,6 +5663,7 @@
 桃子	tao2zi5	-	peach|noun suffix
 桃樹	tao2shu4	-	peach|tree
 桃花	tao2hua1	-	peach|blossom
+框架	kuang4jia4	-	frame|support
 案件	an4jian4	-	legal case|item
 案例	an4li4	-	case|example
 案子	an4zi5	-	case|noun suffix
@@ -5526,6 +5718,7 @@
 榜樣	bang3yang4	A {1} list of names posted for all to see, and the {2} pattern to copy: a role model.	list of names|pattern
 榮幸	rong2xing4	-	glory|fortunate
 榮獲	rong2huo4	-	glory|to win
+榮譽	rong2yu4	-	glory|reputation
 構建	gou4jian4	-	construct|build
 構思	gou4si1	-	compose|think
 構想	gou4xiang3	-	to build|thought
@@ -5576,6 +5769,8 @@
 樣式	yang4shi4	-	appearance|style
 樣本	yang4ben3	One {2} copy taken to show the {1} pattern of all the rest: a sample.	pattern|copy
 樣樣	yang4yang4	-	kind|kind
+樸實	pu3shi2	-	plain|honest
+樸素	pu3su4	-	plain|unadorned
 樹木	shu4mu4	-	tree|trees
 樹林	shu4lin2	-	tree|forest
 樹枝	shu4zhi1	-	tree|branch
@@ -5628,7 +5823,9 @@
 欄目	lan2mu4	-	column|heading
 權利	quan2li4	The {1} power you hold to claim a {2} benefit: a right.	power|benefit
 權力	quan2li4	-	authority|strength
+權威	quan2wei1	-	authority|might
 權益	quan2yi4	-	rights|benefit
+權衡	quan2heng2	-	weigh|measure
 欠條	qian4tiao2	-	owe|paper slip
 欠缺	qian4que1	-	lack|lack
 次品	ci4pin3	-	second-rate|product
@@ -5644,7 +5841,9 @@
 欺詐	qi1zha4	-	to deceive|to swindle
 欺負	qi1fu5	-	to bully|to wrong
 欺騙	qi1pian4	-	deceive|cheat
+欽佩	qin1pei4	-	respect|admire
 款式	kuan3shi4	-	style|pattern
+款待	kuan3dai4	-	entertain|treat
 款項	kuan3xiang4	-	funds|item
 歉意	qian4yi4	-	regret|feeling
 歌劇	ge1ju4	-	song|drama
@@ -5683,6 +5882,7 @@
 正版	zheng4ban3	-	genuine|edition
 正當	zheng4dang1	-	just|when
 正當	zheng4dang4	-	upright|proper
+正直	zheng4zhi2	-	upright|straight
 正確	zheng4que4	-	right|true
 正統	zheng4tong3	-	proper|line
 正經	zheng4jing1	-	proper|standard
@@ -5717,6 +5917,8 @@
 歪曲	wai1qu1	Facts pushed askew {1} and bent {2} out of shape: distorted.	crooked|to bend
 歲數	sui4shu5	-	year|number
 歲月	sui4yue4	-	year|month
+歷代	li4dai4	-	successive|dynasty
+歷來	li4lai2	-	past|until now
 歷史	li4shi3	-	past|history
 歷屆	li4jie4	-	past|session
 歷年	li4nian2	-	past|year
@@ -5757,6 +5959,7 @@
 毀滅	hui3mie4	-	ruin|wipe out
 毅力	yi4li4	-	firm|strength
 毅然	yi4ran2	-	firm|adverb ending
+毆打	ou1da3	-	beat|hit
 母女	mu3nv3	-	mother|daughter
 母子	mu3zi3	-	mother|child
 母親	mu3qin1	-	mother|parent
@@ -5809,21 +6012,29 @@
 民間	min2jian1	-	people|among
 氛圍	fen1wei2	Picture the {1} air, a mood, {2} wrapped all around the room: atmosphere.	air|surround
 氣候	qi4hou4	{1} air through the {2} seasons: climate.	air|season
+氣功	qi4gong1	-	breath|skill
+氣勢	qi4shi4	-	spirit|force
 氣味	qi4wei4	-	odor|smell
+氣壓	qi4ya1	-	air|pressure
 氣息	qi4xi1	-	air|breath
 氣憤	qi4fen4	-	angry|indignant
+氣概	qi4gai4	-	spirit|bearing
 氣氛	qi4fen1	-	air|atmosphere
 氣泡	qi4pao4	-	gas|bubble
 氣派	qi4pai4	The {1} air around a person and the {2} manner they carry it with: an imposing look.	air|manner
 氣溫	qi4wen1	-	air|temperature
 氣球	qi4qiu2	-	air|ball
 氣管	qi4guan3	-	air|tube
+氣色	qi4se4	The {2} color of a face shows how much {1} vitality is inside: complexion.	vitality|color
 氣象	qi4xiang4	How the {1} air {2} looks today: the weather.	air|appearance
+氣質	qi4zhi4	-	spirit|nature
 氣餒	qi4nei3	Picture your {1} spirit gone {2} starved, with nothing left to push on: discouraged.	spirit|starved
 氣體	qi4ti3	-	gas|body
+氣魄	qi4po4	-	spirit|boldness
 氧氣	yang3qi4	-	oxygen|gas
 水分	shui3fen4	-	water|part
 水利	shui3li4	Making {1} water work for your {2} benefit: water conservancy.	water|benefit
+水力	shui3li4	-	water|power
 水域	shui3yu4	-	water|area
 水壺	shui3hu2	-	water|pot
 水平	shui3ping2	Water {1} settles to its {2} level: a person's standard.	water|level
@@ -5885,8 +6096,10 @@
 沉甸甸	chen2dian4dian4	Picture a load that makes your hand {1} sink, the doubled {2} {3} echoing a thud: heavy.	sink|sound only|sound only
 沉穩	chen2wen3	Picture a mind that sits {1} deep like a heavy keel, so it stays {2} steady: calm and unflustered.	deep|steady
 沉著	chen2zhuo2	-	steady|settled
+沉迷	chen2mi2	You {1} sink into something that leaves you {2} spellbound: to be absorbed or addicted.	sink|spellbound
 沉重	chen2zhong4	-	heavy|heavy
 沉默	chen2mo4	-	deep|silent
+沐浴	mu4yu4	-	wash|bathe
 沐浴露	mu4yu4lu4	-	wash|bathe|lotion
 沒了	mei2le5	There was some, then the {2} change: now you {1} have none. It's gone.	to have none|change
 沒事兒	mei2shi4r5	-	not|matter|diminutive
@@ -5895,6 +6108,7 @@
 沒問題	mei2wen4ti2	-	not|to ask|problem
 沒完沒了	mei2wan2mei2liao3	-	not|to end|not|to finish
 沒想到	mei2xiang3dao4	-	didn't|to think|result suffix
+沒意思	mei2yi4si5	It has {1} no {2} meaning and gives you no {3} thought to chew on: boring.	no|meaning|thought
 沒收	mo4shou1	-	seize|collect
 沒有	mei2you3	-	not|to have
 沒法兒	mei2fa3r5	-	no|way|-r suffix
@@ -5915,6 +6129,7 @@
 沙灘	sha1tan1	-	sand|shore
 沙發	sha1fa1	-	sound only|sound only
 沙龍	sha1long2	-	sound only|sound only
+沮喪	ju3sang4	-	downcast|lose heart
 河流	he2liu2	-	river|to flow
 河畔	he2pan4	-	river|bank
 沸沸揚揚	fei4fei4yang2yang2	The news is {1}{2} boiling over and {3}{4} flying up all over town: everyone abuzz.	boiling|boiling|flying up|flying up
@@ -5961,6 +6176,7 @@
 法語	Fa3yu3	-	France|language
 法院	fa3yuan4	-	law|court
 泛濫	fan4lan4	-	spread|overflow
+泡沫	pao4mo4	-	bubble|froth
 波動	bo1dong4	-	wave|to move
 波及	bo1ji2	A {1} wave that keeps going until it {2} reaches you: it spreads to others.	wave|to reach
 波折	bo1zhe2	Picture a {1} wave with a {2} bend in it: a path full of twists and turns.	wave|bend
@@ -6001,9 +6217,12 @@
 活該	huo2gai1	-	simply|to deserve
 活躍	huo2yue4	-	lively|to leap
 洽商	qia4shang1	-	to consult|to discuss
+洽談	qia4tan2	-	consult|talk
 派出	pai4chu1	-	send|out
 派出所	pai4chu1suo3	Officers are {1} sent {2} out from this {3} place into the neighborhood: the local police station.	to dispatch|out|place
+派別	pai4bie2	-	faction|division
 派對	pai4dui4	-	sound only|sound only
+派遣	pai4qian3	-	assign|send
 派頭	pai4tou2	-	style|noun suffix
 流傳	liu2chuan2	-	to flow|to pass on
 流入	liu2ru4	-	to flow|to enter
@@ -6015,8 +6234,10 @@
 流感	liu2gan3	Picture {2} a cold that {1} flows from person to person: the flu.	to flow|a cold
 流星	liu2xing1	-	flowing|star
 流暢	liu2chang4	-	to flow|unblocked
+流氓	liu2mang2	Picture {1} drifting {2} people with no roots, loafing about and picking fights: hoodlums.	drifting|people
 流水	liu2shui3	-	flowing|water
 流汗	liu2han4	-	to flow|sweat
+流浪	liu2lang4	-	drift|roam
 流淌	liu2tang3	-	to flow|to trickle
 流淚	liu2lei4	-	flow|tears
 流程	liu2cheng2	-	flow|course
@@ -6026,6 +6247,7 @@
 流轉	liu2zhuan3	Think of goods that {1} flow along and {2} turn from one owner to the next: circulating, on the move.	to flow|to turn
 流通	liu2tong1	-	flow|pass through
 流量	liu2liang4	-	to flow|amount
+流露	liu2lu4	-	flow|show
 浩劫	hao4jie2	-	vast|disaster
 浪漫	lang4man4	-	sound only|sound only
 浪費	lang4fei4	-	reckless|spending
@@ -6085,6 +6307,7 @@
 涼水	liang2shui3	-	cool|water
 涼爽	liang2shuang3	-	cool|crisp
 涼鞋	liang2xie2	-	cool|shoe
+淒涼	qi1liang2	-	bleak|chilly
 淘氣	tao2qi4	-	naughty|spirit
 淘汰	tao2tai4	-	wash out|eliminate
 淚水	lei4shui3	-	tears|water
@@ -6102,9 +6325,12 @@
 深厚	shen1hou4	-	deep|thick
 深受	shen1shou4	-	deeply|to receive
 深夜	shen1ye4	-	deep|night
+深奧	shen1'ao4	-	deep|mysterious
 深度	shen1du4	-	deep|measure
 深思	shen1si1	-	deeply|to think
 深情	shen1qing2	-	deep|feeling
+深情厚誼	shen1qing2hou4yi4	-	deep|feeling|profound|friendship
+深沉	shen1chen2	-	deep|heavy
 深深	shen1shen1	-	deep|deep
 深淺	shen1qian3	-	deep|shallow
 深處	shen1chu4	-	deep|place
@@ -6135,7 +6361,9 @@
 清淡	qing1dan4	-	light|bland
 清潔	qing1jie2	-	clean|clean
 清潔工	qing1jie2gong1	-	clean|clean|worker
+清澈	qing1che4	-	clean|clear
 清理	qing1li3	-	clear|put in order
+清真	qing1zhen1	Picture a sign promising food that is {1} pure and {2} true to the rules: halal, Islamic.	pure|true
 清真寺	qing1zhen1si4	Picture something {1} pure and {2} true, with a {3} temple to pray in: a mosque.	pure|true|temple
 清脆	qing1cui4	-	clear|crisp
 清醒	qing1xing3	-	clear|awake
@@ -6163,6 +6391,7 @@
 渴望	ke3wang4	You are {1} thirsty and {2} look toward a drink: to long for.	thirsty|to look
 游泳	you2yong3	-	swim|swim
 游泳池	you2yong3chi2	-	to swim|to swim|pool
+渺小	miao3xiao3	-	tiny|small
 渾身	hun2shen1	-	whole|body
 湊合	cou4he5	You {1} gather whatever odds and ends there are and {2} join them into something that will do: making do.	gather|join
 湊巧	cou4qiao3	Think of things {1} coming together by chance at just the {2} right moment: a coincidence.	to come together|opportune
@@ -6195,6 +6424,7 @@
 溫馨	wen1xin1	Picture a {1} warm kitchen filled with the {2} sweet smell of baking: a cozy, comforting feeling.	warm|fragrant
 溫馴	wen1xun4	Picture an animal with a {1} gentle, warm nature that is easy to {2} tame: docile.	gentle|tame
 溶化	rong2hua4	-	to dissolve|to turn into
+溶解	rong2jie3	-	dissolve|break up
 滄桑	cang1sang1	A deep {1} blue-green sea turns into {2} mulberry groves: great changes over the years.	deep blue-green|mulberry tree
 滅亡	mie4wang2	-	wipe out|perish
 滅絕	mie4jue2	-	wipe out|cut off
@@ -6208,6 +6438,7 @@
 滯後	zhi4hou4	-	stall|behind
 滯留	zhi4liu2	-	stagnant|to stay
 滲入	shen4ru4	-	to seep|to enter
+滲透	shen4tou4	-	seep|penetrate
 滷味	lu3wei4	-	spiced braise|flavor
 滾動	gun3dong4	-	roll|move
 滿意	man3yi4	Your {2} wishes {1} filled to the brim: satisfied.	filled|wish
@@ -6216,6 +6447,7 @@
 漁民	yu2min2	-	fishing|people
 漁船	yu2chuan2	-	fishing|boat
 漂亮	piao4liang5	Eyes {1} drift to what's {2} bright: pretty.	to drift|bright
+漂浮	piao1fu2	-	drift|float
 漏洞	lou4dong4	-	leak|hole
 演出	yan3chu1	{1} Perform it and bring it {2} out in front of people: a show.	to perform|out
 演員	yan3yuan2	-	to perform|person
@@ -6248,6 +6480,8 @@
 潔白	jie2bai2	-	clean|white
 潛力	qian2li4	-	hidden|strength
 潛在	qian2zai4	-	hidden|existing
+潛水	qian2shui3	-	go under|water
+潛移默化	qian2yi2mo4hua4	-	hidden|shift|silent|transform
 潛能	qian2neng2	-	hidden|ability
 潛艇	qian2ting3	-	submerge|boat
 潛藏	qian2cang2	-	to hide|to conceal
@@ -6341,6 +6575,7 @@
 烤肉	kao3rou4	-	to roast|meat
 烤鴨	kao3ya1	-	to roast|duck
 烹調	peng1tiao2	-	boil|season
+烹飪	peng1ren4	-	boil|cook
 焚燒	fen2shao1	-	set ablaze|to burn
 無不	wu2bu4	There is {1} none who does {2} not: the two negatives leave everyone included.	none|not
 無償	wu2chang2	-	no|to repay
@@ -6380,6 +6615,7 @@
 無窮無盡	wu2qiong2wu2jin4	-	no|end|no|limit
 無精打彩	wu2jing1da3cai3	{1} No {2} spirit, as if {3} hit and drained of {4} color: lacking vitality.	no|spirit|to hit|color
 無精打采	wu2jing1da3cai3	{1} No {2} spirit left and no way to {3} strike up any {4} glow: listless, in low spirits.	no|spirit|to strike up|glow
+無線	wu2xian4	-	no|wire
 無線電	wu2xian4dian4	-	without|wire|electricity
 無緣	wu2yuan2	Think of fate giving you {1} no {2} fated tie to the prize you want: you get no chance at it.	no|fated tie
 無聊	wu2liao2	-	without|interest
@@ -6447,6 +6683,7 @@
 熱水	re4shui3	-	hot|water
 熱水器	re4shui3qi4	-	hot|water|device
 熱水瓶	re4shui3ping2	-	hot|water|bottle
+熱淚盈眶	re4lei4ying2kuang4	-	hot|tears|fill|eye socket
 熱潮	re4chao2	Something {1} hot that comes in like a {2} wave: a craze sweeping through.	hot|wave
 熱烈	re4lie4	-	hot|intense
 熱狗	re4gou3	-	hot|dog
@@ -6483,6 +6720,7 @@
 爆發	bao4fa1	-	burst|break out
 爆竹	bao4zhu2	{2} Bamboo that {1} bursts with a bang: a firecracker.	burst|bamboo
 爐子	lu2zi5	-	stove|noun suffix
+爐灶	lu2zao4	-	stove|cooking range
 爪子	zhua3zi5	-	claw|noun suffix
 爬山	pa2shan1	-	to climb|mountain
 爭先恐後	zheng1xian1kong3hou4	Everyone {1} strives to be {2} first, {3} afraid of being {4} behind: rushing to get ahead.	to strive|first|afraid|behind
@@ -6507,8 +6745,10 @@
 爽快	shuang3kuai5	Something {1} crisp and {2} quick, with no dragging: refreshed, straightforward.	crisp|quick
 牆壁	qiang2bi4	-	wall|wall
 牆角	qiang2jiao3	-	wall|corner
+片刻	pian4ke4	-	brief|moment
 片子	pian1zi5	A thin sheet {1} you can hold up to the light, with the noun ending {2} to make it a thing: a film or an X-ray.	thin sheet|noun ending
 片子	pian4zi5	-	flake|noun suffix
+片斷	pian4duan4	-	piece|cut off
 片段	pian4duan4	-	slice|section
 片面	pian4mian4	Only a {1} slice, one {2} side of the matter: one-sided.	slice|side
 版本	ban3ben3	-	edition|copy
@@ -6522,6 +6762,7 @@
 牛奶	niu2nai3	-	cow|milk
 牛排	niu2pai2	-	beef|cutlet
 牡丹	mu3dan5	Picture a flower as proud as a {1} male peacock, dressed all in {2} red: the tree peony.	male|red
+牢固	lao2gu4	-	firm|solid
 牢牢	lao2lao2	-	firmly|firmly
 牢記	lao2ji4	-	firmly|remember
 牢騷	lao2sao1	-	grumble|grumble
@@ -6538,6 +6779,7 @@
 物資	wu4zi1	-	goods|resources
 物質	wu4zhi4	-	thing|substance
 物體	wu4ti3	-	thing|body
+牲畜	sheng1chu4	-	farm animal|livestock
 特例	te4li4	-	special|case
 特價	te4jia4	-	special|price
 特別	te4bie2	-	special|different
@@ -6561,6 +6803,8 @@
 特邀	te4yao1	-	special|invite
 特長	te4chang2	-	special|strong point
 特點	te4dian3	-	special|point
+牽制	qian1zhi4	-	pull|restrain
+牽扯	qian1che3	-	pull|drag
 牽掛	qian1gua4	Someone far away {1} tugs at your heart and {2} hangs on your mind: you worry about them.	to tug|to hang
 牽涉	qian1she4	A case {1} drags you along until you have to {2} wade in too: you are involved.	to drag|to wade into
 牽連	qian1lian2	-	to pull|to link
@@ -6587,8 +6831,11 @@
 狹小	xia2xiao3	-	narrow|small
 狹窄	xia2zhai3	-	narrow|tight
 狹隘	xia2'ai4	-	narrow|narrow
+狼吞虎嚥	lang2tun1hu3yan4	-	wolf|swallow|tiger|swallow
+狼狽	lang2bei4	Picture a {1} wolf and a clumsy {2} wolf-like beast, tangled together and tripping in the mud: a sorry figure.	wolf|wolf-like beast
 猖狂	chang1kuang2	-	ferocious|wild
 猖獗	chang1jue2	Something {1} ferocious and {2} wild, with nothing to hold it back: rampant.	ferocious|wild
+猛烈	meng3lie4	-	fierce|intense
 猛然	meng3ran2	-	sudden|-ly
 猜忌	cai1ji4	To {1} guess at others' motives and {2} resent them: suspicious distrust.	to guess|to resent
 猜想	cai1xiang3	-	to guess|to think
@@ -6610,6 +6857,7 @@
 獎金	jiang3jin1	-	prize|money
 獎項	jiang3xiang4	-	prize|item
 獨一無二	du2yi1wu2'er4	{1} Alone, just {2} one, and {3} no {4} two to match it: unique.	alone|one|no|two
+獨佔	du2zhan4	-	alone|occupy
 獨到	du2dao4	Standing {1} alone, you {2} reach a point of insight nobody else has: original.	alone|to reach
 獨創	du2chuang4	-	own|to create
 獨占	du2zhan4	-	alone|to occupy
@@ -6684,9 +6932,12 @@
 理念	li3nian4	-	reason|idea
 理性	li3xing4	The {1} reason in your {2} nature: the clear-thinking part of you, rational.	reason|nature
 理想	li3xiang3	{2} Imagine things as {1} reason says they should be: an ideal.	reason|to imagine
+理所當然	li3suo3dang1ran2	By {1} reason, this is {2} what {3} ought to be {4} so: only to be expected.	reason|what|ought to|so
 理智	li3zhi4	-	reason|wisdom
 理會	li3hui4	-	heed|grasp
 理由	li3you2	-	reason|cause
+理直氣壯	li3zhi2qi4zhuang4	When your {1} reasons are {2} straight, your {3} breath comes out {4} strong: bold, knowing you are right.	reason|straight|breath|strong
+理睬	li3cai3	-	acknowledge|notice
 理科	li3ke1	-	natural science|branch of study
 理解	li3jie3	{1} Reason it out and {2} untangle it: to understand.	reason|to untie
 理論	li3lun4	-	reason|to argue
@@ -6726,8 +6977,11 @@
 生平	sheng1ping2	Picture {1} life laid out as one {2} level road from start to end: a person's whole life.	life|level
 生怕	sheng1pa4	-	intensely|to fear
 生意	sheng1yi5	{2} Ideas for making a {1} living: business.	living|idea
+生態	sheng1tai4	-	life|state
 生成	sheng1cheng2	-	arise|become
+生效	sheng1xiao4	-	produce|effect
 生日	sheng1ri4	-	born|day
+生機	sheng1ji1	Picture bare ground where {1} life gets its {2} chance and green shoots burst out: vitality, hope of survival.	life|chance
 生死	sheng1si3	-	life|death
 生殖	sheng1zhi2	-	to give birth|to breed
 生氣	sheng1qi4	Picture your chest {1} producing {2} anger like steam: to get angry.	to produce|anger
@@ -6735,11 +6989,16 @@
 生活費	sheng1huo2fei4	-	life|to live|expenses
 生涯	sheng1ya2	Picture your {1} life as a long beach with a far {2} edge; all you do along the way there is your career.	life|edge
 生火	sheng1huo3	-	to light|fire
+生物	sheng1wu4	-	living|thing
+生理	sheng1li3	-	life|workings
 生產	sheng1chan3	-	to bear|to produce
+生疏	sheng1shu1	-	unfamiliar|distant
 生病	sheng1bing4	-	to get|illness
 生硬	sheng1ying4	Like {1} raw, unworked material that is still {2} hard: stiff and awkward.	raw|hard
 生肖	sheng1xiao4	The animal your {1} birth year {2} resembles: zodiac animal.	birth|resemble
+生育	sheng1yu4	-	give birth|raise
 生詞	sheng1ci2	-	unfamiliar|word
+生鏽	sheng1xiu4	-	develop|rust
 生長	sheng1zhang3	-	be born|grow
 產值	chan3zhi2	-	to produce|value
 產品	chan3pin3	-	to produce|goods
@@ -6774,6 +7033,7 @@
 由此可見	you2ci3ke3jian4	-	from|this|can|to see
 由此看來	you2ci3kan4lai2	{1} From {2} this spot, {3} look at what {4} comes into view: judging from this.	from|this|to look|to come
 由衷	you2zhong1	-	from|inner heart
+申報	shen1bao4	-	declare|report
 申請	shen1qing3	-	to state|to request
 申辦	shen1ban4	{1} State your case to be the one to {2} run it: you apply or bid.	to state|to run
 申領	shen1ling3	-	to request|to receive
@@ -6797,6 +7057,8 @@
 留心	liu2xin1	Picture telling your {2} mind to {1} stay right here: being careful and paying attention.	to stay|mind
 留念	liu2nian4	-	keep|remembrance
 留意	liu2yi4	Let your {2} thoughts {1} stay on something, and you take note of it.	to stay|thoughts
+留戀	liu2lian4	-	stay|love
+留神	liu2shen2	-	keep|attention
 留言	liu2yan2	-	leave|words
 畜牧	xu4mu4	-	to raise|to herd
 畢業	bi4ye4	-	to finish|studies
@@ -6861,6 +7123,7 @@
 疫苗	yi4miao2	Picture {1} an epidemic stopped by putting {2} a tiny young sprout of it into your arm: a vaccine.	epidemic|sprout
 疲倦	pi2juan4	-	weary|tired
 疲勞	pi2lao2	-	weary|exertion
+疲憊	pi2bei4	-	weary|exhausted
 疲憊不堪	pi2bei4bu4kan1	So weary {1} and worn out {2} that you can not {3} bear {4} one more step: exhausted.	weary|worn out|not|bear
 疼愛	teng2'ai4	-	cherish|love
 疼痛	teng2tong4	-	to hurt|ache
@@ -6928,6 +7191,7 @@
 發現	fa1xian4	You {1} uncover it and it {2} appears: to discover.	to uncover|to appear
 發生	fa1sheng1	-	to emerge|to arise
 發病	fa1bing4	-	to break out|illness
+發瘋	fa1feng1	-	break out in|madness
 發票	fa1piao4	-	to issue|receipt
 發育	fa1yu4	-	develop|grow
 發脾氣	fa1pi2qi4	Picture {3} air boiling up in your {2} spleen until you {1} let it out: to lose your temper.	to let out|spleen|air
@@ -6971,17 +7235,22 @@
 皮帶	pi2dai4	-	leather|belt
 皮球	pi2qiu2	-	leather|ball
 皮膚	pi2fu1	-	skin|skin
+皮革	pi2ge2	-	skin|tanned hide
 皮鞋	pi2xie2	-	leather|shoe
 皺紋	zhou4wen2	-	to wrinkle|line
+盆地	pen2di4	-	basin|land
 盈利	ying2li4	-	full|profit
 益處	yi4chu5	-	benefit|point
 盒子	he2zi5	-	box|noun suffix
 盒飯	he2fan4	-	box|rice meal
 盛大	sheng4da4	-	lavish|big
+盛情	sheng4qing2	-	abundant|kindness
 盛會	sheng4hui4	-	grand|gathering
 盛氣凌人	sheng4qi4ling2ren2	Picture a boss so {1} full of haughty {2} airs that he {3} bullies the other {4} people in the room: overbearing.	full|airs|to bully|people
+盛產	sheng4chan3	-	abundantly|produce
 盛行	sheng4xing2	-	widely|spread
 盛裝	sheng4zhuang1	-	splendid|clothes
+盛開	sheng4kai1	-	in full glory|bloom
 盜版	dao4ban3	-	stolen|edition
 盜竊	dao4qie4	-	rob|steal
 盟友	meng2you3	-	pledge|friend
@@ -6989,6 +7258,7 @@
 盡可能	jin4ke3neng2	-	utmost|can|be able
 盡情	jin4qing2	Spend your {2} feelings until they are {1} used up: do it as much as you like.	to exhaust|feeling
 盡量	jin4liang4	-	to the full|capacity
+盡頭	jin4tou2	-	utmost|end
 監察	jian1cha2	-	to supervise|to inspect
 監控	jian1kong4	-	to watch over|to control
 監測	jian1ce4	-	to watch|to measure
@@ -6998,6 +7268,7 @@
 監視	jian1shi4	-	to oversee|to watch
 監護	jian1hu4	-	to watch over|to protect
 盤子	pan2zi5	-	tray|noun suffix
+盤旋	pan2xuan2	-	coil|revolve
 盤算	pan2suan4	Think of setting out coins on a {1} tray to {2} calculate what you can afford: working out a plan.	tray|calculate
 目不轉睛	mu4bu4zhuan3jing1	Your {1} eyes are so fixed that you do {2} not even {3} turn an {4} eyeball: unable to look away.	eyes|not|turn|eyeball
 目中無人	mu4zhong1wu2ren2	Look {2} in a snob's {1} eyes and you find {3} no other {4} person there: everyone is beneath notice.	eyes|in|no|person
@@ -7007,6 +7278,7 @@
 目標	mu4biao1	The {2} mark your {1} eye is fixed on: a target.	eye|mark
 目的	mu4di4	What your {1} eye is fixed on, the {2} target: the aim.	eye|target
 目的地	mu4di4di4	Your {1} eye on the {2} target, the {3} place you're heading: destination.	eye|target|place
+目睹	mu4du3	-	eye|witness
 目瞪口呆	mu4deng4kou3dai1	A shocked face: the {1} eyes {2} stare wide and the {3} mouth hangs {4} dumbly open: stunned.	eyes|stare wide|mouth|dumbly
 目錄	mu4lu4	-	item|record
 盲人	mang2ren2	-	blind|person
@@ -7062,6 +7334,7 @@
 盼望	pan4wang4	-	to long for|to gaze
 省事	sheng3shi4	-	to save|trouble
 省得	sheng3de5	-	save|verb suffix
+省會	sheng3hui4	-	province|main city
 省略	sheng3lve4	-	omit|leave out
 省錢	sheng3qian2	-	save|money
 眉毛	mei2mao5	-	eyebrow|hair
@@ -7130,6 +7403,7 @@
 睡袋	shui4dai4	-	sleep|bag
 睡覺	shui4jiao4	-	to sleep|sleep
 督促	du1cu4	-	supervise|urge
+瞄準	miao2zhun3	-	aim|accurate
 瞧不起	qiao2bu4qi3	You {1} look at them, and your gaze will {2} {3} rise to their level: you look down on them.	to look|not|to rise
 瞬間	shun4jian1	-	blink|moment
 瞭解	liao3jie3	-	to know|to grasp
@@ -7150,6 +7424,7 @@
 短暫	duan3zan4	-	short|temporary
 短期	duan3qi1	-	short|period
 短片	duan3pian4	-	short|film
+短缺	duan3que1	-	short|lack
 短處	duan3chu4	-	short|point
 短褲	duan3ku4	-	short|pants
 矮小	ai3xiao3	-	short|small
@@ -7158,12 +7433,14 @@
 石膏	shi2gao1	Think of {1} stone ground into a thick {2} paste that sets hard around a broken arm: plaster.	stone|paste
 石頭	shi2tou5	-	stone|noun suffix
 砂糖	sha1tang2	-	grains|sugar
+砍伐	kan3fa2	-	chop|cut down
 研發	yan2fa1	-	research|develop
 研究	yan2jiu1	You {1} grind at a problem and {2} probe it deeply: research.	to grind|to probe
 研究所	yan2jiu1suo3	-	research|research|institute
 研究生	yan2jiu1sheng1	-	to grind|to investigate|student
 研製	yan2zhi4	-	to research|to make
 研討	yan2tao3	-	to study|to discuss
+破例	po4li4	-	break|rule
 破壞	po4huai4	-	to break|to ruin
 破案	po4'an4	-	to break|case
 破滅	po4mie4	Think of a dream that can break {1} like glass and go out {2} like a candle flame: it is shattered.	break|go out
@@ -7190,6 +7467,8 @@
 碰見	peng4jian4	-	to bump|to see
 碰釘子	peng4ding1zi5	Picture asking a favor and walking smack into a nail {2}{3}: a hard bump {1} sends you back, turned down.	bump into|nail|noun ending
 確保	que4bao3	-	sure|to protect
+確信	que4xin4	-	certain|believe
+確切	que4qie4	-	accurate|precise
 確定	que4ding4	-	sure|fixed
 確實	que4shi2	-	certain|real
 確立	que4li4	-	firm|to set up
@@ -7201,14 +7480,17 @@
 磁帶	ci2dai4	-	magnetic|tape
 磁盤	ci2pan2	-	magnetic|disk
 磋商	cuo1shang1	-	deliberate|discuss
+磨合	mo2he2	Picture two new gears that {1} grind against each other until they {2} fit together: breaking in.	grind|fit together
 磨損	mo2sun3	-	wear|damage
 磨難	mo2nan4	Picture life as a millstone that {1} grinds you down with one {2} disaster after another: a trial.	grind|disaster
 礁石	jiao1shi2	-	reef|rock
 礙事	ai4shi4	-	block|matter
 礦工	kuang4gong1	-	mine|worker
 礦泉水	kuang4quan2shui3	-	mineral|spring|water
+礦產	kuang4chan3	-	mineral|product
 礦藏	kuang4cang2	Picture {1} ore that the earth keeps {2} stored away, waiting to be dug up: mineral resources.	ore|stored away
 示威	shi4wei1	-	show|power
+示意	shi4yi4	-	show|meaning
 示範	shi4fan4	-	show|model
 社交	she4jiao1	-	society|contact
 社區	she4qu1	-	society|area
@@ -7231,6 +7513,7 @@
 神仙	shen2xian1	-	god|immortal
 神奇	shen2qi2	-	divine|strange
 神情	shen2qing2	-	look|feeling
+神態	shen2tai4	-	expression|manner
 神氣	shen2qi4	Full of {1} spirit and putting on {2} airs: looking impressive, or cocky.	spirit|airs
 神秘	shen2mi4	-	divine|secret
 神經	shen2jing1	Thin {2} channels carrying the body's {1} spirit, its signals: nerves.	spirit|channel
@@ -7244,6 +7527,7 @@
 禁不住	jin1bu5zhu4	Try to {1} endure it and hold {3} firm, but you do {2} not manage: you can't help it.	to endure|not|firmly
 禁令	jin4ling4	-	to prohibit|order
 禁區	jin4qu1	-	forbidden|area
+禁忌	jin4ji4	-	prohibit|shun
 禁止	jin4zhi3	-	to ban|to stop
 禍害	huo4hai4	-	misfortune|harm
 福利	fu2li4	Perks that bring {1} happiness and a {2} benefit: employee benefits.	happiness|advantage
@@ -7252,15 +7536,18 @@
 禮儀	li3yi2	-	courtesy|ceremony
 禮品	li3pin3	-	gift|article
 禮堂	li3tang2	-	ceremony|hall
+禮尚往來	li3shang4wang3lai2	Picture {1} courtesy as a ball people {2} prize, sure to {3} go across and {4} come back: politeness returned for politeness.	courtesy|prize|go|come
 禮拜	li3bai4	Picture the {1} ritual of {2} bowing at worship, held once every week: worship, or a week.	ritual|to bow
 禮拜天	Li3bai4tian1	A {1} ritual, {2} bowing, on the {3} day: Sunday.	ritual|to bow|day
 禮服	li3fu2	-	ceremony|clothes
 禮物	li3wu4	A {2} thing you give out of {1} courtesy: a gift.	courtesy|thing
+禮節	li3jie2	-	courtesy|rules
 禮貌	li3mao4	-	courtesy|manner
 禾苗	he2miao2	-	grain|seedling
 秀美	xiu4mei3	-	graceful|beautiful
 秀麗	xiu4li4	-	graceful|beautiful
 私下	si1xia4	Think of {1} private words passed {2} under the table: in private.	private|under
+私事	si1shi4	-	private|matter
 私人	si1ren2	-	private|person
 私家車	si1jia1che1	-	private|family|car
 私心	si1xin1	A {2} heart set only on {1} private gain: selfish motives.	private|heart
@@ -7333,16 +7620,22 @@
 空中	kong1zhong1	-	sky|in
 空兒	kong4r5	-	free|-r suffix
 空前	kong1qian2	-	empty|before
+空前絕後	kong1qian2jue2hou4	Picture an {1} empty road {2} before it and a road {3} cut off {4} after it: one of a kind, unmatched.	empty|before|cut off|after
 空地	kong4di4	-	empty|ground
+空想	kong1xiang3	-	empty|think
 空曠	kong1kuang4	-	empty|vast
 空氣	kong1qi4	Picture the {2} gas that fills a room that looks {1} empty: air.	empty|gas
+空洞	kong1dong4	-	empty|hole
+空白	kong4bai2	-	empty|blank
 空蕩蕩	kong1dang4dang4	A room {1} empty and {2} vast and {3} vast again: nothing in it, utterly empty.	empty|vast|vast
+空虛	kong1xu1	-	empty|empty
 空調	kong1tiao2	-	air|adjust
 空談	kong1tan2	-	empty|talk
 空軍	kong1jun1	-	air|military
 空運	kong1yun4	-	air|to transport
 空閒	kong4xian2	-	free|leisure
 空間	kong1jian1	-	empty|between
+空隙	kong4xi4	-	empty|crack
 空難	kong1nan4	-	air|disaster
 穿上	chuan1shang5	-	to wear|on
 穿小鞋	chuan1xiao3xie2	You are made to {1} wear {2} small, tight {3} shoes: someone makes life hard for you.	wear|small|shoe
@@ -7367,14 +7660,19 @@
 窘迫	jiong3po4	-	distressed|pressed
 窟窿	ku1long5	-	hole|cavity
 窮人	qiong2ren2	-	poor|person
+竅門	qiao4men2	Find the one small {1} hole that works as a {2} door into the problem: the knack.	hole|door
 竊取	qie4qu3	-	secretly|take
 竊賊	qie4zei2	-	to steal|thief
+立交橋	li4jiao1qiao2	-	raised|crossing|bridge
 立刻	li4ke4	Done while you {1} stand, within a single {2} moment: right away.	stand|moment
 立功	li4gong1	-	to establish|achievement
 立即	li4ji2	-	right away|at once
 立國	li4guo2	-	to found|country
 立場	li4chang3	-	to stand|place
+立方	li4fang1	Picture a {2} square on the floor made to {1} stand up into a solid block: a cube.	stand|square
 立方米	li4fang1mi3	Picture a {2} square made to {1} stand up off the floor as a box, each edge one {3} meter long: a cubic meter.	to stand|square|meter
+立足	li4zu2	-	stand|foot
+立體	li4ti3	Unlike a flat picture, it can {1} stand up as a solid {2} body: three-dimensional.	stand|body
 站住	zhan4zhu4	-	stand|firmly
 站立	zhan4li4	-	stand|stand
 站臺	zhan4tai2	-	station|platform
@@ -7442,6 +7740,7 @@
 算起來	suan4qi3lai2	-	reckon|verb ending|verb ending
 管制	guan3zhi4	-	to control|to restrain
 管子	guan3zi5	-	tube|noun suffix
+管家	guan3jia1	-	manage|household
 管教	guan3jiao4	-	manage|teach
 管理	guan3li3	-	to run|to put in order
 管理費	guan3li3fei4	-	manage|run|fee
@@ -7466,6 +7765,7 @@
 範圍	fan4wei2	-	bounds|enclosure
 範疇	fan4chou2	-	pattern|class
 篇幅	pian1fu5	The width {2} of a written piece {1}: how much room it takes up on the printed page.	written piece|width
+篩選	shai1xuan3	-	sieve|select
 簇擁	cu4yong1	-	cluster|to surround
 簡介	jian3jie4	-	brief|introduce
 簡便	jian3bian4	-	simple|convenient
@@ -7484,6 +7784,7 @@
 簽名	qian1ming2	-	sign|name
 簽字	qian1zi4	-	sign|writing
 簽約	qian1yue1	-	sign|contract
+簽署	qian1shu3	-	sign|sign
 簽訂	qian1ding4	-	sign|conclude
 簽證	qian1zheng4	A {1} signed {2} proof that you may enter: a visa.	to sign|proof
 簾子	lian2zi5	-	hanging screen|noun suffix
@@ -7498,6 +7799,7 @@
 籍貫	ji2guan4	-	register|native place
 籠子	long2zi5	-	cage|noun suffix
 籠統	long3tong3	Throw one big {1} cover over everything and {2} gather it into one lump: broad and vague, no details.	cover|to gather
+籠罩	long3zhao4	-	envelop|cover
 米粉	mi3fen3	-	rice|flour
 米飯	mi3fan4	-	rice|meal
 粉刷	fen3shua1	Picture {2} brushing a wall with white {1} powder: to whitewash or paint it.	powder|to brush
@@ -7581,10 +7883,12 @@
 紊亂	wen3luan4	-	tangled|disorder
 納入	na4ru4	-	to take in|to enter
 納悶	na4men4	You {1} take in a strange fact and it sits there making you {2} gloomy: puzzled.	to take in|gloomy
+納悶兒	na4men4r5	Picture a question you {1} keep in until you feel {2} stifled by it (plus the {3} -r suffix): puzzled.	keep in|stifled|-r suffix
 納稅	na4shui4	-	to pay|tax
 納稅人	na4shui4ren2	-	to pay|tax|person
 紐帶	niu3dai4	Picture a {1} knot and a {2} band holding two sides together: a bond.	knot|band
 紐扣	niu3kou4	-	button|to fasten
+紐扣兒	niu3kou4r5	-	button|fastener|-r suffix
 純樸	chun2pu3	-	pure|plain
 純淨水	chun2jing4shui3	-	pure|clean|water
 純潔	chun2jie2	-	pure|clean
@@ -7614,6 +7918,7 @@
 細胞	xi4bao1	-	tiny|sac
 細膩	xi4ni4	-	fine|smooth
 細菌	xi4jun1	-	tiny|germ
+紳士	shen1shi4	-	gentry|scholar
 終場	zhong1chang3	-	end|session
 終於	zhong1yu2	Everything comes {2} at the {1} end: finally.	end|at
 終止	zhong1zhi3	-	end|stop
@@ -7654,6 +7959,7 @@
 絕望	jue2wang4	-	cut off|hope
 絕緣	jue2yuan2	-	cut off|ties
 絕跡	jue2ji4	Every {2} trace has been {1} cut off: gone for good.	cut off|trace
+絡繹不絕	luo4yi4bu4jue2	Visitors come {1} linked and {2} strung out, in a line that does {3} not {4} break: an endless stream.	linked|strung out|not|break
 給予	ji3yu3	-	supply|give
 絮叨	xu4dao5	Picture talk packed like {1} padding, with yet more {2} chatter on top: someone long-winded.	padding|chatter
 統一	tong3yi1	-	to unite|one
@@ -7803,6 +8109,7 @@
 纖維	xian1wei2	-	fine|strand
 纜車	lan3che1	-	cable|vehicle
 缺乏	que1fa2	-	to lack|lacking
+缺口	que1kou3	-	missing|opening
 缺失	que1shi1	-	to lack|to lose
 缺少	que1shao3	-	lack|few
 缺席	que1xi2	-	lack|seat
@@ -7838,6 +8145,7 @@
 美景	mei3jing3	-	beautiful|scenery
 美洲	Mei3zhou1	-	America|continent
 美滋滋	mei3zi1zi1	So pleased {1} that you savor the flavor {2}, then savor the flavor {3} all over again: elated.	pleased|flavor|flavor
+美滿	mei3man3	-	happy|complete
 美術	mei3shu4	-	beautiful|art
 美觀	mei3guan1	-	beautiful|look
 美金	mei3jin1	-	American|money
@@ -7856,6 +8164,7 @@
 羽絨服	yu3rong2fu2	-	feather|down|clothes
 翅膀	chi4bang3	-	wing|wing
 翌日	yi4ri4	-	next|day
+習俗	xi2su2	-	habit|popular ways
 習慣	xi2guan4	-	to practice|accustomed
 習題	xi2ti2	-	practice|question
 翠綠	cui4lv4	-	bluish-green|green
@@ -7901,6 +8210,7 @@
 老鼠	lao3shu3	-	prefix|rat
 考卷	kao3juan4	-	exam|paper
 考取	kao3qu3	-	exam|get
+考古	kao3gu3	-	investigate|ancient
 考場	kao3chang3	-	exam|hall
 考察	kao3cha2	-	to inspect|to examine
 考慮	kao3lv4	-	to examine|to ponder
@@ -7941,6 +8251,7 @@
 聘用	pin4yong4	-	hire|use
 聘請	pin4qing3	-	hire|invite
 聚會	ju4hui4	-	to gather|meeting
+聚精會神	ju4jing1hui4shen2	-	gather|energy|focus|mind
 聚集	ju4ji2	-	to gather|to gather
 聚餐	ju4can1	-	to gather|meal
 聞名	wen2ming2	Your {2} name is {1} heard everywhere: famous.	to hear|name
@@ -7948,6 +8259,7 @@
 聯合國	Lian2he2guo2	-	to join|to unite|country
 聯想	lian2xiang3	-	connect|think
 聯手	lian2shou3	-	join|hand
+聯歡	lian2huan1	-	join|joy
 聯盟	lian2meng2	-	join|alliance
 聯結	lian2jie2	-	to unite|to tie
 聯絡	lian2luo4	-	join|link
@@ -7956,10 +8268,12 @@
 聯賽	lian2sai4	-	league|contest
 聯邦	lian2bang1	-	united|states
 聰明	cong1ming5	-	keen|bright
+聲勢	sheng1shi4	-	fame|power
 聲明	sheng1ming2	Putting your {1} voice on record to {2} make clear where you stand: a statement.	voice|to make clear
 聲望	sheng1wang4	Picture a {1} voice that carries far, praising someone people {2} look up to: that is reputation.	voice|to look up to
 聲稱	sheng1cheng1	-	to voice|to state
 聲調	sheng1diao4	-	sound|tune
+聲譽	sheng1yu4	-	fame|reputation
 聲音	sheng1yin1	-	sound|noise
 聳立	song3li4	-	tower|stand
 職位	zhi2wei4	-	job|seat
@@ -7983,6 +8297,7 @@
 聽講	ting1jiang3	-	to listen|lecture
 聽起來	ting1qi5lai5	-	hear|rise|come
 聾人	long2ren2	-	deaf|person
+聾啞	long2ya3	-	deaf|mute
 肆無忌憚	si4wu2ji4dan4	-	unrestrained|no|fear|dread
 肇事	zhao4shi4	-	to start|incident
 肉體	rou4ti3	-	flesh|body
@@ -8042,6 +8357,7 @@
 能量	neng2liang4	-	energy|amount
 脂肪	zhi1fang2	-	fat|animal fat
 脆弱	cui4ruo4	-	brittle|weak
+脈搏	mai4bo2	-	blood vessel|beat
 脈絡	mai4luo4	-	veins|network
 脊梁	ji3liang2	-	spine|beam
 脖子	bo2zi5	-	neck|noun suffix
@@ -8095,6 +8411,7 @@
 臥室	wo4shi4	-	to lie down|room
 臥房	wo4fang2	-	to lie down|room
 臥鋪	wo4pu4	-	lie down|bunk
+臨床	lin2chuang2	Medicine done where you {1} face the patient's {2} bed, not a lab bench: clinical.	face|bed
 臨時	lin2shi2	Arranged only when the {2} time is {1} close at hand: last-minute, or temporary.	close to|time
 臨街	lin2jie1	-	facing|street
 臨近	lin2jin4	-	to be close|near
@@ -8148,6 +8465,7 @@
 至今	zhi4jin1	-	until|now
 至少	zhi4shao3	Count down until you {1} reach only a {2} few: at least.	to reach|few
 至於	zhi4yu2	-	to come|to
+至此	zhi4ci3	-	up to|this
 至關重要	zhi4guan1zhong4yao4	At the {1} most critical {2} pass on a road, holding the gate is a {3} weighty job, badly {4} needed: vital.	most|key pass|weighty|needed
 致使	zhi4shi3	-	to lead to|to make
 致力	zhi4li4	Think of {1} sending all your {2} strength toward one goal: devoting yourself to it.	to send|strength
@@ -8182,6 +8500,7 @@
 興高采烈	xing4gao1cai3lie4	Your {1} mood goes {2} high, your {3} spirit {4} blazing: in high spirits.	mood|high|spirit|intense
 舉一反三	ju3yi1fan3san1	You {1} cite {2} one case, and your mind {3} turns it over to find {4} three: learning one thing and grasping many.	cite|one|infer|three
 舉世無雙	ju3shi4wu2shuang1	Search the {1} whole {2} world and there is still {3} no {4} equal: unrivaled.	whole|world|no|equal
+舉世矚目	ju3shi4zhu3mu4	-	whole|world|gaze|eye
 舉世聞名	ju3shi4wen2ming2	{1} All the {2} world has {3} heard your {4} name: world-famous.	whole|world|heard|name
 舉例	ju3li4	-	to raise|example
 舉動	ju3dong4	-	to raise|to move
@@ -8190,6 +8509,7 @@
 舉措	ju3cuo4	A {1} move made to {2} put matters in order: a step or measure.	move|to arrange
 舉止	ju3zhi3	Picture how you {1} raise your hand and {2} stop your feet: your manner.	raise|stop
 舉行	ju3xing2	{1} Raise an event up and {2} carry it out: to hold a meeting or a ceremony.	to raise|to carry out
+舉足輕重	ju3zu2qing1zhong4	When a giant can {1} lift one {2} foot and tip the scale {3} light or {4} heavy, every step counts: a critical role.	lift|foot|light|heavy
 舉辦	ju3ban4	{1} Raise an event up and {2} set it up to run: to hold.	to raise|to set up
 舉重	ju3zhong4	-	to lift|heavy
 舌頭	she2tou5	-	tongue|noun suffix
@@ -8216,12 +8536,14 @@
 船隻	chuan2zhi1	-	ship|measure word
 艦艇	jian4ting3	-	warship|boat
 良好	liang2hao3	-	good|good
+良心	liang2xin1	-	good|heart
 良性	liang2xing4	-	good|nature
 良機	liang2ji1	-	good|chance
 艱巨	jian1ju4	-	hard|huge
 艱苦	jian1ku3	-	hard|bitter
 艱苦奮鬥	jian1ku3fen4dou4	Through {1} difficult, {2} bitter days you {3} strive and {4} fight on: working hard against the odds.	difficult|bitter|to strive|to fight
 艱辛	jian1xin1	-	difficult|toilsome
+艱鉅	jian1ju4	-	difficult|huge
 艱險	jian1xian3	-	difficult|dangerous
 艱難	jian1nan2	-	hard|hard
 色彩	se4cai3	-	color|color
@@ -8230,6 +8552,7 @@
 艷麗	yan4li4	-	glamorous|beautiful
 芒果	mang2guo3	-	sound only|fruit
 芝士	zhi1shi4	-	sound only|sound only
+芝麻	zhi1ma5	-	sesame|sesame
 芬芳	fen1fang1	-	fragrance|fragrant
 芭蕾	ba1lei3	-	sound only|sound only
 芯片	xin1pian4	A {1} core made as a {2} thin slice: the computer chip inside a device.	core|thin slice
@@ -8252,10 +8575,13 @@
 苗頭	miao2tou5	A tiny sprout {1} breaking the soil, a thing {2} you can just spot: the first sign of what is coming.	sprout|noun suffix
 苛刻	ke1ke4	-	harsh|cruel
 苛責	ke1ze2	-	harsh|to blame
+若干	ruo4gan1	-	such|number
 苦力	ku3li4	Picture all your {2} strength spent on work that leaves only a {1} bitter taste: hard toil.	bitter|strength
 苦工	ku3gong1	-	hard|labor
 苦心	ku3xin1	Think of all the {1} painful worry a {2} heart goes through for someone: painstaking effort.	painful|heart
 苦惱	ku3nao3	Picture {1} bitter feelings piling up with {2} vexation: distress.	bitter|vexation
+苦澀	ku3se4	-	bitter|astringent
+苦盡甘來	ku3jin4gan1lai2	-	bitter|end|sweet|come
 苦笑	ku3xiao4	-	bitter|smile
 苦練	ku3lian4	-	painfully|to drill
 苦衷	ku3zhong1	A {1} bitter pain kept deep in your {2} inner feelings: a trouble you cannot tell.	bitter|inner feelings
@@ -8268,9 +8594,12 @@
 英鎊	Ying1bang4	-	Britain|pound
 英雄	ying1xiong2	-	hero|brave
 茂密	mao4mi4	-	lush|dense
+茂盛	mao4sheng4	-	lush|thriving
 茄子	qie2zi5	-	eggplant|noun suffix
 茅臺	mao2tai2	Picture {1} rushes growing thick around a stone {2} terrace where jars of fiery liquor are stored: Moutai.	rushes|terrace
 茅臺酒	mao2tai2jiu3	Picture {1} rushes growing thick around a stone {2} terrace stacked with jars of {3} liquor: the famous Moutai.	rushes|terrace|liquor
+茫然	mang2ran2	-	at a loss|adverb ending
+茫茫	mang2mang2	-	vast|vast
 茶具	cha2ju4	-	tea|utensil
 茶會	cha2hui4	-	tea|gathering
 茶葉	cha2ye4	-	tea|leaf
@@ -8294,6 +8623,7 @@
 莊園	zhuang1yuan2	Picture a {1} farmstead with {2} gardens spreading all around it: a manor estate.	farmstead|gardens
 莊稼	zhuang1jia5	-	village|crops
 莊重	zhuang1zhong4	-	solemn|serious
+莫名其妙	mo4ming2qi2miao4	Something so odd that you {1} cannot even {2} name what {3} its {4} mystery is: baffling.	cannot|name|its|mystery
 莫過於	mo4guo4yu2	Picture a record bar: {1} no rival can {2} go beyond it or jump higher {3} than it. Nothing can surpass it.	none|go beyond|than
 莫非	mo4fei1	A detective eyes the last suspect: {1} none of the others did it, so if {2} not him, who? Could it be?	none|not
 菊花	ju2hua1	-	chrysanthemum|flower
@@ -8308,6 +8638,7 @@
 華語	Hua2yu3	-	Chinese|language
 華麗	hua2li4	-	splendid|beautiful
 萌發	meng2fa1	-	to sprout|to put out
+萌芽	meng2ya2	-	bud|sprout
 萍水相逢	ping2shui3xiang1feng2	Picture two bits of duckweed {1} adrift on the water {2}, brushing each other {3} as they meet {4}: strangers coming together by chance.	duckweed|water|each other|meet
 萎縮	wei3suo1	-	wither|shrink
 萬一	wan4yi1	One in {1} ten thousand, only {2} one: just in case.	ten thousand|one
@@ -8326,6 +8657,7 @@
 落差	luo4cha1	-	drop|difference
 落後	luo4hou4	-	to fall|behind
 落得	luo4de5	-	to fall|particle
+落成	luo4cheng2	Picture the last beam {1} dropping into place and the building {2} complete: construction finished.	drop|complete
 落戶	luo4hu4	Think of a family that comes to {1} settle in a new town as one more {2} household on the street: they settle there.	to settle|household
 落選	luo4xuan3	-	to fall|to choose
 落魄	luo4po4	Picture a person whose {2} spirit has {1} dropped to the ground: down and out.	to fall|spirit
@@ -8359,6 +8691,8 @@
 蓋章	gai4zhang1	-	stamp|seal
 蓬勃	peng2bo2	Plants growing {1} bushy and wild, all {2} thriving at once: vigorous, flourishing.	bushy|thriving
 蓮子	lian2zi3	-	lotus|seed
+蔑視	mie4shi4	-	scorn|look at
+蔓延	man4yan2	-	vine|extend
 蔚藍	wei4lan2	-	deep, rich|blue
 蔬菜	shu1cai4	-	vegetable|greens
 蕩漾	dang4yang4	-	to sway|to ripple
@@ -8376,6 +8710,7 @@
 藏匿	cang2ni4	-	to hide|to conceal
 藏品	cang2pin3	-	to collect|item
 藏身	cang2shen1	-	to hide|body
+藐視	miao3shi4	-	scorn|look at
 藝人	yi4ren2	-	art|person
 藝術	yi4shu4	-	art|skill
 藤椅	teng2yi3	-	rattan|chair
@@ -8394,6 +8729,7 @@
 蘋果	ping2guo3	-	apple|fruit
 蘑菇	mo2gu5	-	mushroom|mushroom
 蘿蔔	luo2bo5	-	radish|radish
+虐待	nve4dai4	-	cruel|treat
 虔誠	qian2cheng2	-	reverent|sincere
 處事	chu3shi4	-	to handle|affairs
 處分	chu3fen4	-	to deal with|to apportion
@@ -8419,6 +8755,8 @@
 號子	hao4zi5	-	call|noun suffix
 號碼	hao4ma3	-	mark|number
 號稱	hao4cheng1	Giving itself a grand {1} title and {2} calling itself the best, true or not: to claim to be.	title|to call
+虧待	kui1dai4	-	shortchange|treat
+虧損	kui1sun3	-	lose money|loss
 虧本	kui1ben3	-	lose|capital
 蚊子	wen2zi5	-	mosquito|noun suffix
 蚊帳	wen2zhang4	-	mosquito|curtain
@@ -8434,6 +8772,7 @@
 融入	rong2ru4	-	melt|enter
 融化	rong2hua4	-	melt|become
 融合	rong2he2	-	melt|join
+融洽	rong2qia4	-	blend|in accord
 螞蟻	ma3yi3	-	ant|ant
 螺絲	luo2si1	Picture a shell's {1} spiral groove cut along a thin metal {2} thread: a screw.	spiral|thread
 蟲子	chong2zi5	-	bug|noun suffix
@@ -8554,6 +8893,7 @@
 製成	zhi4cheng2	-	make|become
 製造	zhi4zao4	-	to make|to build
 複印	fu4yin4	-	to copy|to print
+複合	fu4he2	-	multiple|combine
 複習	fu4xi2	Go over your {2} study {1} again: to review.	again|to study
 複製	fu4zhi4	-	to repeat|to make
 複雜	fu4za2	-	layered|mixed
@@ -8634,6 +8974,7 @@
 親戚	qin1qi5	-	kin|relative
 親手	qin1shou3	-	own|hand
 親朋好友	qin1peng2hao3you3	-	relative|friend|good|friend
+親熱	qin1re4	-	close|warm
 親生	qin1sheng1	-	own|birth
 親眼	qin1yan3	-	own|eye
 親自	qin1zi4	-	personal|self
@@ -8641,6 +8982,7 @@
 親近	qin1jin4	-	intimate|near
 覺得	jue2de5	-	to feel|suffix
 覺悟	jue2wu4	-	to awaken|to realize
+覺醒	jue2xing3	-	become aware|wake up
 觀光	guan1guang1	-	to view|scenery
 觀察	guan1cha2	-	to watch|to examine
 觀念	guan1nian4	-	to view|thought
@@ -8650,6 +8992,7 @@
 觀測	guan1ce4	-	observe|survey
 觀看	guan1kan4	-	observe|watch
 觀眾	guan1zhong4	-	viewing|crowd
+觀賞	guan1shang3	-	watch|enjoy
 觀點	guan1dian3	-	to view|point
 角度	jiao3du4	-	angle|degree
 角色	jue2se4	-	role|type
@@ -8864,11 +9207,16 @@
 請問	qing3wen4	-	to ask|to ask
 請坐	qing3zuo4	-	please|to sit
 請客	qing3ke4	-	to invite|guest
+請帖	qing3tie3	-	invite|card
 請教	qing3jiao4	-	request|teach
+請柬	qing3jian3	-	invite|card
 請求	qing3qiu2	-	to ask|to seek
+請示	qing3shi4	-	request|instruction
 請進	qing3jin4	-	please|to enter
 諒解	liang4jie3	-	forgive|understand
+論壇	lun4tan2	-	discussion|platform
 論文	lun4wen2	-	discussion|writing
+論證	lun4zheng4	-	argue|prove
 論述	lun4shu4	-	discuss|state
 論點	lun4dian3	-	discussion|point
 諮詢	zi1xun2	-	consult|inquire
@@ -8878,17 +9226,21 @@
 諸如此類	zhu1ru2ci3lei4	-	all|like|this|kind
 諾言	nuo4yan2	-	to promise|words
 謀害	mou2hai4	-	plot|harm
+謀求	mou2qiu2	-	plan|seek
 謀生	mou2sheng1	-	to seek|livelihood
 謊言	huang3yan2	-	lie|words
 謊話	huang3hua4	-	lie|talk
 謎團	mi2tuan2	Picture a riddle {1} wound up into a tangled ball {2} that nobody can unwind: an enigma.	riddle|ball
 謎底	mi2di3	Take a riddle {1} and dig down to its very bottom {2}: there lies the answer.	riddle|bottom
+謎語	mi2yu3	-	riddle|words
 謙虛	qian1xu1	A {1} modest person keeps the mind {2} empty, with room to learn more: humble.	modest|empty
+謙遜	qian1xun4	-	modest|humble
 講價	jiang3jia4	-	discuss|price
 講學	jiang3xue2	-	to speak|learning
 講座	jiang3zuo4	Come back to the same {2} seat for each {1} lecture: a lecture series.	lecture|seat
 講理	jiang3li3	-	to talk|reason
 講究	jiang3jiu5	Someone who {1} stresses it and {2} looks into every detail: to be particular about.	to stress|to look into
+講義	jiang3yi4	The pages a teacher hands out to {1} explain the {2} meaning of a course: teaching materials.	explain|meaning
 講習	jiang3xi2	-	to lecture|to practice
 講解	jiang3jie3	-	to speak|to explain
 講話	jiang3hua4	-	to speak|talk
@@ -8908,6 +9260,7 @@
 證明	zheng4ming2	-	to prove|clear
 證書	zheng4shu1	-	proof|document
 譏笑	ji1xiao4	-	mock|laugh
+識別	shi2bie2	-	recognize|distinguish
 識字	shi2zi4	-	recognize|characters
 警告	jing3gao4	-	alert|tell
 警報	jing3bao4	-	to warn|report
@@ -8918,6 +9271,7 @@
 警覺	jing3jue2	-	alert|to sense
 警車	jing3che1	-	police|vehicle
 警鐘	jing3zhong1	-	warning|bell
+譬如	pi4ru2	-	for example|such as
 譬如說	pi4ru2shuo1	-	to illustrate|such as|to say
 議員	yi4yuan2	-	to discuss|member
 議定	yi4ding4	-	to discuss|to settle
@@ -8925,6 +9279,7 @@
 議程	yi4cheng2	What a meeting will {1} discuss, laid out as a step-by-step {2} procedure: the agenda.	to discuss|procedure
 議論	yi4lun4	-	to discuss|opinion
 議題	yi4ti2	-	discuss|topic
+譴責	qian3ze2	-	condemn|blame
 護士	hu4shi5	A {2} trained person who {1} protects the sick: nurse.	protect|trained person
 護照	hu4zhao4	Picture a document that {1} protects you abroad and works as your {2} permit to travel: a passport.	to protect|permit
 護理	hu4li3	Picture a nurse who {1} guards a patient and {2} manages their daily care: nursing.	to guard|to manage
@@ -8961,6 +9316,7 @@
 豆漿	dou4jiang1	-	bean|liquid
 豆腐	dou4fu5	-	bean|curd
 豆製品	dou4zhi4pin3	-	bean|made|product
+豈有此理	qi3you3ci3li3	{1} How can there {2} be {3} this sort of {4} logic: outrageous!	how|be|this|logic
 豐厚	feng1hou4	-	abundant|generous
 豐富	feng1fu4	-	abundant|rich
 豐富多彩	feng1fu4duo1cai3	Picture a {1} bursting, {2} rich scene with {3} many {4} colors in it: richly colorful.	abundant|rich|many|colors
@@ -8977,6 +9333,7 @@
 負有	fu4you3	-	to bear|to have
 負責	fu4ze2	-	to carry|duty
 負責人	fu4ze2ren2	-	to bear|duty|person
+負面	fu4mian4	-	negative|side
 財力	cai2li4	-	money|power
 財務	cai2wu4	-	money|affairs
 財團	cai2tuan2	-	wealth|group
@@ -8986,6 +9343,7 @@
 財產	cai2chan3	-	wealth|estate
 財經	cai2jing1	-	finance|economics
 貢獻	gong4xian4	-	tribute|offer
+貧乏	pin2fa2	-	poor|lacking
 貧困	pin2kun4	-	poor|hardship
 貧富	pin2fu4	-	poor|rich
 貧民	pin2min2	-	poor|people
@@ -9089,18 +9447,22 @@
 走過場	zou3guo4chang3	Picture an actor who does nothing but {1} walk and {2} pass across the {3} stage: going through the motions.	walk|pass|stage
 走道	zou3dao4	-	walk|path
 走開	zou3kai1	-	walk|away
+起伏	qi3fu2	-	rise|fall
 起來	qi3lai5	-	to rise|to come
 起初	qi3chu1	-	start|first
 起到	qi3dao4	-	to bring about|to reach
 起勁	qi3jin4	When your {2} energy is {1} rising, you throw yourself into things: enthusiastic.	rising|energy
 起床	qi3chuang2	-	to rise|bed
 起步	qi3bu4	-	to start|step
+起源	qi3yuan2	-	start|source
 起火	qi3huo3	-	start|fire
 起碼	qi3ma3	-	starting|number
 起程	qi3cheng2	-	to set out|journey
+起草	qi3cao3	-	start|draft
 起訴	qi3su4	-	initiate|sue
 起跑線	qi3pao3xian4	-	to start|to run|line
 起飛	qi3fei1	-	to rise|to fly
+起鬨	qi3hong4	-	start|uproar
 起點	qi3dian3	-	start|point
 趁早	chen4zao3	-	take advantage of|early
 趁機	chen4ji1	-	take advantage of|opportunity
@@ -9130,6 +9492,7 @@
 趕快	gan3kuai4	-	hurry|fast
 趕緊	gan3jin3	You {1} hurry and keep the schedule {2} tight: hurriedly.	hurry|tight
 趕赴	gan3fu4	-	to hurry|to go to, attend
+趣味	qu4wei4	-	interest|flavor
 趨勢	qu1shi4	The way things {1} hurry along with {2} momentum: a trend.	to hurry|momentum
 趨於	qu1yu2	-	move toward|to
 足以	zu2yi3	-	enough|to
@@ -9153,6 +9516,7 @@
 跨國	kua4guo2	-	to straddle|country
 跨越	kua4yue4	-	to stride|to cross
 路上	lu4shang5	-	road|on
+路人	lu4ren2	-	road|person
 路口	lu4kou3	-	road|opening
 路子	lu4zi5	Picture the {1} road you take to get something done, with a {2} noun suffix to make it a thing: a way of doing it.	road|noun suffix
 路段	lu4duan4	-	road|section
@@ -9245,6 +9609,7 @@
 輝煌	hui1huang2	-	radiance|brilliant
 輩子	bei4zi5	-	lifetime|noun suffix
 輪子	lun2zi5	-	wheel|noun suffix
+輪廓	lun2kuo4	Picture the rim of a {1} wheel, a single line that gives its whole shape: the {2} outline.	wheel|outline
 輪換	lun2huan4	-	take turns|swap
 輪椅	lun2yi3	-	wheel|chair
 輪流	lun2liu2	Like a {1} rotating wheel, the job keeps {2} flowing to the next person: to take turns.	rotate|flow
@@ -9317,6 +9682,7 @@
 農具	nong2ju4	-	farming|tool
 農場	nong2chang3	-	farming|place
 農夫	nong2fu1	-	farming|man
+農曆	nong2li4	-	farming|calendar
 農村	nong2cun1	-	farming|village
 農業	nong2ye4	-	farming|industry
 農民	nong2min2	-	farming|people
@@ -9325,6 +9691,7 @@
 農田	nong2tian2	-	farming|field
 農藥	nong2yao4	-	farm|chemical
 迄今	qi4jin1	-	up to|now
+迄今為止	qi4jin1wei2zhi3	-	until|now|as|end
 迅速	xun4su4	-	fast|quick
 迎來	ying2lai2	-	welcome|come
 迎合	ying2he2	Picture {1} greeting someone, then reshaping yourself to {2} fit what they like: to cater to them.	to greet|to fit
@@ -9338,8 +9705,10 @@
 近視	jin4shi4	-	near|to see
 返回	fan3hui2	-	return|return
 返還	fan3huan2	-	back|to give back
+迫不及待	po4bu4ji2dai4	So {1} pressed by excitement that one can {2} not {3} manage to {4} wait: too eager to hold back.	pressed|not|manage to|wait
 迫使	po4shi3	-	force|cause
 迫切	po4qie4	-	pressing|urgent
+迫害	po4hai4	-	oppress|harm
 迭起	die2qi3	-	repeatedly|to arise
 迴避	hui2bi4	-	turn away|avoid
 迴響	hui2xiang3	A {2} sound that {1} circles back to you: an echo, or a response.	to circle back|sound
@@ -9347,6 +9716,7 @@
 迷信	mi2xin4	-	deluded|believe
 迷失	mi2shi1	-	stray|lose
 迷宮	mi2gong1	Picture getting {1} lost in a {2} palace of endless rooms: a maze.	lost|palace
+迷惑	mi2huo5	-	bewilder|confuse
 迷惑不解	mi2huo4bu4jie3	-	bewildered|confused|not|understand
 迷戀	mi2lian4	Someone {1} lost in what they {2} love, unable to leave it: infatuated.	lost|to love
 迷糊	mi2hu5	-	confuse|muddled
@@ -9388,6 +9758,7 @@
 逃走	tao2zou3	-	to escape|to leave
 逃跑	tao2pao3	-	to escape|to run
 逃避	tao2bi4	-	escape|avoid
+逆行	ni4xing2	-	against|go
 逍遙	xiao1yao2	You {1} roam {2} far away with nothing holding you back: free and unfettered.	to roam|far away
 透徹	tou4che4	-	through|thorough
 透支	tou4zhi1	Picture someone who {2} draws money {1} right through the bottom of the account: an overdraft.	right through|to draw money
@@ -9456,8 +9827,10 @@
 造福	zao4fu2	-	to create|good fortune
 造紙術	zao4zhi3shu4	-	to make|paper|technique
 連任	lian2ren4	-	in a row|to hold office
+連同	lian2tong2	-	join|together
 連夜	lian2ye4	The day's business runs {1} straight on into the {2} night without a break: that very night.	straight on|night
 連帶	lian2dai4	Picture one thing {1} joined to another and {2} dragged along with it: involved, jointly affected.	to join|to bring along
+連年	lian2nian2	-	in a row|year
 連忙	lian2mang2	One {2} busy action {1} joined straight to the next: promptly.	joined|busy
 連接	lian2jie1	-	to join|to connect
 連滾帶爬	lian2gun3dai4pa2	Picture a panicked escape that is {1} both a {2} roll {3} and a {4} crawl: stumbling and scrambling away.	both|to roll|and|to crawl
@@ -9468,6 +9841,7 @@
 連繫	lian2xi4	-	to link|to connect
 連續	lian2xu4	-	to link|to continue
 連續劇	lian2xu4ju4	A {3} drama that {1} links up and {2} continues, episode after episode: TV series.	linked|continuing|drama
+連鎖	lian2suo3	-	link|chain
 連鎖店	lian2suo3dian4	-	linked|chain|shop
 逮捕	dai4bu3	-	catch|catch
 週年	zhou1nian2	-	cycle|year
@@ -9620,6 +9994,8 @@
 遵守	zun1shou3	-	to follow|to keep
 遵循	zun1xun2	-	obey|follow
 遵照	zun1zhao4	You {1} obey the rule and act {2} according to it: in accordance with.	obey|according to
+遷就	qian1jiu4	You {1} shift from your own position and {2} move toward theirs: to give in and accommodate.	shift|move toward
+遷徙	qian1xi3	-	shift|move
 遷移	qian1yi2	-	to move|to shift
 選修	xuan3xiu1	-	choose|study
 選手	xuan3shou3	The {2} person who was {1} picked to compete: a contestant.	picked|person
@@ -9644,6 +10020,7 @@
 遺留	yi2liu2	-	to leave behind|to remain
 遺願	yi2yuan4	-	left behind|wish
 遺體	yi2ti3	-	left behind|body
+遼闊	liao2kuo4	-	far|broad
 避免	bi4mian3	-	to avoid|to escape
 避孕	bi4yun4	-	to avoid|pregnancy
 避暑	bi4shu3	-	avoid|heat
@@ -9707,6 +10084,7 @@
 酌情	zhuo2qing2	-	to weigh|situation
 酌量	zhuo2liang2	A host {1} pouring wine judges the right {2} for each cup: using discretion.	to pour|amount
 配件	pei4jian4	-	fitting|item
+配偶	pei4'ou3	-	matched|mate
 配備	pei4bei4	-	allot|equip
 配合	pei4he2	{1} Match your moves and {2} join in: to coordinate.	to match|to join
 配套	pei4tao4	-	to match|set
@@ -9720,6 +10098,7 @@
 酒樓	jiu3lou2	A {2} building of several floors where {1} wine flows at feasts: a big restaurant.	wine|building
 酒水	jiu3shui3	Everything on the menu from {1} liquor to plain {2} water: drinks of all kinds.	liquor|water
 酒精	jiu3jing1	-	wine|essence
+酒館	jiu3guan3	-	wine|shop
 酒鬼	jiu3gui3	A {2} ghost haunted by {1} liquor: a drunkard.	liquor|ghost
 酗酒	xu4jiu3	-	drunken|alcohol
 酣暢	han1chang4	Drinking {1} deep until all is {2} free and easy: unrestrained, carefree.	deeply drunk|free
@@ -9747,6 +10126,7 @@
 釀造	niang4zao4	-	to ferment|to make
 釋放	shi4fang4	-	to free|to let go
 里程	li3cheng2	-	distance|journey
+里程碑	li3cheng2bei1	-	mile|journey|stone marker
 重中之重	zhong4zhong1zhi1zhong4	Take the {1} weighty matters; {2} among them, the one {3} of most {4} weight comes first: top priority.	weighty|among|of|weight
 重任	zhong4ren4	-	heavy|duty
 重傷	zhong4shang1	-	serious|wound
@@ -9840,6 +10220,7 @@
 錯過	cuo4guo4	{1} Get it wrong and let it {2} pass by: to miss.	wrong|to pass
 鍋子	guo1zi5	-	pot|noun suffix
 鍛鍊	duan4lian4	Treat your body like metal: {1} forge it, {2} refine it: to work out.	to forge|to refine
+鍥而不捨	qie4'er2bu4she3	{1} Carve at the stone a little every day {2} and do {3} not {4} give up: to persevere.	carve|and|not|give up
 鍵盤	jian4pan2	-	key|board
 鎖定	suo3ding4	-	to lock|to fix
 鎮壓	zhen4ya1	-	to suppress|to press
@@ -9890,6 +10271,7 @@
 門診	men2zhen3	Patients walk in at the {1} door for an {2} exam, with no bed: outpatient service.	door|examination
 門路	men2lu4	Knowing which door {1} to knock at and which road {2} to take: the way in, the right connection.	door|road
 門鈴	men2ling2	-	door|bell
+閃爍	shan3shuo4	-	flash|glitter
 閃耀	shan3yao4	-	to flash|bright
 閃電	shan3dian4	-	flash|electricity
 閉塞	bi4se4	-	shut|blocked
@@ -9916,6 +10298,8 @@
 開心	kai1xin1	A {2} heart thrown {1} open: happy.	open|heart
 開戶	kai1hu4	-	to open|account
 開拓	kai1tuo4	-	to open|to expand
+開採	kai1cai3	-	open up|gather
+開支	kai1zhi1	-	pay out|pay out
 開放	kai1fang4	-	to open|to release
 開明	kai1ming2	-	open|bright
 開會	kai1hui4	-	to hold|meeting
@@ -9938,7 +10322,9 @@
 開辦	kai1ban4	-	open|set up
 開通	kai1tong1	-	open|pass through
 開銷	kai1xiao1	Picture {1} opening the purse to {2} spend: expenses.	to open|to spend
+開闊	kai1kuo4	-	open|broad
 開關	kai1guan1	One button to {1} open the way for the power and {2} close it off again: a switch.	to open|to close
+開闢	kai1pi4	-	open|open up
 開除	kai1chu2	{1} Open the door and {2} remove someone from the group: to expel.	to open|to remove
 開頭	kai1tou2	-	start|head
 開飯	kai1fan4	-	to start|meal
@@ -10051,6 +10437,7 @@
 陽光	yang2guang1	-	sun|light
 陽性	yang2xing4	-	yang, positive|quality
 陽臺	yang2tai2	-	sun|platform
+隆重	long2zhong4	-	grand|weighty
 隊伍	dui4wu3	-	team|ranks
 隊員	dui4yuan2	-	team|member
 隊形	dui4xing2	-	team|shape
@@ -10136,6 +10523,7 @@
 難以置信	nan2yi3zhi4xin4	A tale so wild that it is hard {1} to {2} place {3} any trust {4} in it: incredible.	hard|to|place|trust
 難免	nan2mian3	-	hard|to escape
 難受	nan2shou4	-	hard|to bear
+難堪	nan2kan1	-	hard|to endure
 難度	nan2du4	-	hard|degree
 難得	nan2de2	-	hard|to get
 難得一見	nan2de2yi1jian4	A sight so hard {1} to get {2} that even one {3} look {4} is a treat: rarely seen.	hard|to get|one|look
@@ -10145,6 +10533,7 @@
 難為情	nan2wei2qing2	Your feelings {3} make it hard {1} to act {2} natural: you are embarrassed.	hard|to act|feelings
 難看	nan2kan4	-	hard|to look at
 難聽	nan2ting1	-	hard|to hear
+難能可貴	nan2neng2ke3gui4	{1} Difficult, yet someone {2} can do it: that is {3} worth {4} prizing, rare and admirable.	difficult|can|worth|prizing
 難處	nan2chu5	Picture a friend stuck in a {1} difficult {2} place with no easy way out: trouble.	difficult|place
 難說	nan2shuo1	-	hard|to say
 難過	nan2guo4	A {1} hard time to {2} get through: sad.	hard|to get through
@@ -10162,11 +10551,13 @@
 零下	ling2xia4	-	zero|below
 零件	ling2jian4	-	odd bits|piece
 零售	ling2shou4	-	piecemeal|sell
+零星	ling2xing1	Picture {1} loose bits sprinkled like {2} stars across the sky: scattered, here and there.	loose bits|star
 零用錢	ling2yong4qian2	-	odd bits|to spend|money
 零花錢	ling2hua1qian2	-	small sums|to spend|money
 零錢	ling2qian2	-	odd bits|money
 零食	ling2shi2	-	odd bits|food
 雷同	lei2tong2	Picture {1} thunder rumbling and every echo coming back {2} the same: identical.	thunder|same
+雷達	lei2da2	-	sound only|sound only
 電信	dian4xin4	-	electric|message
 電力	dian4li4	-	electricity|power
 電動	dian4dong4	-	electric|to move
@@ -10213,6 +10604,8 @@
 霸佔	ba4zhan4	-	tyrant|to occupy
 霸道	ba4dao4	-	tyrant|way
 靈巧	ling2qiao3	-	nimble|skillful
+靈感	ling2gan3	Picture a {1} spirit brushing past, so that you {2} sense a new idea: creative inspiration.	spirit|sense
+靈敏	ling2min3	-	keen|quick
 靈機一動	ling2ji1yi1dong4	Your {1} clever {2} wits give {3} one {4} stir, and a bright idea strikes.	clever|wits|one|to stir
 靈活	ling2huo2	-	nimble|lively
 靈通	ling2tong1	News that is {1} quick and {2} gets through to you: fast, plentiful news, and someone well informed.	quick|to get through
@@ -10233,6 +10626,7 @@
 非得	fei1dei3	Skipping it is {1} not an option; you {2} have to: must.	not|have to
 非法	fei1fa3	-	non-|law
 非洲	Fei1zhou1	-	Africa|continent
+靠攏	kao4long3	-	move near|gather in
 靠近	kao4jin4	-	to approach|near
 面前	mian4qian2	-	face|front
 面向	mian4xiang4	-	face|toward
@@ -10320,12 +10714,15 @@
 頒發	ban1fa1	-	confer|issue
 頓時	dun4shi2	-	at once|moment
 領事	ling3shi4	An official sent abroad to {1} lead the {2} affairs of their citizens there: a consul.	to lead|affairs
+領事館	ling3shi4guan3	Someone {1} takes charge of your {2} affairs abroad from this {3} building: a consulate.	take charge|affairs|building
 領先	ling3xian1	-	to lead|first
 領取	ling3qu3	-	receive|take
 領土	ling3tu3	-	ruled|land
 領域	ling3yu4	-	territory|area
 領導	ling3dao3	-	to lead|to direct
 領帶	ling3dai4	-	neck|band
+領悟	ling3wu4	-	grasp|realize
+領會	ling3hui4	-	grasp|understand
 領略	ling3lve4	Go and see a place for yourself, {1} take in even its {2} outline, and you have had a real taste of it: to appreciate.	to take in|outline
 領袖	ling3xiu4	Like the {1} collar and {2} sleeves that stand out on a robe, the one who stands out in front: a leader.	collar|sleeve
 領軍	ling3jun1	-	to lead|army
@@ -10345,6 +10742,7 @@
 頸椎	jing3zhui1	-	neck|vertebra
 頸部	jing3bu4	-	neck|part
 頹廢	tui2fei4	A spirit {1} crumbling like an old wall, {2} discarded and left to rot: decadent, dejected.	crumbling|discarded
+頻率	pin2lv4	-	frequent|rate
 頻繁	pin2fan2	-	frequent|numerous
 頻道	pin2dao4	-	frequency|channel
 頻頻	pin2pin2	-	frequent|frequent
@@ -10412,6 +10810,7 @@
 風餐露宿	feng1can1lu4su4	Picture {2} eating in the {1} wind and {4} sleeping under the {3} dew: roughing it.	wind|to eat|dew|to sleep
 颱風	tai2feng1	-	typhoon|wind
 颳風	gua1feng1	-	to blow|wind
+飄揚	piao1yang2	-	float|flutter
 飆升	biao1sheng1	Picture a price {2} rising on a {1} gale: it soars.	gale|to rise
 飛彈	fei1dan4	-	flying|projectile
 飛往	fei1wang3	-	to fly|toward
@@ -10465,6 +10864,7 @@
 餡兒	xian4r5	-	filling|noun suffix
 餵養	wei4yang3	-	to feed|to raise
 饅頭	man2tou5	-	steamed bun|noun suffix
+饒恕	rao2shu4	-	spare|forgive
 首先	shou3xian1	-	first|first
 首創	shou3chuang4	-	first|create
 首席	shou3xi2	The person in the {1} first {2} seat at the table: the chief one.	first|seat
@@ -10510,7 +10910,9 @@
 騙子	pian4zi5	-	to cheat|noun suffix
 騷亂	sao1luan4	-	disturbance|disorder
 騷動	sao1dong4	-	to disturb|to move
+騷擾	sao1rao3	-	disturb|disturb
 驅動	qu1dong4	-	urge on|move
+驅逐	qu1zhu2	-	drive out|chase
 驕傲	jiao1'ao4	-	proud|haughty
 驗收	yan4shou1	-	to inspect|to accept
 驗證	yan4zheng4	-	to check|to prove
@@ -10609,7 +11011,10 @@
 鬧著玩兒	nao4zhe5wan2r5	-	fool around|ongoing|to play|suffix
 鬧鐘	nao4zhong1	-	noisy|clock
 鬼怪	gui3guai4	-	ghost|strange
+魄力	po4li4	-	spirit|strength
 魅力	mei4li4	-	charm|power
+魔術	mo2shu4	-	magic|art
+魔鬼	mo2gui3	-	demon|ghost
 魯莽	lu3mang3	-	crude|reckless
 鮮奶	xian1nai3	-	fresh|milk
 鮮明	xian1ming2	-	vivid|clear
@@ -10637,8 +11042,11 @@
 麵條兒	mian4tiao2r5	-	flour|strip|noun suffix
 麵粉	mian4fen3	-	flour|powder
 麻將	ma2jiang4	-	sound only|sound only
+麻木	ma2mu4	-	numb|wooden
 麻煩	ma2fan5	Tangled {1} hemp is a {2} bother to deal with: trouble.	hemp|bother
+麻痺	ma2bi4	-	numb|numbness
 麻辣	ma2la4	-	numbing|spicy hot
+麻醉	ma2zui4	-	numb|intoxicated
 麻雀	ma2que4	-	speckled|sparrow
 黃昏	huang2hun1	-	yellow|dusk
 黃河	Huang2He2	-	yellow|river
@@ -10646,6 +11054,7 @@
 黃色	huang2se4	-	yellow|color
 黃豆	huang2dou4	-	yellow|bean
 黃金	huang2jin1	-	yellow|gold
+黎明	li2ming2	Picture the {1} dark sky turning {2} bright: dawn.	dark|bright
 黑名單	hei1ming2dan1	-	black|name|list
 黑夜	hei1ye4	-	black|night
 黑客	hei1ke4	A dark {1}, uninvited guest {2} slipping into your computer: a hacker.	shady|guest
@@ -10682,4 +11091,6 @@
 鼻孔	bi2kong3	-	nose|hole
 鼻涕	bi2ti4	-	nose|mucus
 齊全	qi2quan2	-	all present|complete
+齊心協力	qi2xin1xie2li4	-	united|heart|join|strength
 龍舟	long2zhou1	-	dragon|boat
+龐大	pang2da4	-	huge|big
