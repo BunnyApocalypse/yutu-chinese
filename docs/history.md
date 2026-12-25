@@ -169,7 +169,7 @@ Agreed with the owner on 2026-10-18. **The first release** means the first users
 
 **Potential big jobs** (listed for the owner on 2026-12-25, who asked for them to be noted; none planned or agreed yet, each needs its own go-ahead):
 
-- **The word tips' character senses checked against the dictionaries** (11,096 words). A trial of 100 on 2026-12-25 found 4 words with a clearly wrong or unsupported sense and 4 arguable ones; a script's match to CC-CEDICT misses about half of them, so a full run should go by character (`local/senses-check/README.md`). Nothing in `data/` changed yet.
+- **The word tips' character senses checked against the dictionaries: run on 2026-12-25, the owner to choose.** All 11,096 words read by character (five Claude agents, sorted by Claude; no native speaker). Fixed, as the owner asked: 現場, 還好, 事情, and 軍 in 冠軍, 亞軍, 季軍 (季軍's tip reworded with it); committed, not pushed. **Waiting for the owner:** 85 words with a clearly wrong sense and 62 arguable ones, none with a tip (`local/senses-check/full/review.md`; put in with `apply.mjs`). Another 202 words have a tip built on the literal sense on purpose (利潤 "moisten"), so they are best left. 老實, 老實說 and 說老實話 give 老 three senses, to be settled together.
 - **The stroke-order audit's 2,278 characters** whose stroke classes differ, not looked at ("Open, small", "Stroke orders").
 - **`review.js` split into modes** (#6 of the architecture review, "Coming up"), before the next big feature in Review or Learn.
 - **The TBCL list, then notes and tips for its new words** ("Nice to have"): first check its license and count the words HSK and TOCFL don't have.
