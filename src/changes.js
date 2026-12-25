@@ -13,6 +13,21 @@ import { formatDate } from './text.js';
 
 export const CHANGES = [
   {
+    id: '2026-12-25',
+    items: [
+      'Words now show their part of speech, such as "noun" or "verb": with the meaning on cards, and on the word\'s page. A Meaning card shows it with the answer. Turn it off in Settings › Chinese.',
+      'Fix: if importing a backup fails, the app now tells you why and whether anything was changed, instead of freezing.',
+    ],
+    it: [
+      'Le parole ora mostrano la parte del discorso, come "nome" o "verbo": con il significato sulle carte, e nella pagina della parola. Una carta Significato la mostra con la risposta. Disattivala in Impostazioni › Cinese.',
+      'Correzione: se l\'importazione di un backup non riesce, l\'app ora ti dice perché e se qualcosa è cambiato, invece di bloccarsi.',
+    ],
+    de: [
+      'Wörter zeigen jetzt ihre Wortart, etwa „Nomen“ oder „Verb“: bei der Bedeutung auf Karten und auf der Seite des Worts. Eine Bedeutungskarte zeigt sie mit der Antwort. Ausschalten kannst du das unter Einstellungen › Chinesisch.',
+      'Korrektur: Wenn der Import einer Sicherung fehlschlägt, sagt dir die App jetzt, warum und ob etwas geändert wurde, statt einzufrieren.',
+    ],
+  },
+  {
     id: '2026-12-21',
     items: [
       'Review from the keyboard: on a Meaning or Pinyin card, Enter or Space shows the answer and goes on, and 1 to 4 grade it as before.',
