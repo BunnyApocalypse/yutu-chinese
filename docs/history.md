@@ -167,9 +167,9 @@ Agreed with the owner on 2026-10-18. **The first release** means the first users
 - **A mascot**, mainly for the streaks screen (the owner, 2026-10-18): a bunny, commissioned from an artist, happy or sad with the streak.
 - **A page explaining the design** (the owner, 2026-12-10), from `docs/learning-research.md`: in the app or on the site (the owner's choice then); not started.
 
-**Potential big jobs** (listed for the owner on 2026-12-25, who asked for them to be noted; none planned or agreed yet, each needs its own go-ahead):
+**Potential big jobs** (listed for the owner on 2026-12-25, who asked for them to be noted; the first is done, the others not planned or agreed yet, each needs its own go-ahead):
 
-- **The word tips' character senses checked against the dictionaries: run on 2026-12-25, the owner to choose.** All 11,096 words read by character (five Claude agents, sorted by Claude; no native speaker). Fixed, as the owner asked: 現場, 還好, 事情, and 軍 in 冠軍, 亞軍, 季軍 (季軍's tip reworded with it), then the 85 clearly wrong ones without a tip; committed, not pushed. **Waiting for the owner:** 62 arguable ones, none with a tip (`local/senses-check/full/proposed-arguable.tsv`; put in with `apply.mjs`). Another 202 words have a tip built on the literal sense on purpose (利潤 "moisten"), so they are best left. 老實, 老實說 and 說老實話 give 老 three senses, to be settled together.
+- **The word tips' character senses checked against the dictionaries: done on 2026-12-25** (committed, not pushed). All 11,096 words read by character (five Claude agents, sorted by Claude, chosen by the owner; no native speaker). 144 words' senses changed (`local/senses-check/`, its `README.md`), 季軍's tip reworded with its. Left as they were: 9 arguable ones (助手, 新手, 火速, 敏感, 揣測, 預測, 陷害, 不平, 品質) and 202 words whose tip is built on the literal sense on purpose (利潤 "moisten"). **Open:** 老實, 老實說 and 說老實話 give 老 three senses, to be settled together.
 - **The stroke-order audit's 2,278 characters** whose stroke classes differ, not looked at ("Open, small", "Stroke orders").
 - **`review.js` split into modes** (#6 of the architecture review, "Coming up"), before the next big feature in Review or Learn.
 - **The TBCL list, then notes and tips for its new words** ("Nice to have"): first check its license and count the words HSK and TOCFL don't have.

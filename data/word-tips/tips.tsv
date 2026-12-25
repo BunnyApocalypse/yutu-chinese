@@ -365,11 +365,11 @@
 中外	zhong1wai4	-	China|foreign
 中央	zhong1yang1	-	center|middle
 中學	zhong1xue2	-	middle|school
-中學生	zhong1xue2sheng1	-	middle|study|one who
+中學生	zhong1xue2sheng1	-	middle|school|one who
 中小學	zhong1xiao3xue2	-	middle|elementary|school
 中年	zhong1nian2	-	middle|years
 中庸	zhong1yong1	Stay in the {1} middle, never extreme, and you end up {2} ordinary: the golden mean.	middle|ordinary
-中心	zhong1xin1	-	middle|heart
+中心	zhong1xin1	-	middle|center
 中性	zhong1xing4	-	middle|nature
 中文	Zhong1wen2	Picture the {2} writing of the {1} middle land: the Chinese language.	middle|writing
 中斷	zhong1duan4	-	middle|break off
@@ -506,7 +506,7 @@
 亡羊補牢	wang2yang2bu3lao2	You {1} lose a {2} sheep, then {3} mend the {4} pen: late, but still worth doing.	lose|sheep|mend|pen
 交付	jiao1fu4	-	to hand over|to give
 交代	jiao1dai4	Before you leave, you {1} hand over the job to whoever will {2} take over, and brief them: to hand over, to explain.	hand over|take over
-交叉	jiao1cha1	-	cross|fork
+交叉	jiao1cha1	-	cross|cross
 交友	jiao1you3	-	to make|friend
 交往	jiao1wang3	Two people who {1} befriend and keep {2} going to see each other: to associate with, or to date.	to befriend|to go
 交情	jiao1qing5	Think of the {2} feeling that grows from {1} dealings with someone: friendship.	dealings|feeling
@@ -840,7 +840,7 @@
 保存	bao3cun2	-	to protect|to keep
 保守	bao3shou3	-	to keep|to guard
 保安	bao3'an1	-	to protect|safe
-保密	bao3mi4	-	to protect|secret
+保密	bao3mi4	-	to keep|secret
 保持	bao3chi2	-	to keep|to hold
 保暖	bao3nuan3	-	keep|warm
 保留	bao3liu2	{1} protect it so it can {2} stay put: to keep.	to protect|to stay
@@ -1022,7 +1022,7 @@
 傳說	chuan2shuo1	A story {1} passed on by word of mouth, {2} told again and again: a legend.	to pass on|to tell
 傳輸	chuan2shu1	-	pass on|transport
 傳送	chuan2song4	-	to pass on|to send
-傳達	chuan2da2	-	pass on|reach
+傳達	chuan2da2	-	pass on|to communicate
 傳遞	chuan2di4	-	pass on|deliver
 債券	zhai4quan4	-	debt|certificate
 債務	zhai4wu4	-	debt|affair
@@ -1378,7 +1378,7 @@
 出局	chu1ju2	-	to go out|game
 出山	chu1shan1	-	to leave|mountain
 出差	chu1chai1	-	out|errand
-出席	chu1xi2	-	to go out|seat
+出席	chu1xi2	-	appear|seat
 出廠	chu1chang3	-	to leave|factory
 出息	chu1xi5	Picture a child as savings that will {1} yield {2} interest year after year: future prospects.	yield|interest
 出手	chu1shou3	Your {2} hand reaches {1} out to act, to spend or to give: to take action.	out|hand
@@ -2132,7 +2132,7 @@
 名氣	ming2qi5	A {1} name with a certain {2} aura around it: a reputation.	name|aura
 名片	ming2pian4	-	name|card
 名牌	ming2pai2	-	famous|brand
-名牌兒	ming2pai2r5	-	name|brand|-r suffix
+名牌兒	ming2pai2r5	-	famous|brand|-r suffix
 名稱	ming2cheng1	-	name|name
 名義	ming2yi4	-	name|meaning
 名聲	ming2sheng1	How far your {1} name travels as {2} sound on people's lips: reputation.	name|sound
@@ -2623,7 +2623,7 @@
 報社	bao4she4	-	newspaper|office
 報章	bao4zhang1	-	newspaper|writings
 報答	bao4da2	-	to repay|to answer
-報紙	bao4zhi3	-	report|paper
+報紙	bao4zhi3	-	newspaper|paper
 報考	bao4kao3	-	sign up|exam
 報表	bao4biao3	-	report|table
 報警	bao4jing3	-	to report|alarm
@@ -2634,7 +2634,7 @@
 場合	chang3he2	A {1} venue where people {2} come together: an occasion.	venue|come together
 場地	chang3di4	-	field|ground
 場所	chang3suo3	-	venue|place
-場景	chang3jing3	-	place|view
+場景	chang3jing3	-	scene|view
 場次	chang3ci4	-	showing|number in a series
 場面	chang3mian4	-	scene|aspect
 場館	chang3guan3	-	ground|hall
@@ -2810,8 +2810,8 @@
 大姐	da4jie3	-	big|older sister
 大媽	da4ma1	-	big|mom
 大嫂	da4sao3	-	eldest|sister-in-law
-大學	da4xue2	-	big|to study
-大學生	da4xue2sheng1	-	big|study|one who
+大學	da4xue2	-	big|school
+大學生	da4xue2sheng1	-	big|school|one who
 大宗	da4zong1	-	big|batch, lot
 大家	da4jia1	The {1} big {2} family, all of you together: everyone.	big|family
 大家庭	da4jia1ting2	-	big|home|household
@@ -3036,7 +3036,7 @@
 如醉如癡	ru2zui4ru2chi1	Listening {1} as if {2} drunk, gazing {3} as if {4} silly with delight: enthralled.	as|drunk|as|silly
 如願以償	ru2yuan4yi3chang2	Things turn out {1} as you {2} wish, {3} and so your long hope is {4} paid back in full: wish granted.	as|wish|and so|paid back
 妄想	wang4xiang3	-	wild|to think
-妒忌	du4ji4	-	jealous|to resent
+妒忌	du4ji4	-	jealous|to envy
 妖怪	yao1guai4	-	demon|strange being
 妥協	tuo3xie2	-	settled|harmonize
 妥善	tuo3shan4	-	proper|good
@@ -3110,7 +3110,7 @@
 字眼	zi4yan3	Picture the {1} words your reader's eye lands on, the {2} key points of a sentence: wording.	word|key point
 字跡	zi4ji4	-	writing|trace
 字體	zi4ti3	-	character|style
-存在	cun2zai4	-	to remain|to be at
+存在	cun2zai4	-	exist|to be at
 存心	cun2xin1	{1} Keeping it in {2} mind all along: doing it on purpose.	to keep|mind
 存摺	cun2zhe2	A {1} deposit record kept in a small {2} folded booklet: passbook.	deposit|booklet
 存放	cun2fang4	-	to keep|to put
@@ -3177,11 +3177,11 @@
 安眠藥	an1mian2yao4	-	peaceful|sleep|medicine
 安穩	an1wen3	-	peaceful|steady
 安置	an1zhi4	-	to settle|to place
-安裝	an1zhuang1	-	secure|to fit
+安裝	an1zhuang1	-	to install|to fit
 安詳	an1xiang2	-	calm|composed
 安逸	an1yi4	-	peaceful|leisurely
 安靜	an1jing4	-	peaceful|still
-安頓	an1dun4	-	calm|to put in place
+安頓	an1dun4	-	to settle|to put in place
 完了	wan2le5	-	to finish|particle
 完備	wan2bei4	-	complete|ready
 完全	wan2quan2	-	complete|whole
@@ -3195,7 +3195,7 @@
 宏偉	hong2wei3	-	grand|mighty
 宏大	hong2da4	-	grand|big
 宏觀	hong2guan1	-	large|view
-宗教	zong1jiao4	-	sect|teaching
+宗教	zong1jiao4	-	sect|religion
 宗旨	zong1zhi3	The {1} main {2} aim of a group, the one point everything follows: its guiding purpose.	main|aim
 官僚	guan1liao2	{1} Officials and their {2} colleagues, all in one office: the bureaucracy.	official|colleague
 官僚主義	guan1liao2zhu3yi4	-	official|colleague|main|doctrine
@@ -3281,7 +3281,7 @@
 宿舍	su4she4	-	to lodge|house
 寂寞	ji4mo4	-	silent|lonely
 寂靜	ji4jing4	-	silent|still
-寄託	ji4tuo1	-	lodge|entrust
+寄託	ji4tuo1	-	to entrust|entrust
 密不可分	mi4bu4ke3fen1	-	close|not|can|separate
 密切	mi4qie4	-	close|close
 密封	mi4feng1	-	tight|seal
@@ -3291,7 +3291,7 @@
 富人	fu4ren2	-	rich|person
 富含	fu4han2	-	rich|to contain
 富強	fu4qiang2	-	rich|strong
-富有	fu4you3	-	abundant|to have
+富有	fu4you3	-	rich|to have
 富翁	fu4weng1	-	rich|old man
 富裕	fu4yu4	-	rich|plentiful
 富豪	fu4hao2	-	rich|magnate
@@ -3350,7 +3350,7 @@
 寫實	xie3shi2	-	to portray|reality
 寫照	xie3zhao4	Picture an artist who {1} draws a {2} likeness of life exactly as it is: a portrayal.	to draw|likeness
 寬厚	kuan1hou4	-	broad|kind
-寬容	kuan1rong2	-	broad|tolerate
+寬容	kuan1rong2	-	lenient|tolerate
 寬度	kuan1du4	-	wide|measure
 寬廣	kuan1guang3	-	broad|wide
 寬恕	kuan1shu4	-	lenient|forgive
@@ -3423,7 +3423,7 @@
 對於	dui4yu2	-	toward|preposition
 對比	dui4bi3	-	opposite|to compare
 對準	dui4zhun3	-	to face|accurate
-對照	dui4zhao4	-	face to face|check against
+對照	dui4zhao4	-	to compare|check against
 對白	dui4bai2	Picture {1} answering back and forth in {2} spoken lines: dialogue.	to answer|spoken lines
 對稱	dui4chen4	-	facing|match
 對立	dui4li4	-	against|to stand
@@ -3457,7 +3457,7 @@
 小孩兒	xiao3hai2r5	-	small|child|small ending
 小孩子	xiao3hai2zi5	-	small|child|noun suffix
 小學	xiao3xue2	-	small|school
-小學生	xiao3xue2sheng1	-	small|study|one who
+小學生	xiao3xue2sheng1	-	small|school|one who
 小康	xiao3kang1	-	modest|comfort
 小心	xiao3xin1	Make your {2} heart {1} small and watchful: be careful.	small|heart
 小心翼翼	xiao3xin1yi4yi4	A {1} small {2} heart and {3} {4} wings folded close, as a bird tucks them in: very careful.	small|heart|wing|wing
@@ -3602,7 +3602,7 @@
 工程	gong1cheng2	{1} Labor that runs a long {2} course, step by step: an engineering project.	labor|course
 工程師	gong1cheng2shi1	An {3} expert in {1} work who plans the {2} project: an engineer.	work|project|expert
 工藝	gong1yi4	-	craft|skill
-工藝品	gong1yi4pin3	-	work|craft|article
+工藝品	gong1yi4pin3	-	craft|craft|article
 工讀	gong1du2	-	work|study
 工資	gong1zi1	-	work|money
 工錢	gong1qian2	-	work|money
@@ -4553,7 +4553,7 @@
 投票	tou2piao4	-	cast|ballot
 投稿	tou2gao3	-	to send in|manuscript
 投訴	tou2su4	-	to submit|to complain
-投資	tou2zi1	-	to throw|capital
+投資	tou2zi1	-	to put in|capital
 投身	tou2shen1	-	to throw|oneself
 投降	tou2xiang2	-	give oneself|surrender
 抗拒	kang4ju4	-	to resist|to refuse
@@ -4698,7 +4698,7 @@
 挫折	cuo4zhe2	-	to thwart|to break
 振作	zhen4zuo4	Picture a slumped person who gets {1} roused and starts to {2} act again: pulling oneself together.	to rouse|to act
 振動	zhen4dong4	-	to shake|to move
-振奮	zhen4fen4	-	to rouse|to exert
+振奮	zhen4fen4	-	to rouse|to rouse
 振興	zhen4xing1	Think of {1} shaking a sleeping thing awake until it {2} flourishes again: to revive.	to rouse|to flourish
 挺好	ting3hao3	-	quite|good
 挺拔	ting3ba2	-	straight|rise up
@@ -4838,7 +4838,7 @@
 提煉	ti2lian4	-	extract|refine
 提示	ti2shi4	-	mention|show
 提綱	ti2gang1	To {1} raise a net, you pull its {2} main rope; an outline is that rope: the main points.	raise|main rope
-提議	ti2yi4	-	put forward|discuss
+提議	ti2yi4	-	put forward|propose
 提起	ti2qi3	{1} Lift a topic {2} up for everyone to hear: to bring up, to mention.	lift|up
 提速	ti2su4	-	raise|speed
 提醒	ti2xing3	-	to bring up|to wake
@@ -4846,7 +4846,7 @@
 提高	ti2gao1	-	to raise|high
 插嘴	cha1zui3	-	to insert|mouth
 插圖	cha1tu2	-	inserted|picture
-插座	cha1zuo4	-	insert|seat
+插座	cha1zuo4	-	insert|base
 插手	cha1shou3	{1} Insert your {2} hand into other people's business: to meddle.	to insert|hand
 插曲	cha1qu3	A short tune {2} that gets inserted {1} into a play: incidental music, an episode.	to insert|tune
 插花	cha1hua1	-	to insert|flower
@@ -4947,7 +4947,7 @@
 擔子	dan4zi5	-	shoulder load|noun suffix
 擔心	dan1xin1	{1} Carrying a heavy load in your {2} heart: to worry.	to carry|heart
 擔憂	dan1you1	-	to carry|worry
-擔當	dan1dang1	-	to carry|to act as
+擔當	dan1dang1	-	to carry|bear
 擔負	dan1fu4	-	to carry|to bear
 據悉	ju4xi1	-	according to|learn
 據此	ju4ci3	-	based on|this
@@ -5028,7 +5028,7 @@
 改編	gai3bian1	-	to change|to compile
 改良	gai3liang2	-	alter|good
 改裝	gai3zhuang1	-	alter|outfit
-改觀	gai3guan1	-	to change|view
+改觀	gai3guan1	-	to change|look
 改變	gai3bian4	-	to alter|to change
 改造	gai3zao4	-	to change|to build
 改進	gai3jin4	-	to change|to advance
@@ -5044,7 +5044,7 @@
 放任	fang4ren4	{1} Let go of the reins and {2} leave things to run on their own: to indulge.	let go|leave to
 放假	fang4jia4	-	to give|vacation
 放到	fang4dao4	-	to put|to reach
-放大	fang4da4	-	let out|big
+放大	fang4da4	-	to expand|big
 放學	fang4xue2	-	to let out|school
 放寬	fang4kuan1	-	loosen|wide
 放射	fang4she4	-	send out|shoot
@@ -5217,7 +5217,7 @@
 方圓	fang1yuan2	Stake out a {1} square and a {2} circle around one spot: all the ground within that range.	square|circle
 方式	fang1shi4	-	way|pattern
 方方面面	fang1fang1mian4mian4	-	side|side|aspect|aspect
-方案	fang1'an4	-	plan|proposal
+方案	fang1'an4	-	way|proposal
 方正	fang1zheng4	-	square|upright
 方法	fang1fa3	-	way|method
 方言	fang1yan2	-	region|speech
@@ -5642,7 +5642,7 @@
 核定	he2ding4	-	to check|to settle
 核實	he2shi2	-	to check|real
 核對	he2dui4	-	to check|to match
-核心	he2xin1	-	core|heart
+核心	he2xin1	-	core|center
 核桃	he2tao5	A tree fruit with a hard stone {1} inside, like a peach {2}: a walnut.	stone|peach
 核武器	he2wu3qi4	-	nuclear|military|weapon
 核算	he2suan4	-	to check|to calculate
@@ -5748,7 +5748,7 @@
 標示	biao1shi4	-	to mark|to show
 標籤	biao1qian1	-	mark|slip
 標致	biao1zhi5	A woman who is {1} outstanding and {2} delicate to look at: pretty.	outstanding|delicate
-標記	biao1ji4	-	mark|note
+標記	biao1ji4	-	mark|mark
 標誌	biao1zhi4	-	mark|sign
 標語	biao1yu3	-	sign|words
 標題	biao1ti2	The {1} marker on top that names the {2} topic: a headline.	marker|topic
@@ -5891,7 +5891,7 @@
 正規	zheng4gui1	-	proper|rule
 正視	zheng4shi4	{1} Straight on, you {2} look at the trouble instead of turning away: facing up to it.	straight on|look at
 正負	zheng4fu4	-	positive|negative
-正面	zheng4mian4	-	right|side
+正面	zheng4mian4	-	straight on|side
 此事	ci3shi4	-	this|matter
 此刻	ci3ke4	-	this|moment
 此前	ci3qian2	-	this|before
@@ -6991,7 +6991,7 @@
 生火	sheng1huo3	-	to light|fire
 生物	sheng1wu4	-	living|thing
 生理	sheng1li3	-	life|workings
-生產	sheng1chan3	-	to bear|to produce
+生產	sheng1chan3	-	to produce|to produce
 生疏	sheng1shu1	-	unfamiliar|distant
 生病	sheng1bing4	-	to get|illness
 生硬	sheng1ying4	Like {1} raw, unworked material that is still {2} hard: stiff and awkward.	raw|hard
@@ -6999,7 +6999,7 @@
 生育	sheng1yu4	-	give birth|raise
 生詞	sheng1ci2	-	unfamiliar|word
 生鏽	sheng1xiu4	-	develop|rust
-生長	sheng1zhang3	-	be born|grow
+生長	sheng1zhang3	-	to grow|grow
 產值	chan3zhi2	-	to produce|value
 產品	chan3pin3	-	to produce|goods
 產地	chan3di4	-	produce|place
@@ -7162,10 +7162,10 @@
 登記	deng1ji4	-	to enter|record
 登錄	deng1lu4	-	to enter|record
 登陸	deng1lu4	-	step onto|land
-發作	fa1zuo4	-	to break out|to act
+發作	fa1zuo4	-	to break out|to arise
 發光	fa1guang1	-	to emit|light
 發出	fa1chu1	-	to send out|out
-發動	fa1dong4	-	to send out|to move
+發動	fa1dong4	-	to launch|to move
 發呆	fa1dai1	-	become|blank
 發射	fa1she4	-	to send out|to shoot
 發展	fa1zhan3	-	to develop|to spread out
@@ -7331,7 +7331,7 @@
 相遇	xiang1yu4	-	each other|to meet
 相配	xiang1pei4	-	each other|to match
 相關	xiang1guan1	-	each other|to connect
-盼望	pan4wang4	-	to long for|to gaze
+盼望	pan4wang4	-	to long for|to hope
 省事	sheng3shi4	-	to save|trouble
 省得	sheng3de5	-	save|verb suffix
 省會	sheng3hui4	-	province|main city
@@ -8070,10 +8070,10 @@
 總數	zong3shu4	-	total|number
 總是	zong3shi4	-	always|is
 總理	zong3li3	The {1} chief who {2} manages the whole government: the premier.	chief|to manage
-總的來說	zong3de5lai2shuo1	-	overall|linking particle|to come|to speak
+總的來說	zong3de5lai2shuo1	-	overall|linking particle|as for|to speak
 總監	zong3jian1	-	chief|supervise
 總算	zong3suan4	When it is {1} all {2} counted up in the end: at long last.	all|to count
-總結	zong3jie2	-	overall|to tie up
+總結	zong3jie2	-	to sum up|to tie up
 總統	zong3tong3	-	chief|to lead
 總經理	zong3jing1li3	-	chief|run|manage
 總而言之	zong3'er2yan2zhi1	-	overall|and|to say|it
@@ -8341,7 +8341,7 @@
 胡鬧	hu2nao4	-	recklessly|make a fuss
 胳膊	ge1bo5	-	arm|arm
 胸口	xiong1kou3	Picture the spot in the {1} chest that feels like an {2} opening in the middle: the center of the chest.	chest|opening
-胸懷	xiong1huai2	-	chest|to cherish
+胸懷	xiong1huai2	-	chest|heart
 胸有成竹	xiong1you3cheng2zhu2	Picture a {1} chest that already {2} has a {3} complete {4} bamboo standing in it: a plan all worked out.	chest|to have|complete|bamboo
 胸膛	xiong1tang2	-	chest|hollow
 胸部	xiong1bu4	-	chest|part
@@ -8454,7 +8454,7 @@
 自行	zi4xing2	Nobody sends you: you {1} yourself {2} go ahead and do it, on your own.	oneself|to go ahead
 自行車	zi4xing2che1	A {3} vehicle that {2} goes by {1} itself, no one pulling it: a bicycle.	self|to go|vehicle
 自衛	zi4wei4	-	self|to guard
-自覺	zi4jue2	-	self|to feel
+自覺	zi4jue2	-	self|to become aware
 自言自語	zi4yan2zi4yu3	-	self|speak|self|talk
 自豪	zi4hao2	-	self|proud
 自負	zi4fu4	Think of someone who {2} carries a very high opinion of {1} himself around: conceited.	self|to bear
@@ -8753,7 +8753,7 @@
 虛構	xu1gou4	-	unreal|to construct
 號召	hao4zhao4	-	call|summon
 號子	hao4zi5	-	call|noun suffix
-號碼	hao4ma3	-	mark|number
+號碼	hao4ma3	-	number|number
 號稱	hao4cheng1	Giving itself a grand {1} title and {2} calling itself the best, true or not: to claim to be.	title|to call
 虧待	kui1dai4	-	shortchange|treat
 虧損	kui1sun3	-	lose money|loss
@@ -8876,7 +8876,7 @@
 補課	bu3ke4	-	to make up|class
 補貼	bu3tie1	Money {2} stuck on to {1} patch a shortfall: a subsidy.	to patch|to stick on
 裝修	zhuang1xiu1	-	to fit out|to repair
-裝備	zhuang1bei4	-	to outfit|to prepare
+裝備	zhuang1bei4	-	to outfit|equip
 裝卸	zhuang1xie4	-	to load|to unload
 裝扮	zhuang1ban4	-	adorn|dress up
 裝潢	zhuang1huang2	-	to dress|to decorate
@@ -9050,7 +9050,7 @@
 記憶	ji4yi4	-	remember|recall
 記憶猶新	ji4yi4you2xin1	-	to remember|to recall|still|new
 記者	ji4zhe3	-	to record|one who
-記號	ji4hao5	-	to note|mark
+記號	ji4hao5	-	mark|mark
 記載	ji4zai3	-	to note down|to record
 記錄	ji4lu4	-	to note|to write down
 訛詐	e2zha4	-	to extort|to cheat
@@ -9142,7 +9142,7 @@
 語調	yu3diao4	-	speech|tone
 語音	yu3yin1	-	language|sound
 誠信	cheng2xin4	-	sincere|trust
-誠實	cheng2shi2	-	sincere|real
+誠實	cheng2shi2	-	sincere|honest
 誠心	cheng2xin1	-	sincere|heart
 誠心誠意	cheng2xin1cheng2yi4	-	sincere|heart|sincere|intention
 誠意	cheng2yi4	-	sincere|intent
@@ -9277,7 +9277,7 @@
 議定	yi4ding4	-	to discuss|to settle
 議會	yi4hui4	-	discuss|assembly
 議程	yi4cheng2	What a meeting will {1} discuss, laid out as a step-by-step {2} procedure: the agenda.	to discuss|procedure
-議論	yi4lun4	-	to discuss|opinion
+議論	yi4lun4	-	to discuss|to discuss
 議題	yi4ti2	-	discuss|topic
 譴責	qian3ze2	-	condemn|blame
 護士	hu4shi5	A {2} trained person who {1} protects the sick: nurse.	protect|trained person
@@ -9337,7 +9337,7 @@
 財力	cai2li4	-	money|power
 財務	cai2wu4	-	money|affairs
 財團	cai2tuan2	-	wealth|group
-財富	cai2fu4	-	wealth|abundant
+財富	cai2fu4	-	wealth|wealth
 財政	cai2zheng4	-	money|government
 財物	cai2wu4	-	money|goods
 財產	cai2chan3	-	wealth|estate
@@ -9484,7 +9484,7 @@
 越南	Yue4nan2	Picture going {1} beyond the border toward the {2} south: Vietnam.	beyond|south
 越發	yue4fa1	Think of a quality growing {1} more intense as it {2} breaks out further: more and more so.	more|break out
 越過	yue4guo4	-	climb over|past
-趕上	gan3shang4	-	chase|up to
+趕上	gan3shang4	-	catch up|up to
 趕不上	gan3bu4shang4	-	catch up|not|reach
 趕到	gan3dao4	-	rush|arrive
 趕往	gan3wang3	-	to hurry|toward
@@ -9583,7 +9583,7 @@
 軌道	gui3dao4	-	track|way
 軍事	jun1shi4	-	military|affairs
 軍人	jun1ren2	-	military|person
-軍備	jun1bei4	-	army|to prepare
+軍備	jun1bei4	-	army|equip
 軍官	jun1guan1	-	army|official
 軍艦	jun1jian4	-	military|warship
 軍閥	jun1fa2	-	army|clique
@@ -9645,7 +9645,7 @@
 轉讓	zhuan3rang4	{1} Turn the shop over and {2} let someone else have it: to transfer ownership.	turn over|let
 轉身	zhuan3shen1	-	to turn|body
 轉載	zhuan3zai3	-	pass along|publish
-轉達	zhuan3da2	-	pass on|reach
+轉達	zhuan3da2	-	pass on|to communicate
 轎車	jiao4che1	-	sedan chair|vehicle
 轟動	hong1dong4	-	boom|stir
 轟炸	hong1zha4	Rumbling {1} blasts {2} dropping from the sky: bombing.	rumble|to explode
@@ -10065,7 +10065,7 @@
 郵件	you2jian4	-	mail|item
 郵局	you2ju2	-	mail|office
 郵差	you2chai1	-	mail|messenger
-郵政	you2zheng4	-	mail|government
+郵政	you2zheng4	-	mail|management
 郵票	you2piao4	-	mail|ticket
 郵箱	you2xiang1	-	mail|box
 郵編	you2bian1	-	mail|code
@@ -10341,7 +10341,7 @@
 閱讀	yue4du2	-	to look over|to read
 閻王	Yan2wang5	-	sound only|king
 闊綽	kuo4chuo4	Someone {1} rich, with money enough and to {2} spare, spends without counting: liberal with money.	rich|to spare
-關上	guan1shang4	-	to shut|closed
+關上	guan1shang4	-	to shut|up
 關係	guan1xi5	-	link|tie
 關切	guan1qie4	A matter that {1} concerns you, held {2} close to your heart: deep concern.	concern|close
 關心	guan1xin1	Your {2} heart {1} involved in someone's life: to care about them.	to involve|heart
