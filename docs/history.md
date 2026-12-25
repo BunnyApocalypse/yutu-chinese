@@ -167,6 +167,15 @@ Agreed with the owner on 2026-10-18. **The first release** means the first users
 - **A mascot**, mainly for the streaks screen (the owner, 2026-10-18): a bunny, commissioned from an artist, happy or sad with the streak.
 - **A page explaining the design** (the owner, 2026-12-10), from `docs/learning-research.md`: in the app or on the site (the owner's choice then); not started.
 
+**Potential big jobs** (listed for the owner on 2026-12-25, who asked for them to be noted; none planned or agreed yet, each needs its own go-ahead):
+
+- **The word tips' character senses checked against the dictionaries** (11,096 words). A trial of 100 on 2026-12-25 found 4 words with a clearly wrong or unsupported sense and 4 arguable ones; a script's match to CC-CEDICT misses about half of them, so a full run should go by character (`local/senses-check/README.md`). Nothing in `data/` changed yet.
+- **The stroke-order audit's 2,278 characters** whose stroke classes differ, not looked at ("Open, small", "Stroke orders").
+- **`review.js` split into modes** (#6 of the architecture review, "Coming up"), before the next big feature in Review or Learn.
+- **The TBCL list, then notes and tips for its new words** ("Nice to have"): first check its license and count the words HSK and TOCFL don't have.
+- **Another interface language** ("Nice to have"), with a native speaker to check it.
+- **The Android app** (above): planned, not to build yet.
+
 **To consider** (from tester 5, 2026-12-05; nothing agreed or planned yet; the sources line and the words a character is used in, from the same list, are built):
 
 - **The other form while learning:** a setting to show the word's form in the other script, small, beside the character in Learn's first look and at the top of the word page, when the two differ. Display only: no new cards, no change to scheduling. Today a new device starts in one script and the other form is taught only after the word is learned (`formsLearnedAt`, "Reading the other script" in `docs/cards.md`). Pictures first.
