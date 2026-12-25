@@ -330,7 +330,7 @@ describe('writing grid', { concurrency: BROWSER_COUNT }, () => {
   // pass, 2026-12-25; CORRECTED_ORDERS in src/standardOrders.js). `loadStrokeData`
   // gives them corrected, so 0, 1, 2 … is the standard's order; the data's own is
   // read from the file here. Accepted too, or refused, as the owner said.
-  const OLD_ORDER_REFUSED = '肠裒袤蠹';
+  const OLD_ORDER_REFUSED = '肠裒袤蠹翰瀚毂蒯';
   for (const char of '肠裒袤蠹寝髓翰瀚兜蔸篼衙燮躞夔蒯齑郓皲毂') {
     const { medians, strokes } = loadStrokeData(char);
     const inFile = JSON.parse(fs.readFileSync(`public/char-data/${char.codePointAt(0).toString(16)}.json`, 'utf8'));

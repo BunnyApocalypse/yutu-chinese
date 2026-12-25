@@ -66,11 +66,13 @@ const CORRECTED_ORDERS = {
   裒: { order: [0, 1, 6, 7, 8, 9, 4, 3, 2, 11, 10, 5] },
   袤: { order: [0, 1, 6, 7, 8, 4, 2, 10, 3, 9, 5] },
   蠹: { order: [0, 5, 1, 3, 2, 4, 6, 8, 10, 9, 7, 11, ...upTo(12, 23)] },
+  翰: { order: [...upTo(0, 7), 11, 14, 10, 8, 9, 13, 15, 12] },
+  瀚: { order: [...upTo(0, 10), 14, 17, 13, 11, 12, 16, 18, 15] },
+  毂: { order: [...upTo(0, 6), 8, 7, 10, 9, 12, 11] },
+  蒯: { order: [2, 0, 1, ...upTo(3, 12)] },
   // Either order.
   寝: { order: [0, 1, 2, 4, 5, 3, ...upTo(6, 12)], oldToo: true },
   髓: { order: [...upTo(0, 8), 10, 9, ...upTo(11, 20)], oldToo: true },
-  翰: { order: [...upTo(0, 7), 11, 14, 10, 8, 9, 13, 15, 12], oldToo: true },
-  瀚: { order: [...upTo(0, 10), 14, 17, 13, 11, 12, 16, 18, 15], oldToo: true },
   兜: { order: [...upTo(2, 6), 0, 1, ...upTo(7, 10)], oldToo: true },
   蔸: { order: [0, 1, 2, ...upTo(5, 9), 3, 4, ...upTo(10, 13)], oldToo: true },
   篼: { order: [...upTo(0, 5), ...upTo(8, 12), 6, 7, ...upTo(13, 16)], oldToo: true },
@@ -78,11 +80,9 @@ const CORRECTED_ORDERS = {
   燮: { order: [...upTo(4, 10), ...upTo(0, 3), ...upTo(11, 16)], oldToo: true },
   躞: { order: [...upTo(0, 6), ...upTo(11, 17), ...upTo(7, 10), ...upTo(18, 23)], oldToo: true },
   夔: { order: [0, 1, 2, ...upTo(7, 12), ...upTo(3, 6), ...upTo(13, 20)], oldToo: true },
-  蒯: { order: [2, 0, 1, ...upTo(3, 12)], oldToo: true },
   齑: { order: [0, 1, 2, 3, 4, 14, ...upTo(5, 13)], oldToo: true },
   郓: { order: [0, 1, 2, 3, 5, 4, 6, 7], oldToo: true },
   皲: { order: [0, 1, 2, 3, 5, 4, ...upTo(6, 10)], oldToo: true },
-  毂: { order: [...upTo(0, 6), 8, 7, 10, 9, 12, 11], oldToo: true },
 };
 
 export const CORRECTED_CHARS = Object.keys(CORRECTED_ORDERS);

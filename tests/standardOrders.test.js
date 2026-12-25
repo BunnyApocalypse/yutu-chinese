@@ -35,7 +35,7 @@ test('anything not listed, or not as listed, is left as it is', () => {
 });
 
 test('a corrected character has the same strokes in the standard order, and the old order only where it is accepted', () => {
-  const onlyStandard = [...'肠裒袤蠹'];
+  const onlyStandard = [...'肠裒袤蠹翰瀚毂蒯'];
   assert.equal(CORRECTED_CHARS.length, 20);
   for (const char of CORRECTED_CHARS) {
     const data = bigSetData(char);
