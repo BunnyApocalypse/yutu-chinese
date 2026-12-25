@@ -15,6 +15,11 @@
 // - one size smaller, no smaller (the owner: "within limits");
 // - whole meanings left out from the end ("good; proper; …"), rather than
 //   cut in the middle of a word. A tap shows it all (clamp.js).
+//
+// The word's part of speech (partOfSpeechLabel.js) goes on a line above the
+// meaning where that line fits in what the meaning leaves, so that the
+// meaning stays centered; else in front of its first word (the owner,
+// 2026-12-25). The meaning is never made smaller or cut for it.
 
 // The line's height, as a share of the text's size (style.css, #prompt-meaning.clamped).
 const LINE_HEIGHT = 1.25;
@@ -71,6 +76,32 @@ function sensesOf(element) {
   return spans;
 }
 
+// Fits the text into `room` at the first size where it is whole, else leaves
+// whole meanings out. Returns true if any of it is left out.
+function fitSenses(element, senses, room) {
+  for (const sense of senses) {
+    sense.hidden = false;
+    sense.classList.remove('cut-after');
+  }
+  for (const size of SIZES) {
+    element.style.setProperty('--meaning-size', size);
+    const lineHeight = parseFloat(getComputedStyle(element).fontSize) * LINE_HEIGHT;
+    element.style.setProperty('--meaning-lines', String(Math.max(1, Math.floor((room + 0.5) / lineHeight))));
+    if (fits(element)) {
+      break;
+    }
+  }
+  let cut = false;
+  // Still too long: whole meanings left out from the end, while that
+  // helps. If even the first alone doesn't fit, it is cut off with "…".
+  for (let last = senses.length - 1; last > 0 && !fits(element); last--) {
+    senses[last].hidden = true;
+    senses.forEach((sense, index) => sense.classList.toggle('cut-after', index === last - 1));
+    cut = true;
+  }
+  return cut || (element.textContent !== '' && !fits(element));
+}
+
 // Fits the meaning in `element` into its room. Returns true if any of it
 // is left out (whole meanings, or the end of the first), which a tap then
 // shows.
@@ -86,42 +117,39 @@ export function fitMeaning(element) {
   const room = 1.5 * smallest + extra;
 
   const senses = element.classList.contains('with-sentence') || element.textContent === '' ? [] : sensesOf(element);
-  for (const sense of senses) {
-    sense.hidden = false;
-    sense.classList.remove('cut-after');
-  }
+  const offset = focused ? parseFloat(getComputedStyle(root).getPropertyValue('--card-offset')) || 0 : 0;
 
   let cut = false;
+  let labelRoom = 0; // what a label on its own line takes
+  element.classList.remove('label-above');
   // A sentence's writing card has its own layout (style.css, .with-sentence):
   // fitSentenceMeaning, which may also use the room that moves the card down.
   let used = room;
   if (element.classList.contains('with-sentence')) {
-    const offset = focused ? parseFloat(getComputedStyle(root).getPropertyValue('--card-offset')) || 0 : 0;
     cut = fitSentenceMeaning(element, room + offset);
     used = room + offset;
   } else {
-    for (const size of SIZES) {
-      element.style.setProperty('--meaning-size', size);
-      const lineHeight = parseFloat(getComputedStyle(element).fontSize) * LINE_HEIGHT;
-      element.style.setProperty('--meaning-lines', String(Math.max(1, Math.floor((room + 0.5) / lineHeight))));
-      if (fits(element)) {
-        break;
+    const label = focused ? element.querySelector('.pos-label') : null;
+    if (label) {
+      // Tried on its own line first, where it takes no room in the text.
+      element.classList.add('label-above');
+      cut = fitSenses(element, senses, room);
+      labelRoom = label.getBoundingClientRect().height + parseFloat(getComputedStyle(label).marginBottom);
+      if (room + offset - element.getBoundingClientRect().height < labelRoom) {
+        element.classList.remove('label-above');
+        labelRoom = 0;
       }
     }
-    // Still too long: whole meanings left out from the end, while that
-    // helps. If even the first alone doesn't fit, it is cut off with "…".
-    for (let last = senses.length - 1; last > 0 && !fits(element); last--) {
-      senses[last].hidden = true;
-      senses.forEach((sense, index) => sense.classList.toggle('cut-after', index === last - 1));
-      cut = true;
+    if (labelRoom === 0) {
+      cut = fitSenses(element, senses, room);
     }
-    cut = cut || (element.textContent !== '' && !fits(element));
+    element.style.setProperty('--label-room', `${labelRoom}px`);
   }
   // Measured exactly (offsetHeight is rounded), or the card moved by a pixel
-  // from one meaning to the next. A sentence's card may take some of the
-  // room that moves the card down (--card-offset): then this is below zero,
+  // from one meaning to the next. A sentence's card, and a label's line, may
+  // take some of the room that moves the card down (--card-offset): then this is below zero,
   // and the margin above shrinks by as much, so the area stays where it is.
-  const unused = Math.max(room - used, room - element.getBoundingClientRect().height);
+  const unused = Math.max(room - used, room - element.getBoundingClientRect().height) - labelRoom;
   root.style.setProperty('--meaning-unused', `${unused}px`);
   return cut;
 }
