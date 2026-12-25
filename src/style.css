@@ -4244,6 +4244,25 @@ html:has(main.focused) {
   margin-right: var(--space-small);
 }
 
+/* On a line of its own above the meaning, where there is room for one
+   (meaningFit.js; the owner, 2026-12-25). The line is a margin above the
+   meaning, and the label is laid over it: placed "absolute" against the
+   header, it is not cut off with the text (overflow) and not counted among
+   its lines. With no `top`, it starts where the meaning does and is moved
+   up by its own height and the gap. */
+#prompt-meaning.label-above {
+  margin-top: var(--label-room, 0px);
+}
+
+#prompt-meaning.label-above .pos-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  margin: 0 0 var(--space-tiny);
+  transform: translateY(calc(-100% - var(--space-tiny)));
+}
+
 .pos-label.face-pos {
   display: flex;
   margin-bottom: var(--space-tiny);

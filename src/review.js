@@ -319,8 +319,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     labelMeaning(word);
   }
 
-  // Puts the word's part of speech ("noun", partOfSpeechLabel.js) in front of
-  // the meaning above the card, just filled in. At once if the file is there,
+  // Puts the word's part of speech ("noun", partOfSpeechLabel.js) with the
+  // meaning above the card, just filled in: above it where there is room, else
+  // in front of it (meaningFit.js). At once if the file is there,
   // so that nothing moves; the first time, when it has come, if the same
   // meaning still shows. A word with none known, a sentence, gets nothing.
   let labeledWord = null;

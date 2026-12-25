@@ -174,6 +174,52 @@ describe('the meaning above a writing card', { concurrency: false }, () => {
     assert.equal(long.top, short.top);
   });
 
+  // The part-of-speech label (the owner, 2026-12-25): above the meaning,
+  // which stays centered, where there is room; else in front of it.
+  const labelPlace = () =>
+    page.evaluate(`(() => {
+      const meaning = document.getElementById('prompt-meaning');
+      const range = document.createRange();
+      const parts = [...meaning.querySelectorAll('.pos')].map((part) => part.getBoundingClientRect());
+      const box = meaning.getBoundingClientRect();
+      const text = document.createTreeWalker(meaning, NodeFilter.SHOW_TEXT).nextNode();
+      range.selectNodeContents(text);
+      const words = range.getBoundingClientRect();
+      const reading = document.getElementById('prompt-pinyin').getBoundingClientRect();
+      return {
+        above: parts.length > 0 && parts.every((part) => part.bottom <= box.top + 0.5),
+        clearOfReading: parts.every((part) => part.top >= reading.bottom - 0.5),
+        labelMiddle: (parts[0].left + parts.at(-1).right) / 2,
+        textMiddle: (words.left + words.right) / 2,
+      };
+    })()`);
+
+  it('puts the part of speech above the meaning where there is room, the writing area staying in place', async () => {
+    const plain = await showCard(LONG); // no part of speech under this ID
+    assert.equal(await page.evaluate(`document.querySelectorAll('#prompt-meaning .pos').length`), 0);
+    const sizes = [[390, 844], [820, 1180], [1180, 820]];
+    for (const [width, height] of sizes) {
+      await page.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
+      const without = await showCard(LONG);
+      const short = await showCard(SHORT);
+      const place = await labelPlace();
+      const size = `${width}×${height}`;
+      assert.ok(place.above, `the label is above the meaning at ${size}`);
+      assert.ok(place.clearOfReading, `the label is under the reading's line at ${size}`);
+      assert.ok(Math.abs(place.labelMiddle - width / 2) < 1.5 || width > height, `the label is centered at ${size}`);
+      assert.ok(Math.abs(place.labelMiddle - place.textMiddle) < 1.5, `label and meaning share a middle at ${size}`);
+      assert.equal(short.top, without.top, `the area stays in place at ${size}`);
+    }
+    // No height to spare: in front of the meaning, as before.
+    await page.send('Emulation.setDeviceMetricsOverride', { width: 360, height: 640, deviceScaleFactor: 1, mobile: true });
+    const without = await showCard(LONG);
+    const short = await showCard(SHORT);
+    assert.equal((await labelPlace()).above, false);
+    assert.equal(short.top, without.top);
+    await page.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+    assert.equal((await showCard(LONG)).top, plain.top);
+  });
+
   it('leaves whole meanings out of one still too long, and shows it all on a tap', async () => {
     const short = await showCard(SHORT);
     const longest = await showCard(LONGEST);
