@@ -11,14 +11,20 @@ import { filledIn } from '../src/lines.js';
 
 const bigSetData = (char) => JSON.parse(fs.readFileSync(`node_modules/hanzi-writer-data/${char}.json`, 'utf8'));
 const rise = (median) => median[median.length - 1][1] - median[0][1];
+const run = (median) => median[median.length - 1][0] - median[0][0];
 
 test('each listed stroke runs upward in the data and downward once turned', () => {
   // If an update of hanzi-writer-data fixes one, this fails: take it off the list.
-  assert.deepEqual(Object.keys(BACKWARD_STROKES).sort(), [...'獻鬳讞哌豱裒'].sort());
+  assert.deepEqual(Object.keys(BACKWARD_STROKES).sort(), [...'獻鬳讞哌豱裒笫'].sort());
   for (const [char, strokes] of Object.entries(BACKWARD_STROKES)) {
     const data = bigSetData(char);
     const turned = withBackwardStrokesTurned(char, data);
     for (const index of strokes) {
+      // 裒's short 一 is level: it ran leftward, and runs rightward once turned.
+      if (char === '裒' && index === 4) {
+        assert.ok(run(data.medians[index]) < 0 && run(turned.medians[index]) > 0, '裒 stroke 4 runs rightward once turned');
+        continue;
+      }
       assert.ok(rise(data.medians[index]) > 0, `${char} stroke ${index} runs upward in the data`);
       assert.ok(rise(turned.medians[index]) < 0, `${char} stroke ${index} runs downward once turned`);
       assert.deepEqual(turned.medians[index], [...data.medians[index]].reverse());

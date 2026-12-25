@@ -20,7 +20,8 @@ export const BACKWARD_STROKES = {
   讞: [19], // the dot inside 鬲
   哌: [7], // the short ノ of 𠂢, as in 派
   豱: [9], // the ノ under 囗, as in 溫
-  裒: [10], // the short ノ at the bottom right of 衣, as in 衰
+  裒: [4, 10], // the short 一 at the right of 臼 (it ran leftward); the short ノ at the bottom right of 衣, as in 衰
+  笫: [6], // the flat ノ under 竹, as in 姊
 };
 
 // The big set's data for `char` with its backward strokes turned round (a

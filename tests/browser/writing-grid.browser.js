@@ -9,6 +9,7 @@
 
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 
 import {
   BROWSER_COUNT,
@@ -322,6 +323,38 @@ describe('writing grid', { concurrency: BROWSER_COUNT }, () => {
         tally[positionName][passed ? 'passed' : 'failed'] += 1;
         assert.equal(result.status, 'No mistakes', `stroke ${result.strokesDrawn} of ${strokeOrder.length} was not accepted`);
       });
+    }
+  }
+
+  // Characters whose strokes the big set lists out of order (the audit's second
+  // pass, 2026-12-25; CORRECTED_ORDERS in src/standardOrders.js). `loadStrokeData`
+  // gives them corrected, so 0, 1, 2 … is the standard's order; the data's own is
+  // read from the file here. Accepted too, or refused, as the owner said.
+  const OLD_ORDER_REFUSED = '肠裒袤蠹';
+  for (const char of '肠裒袤蠹寝髓翰瀚兜蔸篼衙燮躞夔蒯齑郓皲毂') {
+    const { medians, strokes } = loadStrokeData(char);
+    const inFile = JSON.parse(fs.readFileSync(`public/char-data/${char.codePointAt(0).toString(16)}.json`, 'utf8'));
+    const orders = {
+      'the corrected order': strokes.map((stroke, index) => index),
+      "the data's old order": inFile.strokes.map((stroke) => strokes.indexOf(stroke)),
+    };
+    for (const [orderName, strokeOrder] of Object.entries(orders)) {
+      const refused = orderName === "the data's old order" && OLD_ORDER_REFUSED.includes(char);
+      for (const positionName of FEWER_POSITIONS) {
+        const position = POSITIONS[positionName];
+        const name = `${char} in ${orderName}${refused ? ' is refused' : ''}, ${positionName}`;
+        if (!canBeWritten(medians, position)) {
+          tally[positionName].skipped += 1;
+          it.skip(name);
+          continue;
+        }
+        it(name, { timeout: 120000 }, async () => {
+          const result = await browsers.use((page) => writeChar(page, char, strokeOrder, position, makeRandom(name)));
+          const passed = (result.status === 'No mistakes') !== refused;
+          tally[positionName][passed ? 'passed' : 'failed'] += 1;
+          assert.ok(passed, `${result.status}, after stroke ${result.strokesDrawn} of ${strokeOrder.length}`);
+        });
+      }
     }
   }
 

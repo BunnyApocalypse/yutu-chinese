@@ -51,7 +51,7 @@
 
 import { innerBoxForms } from './innerBox.js';
 import { inTaiwanOrder, withFangInEitherOrder, withChuiUprightLast, withBiDotsFirst, withLaiUprightFirst, withRanUprightFirst, withReversedBranches, jisOf, withJiTurnsFirst } from './shortcuts.js';
-import { withListedOrder } from './standardOrders.js';
+import { withListedOrder, inCorrectedOrder } from './standardOrders.js';
 import { withBackwardStrokesTurned } from './backwardStrokes.js';
 
 // BASE_URL is the folder the app is served from ("/" during development).
@@ -119,12 +119,19 @@ export async function loadCharData(char, script) {
     let data = taiwanChars.has(char) ? await fetchCharFile('char-data-tw', char) : null;
     if (!data) {
       const bigSetData = await fetchCharFile('char-data', char);
-      data = bigSetData && inTaiwanOrder(withBackwardStrokesTurned(char, bigSetData));
+      data = bigSetData && inTaiwanOrder(correctedBigSet(char, bigSetData));
     }
     return data && withSecondForms(char, withMoreWays(data, char));
   }
   const data = await fetchCharFile('char-data', char);
-  return data && withMoreWays(withBackwardStrokesTurned(char, data), char);
+  return data && withMoreWays(correctedBigSet(char, data), char);
+}
+
+// The big set's data with its known mistakes put right: strokes stored backwards
+// (backwardStrokes.js, which counts strokes in the file's order, so first), then
+// strokes listed in the wrong order (standardOrders.js).
+function correctedBigSet(char, data) {
+  return inCorrectedOrder(char, withBackwardStrokesTurned(char, data));
 }
 
 // The Chinese characters of `text` with no stroke data in `script` (a rare

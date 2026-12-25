@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { inTaiwanOrder, withFangInEitherOrder, withChuiUprightLast, withRanUprightFirst, withReversedBranches } from '../../src/shortcuts.js';
 import { withBackwardStrokesTurned } from '../../src/backwardStrokes.js';
-import { withListedOrder } from '../../src/standardOrders.js';
+import { withListedOrder, inCorrectedOrder } from '../../src/standardOrders.js';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -895,7 +895,7 @@ export function loadStrokeData(char) {
       const data = JSON.parse(fs.readFileSync(file, 'utf8'));
       // As src/charData.js hands it over when writing traditional.
       const found = withReversedBranches(
-        withRanUprightFirst(withChuiUprightLast(withFangInEitherOrder(folder === 'public/char-data' ? inTaiwanOrder(withBackwardStrokesTurned(char, data)) : data))),
+        withRanUprightFirst(withChuiUprightLast(withFangInEitherOrder(folder === 'public/char-data' ? inTaiwanOrder(inCorrectedOrder(char, withBackwardStrokesTurned(char, data))) : data))),
       );
       return withListedOrder(char, found);
     }

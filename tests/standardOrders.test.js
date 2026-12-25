@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-import { withListedOrder, LISTED_CHARS } from '../src/standardOrders.js';
+import { withListedOrder, LISTED_CHARS, inCorrectedOrder, CORRECTED_CHARS } from '../src/standardOrders.js';
 
 const bigSetData = (char) => JSON.parse(fs.readFileSync(`node_modules/hanzi-writer-data/${char}.json`, 'utf8'));
 
@@ -32,4 +32,33 @@ test('anything not listed, or not as listed, is left as it is', () => {
   // Data with another number of strokes is not the data the list was made for.
   const other = bigSetData('蓋');
   assert.equal(withListedOrder('盖', other), other);
+});
+
+test('a corrected character has the same strokes in the standard order, and the old order only where it is accepted', () => {
+  const onlyStandard = [...'肠裒袤蠹'];
+  assert.equal(CORRECTED_CHARS.length, 20);
+  for (const char of CORRECTED_CHARS) {
+    const data = bigSetData(char);
+    const corrected = inCorrectedOrder(char, data);
+    assert.notDeepEqual(corrected.strokes, data.strokes, `${char}'s order changes`);
+    assert.deepEqual([...corrected.strokes].sort(), [...data.strokes].sort(), `${char} keeps every stroke once`);
+    // An outline and its middle line stay together.
+    corrected.strokes.forEach((stroke, index) => {
+      assert.equal(corrected.medians[index], data.medians[data.strokes.indexOf(stroke)], char);
+    });
+    // The radical is still the same strokes.
+    const radical = (d) => (d.radStrokes ?? []).map((index) => d.strokes[index]).sort();
+    assert.deepEqual(radical(corrected), radical(data), `${char}'s radical`);
+    if (onlyStandard.includes(char)) {
+      assert.equal(corrected.altOrder, undefined, `${char} has no second order`);
+    } else {
+      // Written in the second order, the strokes come as the data lists them.
+      assert.deepEqual(corrected.altOrder.map((index) => corrected.strokes[index]), data.strokes, char);
+    }
+    assert.deepEqual(data, bigSetData(char), 'the data itself is left alone');
+  }
+  // 肠: the 𠃓 before both ノ.
+  assert.deepEqual(inCorrectedOrder('肠', bigSetData('肠')).medians[4], bigSetData('肠').medians[5]);
+  const chang = bigSetData('场');
+  assert.equal(inCorrectedOrder('场', chang), chang);
 });
