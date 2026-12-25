@@ -174,7 +174,11 @@ test("replaces the wrong form's meaning with the right one's, and keeps a meanin
 test('every form correction in the real file has the right form in the dictionary where it has the wrong one, and its list has only the right one', () => {
   const fixes = parseFormFixes(fs.readFileSync('data/wordlists/form-fixes.tsv', 'utf8'));
   assert.ok(fixes.length > 0);
-  const dictionary = readDictionary(fs.readFileSync('data/cedict/dictionary.tsv', 'utf8'));
+  // As the app reads it: preferred-forms.tsv adds the forms CC-CEDICT lacks.
+  const dictionary = readDictionary(
+    fs.readFileSync('data/cedict/dictionary.tsv', 'utf8'),
+    fs.readFileSync('data/cedict/preferred-forms.tsv', 'utf8'),
+  );
   const rowsOf = (files) =>
     files.flatMap((file) =>
       fs

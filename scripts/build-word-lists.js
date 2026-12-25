@@ -78,9 +78,15 @@ async function downloadBytes(address) {
 const download = async (address) => (await downloadBytes(address)).toString('utf8');
 
 const dictionary = readDictionary(fs.readFileSync('data/cedict/dictionary.tsv', 'utf8'));
+// The same as the app reads it, with the forms of preferred-forms.tsv that CC-CEDICT lacks
+// (峰迴路轉) added.
+const appDictionary = readDictionary(
+  fs.readFileSync('data/cedict/dictionary.tsv', 'utf8'),
+  fs.readFileSync('data/cedict/preferred-forms.tsv', 'utf8'),
+);
 // True if the app's dictionary has this word with this reading.
 const inDictionary = (traditional, pinyin) =>
-  lookUp(dictionary, traditional).some(
+  lookUp(appDictionary, traditional).some(
     (entry) => entry.traditional === traditional && entry.pinyin === pinyin,
   );
 
@@ -258,7 +264,7 @@ function withFormFixes(listId, words) {
     // A word with a meaning of its own (難以想象, in extra-meanings.tsv) is
     // in the dictionary under neither form, and keeps that meaning.
     if (!inDictionary(fix.right, fix.pinyin) && inDictionary(fix.wrong, fix.pinyin)) {
-      throw new Error(`form-fixes.tsv: the dictionary has no ${fix.right} ${fix.pinyin}`);
+      throw new Error(`form-fixes.tsv: the dictionary has no ${fix.right} ${fix.pinyin} (run build-preferred-forms.js first)`);
     }
     fix.used = true;
     return { ...word, traditional: fix.right };

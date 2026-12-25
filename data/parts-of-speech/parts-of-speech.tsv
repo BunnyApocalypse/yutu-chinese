@@ -7533,6 +7533,7 @@ X光	Xguang1	n	w
 剪枝	jian3zhi1	v	w
 剪片	jian3pian4	v	w
 剪紙	jian3zhi3	n	w
+剪綵	jian3cai3	v	w
 剪草機	jian3cao3ji1	n	w
 剪裁	jian3cai2	v	w
 剪貼板	jian3tie1ban3	n	w
@@ -10339,7 +10340,6 @@ X光	Xguang1	n	w
 同人	tong2ren2	n	h
 同人小說	tong2ren2xiao3shuo1	n	w
 同仁	tong2ren2	n	w
-同伙	tong2huo3	vn	h
 同伴	tong2ban4	n	h
 同位	tong2wei4	n	w
 同位素	tong2wei4su4	n	w
@@ -10353,6 +10353,7 @@ X光	Xguang1	n	w
 同卵	tong2luan3	a	w
 同名	tong2ming2	va	w
 同在	tong2zai4	v	w
+同夥	tong2huo3	vn	h
 同好	tong2hao4	n	w
 同妻	tong2qi1	n	w
 同字框	tong2zi4kuang4	n	w
@@ -15313,6 +15314,7 @@ X光	Xguang1	n	w
 好人	hao3ren2	n	h
 好似	hao3si4	v	h
 好使	hao3shi3	a	w
+好傢伙	hao3jia1huo5	i	h
 好像	hao3xiang4	dv	h
 好動	hao4dong4	a	w
 好勝	hao4sheng4	a	w
@@ -15335,7 +15337,7 @@ X光	Xguang1	n	w
 好學	hao3xue2	v	w
 好學	hao4xue2	v	h
 好客	hao4ke4	a	h
-好家伙	hao3jia1huo5	i	h
+好家伙	hao3jia1huo5	i	w
 好容易	hao3rong2yi4	a	h
 好幾	hao3ji3	u	w
 好康	hao3kang1	na	w
@@ -20665,7 +20667,7 @@ X光	Xguang1	n	w
 復旦	Fu4dan4	v	w
 復明	fu4ming2	v	w
 復會	fu4hui4	v	w
-復查	fu4cha2	v	h
+復查	fu4cha2	v	w
 復活	fu4huo2	v	h
 復活節	Fu4huo2jie2	n	w
 復活節島	Fu4huo2jie2Dao3	n	w
@@ -23020,7 +23022,6 @@ X光	Xguang1	n	w
 扔掉	reng1diao4	v	w
 扔棄	reng1qi4	v	w
 托	tuo1	v	h
-托付	tuo1fu4	v	h
 托克勞	Tuo1ke4lao2	n	w
 托克遜	Tuo1ke4xun4	n	w
 托兒	tuo1r5	nv	w
@@ -42056,6 +42057,7 @@ X光	Xguang1	n	w
 算命先生	suan4ming4xian1sheng5	n	w
 算命家	suan4ming4jia1	n	w
 算子	suan4zi5	n	w
+算帳	suan4zhang4	v	w
 算數	suan4shu4	v	w
 算是	suan4shi4	d	h
 算法	suan4fa3	n	w
@@ -47018,7 +47020,6 @@ X光	Xguang1	n	w
 色酒	shai3jiu3	n	w
 色鬼	se4gui3	n	w
 色魔	se4mo2	n	w
-艷麗	yan4li4	a	h
 艾丁湖	Ai4ding1Hu2	n	w
 艾伯塔	Ai4bo2ta3	n	w
 艾哈邁德	Ai4ha3mai4de2	n	w
@@ -49773,6 +49774,7 @@ X光	Xguang1	n	w
 複數	fu4shu4	n	w
 複方	fu4fang1	n	w
 複本	fu4ben3	n	w
+複查	fu4cha2	v	h
 複用	fu4yong4	v	w
 複眼	fu4yan3	n	w
 複線	fu4xian4	n	w
@@ -50486,7 +50488,9 @@ X光	Xguang1	n	w
 訕笑	shan4xiao4	v	w
 訕訕	shan4shan4	a	w
 託	tuo1	v	h
+託付	tuo1fu4	v	h
 託詞	tuo1ci2	vn	w
+託運	tuo1yun4	v	w
 記	ji4	v	h
 記不住	ji4bu5zhu4	v	w
 記事	ji4shi4	vn	w
@@ -51685,6 +51689,7 @@ X光	Xguang1	n	w
 豐饒	feng1rao2	a	w
 豔羨	yan4xian4	v	w
 豔陽天	yan4yang2tian1	n	w
+豔麗	yan4li4	a	h
 豚鼠	tun2shu3	n	w
 象	xiang4	n	t
 象山	Xiang4shan1	n	w

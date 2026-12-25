@@ -233,6 +233,15 @@ for await (const line of lines) {
   }
 }
 
+// A traditional form put right by hand (算賬 to 算帳) that no source has takes what Wiktionary
+// says of the other spelling: it is the same word.
+for (const [, , pinyin, wrong, right] of linesOf('data/wordlists/form-fixes.tsv')) {
+  const id = `${right}|${pinyin}`;
+  if (!fromHsk.has(id) && !fromTocfl.has(id) && !fromWiktionary.has(id)) {
+    add(fromWiktionary, id, fromWiktionary.get(`${wrong}|${pinyin}`) ?? []);
+  }
+}
+
 // ---- Together ----
 
 const out = [];

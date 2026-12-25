@@ -12,7 +12,14 @@
 # where the other is missing or "a variant of" it (胷, 鮮艷, 身份, 想象, 凶殘 over 兇殘);
 # where it gives both as equals ("也作": 了解 and 瞭解, 彙報 and 匯報), the one kept is
 # Claude's choice. Not changed: 账 alone stays 賬 (the ministry has both; CC-CEDICT's 帳
-# means only "curtain; tent"), nor 計劃 and 倒霉 (both forms equal at the ministry).
+# means only "curtain; tent"), nor 計劃 and 倒霉 (both forms equal at the ministry), nor 嘩變:
+# Taiwan writes 譁變, but there is no stroke data for 譁, so the card could not be written.
+#
+# The HSK lines from 好家伙 on (2026-12-25) came from comparing every HSK word with the ministry's
+# dictionary itself, not only with CC-CEDICT's spellings. CC-CEDICT lacks most of these forms;
+# the app gives them the other spelling's meaning (preferred-forms.tsv). So after adding a line,
+# run build-preferred-forms.js, then build-word-lists.js. Left alone: pairs Taiwan uses both
+# ways (佔/占, 污/汙, 秘/祕, 濕/溼, 佈/布, 兇/凶, 煙/菸, 唇/脣).
 #
 # Columns: list ("hsk" is both HSK lists, "tocfl" the TOCFL list), simplified, reading, form the script picks, form meant, why.
 # The script stops if a line no longer changes anything, so a stale line is noticed.
@@ -48,3 +55,12 @@ hsk	身份证	shen1fen4zheng4	身份證	身分證	the ministry has 身分證 onl
 hsk	想象	xiang3xiang4	想象	想像	the ministry has 想像 only
 hsk	难以想象	nan2yi3xiang3xiang4	難以想象	難以想像	the ministry has 難以想像 only
 tocfl	晒	shai4	晒	曬	the ministry and the TOCFL list have 晒, but a native Taiwan speaker confirms 曬 is the usual form (the owner, 2026-12-19)
+hsk	好家伙	hao3jia1huo5	好家伙	好傢伙	the ministry has 好傢伙 only
+hsk	峰回路转	feng1hui2lu4zhuan3	峰回路轉	峰迴路轉	the ministry has 峰迴路轉 only
+hsk	算账	suan4zhang4	算賬	算帳	Taiwan writes 帳 in accounts
+hsk	同伙	tong2huo3	同伙	同夥	the ministry has 同夥, with 同伙 as another spelling
+hsk	托付	tuo1fu4	托付	託付	the ministry has 託付 only
+hsk	托运	tuo1yun4	托運	託運	the ministry has 託運 only
+hsk	剪彩	jian3cai3	剪彩	剪綵	the ministry has 剪綵 only
+hsk	复查	fu4cha2	復查	複查	the ministry has 複查 only
+hsk	艳丽	yan4li4	艷麗	豔麗	the ministry has 豔麗 only, as 鮮豔
