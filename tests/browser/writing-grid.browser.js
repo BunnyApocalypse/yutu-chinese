@@ -39,7 +39,7 @@ import { innerBoxForms } from '../../src/innerBox.js';
 // src/frame.js, 2026-11-08): the owner writes at 0.6 of the box and up.
 // 獻 from the big set, its ノ inside 鬲 written downward (src/backwardStrokes.js);
 // 相 also with the 丨 of 木 written short (filledIn in src/lines.js).
-const CHARS = Array.from(process.env.CHARS || '學覺我馬國忙錢愉母出長麼這謝子好食房藍雨草花觀聽聰總充流育骨體滑郵華飽薦遍方旁睡北及級獻相');
+const CHARS = Array.from(process.env.CHARS || '學覺我馬國忙錢愉母出長麼這謝子好食房藍雨草花觀聽聰總充流育骨體滑郵華飽薦寬遍方旁睡北及級獻相');
 
 // Where and how big the character is written, compared with the centered
 // reference: `scale` times the size, moved `dx` to the right and `dy` up, in

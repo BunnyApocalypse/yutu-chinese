@@ -366,6 +366,23 @@ test('a writing card leaves Chinese out of the meaning', () => {
   assert.equal(meaningWithoutChinese('你們'), '你們');
 });
 
+test('a card asks with the meaning without the readings in it', () => {
+  // The owner, 2026-12-25: 垃圾's meaning gave both its readings away.
+  assert.equal(
+    meaningWithoutChinese('[lājī] trash/refuse/garbage/(coll.) of poor quality/Taiwan pr. [le4 se4]'),
+    'trash/refuse/garbage/(coll.) of poor quality',
+  );
+  assert.equal(meaningWithoutChinese('to deep fry/Taiwan pr. [zha4]'), 'to deep fry');
+  assert.equal(meaningWithoutChinese('Taiwan pr. [zha4]; to deep fry'), 'to deep fry');
+  assert.equal(meaningWithoutChinese('outside (also pr. [wai4 mian5] for this sense); surface'), 'outside; surface');
+  assert.equal(meaningWithoutChinese('tail/colloquial pr. [yi3]/end'), 'tail/end');
+  assert.equal(meaningWithoutChinese('variant of 好[hao3]'), 'variant of …');
+  assert.equal(meaningWithoutChinese('direct (opposite: indirect 間接|间接[jian4 jie1])/immediate'), 'direct (opposite: indirect …)/immediate');
+  // Brackets that hold no reading, and a meaning that is only one, stay.
+  assert.equal(meaningWithoutChinese('to give [formal]'), 'to give [formal]');
+  assert.equal(meaningWithoutChinese('[lājī]'), '[lājī]');
+});
+
 test('a writing card keeps a radical\'s full form in the meaning', () => {
   assert.equal(meaningWithoutChinese('clothing (side form of 衣)'), 'clothing (side form of 衣)');
   assert.equal(meaningWithoutChinese('fire (bottom form of 火)'), 'fire (bottom form of 火)');

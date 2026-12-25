@@ -191,8 +191,39 @@ export function isDictionaryMeaning(definition, entries) {
 // answer away.
 const FULL_FORM_BEFORE = /(?:\b(?:side|top|bottom|left-radical) form of|\bKangxi radical \d+)[\s,(]*$/i;
 
-// A meaning as a writing card asks for it: without Chinese characters, which
-// there can be taken for the answer (tester 4, 2026-10-21: 你's meaning,
+// "[lājī]", "[le4 se4]": pinyin in square brackets, every word of it letters
+// with or without a tone number, and at least one tone among them.
+const TONE_MARK = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/i;
+const isReading = (inside) => {
+  const parts = inside.normalize('NFC').trim().split(/[\s,]+/);
+  return parts.every((part) => /^[\p{L}:'’·-]+[1-5]?$/u.test(part)) && parts.some((part) => /[1-5]$/.test(part) || TONE_MARK.test(part));
+};
+
+// A meaning without the readings written in it, which would answer a pinyin
+// or tone card (the owner, 2026-12-25: 垃圾, from an import, had "[lājī]
+// trash/refuse/…/Taiwan pr. [le4 se4]"). A remark that is all about a
+// reading ("Taiwan pr. [le4 se4]", "(also pr. [x] for this sense)") goes whole.
+function withoutReadings(meaning) {
+  // Each reading becomes a mark that no meaning has, so the patterns below
+  // are simple.
+  const MARK = '\u0001';
+  const marked = meaning.replace(/\[([^[\]]+)\]/g, (bracket, inside) => (isReading(inside) ? MARK : bracket));
+  if (!marked.includes(MARK)) {
+    return meaning;
+  }
+  return marked
+    .replace(/\([^()]*\bpr\.\s*\u0001[^()]*\)/g, '')
+    .replace(/(?:^|[/;,])\s*(?:[\p{L}.]+\s+){0,3}pr\.\s*\u0001[^/;,()]*/gu, '')
+    .replaceAll(MARK, '')
+    .replace(/\(\s*\)/g, '')
+    .replace(/\s+([,;)/])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/^[\s/;,]+|[\s/;,]+$/g, '');
+}
+
+// A meaning as a card asks with it: without readings (withoutReadings) and
+// without Chinese characters, which
+// on a writing card can be taken for the answer (tester 4, 2026-10-21: 你's meaning,
 // "you (informal, as opposed to courteous 您)", had them write 您; the
 // owner's choice, 2026-10-22). Brackets holding only Chinese, such as
 // "(CL:道)", go; Chinese anywhere else becomes "…" (or `gap`), so the
@@ -205,7 +236,9 @@ const FULL_FORM_BEFORE = /(?:\b(?:side|top|bottom|left-radical) form of|\bKangxi
 // said which radical was asked, unless one knew their numbers). It is
 // another character than the one written. Not every radical's Chinese: 匚's
 // "occurring in 区, 医, 匹" shows its shape (the owner).
-export function meaningWithoutChinese(meaning, gap = '…') {
+export function meaningWithoutChinese(storedMeaning, gap = '…') {
+  // One that is nothing but a reading stays as it is.
+  const meaning = withoutReadings(storedMeaning) || storedMeaning;
   // A run of characters, with the pinyin CC-CEDICT may give after it
   // ("個|个[ge4]") and the | between two forms.
   const chinese = /[\p{Script=Han}|·]+(?:\[[^\]]*\])?/gu;

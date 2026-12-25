@@ -29,7 +29,7 @@ const OWN = 'data/audio-yutu';
 const TARGET = 'public/audio';
 // Raise this when the script changes what it writes, or existing copies
 // will not be made again.
-const AUDIO_VERSION = 7;
+const AUDIO_VERSION = 8;
 
 // Syllable recordings that are faulty in the source, each replaced by the
 // recording of a one-character word saying exactly that syllable (the other
@@ -44,7 +44,9 @@ const AUDIO_VERSION = 7;
 // the syllables sounded bad (2026-12-08). The other 43 were recorded again
 // by the native speaker (data/audio-yutu/syllables/, 2026-12-14).
 // 鸟 is left out as a word because the dictionary also gives diǎo, but its
-// recording says niǎo.
+// recording says niǎo. yan2 (heard in 延, cut off dead at its loudest) and
+// shua1 (in 刷) were found by the owner on 2026-12-25; 刷 also has a rare
+// reading shuà, but its recording says shuā.
 const REPLACED_SYLLABLES = {
   bing3: '丙',
   chang2: '偿',
@@ -64,11 +66,13 @@ const REPLACED_SYLLABLES = {
   niao3: '鸟',
   niu3: '扭',
   pi2: '皮',
+  shua1: '刷',
   tian2: '填',
   wo3: '我',
   xing2: '刑',
   xue2: '学',
   xue3: '雪',
+  yan2: '盐',
 };
 
 // The name of a word's file, without ".mp3". The same function is in

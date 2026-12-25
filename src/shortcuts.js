@@ -218,7 +218,10 @@ export function joinedLine(charData, strokeNum) {
 // upright crossing a level stroke, then a level stroke going on from it and
 // crossed by an upright, with nothing above them, or with a 丨 running down
 // between the halves (垂). Found so in 27 of the Taiwan set's characters
-// (花 茶 草 藍 萬 懂 貓 觀 郵 睡…), and nowhere else.
+// (花 茶 草 藍 萬 懂 貓 觀 郵 睡…), and nowhere else. Strokes above don't
+// matter either where the level strokes reach well past both uprights, as in
+// the 艹 under the 宀 of 寬 (the owner, 2026-12-25); in 興 and 飆, whose
+// middles are no 艹, they begin or end at the uprights.
 
 // Directions, in degrees, with y going up (charData.js): level is within
 // this much of straight across; upright between these, going down (the left
@@ -301,7 +304,11 @@ export function grassTopsOf(charData) {
       (median, strokeNum) =>
         (strokeNum < at || strokeNum >= at + 4) && runsDownBetween(median, leftUpright, rightUpright, level),
     );
-    if (onTop || cutDownTheMiddle) {
+    const middleX = (median) => (median[0][0] + median[median.length - 1][0]) / 2;
+    const reachesPastUprights =
+      leftHalf[0][0] < middleX(leftUpright) - MIN_CROSSING &&
+      rightHalf[rightHalf.length - 1][0] > middleX(rightUpright) + MIN_CROSSING;
+    if (onTop || cutDownTheMiddle || reachesPastUprights) {
       found.push(at);
     }
   }
@@ -311,7 +318,7 @@ export function grassTopsOf(charData) {
 // ---- 艹 as 十 十, each 十 in turn ----
 //
 // The big set writes the four-stroke 艹 of its traditional characters (薦,
-// 夢, 舊, 蓋, 蘭…; 111 not in the Taiwan set) as one 十 after the
+// 夢, 舊, 蓋, 蘭, and under other strokes 寬, 勵, 髖…; 120 not in the Taiwan set) as one 十 after the
 // other: 丨 一 丨 一. Nobody writes it so (the owner, 2026-11-04, could not
 // write 薦's 艹 at all), and in that order the three-stroke 艹 isn't found.
 // So when writing traditional, charData.js puts it in the Taiwan order,

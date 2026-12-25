@@ -265,6 +265,19 @@ test('a four-stroke 艹 is found where the Taiwan set has one, and nowhere else'
   assert.deepEqual(grassTopsOf(bigSetData('花')), []);
 });
 
+test('a 艹 under other strokes is found too, and not the middle of 興 or 飆', () => {
+  // The owner, 2026-12-25: 寬's 艹 couldn't be written in three strokes.
+  for (const char of ['寬', '髖', '勵', '厲', '癘', '糲', '蠣', '冪', '暱']) {
+    const tops = crossByCrossGrassOf(bigSetData(char));
+    assert.equal(tops.length, 1, char);
+    assert.deepEqual(grassTopsOf(inTaiwanOrder(bigSetData(char))), tops, char);
+  }
+  for (const char of ['興', '飆']) {
+    assert.deepEqual(grassTopsOf(bigSetData(char)), [], char);
+    assert.deepEqual(crossByCrossGrassOf(bigSetData(char)), [], char);
+  }
+});
+
 test('a 艹 written 丨 一 丨 一 is found in the big set, and not the top of 叟 or 臿', () => {
   // charData.js puts these in the Taiwan order, 丨 一 一 丨 (the owner,
   // 2026-11-04: 薦's 艹 couldn't be written).
