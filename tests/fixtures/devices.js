@@ -135,6 +135,44 @@ export function twoDevices() {
 export const outboxOf = (data) => ({ ...data, cards: undefined });
 
 
+// A storage held in memory, shared by the devices of a test. `failing`
+// makes every call fail, as with no connection.
+export function memoryStorage() {
+  const files = new Map();
+  const storage = {
+    files,
+    failing: false,
+    check() {
+      if (storage.failing) {
+        throw Object.assign(new Error('no connection'), { reason: 'offline' });
+      }
+    },
+    async list() {
+      storage.check();
+      return [...files].map(([name, bytes]) => ({ name, size: bytes.length }));
+    },
+    async read(name) {
+      storage.check();
+      if (!files.has(name)) {
+        throw Object.assign(new Error('not found'), { reason: 'not-found' });
+      }
+      return files.get(name);
+    },
+    async save(name, bytes) {
+      storage.check();
+      if (files.has(name)) {
+        throw Object.assign(new Error('exists'), { reason: 'exists' });
+      }
+      files.set(name, bytes);
+    },
+    async remove(name) {
+      storage.check();
+      files.delete(name);
+    },
+  };
+  return storage;
+}
+
 const KEYS = { words: 'id', cards: 'id', reviews: 'id', settings: 'key', removed: 'id', decks: 'id' };
 const SYNCED = ['words', 'settings', 'decks', 'reviews', 'removed'];
 
@@ -168,6 +206,15 @@ export function memoryDevice(initial = {}, { before = false } = {}) {
       data = saveChanges(data, { put: { [storeName]: records }, remove: {} });
       for (const record of records) {
         note(storeName, record[KEYS[storeName]]);
+      }
+    },
+    // The same for a change that also deletes, or that doesn't send all it
+    // changes (removeWords and renameWord in db.js). notes: [[store, key]],
+    // what goes in the outbox.
+    change({ put = {}, remove = {} }, notes) {
+      data = saveChanges(data, { put, remove });
+      for (const [storeName, key] of notes) {
+        note(storeName, key);
       }
     },
     async getSyncValue(key, fallback) {

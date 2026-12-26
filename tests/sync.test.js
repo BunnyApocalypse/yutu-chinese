@@ -12,45 +12,7 @@ import { createSync, encodeFile, decodeFile, SNAPSHOT_FORMAT } from '../src/sync
 import { BATCH_FORMAT } from '../src/syncBatch.js';
 import { mergeBackups, DEVICE_SETTINGS } from '../src/merge.js';
 import { makeCode, keysFor } from '../src/syncCode.js';
-import { word, sorted, twoDevices, memoryDevice, learnersData } from './fixtures/devices.js';
-
-// A storage held in memory, shared by the devices of a test. `failing`
-// makes every call fail, as with no connection.
-function memoryStorage() {
-  const files = new Map();
-  const storage = {
-    files,
-    failing: false,
-    check() {
-      if (storage.failing) {
-        throw Object.assign(new Error('no connection'), { reason: 'offline' });
-      }
-    },
-    async list() {
-      storage.check();
-      return [...files].map(([name, bytes]) => ({ name, size: bytes.length }));
-    },
-    async read(name) {
-      storage.check();
-      if (!files.has(name)) {
-        throw Object.assign(new Error('not found'), { reason: 'not-found' });
-      }
-      return files.get(name);
-    },
-    async save(name, bytes) {
-      storage.check();
-      if (files.has(name)) {
-        throw Object.assign(new Error('exists'), { reason: 'exists' });
-      }
-      files.set(name, bytes);
-    },
-    async remove(name) {
-      storage.check();
-      files.delete(name);
-    },
-  };
-  return storage;
-}
+import { START, DAY, word, sorted, twoDevices, memoryDevice, memoryStorage, learnersData } from './fixtures/devices.js';
 
 // The keys of one sync code, made once: working them out takes a moment.
 const keys = keysFor(await makeCode());
@@ -617,4 +579,66 @@ test('after a whole history, the batches newer than its snapshot are told too, a
   await syncA();
   assert.equal((await syncC()).takenIn, 1);
   assert.deepEqual(told, []);
+});
+
+// Found by the random histories (randomSync.test.js), 2026-12-26.
+test('a batch that arrived though the reply was lost, then packed into a snapshot: its number is not used again', async () => {
+  const { mine, theirs } = twoDevices();
+  const storage = memoryStorage();
+  const a = memoryDevice(mine);
+  const b = memoryDevice(theirs);
+  let replyLost = true;
+  const losing = {
+    ...storage,
+    async save(name, bytes) {
+      await storage.save(name, bytes);
+      if (replyLost) {
+        throw Object.assign(new Error('no connection'), { reason: 'offline' });
+      }
+    },
+  };
+  const syncA = createSync({ local: a, storage: losing, key }).syncNow;
+  const syncB = createSync({ local: b, storage, key, snapshotAfterBatches: 1 }).syncNow;
+  await assert.rejects(syncA(), { reason: 'offline' });
+  replyLost = false;
+  // B takes A's batch in and packs it into a snapshot, which deletes it.
+  assert.ok((await syncB()).snapshotMade);
+  assert.equal(names(storage, 'batch-').length, 0);
+
+  const tea = word('茶', 'cha2', { day: 20 });
+  a.save('words', [tea]);
+  await syncA();
+  await syncB();
+  assert.ok(b.data().words.some((entry) => entry.id === tea.id));
+});
+
+test('a device with no words left takes in a snapshot without undoing its own changes', async () => {
+  const storage = memoryStorage();
+  const tea = word('茶', 'cha2', { day: 1 });
+  const deck = { id: 'chinese', name: 'Old', parentId: null, order: 0, changedAt: START + DAY };
+  const a = memoryDevice({ words: [tea], decks: [deck] });
+  const b = memoryDevice({ decks: [{ ...deck, name: 'New', changedAt: START + 5 * DAY }], removed: [{ id: tea.id, removedAt: START + 5 * DAY }] });
+  const syncA = createSync({ local: a, storage, key, snapshotAfterBatches: 0 }).syncNow;
+  const syncB = createSync({ local: b, storage, key }).syncNow;
+  assert.ok((await syncA()).snapshotMade);
+  assert.ok((await syncB()).snapshotTakenIn);
+  assert.deepEqual(b.data().words, []);
+  assert.equal(b.data().decks[0].name, 'New');
+  await syncA();
+  assert.deepEqual(learnersData(a.data()), learnersData(b.data()));
+});
+
+test('a new word under the ID another had before it was corrected reaches the other device', async () => {
+  const storage = memoryStorage();
+  const right = word('行', 'hang2', { day: 3, formerIds: ['行|xing2'] });
+  const a = memoryDevice({ words: [right] });
+  const b = memoryDevice();
+  const syncA = createSync({ local: a, storage, key }).syncNow;
+  const syncB = createSync({ local: b, storage, key }).syncNow;
+  await syncA();
+  await syncB();
+  a.save('words', [word('行', 'xing2', { day: 6 })]);
+  await syncA();
+  await syncB();
+  assert.deepEqual(b.data().words.map((entry) => entry.id).sort(), ['行|hang2', '行|xing2']);
 });

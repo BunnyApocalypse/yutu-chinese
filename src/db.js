@@ -311,7 +311,10 @@ export function putAll(storeName, records, { stamp = true } = {}) {
 
 // Removes a word and its cards together, and leaves a mark that it was
 // removed. Its reviews stay: they are the record of what was studied, and are
-// never deleted.
+// never deleted. The IDs it had before it was corrected (`formerIds`) are
+// marked too: another device may still have it under one of them, not having
+// heard of the correction, and would keep it for good (2026-12-26). Not one
+// that is another word here now.
 export function removeWord(wordId, cardIds) {
   return removeWords([{ wordId, cardIds }]);
 }
@@ -320,13 +323,26 @@ export function removeWord(wordId, cardIds) {
 export function removeWords(entries) {
   const removedAt = Date.now();
   return changing(['words', 'cards', 'removed'], (tx, note) => {
+    const words = tx.objectStore('words');
+    const mark = (id) => {
+      tx.objectStore('removed').put({ id, removedAt });
+      note('removed', id);
+    };
     for (const { wordId, cardIds } of entries) {
-      tx.objectStore('words').delete(wordId);
+      words.get(wordId).onsuccess = (event) => {
+        for (const formerId of event.target.result?.formerIds || []) {
+          words.count(formerId).onsuccess = (counted) => {
+            if (counted.target.result === 0) {
+              mark(formerId);
+            }
+          };
+        }
+      };
+      words.delete(wordId);
       for (const id of cardIds) {
         tx.objectStore('cards').delete(id);
       }
-      tx.objectStore('removed').put({ id: wordId, removedAt });
-      note('removed', wordId);
+      mark(wordId);
     }
   });
 }

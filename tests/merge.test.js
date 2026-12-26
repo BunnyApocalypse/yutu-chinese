@@ -454,3 +454,21 @@ test('your own ways to remember characters are combined one character at a time'
   const tips = Object.fromEntries(ownTipsFrom(data.settings));
   assert.deepEqual(tips, { 學: 'Mine for 學', 大: 'New 大', 木: 'A tree' });
 });
+
+// Found by the random histories (randomSync.test.js), 2026-12-26.
+test('a word corrected, then corrected back, is one word on the other device too', () => {
+  const there = device({ words: [word('行', 'hang2', { day: 3, formerIds: ['行|xing2'] })] });
+  const back = device({ words: [word('行', 'xing2', { day: 5, formerIds: ['行|hang2'] })] });
+  for (const [mine, theirs] of [[there, back], [back, there]]) {
+    assert.deepEqual(mergeBackups(mine, theirs).data.words.map((entry) => entry.id), ['行|xing2']);
+  }
+});
+
+test('a word removed and added again is not learned because an old copy was', () => {
+  const learned = word('愛', 'ai4', { day: 1, learnedAt: START + DAY, learnDuration: 5000 });
+  const added = word('愛', 'ai4', { day: 5 });
+  const mine = device({ words: [added], removed: [{ id: added.id, removedAt: START + 4 * DAY }] });
+  for (const [one, other] of [[mine, device({ words: [learned] })], [device({ words: [learned] }), mine]]) {
+    assert.deepEqual(mergeBackups(one, other).data.words, [added]);
+  }
+});

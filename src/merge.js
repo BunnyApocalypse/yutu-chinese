@@ -119,26 +119,43 @@ function laterOfEach(mine, theirs, keyName = 'id') {
 // Returns a function giving the ID a word (or a review's word) goes by now.
 function currentIds(sides) {
   const replacedBy = new Map();
+  // When the word under each ID was last saved, on either side.
+  const savedAt = new Map();
+  // If a device has a word under the former ID as well as the corrected one,
+  // that is a word of its own (the same characters with another reading,
+  // added after the correction), not an old copy, on either device: the
+  // other may not have heard of it yet (2026-12-26).
+  const ownWords = new Set();
+  const correction = (word, formerId) => `${formerId}\n${word.id}`;
   for (const words of sides) {
     const ids = new Set(words.map((word) => word.id));
     for (const word of words) {
-      for (const formerId of word.formerIds || []) {
-        // If the same device has a word under the former ID as well, that is
-        // a word of its own (the same characters with another reading, added
-        // after the correction), not an old copy.
-        if (!ids.has(formerId)) {
-          replacedBy.set(formerId, word.id);
-        }
+      savedAt.set(word.id, Math.max(changedAt(word), savedAt.get(word.id) ?? 0));
+      for (const formerId of (word.formerIds || []).filter((former) => ids.has(former))) {
+        ownWords.add(correction(word, formerId));
+      }
+    }
+  }
+  for (const word of sides.flat()) {
+    for (const formerId of word.formerIds || []) {
+      if (!ownWords.has(correction(word, formerId))) {
+        replacedBy.set(formerId, word.id);
       }
     }
   }
   return (id) => {
-    // A word can have been corrected more than once. `seen` keeps two words
-    // that each name the other from sending this round forever.
-    const seen = new Set();
-    while (replacedBy.has(id) && !seen.has(id)) {
-      seen.add(id);
+    // A word can have been corrected more than once.
+    const seen = [];
+    while (replacedBy.has(id) && !seen.includes(id)) {
+      seen.push(id);
       id = replacedBy.get(id);
+    }
+    // Corrected on one device and then back again, the word there and the
+    // other device's each name the other as an earlier copy. The one saved
+    // last is the word now; without this both stayed (2026-12-26).
+    if (seen.includes(id)) {
+      const round = seen.slice(seen.indexOf(id)).sort();
+      return round.reduce((last, other) => (savedAt.get(other) > savedAt.get(last) ? other : last));
     }
     return id;
   };
@@ -163,10 +180,14 @@ function underCurrentId(record, currentId) {
 function mergeWords(mine, theirs, currentId, removedAt) {
   // Every version of each word, under its current ID, this device's first:
   // their study state is combined whichever record is kept (combineVersions
-  // in wordRecord.js says how, field by field).
+  // in wordRecord.js says how, field by field). Not one from before the word
+  // was removed: added again, it starts from scratch, and an old copy still
+  // on the other device must not say it was learned (2026-12-26).
   const versions = new Map();
   for (const word of [...mine, ...theirs]) {
-    addTo(versions, currentId(word.id), word);
+    if (changedAt(word) > (removedAt.get(word.id) ?? -1)) {
+      addTo(versions, currentId(word.id), word);
+    }
   }
 
   // A record still under an ID that was corrected elsewhere is an old copy:

@@ -170,7 +170,9 @@ describe('the database', { concurrency: false }, () => {
     await tap(page, 'remove-word-button');
     await waitUntil(page, rows(0));
     const removed = await stored(page, 'removed');
-    assert.deepEqual(removed.map((mark) => mark.id), ['愛|ai3']);
+    // Also under the ID it had before, which another device may still know
+    // it by.
+    assert.deepEqual(removed.map((mark) => mark.id).sort(), ['愛|ai3', '愛|ai4']);
     assert.ok(removed[0].removedAt >= before);
 
     // Words are added on a deck's page.

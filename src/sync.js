@@ -161,16 +161,21 @@ function readTelling(storage, name, report) {
 }
 
 // Takes in a whole history (a snapshot's data, or a batch of everything):
-// on a device with no words or reviews yet, which is a device joining, as
+// on a device with nothing of its own yet, which is a device joining, as
 // it is (it is already combined: wholeAsChanges in syncBatch.js), sparing
 // combining 190,000 records with nothing; otherwise combined with
-// everything here. Saved telling its progress. Returns the changes.
+// everything here. (Decks and removal marks count as its own: a device
+// whose words were all removed had them brought back, and a deck changed
+// here went back to its older name, 2026-12-26.) Saved telling its progress. Returns the changes.
 //
 // The page stays in use meanwhile (the worker, syncWorker.js), so the save
 // is given this device's data as it was read (`before`): a record the
 // learner changed here since then is kept as it is (saveTakenIn in db.js).
 async function takeInWhole(local, data, report) {
-  const empty = (await local.countAll('words')) === 0 && (await local.countAll('reviews')) === 0;
+  let empty = true;
+  for (const storeName of ['words', 'reviews', 'decks', 'removed']) {
+    empty &&= (await local.countAll(storeName)) === 0;
+  }
   let changes;
   let before;
   if (empty) {
@@ -186,6 +191,39 @@ async function takeInWhole(local, data, report) {
   return changes;
 }
 
+// Puts with the words about to be sent any word here that had one of their
+// IDs before it was corrected (`formerIds`). Without it, the other device
+// takes the word under that ID for an old copy of the corrected one, and
+// leaves it out: here are two words, 行 xíng and 行 háng (currentIds in
+// merge.js).
+async function addCorrectedWords(local, records) {
+  if (!records.words?.length) {
+    return;
+  }
+  const sent = new Set(records.words.map((word) => word.id));
+  for (const word of await local.getAll('words')) {
+    if (!sent.has(word.id) && (word.formerIds || []).some((id) => sent.has(id))) {
+      records.words.push(word);
+    }
+  }
+}
+
+// The highest number of this device's batches in the storage, there still or
+// covered by a snapshot. A newest snapshot that can't be opened doesn't
+// hold up the sending: the sync reports it (createSync).
+async function lastNumberUsed(local, storage, key, device) {
+  const files = sortOut(await storage.list());
+  let covered = 0;
+  try {
+    covered = coveredUpTo(await withCovers(local, storage, key, files.snapshots), device);
+  } catch (error) {
+    if (!CANNOT_TAKE_IN.includes(error.reason)) {
+      throw error;
+    }
+  }
+  return Math.max(covered, files.batches.get(device)?.at(-1)?.number ?? 0);
+}
+
 // Sends the outbox as this device's next batch, if it holds anything.
 // Returns { number, everything } (whether it held all this device has), or
 // null if there was nothing to send.
@@ -194,13 +232,22 @@ async function send(local, storage, key, device, report) {
   if (entries.length === 0) {
     return null;
   }
+  await addCorrectedWords(local, records);
   let number = await local.getSyncValue('nextNumber', 1);
   const batch = buildBatch({ device, number, madeAt: Date.now(), records });
   if (!isEmptyBatch(batch)) {
     // A number already taken means a batch was saved but the app stopped
     // before noting it (closed at that moment): its changes are all in this
     // batch too, and taking them in twice changes nothing, so the next
-    // number is used.
+    // number is used. That batch may be gone already, packed into another
+    // device's snapshot: its number looks free, but the others have taken it
+    // in and would pass over a second one, and what it holds would never
+    // reach them (2026-12-26). So after a save not known to have worked
+    // (`sending`), the files say how far the numbers have come.
+    if (await local.getSyncValue('sending', false)) {
+      number = Math.max(number, (await lastNumberUsed(local, storage, key, device)) + 1);
+    }
+    await local.setSyncValue('sending', true);
     for (;;) {
       try {
         const name = batchName(device, number);
@@ -221,6 +268,7 @@ async function send(local, storage, key, device, report) {
       }
     }
     await local.setSyncValue('nextNumber', number + 1);
+    await local.setSyncValue('sending', false);
   }
   // Only now that the batch is safely stored. An entry whose record changed
   // again meanwhile stays, for the next batch.
@@ -606,6 +654,7 @@ async function startAfresh(local, storage, files, device) {
   }
   await local.setSyncValue('device', randomId());
   await local.setSyncValue('nextNumber', 1);
+  await local.setSyncValue('sending', false);
   await local.setSyncValue('taken', {});
   await local.setSyncValue('coversKnown', {});
   await local.setSyncValue('checkedSnapshot', null);
