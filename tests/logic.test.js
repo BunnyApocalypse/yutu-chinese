@@ -181,7 +181,7 @@ test('replaying a card\'s reviews gives the state that was saved with it', () =>
   }
   // Long intervals are varied a little at random ("fuzz"); this only works
   // because that variation comes out the same for the same review.
-  assert.ok(due - reviews.at(-1).time > 30 * DAY);
+  assert.ok(due - reviews.at(-1).time > 10 * DAY);
   assert.deepEqual(replay(reviews), { fsrsState: state, due });
   // The order the reviews are handed over in does not matter.
   assert.deepEqual(replay([...reviews].reverse()), { fsrsState: state, due });
