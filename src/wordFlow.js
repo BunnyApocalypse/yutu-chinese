@@ -212,7 +212,7 @@ export function createWordFlow(elements) {
   let quiz = null;
 
   // Tracing a leech's missed characters once the word is finished (trace();
-  // review.js; the owner, 2026-12-01): each is practiced in turn over its
+  // cardLeechHelp.js; the owner, 2026-12-01): each is practiced in turn over its
   // outline, its next stroke shown, which changes nothing, as practicing
   // does; then (the owner, 2026-12-10) each traced one is written once from
   // memory, in the same order: no outline, no next stroke shown, the
@@ -1197,7 +1197,7 @@ export function createWordFlow(elements) {
 
     // Traces characters of the finished word, one after another, over their
     // outline with each next stroke shown: as practice, which changes
-    // nothing (a leech's missed characters, review.js); then each once from
+    // nothing (a leech's missed characters, cardLeechHelp.js); then each once from
     // memory, again until written without the outline. Returns false if
     // the word isn't finished or there is nothing to trace.
     //   indexes: the positions of the characters, in order
@@ -1259,7 +1259,7 @@ export function createWordFlow(elements) {
     tracedChar: () => (tracing ? chars[position] : null),
 
     // Stops tracing `char`, on screen or waiting, without changing its
-    // verdict ("I know 大: don't trace it again", review.js): the next
+    // verdict ("I know 大: don't trace it again", cardLeechHelp.js): the next
     // character, or the end.
     skipChar(char) {
       if (!tracing) {

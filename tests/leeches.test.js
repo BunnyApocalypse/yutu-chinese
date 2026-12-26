@@ -11,6 +11,7 @@ import {
   tamedSince,
   sameWrongTones,
   pastMissedChars,
+  helpForLeech,
   lastMisses,
   lastMissOf,
   lapsesOf,
@@ -237,6 +238,25 @@ test("a writing leech's characters missed before: only those are traced", () => 
   assert.equal(pastMissedChars(writing, [review([false, true], { markedKnown: true })], 2), null);
   assert.equal(pastMissedChars(writing, [review([false, true, true])], 2), null);
   assert.equal(pastMissedChars(writing, [], 2), null);
+});
+
+test('a leech\'s help: which characters are traced, and when the word\'s link shows', () => {
+  // One character's leech: only the one missed now and before, no link.
+  assert.deepEqual(helpForLeech('character', [false, false], new Set([0])), { link: false, trace: [0] });
+  // Missed now but right every time before: nothing to trace.
+  assert.deepEqual(helpForLeech('character', [true, false], new Set([0])), { link: false, trace: [] });
+  // The earlier reviews don't say which: every one missed now.
+  assert.deepEqual(helpForLeech('character', [false, true, false], null), { link: false, trace: [0, 2] });
+  // A verdict not given (null) is not a miss.
+  assert.deepEqual(helpForLeech('character', [null, false], null), { link: false, trace: [1] });
+  // Several characters, one of each, or not clear which: traced, with the link.
+  for (const cause of ['characters', 'mixed', 'unclear']) {
+    assert.deepEqual(helpForLeech(cause, [false, false], new Set([0, 1])), { link: true, trace: [0, 1] }, cause);
+  }
+  // The word itself: the link alone.
+  assert.deepEqual(helpForLeech('word', [false, false], new Set([0, 1])), { link: true, trace: [] });
+  // No cause worked out (a word of one character): traced, no link.
+  assert.deepEqual(helpForLeech(null, [false], null), { link: false, trace: [0] });
 });
 
 // ---- What makes a writing leech: a character, or the word ----

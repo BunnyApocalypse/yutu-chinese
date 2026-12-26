@@ -195,7 +195,7 @@ function editButton(name, onEdit, withText = false) {
   button.setAttribute('aria-label', t('ownTip.edit', { name }));
   button.title = t('ownTip.edit', { name });
   button.addEventListener('click', (event) => {
-    // Not a tap on a line cut short, which would show it all (review.js).
+    // Not a tap on a line cut short, which would show it all (cardLeechHelp.js).
     event.stopPropagation();
     onEdit();
   });

@@ -90,7 +90,7 @@ export function lastMisses(reviews) {
 // research on study time agrees that extra time on the hardest items pays
 // off poorly. So only the first leeches missed each day are worked on (come
 // back first in the sitting, traced); the rest wait until the other cards
-// are done (planSession in session.js) and aren't traced (review.js).
+// are done (planSession in session.js) and aren't traced (cardLeechHelp.js).
 // Counted by leeches missed, not shown: one answered right needs no work.
 export const DEFAULT_LEECHES_PER_DAY = 10;
 export const MIN_LEECHES_PER_DAY = 3;
@@ -152,7 +152,7 @@ export function sameWrongTones(lastMiss) {
   return (position, tone) => passed[position] === false && given[position] === tone;
 }
 
-// For a leech's writing card (review.js, traceIfLeech): which of its
+// For a leech's writing card (cardLeechHelp.js): which of its
 // characters were missed in its earlier reviews, so that only those are
 // traced (the owner, 2026-12-01: in 於是, a leech for 於, a 是 slipping once
 // for messy writing was traced too). Only reviews made in the app say which
@@ -181,6 +181,27 @@ export function pastMissedChars(card, reviews, length) {
     });
   }
   return known ? missed : null;
+}
+
+// The help for a writing leech just missed (cardLeechHelp.js):
+//   link:  whether to show the word's link, the meanings of all its
+//          characters at once: when it is not one character's alone (the
+//          owner, 2026-12-04)
+//   trace: the positions of the characters to trace: those missed now, and
+//          missed before where the card's reviews say. None in a leech of
+//          the word, since its characters are written well elsewhere.
+//
+// cause:         what makes it a leech (causeOfAnswer), or null
+// passedPerChar: the answer's verdicts
+// pastMissed:    pastMissedChars (a Set of positions), or null
+export function helpForLeech(cause, passedPerChar, pastMissed) {
+  const missed = passedPerChar.flatMap((passed, position) =>
+    passed === false && (pastMissed === null || pastMissed.has(position)) ? [position] : [],
+  );
+  return {
+    link: cause !== null && cause !== 'character',
+    trace: cause === 'word' ? [] : missed,
+  };
 }
 
 // How many of `cards` were tamed at or after `since` and are tamed still:
@@ -416,7 +437,7 @@ export function causeOf(card, chars, missedHere, results, withChars, known = nul
   return leechCause(missedHere, elsewhere);
 }
 
-// The cause of a writing leech just answered (review.js): as causeOf, with
+// The cause of a writing leech just answered (cardLeechHelp.js): as causeOf, with
 // the characters missed on the card being those missed now or in its
 // earlier reviews. Null where the answer's verdicts are not one per
 // character of the card (a sentence asks only for its gap).
