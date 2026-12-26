@@ -8,6 +8,30 @@ import assert from 'node:assert/strict';
 
 import { startApp, startBrowsers, reloadApp, tap, textOf, isShown, waitUntil, openSettings } from './harness.js';
 
+// Notes which settings are saved together (in one transaction) from now on,
+// as lists of their keys in window.savedTogether. The two halves of the
+// script choice have to be: a screen drawn between them, or the app closed
+// there, would have one without the other.
+const watchSettingsSaved = `(() => {
+  window.savedTogether = [];
+  const lists = new Map();
+  const put = IDBObjectStore.prototype.put;
+  IDBObjectStore.prototype.put = function (record, ...rest) {
+    if (this.name === 'settings') {
+      if (!lists.has(this.transaction)) {
+        lists.set(this.transaction, []);
+        window.savedTogether.push(lists.get(this.transaction));
+      }
+      lists.get(this.transaction).push(record.key);
+    }
+    return put.call(this, record, ...rest);
+  };
+})()`;
+const scriptSavedWhole = `(() => {
+  const withScript = window.savedTogether.filter((keys) => keys.includes('script') || keys.includes('bothScripts'));
+  return withScript.length > 0 && withScript.every((keys) => keys.includes('script') && keys.includes('bothScripts'));
+})()`;
+
 const welcomeOpen = `document.getElementById('welcome').open`;
 
 // One browser, and the steps in order: each builds on the one before.
@@ -162,9 +186,11 @@ describe('the introduction', { concurrency: false }, () => {
     await click('input[name="welcome-sync"][value="on"]');
     await waitUntil(page, `document.getElementById('welcome-next').disabled`, 'the button waiting for the code');
     assert.equal(await page.evaluate(`document.getElementById('welcome-skip').disabled`), false);
+    await page.evaluate(watchSettingsSaved);
     await tap(page, 'welcome-skip');
     assert.equal(await page.evaluate(`document.querySelector('input[name="welcome-sync"]:checked').value`), '');
     await waitUntil(page, `!${welcomeOpen} && document.getElementById('decks-tab').classList.contains('selected')`, 'the Decks tab');
+    assert.equal(await page.evaluate(scriptSavedWhole), true, 'the script choice saved in two steps');
     // One box for the word, in traditional, and one for the Taiwan reading.
     assert.equal(await isShown(page, 'add-simplified'), false);
     assert.equal(await isShown(page, 'add-traditional'), true);

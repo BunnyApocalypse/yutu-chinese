@@ -25,7 +25,7 @@
 - `src/pastCard.js`: the face of a card already graded, looked back at from Review (a writing card with the raw input on each character).
 - `src/toneMark.js`: recognizes a drawn tone mark (level, rising, down-then-up, falling, dot). Plain calculation.
 - `src/tones.js`: which reading of a word applies (Taiwan or mainland), lining syllables up with characters, and which tones are accepted. Plain calculation.
-- `src/settings.js`: the settings and their panel.
+- `src/settings.js`: loads and changes the settings, and runs their panel. `src/settingsList.js`: every setting declared once (default, control, what depends on it); tested in `tests/settingsList.test.js`.
 - `src/testerSettings.js`: Settings › For testing, only in the test copy and while developing (`docs/interface.md`).
 - `src/rawInputLog.js`: recording every stroke written and how it was judged, saved as a file from Settings › For testing (`docs/writing.md`).
 - `src/wordFlow.js`: writing a word one character after another (slot row, status line, Clear / Outline / Animate / Next, tap to continue). Shared by both modes; tracks mistakes, hints and peeking per character, and in Review shows each character's verdict.

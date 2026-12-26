@@ -20,6 +20,7 @@ import { getSetting, setSetting, countAll } from './db.js';
 import { startingLevel } from './decks.js';
 import { welcomeStorage } from './storageAdvice.js';
 import { setTheme } from './theme.js';
+import { SCRIPT_CHOICES, SETTINGS, optionFor } from './settingsList.js';
 import { t } from './text.js';
 import { makeCode, readCode } from './syncCode.js';
 import { scanForCode } from './syncScan.js';
@@ -28,7 +29,7 @@ import { createServerChoice, hostOf, serverProblemText } from './syncServerChoic
 
 const byId = (id) => document.getElementById(id);
 
-// settings:  the current settings (see settings.js), with their change()
+// settings:  the current settings (see settings.js), with their changeAll()
 // keepData:  from offline.js: long-term storage and installing
 // hasWords(): true if the word list is not empty
 // onFinish(start): called when the last screen's button is tapped, and
@@ -295,7 +296,7 @@ export function createWelcome({ settings, keepData, hasWords, onFinish, sync }) 
       return;
     }
     const { listId, level } = startingLevel({
-      script: chosen('welcome-script').replace('both-', ''),
+      script: SCRIPT_CHOICES[chosen('welcome-script')].script,
       pronunciation: chosen('welcome-pronunciation'),
     });
     choose('welcome-start', hasWords() ? '' : `${listId}|${level}`);
@@ -426,11 +427,11 @@ export function createWelcome({ settings, keepData, hasWords, onFinish, sync }) 
 
   // Saves what was chosen on the screens.
   async function applyChoices() {
-    await settings.change('theme', chosen('welcome-theme'));
-    const script = chosen('welcome-script');
-    await settings.change('bothScripts', script.startsWith('both-'));
-    await settings.change('script', script.replace('both-', ''));
-    await settings.change('pronunciation', chosen('welcome-pronunciation'));
+    await settings.changeAll({
+      theme: chosen('welcome-theme'),
+      ...SCRIPT_CHOICES[chosen('welcome-script')],
+      pronunciation: chosen('welcome-pronunciation'),
+    });
   }
 
   backButton.addEventListener('click', () => {
@@ -544,7 +545,7 @@ export function createWelcome({ settings, keepData, hasWords, onFinish, sync }) 
   function open() {
     // The screens start from the settings as they are.
     choose('welcome-theme', settings.theme);
-    choose('welcome-script', settings.bothScripts ? `both-${settings.script}` : settings.script);
+    choose('welcome-script', optionFor('script', SETTINGS.script.control, settings));
     choose('welcome-pronunciation', settings.pronunciation);
     pronunciationTouched = false;
     showPronunciation();

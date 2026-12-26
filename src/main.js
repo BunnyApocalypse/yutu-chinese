@@ -1253,51 +1253,7 @@ async function startUp() {
     await setSetting('cardsFiledByScript', true);
   }
 
-  settings = await createSettings(
-    {
-      panel: byId('settings-panel'),
-      openButton: byId('settings-button'),
-      closeButton: byId('settings-close'),
-      scriptSelect: byId('script-select'),
-      pronunciationSelect: byId('pronunciation-select'),
-      readingStyleSelect: byId('reading-style-select'),
-      handwritingSelect: byId('handwriting-select'),
-      themeRadios: [...document.querySelectorAll('input[name="settings-theme"]')],
-      lessonsCheckbox: byId('lessons-checkbox'),
-      traceLeechesCheckbox: byId('trace-leeches-checkbox'),
-      strokeCountCheckbox: byId('stroke-count-checkbox'),
-      mistakeCountCheckbox: byId('mistake-count-checkbox'),
-      partsOfSpeechCheckbox: byId('parts-of-speech-checkbox'),
-      fontSelect: byId('font-select'),
-      languageSelect: byId('language-select'),
-      reviewStartCheckbox: byId('review-start-checkbox'),
-      exampleSentencesCheckbox: byId('example-sentences-checkbox'),
-      hintSelect: byId('hint-select'),
-      gradeButtonsSelect: byId('grade-buttons-select'),
-      retentionSelect: byId('retention-select'),
-      meaningDetailSelect: byId('meaning-detail-select'),
-      newWordsInput: byId('new-words-input'),
-      leechInput: byId('leech-input'),
-      leechBudgetCheckbox: byId('leech-budget-checkbox'),
-      leechesPerDayInput: byId('leeches-per-day-input'),
-      leechActionSelect: byId('leech-action-select'),
-      streaksCheckbox: byId('streaks-checkbox'),
-      streakCardsInput: byId('streak-cards-input'),
-      streakWordsInput: byId('streak-words-input'),
-      streakGoal: byId('streak-goal'),
-      soundSelect: byId('sound-select'),
-      volumeInput: byId('volume-input'),
-      sentenceReadingCheckbox: byId('sentence-reading-checkbox'),
-      sentenceWritingSelect: byId('sentence-writing-select'),
-      typeCheckboxes: [...document.querySelectorAll('#settings-panel [data-card-type]')],
-      otherScriptLegend: byId('other-script-legend'),
-      otherScriptHint: byId('other-script-hint'),
-      otherScriptSelect: byId('other-script-select'),
-      otherScriptTypes: byId('other-script-types'),
-      otherScriptCheckboxes: [...document.querySelectorAll('#settings-panel [data-other-script-type]')],
-    },
-    onSettingsChange,
-  );
+  settings = await createSettings(onSettingsChange);
   sizeForFont();
 
   // The day the streak screen was last shown, synced (streakScreen.js).
