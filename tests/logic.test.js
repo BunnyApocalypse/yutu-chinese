@@ -905,7 +905,7 @@ test('backups are checked before use', () => {
   const good = {
     format: 'hanzi-trainer-backup',
     version: 1,
-    words: [{ id: 'a' }],
+    words: [{ id: 'a', traditional: '愛' }],
     cards: [],
     reviews: [],
     settings: [{ key: 'script', value: 'traditional' }],
