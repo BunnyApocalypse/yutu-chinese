@@ -1049,6 +1049,10 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   function backToCard() {
     return mode === 'review' && !practicing && lesson === null && graded.length > 0
       ? () => {
+          // Already looking back: what is up is not the card to come back to.
+          if (lookingBack !== null) {
+            return;
+          }
           left = setAside();
           lookBackAt(graded.length - 1);
         }

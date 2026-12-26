@@ -88,7 +88,7 @@ export async function act(page, action) {
   }
   const inPage = {
     // (twice: an impatient double tap, only by the walks in rules.js.)
-    tap: `element.click(); ${action.twice ? 'if (element.isConnected && !element.disabled) element.click();' : ''}`,
+    tap: `element.click(); ${action.twice ? 'if (element.getClientRects().length > 0 && !element.disabled) element.click();' : ''}`,
     choose: `element.selectedIndex = ${action.option}; ${told}`,
     type: `element.value = ${JSON.stringify(action.value)}; ${told}`,
     open: `const tab = document.getElementById('${action.id}'); if (!tab.hidden) tab.click();`,

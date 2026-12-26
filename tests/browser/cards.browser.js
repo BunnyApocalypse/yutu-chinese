@@ -85,7 +85,9 @@ describe('managing cards', { concurrency: false }, () => {
       'Tones not studied yetSuspend',
       'Writing (traditional) not studied yetSuspend',
     ]);
-    await tap(page, 'know-word-button');
+    // Tapped twice, as a second tap may come before the first is saved: known
+    // once (2026-12-26; every card had two reviews).
+    await page.evaluate(`document.getElementById('know-word-button').click(); document.getElementById('know-word-button').click()`);
     await waitUntil(page, `document.getElementById('know-word-button').hidden`, 'the word marked as known');
     const cards = await stored(page, 'cards');
     assert.deepEqual(cards.map((card) => card.id).sort(), ['愛|ai4#meaning', '愛|ai4#pinyin', '愛|ai4#tone', '愛|ai4#writing']);

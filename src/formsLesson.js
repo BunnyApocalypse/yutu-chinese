@@ -188,7 +188,22 @@ export function createFormsLesson(
   // The word's forms are learned: `formsLearnedAt`, and its cards in the
   // other script start in Review. known: "I can read this", those cards
   // answered Easy (markedKnown).
+  // (One tap at a time: a second before the first is saved would save its
+  // reviews twice, 2026-12-26.)
+  let finishing = false;
   async function finish(known) {
+    if (finishing || lesson === null) {
+      return;
+    }
+    finishing = true;
+    try {
+      await saveLearned(known);
+    } finally {
+      finishing = false;
+    }
+  }
+
+  async function saveLearned(known) {
     const { item } = lesson;
     const word = data.words().find((entry) => entry.id === item.word.id) ?? item.word;
     stopwatch.stop();

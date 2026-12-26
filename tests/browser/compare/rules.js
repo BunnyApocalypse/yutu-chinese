@@ -81,10 +81,22 @@ function brokenHere(page, action, before, now) {
 
 // What each tab says, line by line.
 const TABS = ['progress-tab', 'decks-tab', 'words-tab'];
+async function closePopUps(page) {
+  while (await page.evaluate(`Boolean(document.querySelector('dialog[open]'))`)) {
+    await act(page, { do: 'close' });
+    await look(page);
+  }
+}
+
 async function readTabs(page) {
   const read = {};
+  await closePopUps(page);
   for (const id of TABS) {
     await act(page, { do: 'open', id });
+    await look(page);
+    // (A streak told on starting; and the time shown is not remembered.)
+    await closePopUps(page);
+    await page.evaluate(`document.querySelector('#progress-range [data-range]')?.click()`);
     // Until it says the same twice (Progress draws its charts one by one).
     let lines = null;
     for (let tries = 0; tries < 20; tries++) {
@@ -102,10 +114,6 @@ async function readTabs(page) {
 }
 
 async function outOfDate(page) {
-  while (await page.evaluate(`Boolean(document.querySelector('dialog[open]'))`)) {
-    await act(page, { do: 'close' });
-    await look(page);
-  }
   const before = await readTabs(page);
   await restart(page);
   const after = await readTabs(page);

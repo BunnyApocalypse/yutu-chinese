@@ -497,7 +497,8 @@ describe('learning forms in the other script', { concurrency: false }, () => {
 
   it('takes "I can read this" as known: the cards answered Easy, the end of the sitting next', async () => {
     assert.equal(await textOf(page, 'skip-lesson-button'), 'I can read this');
-    await page.evaluate(`document.getElementById('skip-lesson-button').click()`);
+    // Twice, before the first tap is saved: it counts once (2026-12-26).
+    await page.evaluate(`document.getElementById('skip-lesson-button').click(); document.getElementById('skip-lesson-button').click()`);
     await waitUntil(page, `!document.getElementById('done-panel').hidden`, 'the end of the sitting');
     assert.match(await textOf(page, 'done-message'), /^2 简体字 forms learned/);
     assert.equal(await isShown(page, 'learn-next-button'), false); // none left
@@ -507,6 +508,7 @@ describe('learning forms in the other script', { concurrency: false }, () => {
       .sort();
     assert.deepEqual(cards, ['這個|zhe4ge5#meaning#in-simplified', '這個|zhe4ge5#pinyin#in-simplified']);
     const reviews = await all('reviews');
+    assert.equal(reviews.filter((review) => review.cardId.includes('#in-')).length, 2);
     assert.ok(reviews.every((review) => review.markedKnown && review.grade === 4 && review.script === 'simplified'));
     // The button the steps relabeled has its own text back.
     assert.equal(await page.evaluate(`document.getElementById('skip-lesson-button').textContent`), 'I know this word');

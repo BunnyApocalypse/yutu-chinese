@@ -191,8 +191,15 @@ export function createCardsPanel({
     if (!openWord) {
       return; // the word is still being read (clear)
     }
-    await saveKnown(knownEntries([openWord]));
-    await afterWordChange();
+    // Off until it is saved: a second tap meanwhile saved every review twice,
+    // and reviews are never deleted (2026-12-26).
+    knowButton.disabled = true;
+    try {
+      await saveKnown(knownEntries([openWord]));
+      await afterWordChange();
+    } finally {
+      knowButton.disabled = false;
+    }
   });
 
   // ---- Several words at once ----
