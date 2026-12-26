@@ -2137,7 +2137,13 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       // One skipped before is final now.
       commitKnown();
     } else {
-      known = await log.saveKnown(known);
+      // Off until it is saved, or a second tap would save its reviews twice.
+      skipLessonButton.disabled = true;
+      try {
+        known = await log.saveKnown(known);
+      } finally {
+        skipLessonButton.disabled = false;
+      }
       history.add(known.reviews);
     }
     // In Learn, held before it is saved: Undo takes it back (undoKnown).

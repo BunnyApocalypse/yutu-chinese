@@ -419,8 +419,10 @@ export function createDecksPanel({ getWords, getDecks, getCards, isLearned, getO
       return;
     }
     const current = getOpenDeck();
-    await putAll('decks', [newDeckRecord(randomId(), name, current ? current.id : null, getDecks())]);
+    // Emptied before saving, so that a second Enter meanwhile finds no name
+    // rather than making the deck again (2026-12-26).
     addName.value = '';
+    await putAll('decks', [newDeckRecord(randomId(), name, current ? current.id : null, getDecks())]);
     newDeckDialog.close();
     await afterChange();
   });

@@ -202,9 +202,12 @@ describe('managing cards', { concurrency: false }, () => {
     assert.deepEqual((await stored(page, 'words')).map((word) => word.suspended), [undefined, undefined]);
 
     // 貓 has four new cards and 愛 the one that was started over.
-    await tap(page, 'bulk-know-button');
+    // (Tapped twice before the first is saved: once.)
+    const reviewsBefore = (await stored(page, 'reviews')).length;
+    await page.evaluate(`document.getElementById('bulk-know-button').click(); document.getElementById('bulk-know-button').click()`);
     await waitUntil(page, note('Marked 2 words as known'), 'the words marked as known');
     assert.equal((await stored(page, 'cards')).length, 8);
+    assert.equal((await stored(page, 'reviews')).length, reviewsBefore + 5);
     await tap(page, 'bulk-know-button');
     await waitUntil(page, note('Marked 0 words as known'), 'nothing left to mark');
 

@@ -55,7 +55,8 @@ describe('decks', { concurrency: false }, () => {
   const addDeck = async (name) => {
     const count = await page.evaluate(`document.querySelectorAll('#deck-list li').length`);
     await type(page, 'add-deck-name', name);
-    await page.evaluate(`document.getElementById('add-deck-form').requestSubmit()`);
+    // Twice, before the first is saved: one deck all the same.
+    await page.evaluate(`document.getElementById('add-deck-form').requestSubmit(); document.getElementById('add-deck-form').requestSubmit()`);
     await waitUntil(page, deckRows(count + 1), `the deck ${name}`);
   };
 

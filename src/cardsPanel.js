@@ -258,9 +258,21 @@ export function createCardsPanel({
   // them selected for the next thing.
   //   work(words): saves the change; returns how many words it changed
   //   done(count): the sentence to show afterwards
+  // One at a time: a second tap before the first is saved is let go ("I know
+  // these words" saved every review twice, 2026-12-26).
+  let working = false;
   async function act(work, done) {
-    const count = await work(selectedWords());
-    await afterChange();
+    if (working) {
+      return;
+    }
+    working = true;
+    let count;
+    try {
+      count = await work(selectedWords());
+      await afterChange();
+    } finally {
+      working = false;
+    }
     // Words that are gone are no longer selected.
     const there = new Set(getWords().map((word) => word.id));
     selected = new Set([...selected].filter((id) => there.has(id)));
