@@ -248,6 +248,9 @@ export function recordedCount() {
   return load().length;
 }
 
+// The characters recorded, the newest last (scripts/replay-handwriting.js).
+export const recordedCharacters = () => load();
+
 // Saves the recording as a file in the device's Downloads folder, the way
 // a backup is saved (downloadBackup in main.js).
 export function downloadRecording() {
