@@ -13,6 +13,30 @@ import { formatDate } from './text.js';
 
 export const CHANGES = [
   {
+    id: '2026-12-26',
+    items: [
+      'Writing: 寬 and a few others like it now accept 艹 in three strokes, and 20 characters, such as 兜, 髓 and 翰, are taught in the standard stroke order.',
+      'A meaning no longer gives away the reading on a card that asks for it, as it did for 垃圾.',
+      'Two syllables that sounded cut off, yán (延) and shuā (刷), now use other recordings.',
+      'Nine HSK words are written in Taiwan\'s form in traditional, such as 算帳 and 豔麗, also where you have added them already.',
+      'Fixes: the Progress tab keeps up while it is open, and the button for learning 简体字 or 繁體字 forms no longer shows where there is nothing to learn.',
+    ],
+    it: [
+      'Scrittura: 寬 e alcuni caratteri simili ora accettano 艹 in tre tratti, e 20 caratteri, come 兜, 髓 e 翰, si insegnano nell\'ordine dei tratti standard.',
+      'Il significato non svela più la lettura su una carta che la chiede, come succedeva con 垃圾.',
+      'Due sillabe che sembravano tagliate, yán (延) e shuā (刷), ora usano altre registrazioni.',
+      'Nove parole HSK in tradizionale si scrivono nella forma di Taiwan, come 算帳 e 豔麗, anche se le hai già aggiunte.',
+      'Correzioni: la scheda Progressi si aggiorna mentre è aperta, e il pulsante per imparare le forme 简体字 o 繁體字 non compare più dove non c\'è nulla da imparare.',
+    ],
+    de: [
+      'Schreiben: 寬 und einige ähnliche Zeichen akzeptieren 艹 jetzt in drei Strichen, und 20 Zeichen, etwa 兜, 髓 und 翰, werden in der Standard-Strichfolge gelehrt.',
+      'Die Bedeutung verrät die Lesung nicht mehr auf einer Karte, die danach fragt, wie es bei 垃圾 der Fall war.',
+      'Zwei Silben, die abgeschnitten klangen, yán (延) und shuā (刷), nutzen jetzt andere Aufnahmen.',
+      'Neun HSK-Wörter stehen im traditionellen Chinesisch in der Form, die in Taiwan üblich ist, etwa 算帳 und 豔麗, auch wenn du sie schon hinzugefügt hast.',
+      'Korrekturen: Der Tab „Fortschritt“ bleibt aktuell, während er offen ist, und die Schaltfläche zum Lernen der 简体字- oder 繁體字-Formen erscheint nicht mehr, wo es nichts zu lernen gibt.',
+    ],
+  },
+  {
     id: '2026-12-25',
     items: [
       'Words now show their part of speech, such as "noun" or "verb": with the meaning on cards, and on the word\'s page. A Meaning card shows it with the answer. Turn it off in Settings › Chinese.',
