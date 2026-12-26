@@ -17,7 +17,7 @@
 import { makeCode, readCode } from './syncCode.js';
 import { showCode, copyCode, saveCodeFile, printCode, problemText, codeProblemText, progressText, showSyncLine } from './syncCodeView.js';
 import { scanForCode } from './syncScan.js';
-import { chooseServerFromLink } from './syncServerChoice.js';
+import { chooseServerFromLink, serverProblemText } from './syncServerChoice.js';
 import { t } from './text.js';
 import { reloadPage } from './backButton.js';
 
@@ -167,13 +167,7 @@ export function createSyncInvite(control) {
       const serverReason = await chooseServerFromLink(control, scannedServer);
       if (serverReason) {
         joinError.hidden = false;
-        joinError.textContent = t(
-          {
-            notAddress: 'sync.serverProblem.notAddress',
-            notSecure: 'sync.serverProblem.notSecure',
-            noAnswer: 'sync.serverProblem.noAnswer',
-          }[serverReason],
-        );
+        joinError.textContent = serverProblemText(serverReason);
         return;
       }
       scannedServer = null;

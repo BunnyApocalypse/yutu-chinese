@@ -74,6 +74,26 @@ async function waitFor(check, description, limit = 15000) {
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
 }
+// Scans a QR code whose link names the test's sync server, with that server
+// slow to answer, and taps Join at once, before it has. The page's own
+// server is one that never answers. ids: the scan button and the form.
+async function scanAndJoinAtOnce(page, link, { scan, form }) {
+  await page.evaluate(`import('/src/db.js').then((db) => db.setSyncValue('server', 'http://127.0.0.1:9'))`);
+  await page.evaluate(`(() => {
+    const realFetch = window.fetch.bind(window);
+    window.fetch = async (address, options) => {
+      if (String(address).endsWith('/v1/health')) {
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+      }
+      return realFetch(address, options);
+    };
+  })()`);
+  await cameraSeeing(page, link);
+  await tap(page, scan);
+  await waitUntil(page, `document.getElementById('scan-dialog').open`, 'the scanner');
+  await waitUntil(page, `!document.getElementById('scan-dialog').open`, 'the code found', 15000);
+  await page.evaluate(`document.getElementById('${form}').requestSubmit()`);
+}
 const CODE_SHOWN = /^([0-9A-Z]{4}-){7}[0-9A-Z]{4}$/;
 
 // One browser, and the steps in order: each builds on the one before.
@@ -224,6 +244,27 @@ describe('sync in Settings', { concurrency: false }, () => {
     assert.match(await tryAddress(`http://127.0.0.1:${port}/`), new RegExp(`will use 127.0.0.1:${port}`));
     assert.equal(await summary(), `Sync server: 127.0.0.1:${port}`);
     assert.equal(await page.evaluate(`import('/src/db.js').then((db) => db.getSyncValue('server', null))`), `http://127.0.0.1:${port}`);
+  });
+
+  it('joins only once the server in a scanned code has answered, and not at all if it doesn\'t', async () => {
+    const usual = `http://127.0.0.1:${server.address().port}`;
+    const ids = { scan: 'sync-scan-button', form: 'sync-join-form' };
+    const kept = (key) => page.evaluate(`import('/src/db.js').then((db) => db.getSyncValue('${key}', null))`);
+    await tap(page, 'sync-join-button');
+    // A server that never answers: said by the code, and nothing joined.
+    await scanAndJoinAtOnce(page, `${app.url}#sync=${code}&server=${encodeURIComponent('http://127.0.0.1:19')}`, ids);
+    await waitUntil(page, shown('sync-join-error'), 'the problem said');
+    assert.match(await textOf(page, 'sync-join-error'), /didn’t answer/);
+    assert.equal(await kept('code'), null);
+    assert.equal(await page.evaluate(`document.getElementById('sync-code-input').value`), code);
+    // The test's server, tapped before it has answered.
+    await scanAndJoinAtOnce(page, `${app.url}#sync=${code}&server=${encodeURIComponent(usual)}`, ids);
+    await waitUntil(page, `document.getElementById('sync-status').textContent.startsWith('Last synced')`, 'the sync', 15000);
+    assert.equal(await kept('server'), usual);
+    // As it was for the steps after this.
+    await tap(page, 'sync-delete-button');
+    await waitUntil(page, shown('sync-off'), 'sync off');
+    await page.evaluate(`import('/src/db.js').then((db) => db.setSyncValue('server', '${usual}'))`);
   });
 
   it('says how syncing handles the learner\'s data', async () => {
@@ -405,6 +446,14 @@ describe('sync in the introduction', { concurrency: false }, () => {
     assert.ok(await page.evaluate(shown('welcome-join-parts')));
     assert.equal(await page.evaluate(shown('welcome-join-anyway')), false);
     await page.send('Emulation.setUserAgentOverride', { userAgent: '' });
+  });
+
+  it('waits for the server in a scanned code before joining through it', async () => {
+    const page = pages[2];
+    const address = `http://127.0.0.1:${server.address().port}`;
+    await scanAndJoinAtOnce(page, `${app.url}#sync=${code}&server=${encodeURIComponent(address)}`, { scan: 'welcome-scan-button', form: 'welcome-join-form' });
+    await waitUntil(page, shown('welcome-joined'), 'what came', 20000);
+    assert.equal(await page.evaluate(`import('/src/db.js').then((db) => db.getSyncValue('server', null))`), address);
   });
 });
 
@@ -664,12 +713,12 @@ describe('Review after a sync', { concurrency: false }, () => {
   let b;
 
   const DAY = 24 * 60 * 60 * 1000;
-  // 35 of the test words, learned long ago, with a meaning card each: A has
-  // 30 from the start, and the other 5 come later.
+  // 38 of the test words, learned long ago, with a meaning card each: A has
+  // 30 from the start, and the others come later, 5 and then 3.
   const words = readFileSync('tests/words.tsv', 'utf8')
     .split('\n')
     .filter((line) => line.trim() !== '')
-    .slice(0, 35)
+    .slice(0, 38)
     .map((line, order) => {
       const [simplified, traditional, pinyin, definition] = line.split('\t');
       return { id: `${traditional}|${pinyin}`, traditional, simplified, pinyin, definition, order };
@@ -774,7 +823,7 @@ describe('Review after a sync', { concurrency: false }, () => {
     const asked = await startCount();
     assert.ok(asked >= 30, `${asked} cards`);
     // A learns five more words, and syncs.
-    await learnOnA(words.slice(30));
+    await learnOnA(words.slice(30, 35));
     await tap(a, 'sync-now-button');
     await waitFor(() => a.evaluate(`import('/src/db.js').then(async (db) => (await db.getAll('outbox')).length === 0)`), 'A to send them');
     // B taps Sync now under the question, and stays on it: the question
@@ -783,6 +832,19 @@ describe('Review after a sync', { concurrency: false }, () => {
     await b.evaluate(`document.querySelector('#review-start .sync-note button').click()`);
     await waitFor(async () => (await startCount()) > asked, 'B to count the five words', 15000);
     assert.ok(await b.evaluate(`!document.getElementById('review-start').hidden`));
+  });
+
+  it('counts them on the Progress tab too, while it is open', async () => {
+    await tap(b, 'progress-tab');
+    await waitUntil(b, `document.querySelector('#progress-stages .stage-row') && !document.getElementById('progress-panel').classList.contains('loading')`, 'the Progress tab');
+    // The meaning cards: a word each.
+    const counted = () => b.evaluate(`Number(document.querySelector('#progress-stages .stage-row').lastChild.textContent)`);
+    assert.equal(await counted(), 35);
+    await learnOnA(words.slice(35));
+    await tap(a, 'sync-now-button');
+    await waitFor(() => a.evaluate(`import('/src/db.js').then(async (db) => (await db.getAll('outbox')).length === 0)`), 'A to send them');
+    await tap(b, 'sync-now-button');
+    await waitFor(async () => (await counted()) === 38, 'B to count the three words', 15000);
   });
 });
 

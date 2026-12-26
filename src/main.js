@@ -255,6 +255,11 @@ studyData.onChange((notice) => {
   }
   showBackupStatus();
   suggestionsChanged();
+  // The Progress tab, if a sync brings something while it is open. Not
+  // waited for: it waits itself until this change is done (settled).
+  if (mode === 'progress') {
+    progressPanel.show({ inPlace: true });
+  }
 });
 
 // The suggestions under Free practice's text box: every word, made when the
@@ -747,6 +752,8 @@ function onSettingsChange() {
     review.refresh();
   } else if (mode === 'practice') {
     startFreePractice();
+  } else if (mode === 'progress') {
+    progressPanel.show({ inPlace: true }); // the kinds of card, the script
   }
 }
 

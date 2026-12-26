@@ -221,9 +221,15 @@ export function createProgressPanel({ panel, getSettings, catalog, studyData, he
   // meanwhile, in place of the sections (the owner, 2026-10-31). The ring
   // turns by a CSS animation, which the browser runs apart from the page's
   // own work, so it keeps turning while the numbers are counted.
-  async function show() {
-    panel.hidden = false;
-    panel.classList.add('loading');
+  //
+  // inPlace: true when the tab is open already and what it counts has
+  // changed (a setting, a sync): the numbers there stay until the new ones
+  // are drawn, so that the page doesn't jump under the learner.
+  async function show({ inPlace = false } = {}) {
+    if (!inPlace) {
+      panel.hidden = false;
+      panel.classList.add('loading');
+    }
     // The words and cards as held in memory (studyData.js), and the reviews
     // as Review holds them: nothing is read from the database here.
     const [reviews] = await Promise.all([heldReviews(), studyData.settled()]);

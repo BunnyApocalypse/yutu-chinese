@@ -8,6 +8,12 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 
 **Each session adds its handover just below this list** (what was built, tests, what is open); the next cleanup folds them back into the list.
 
+**Handover, 2026-12-26: three bugs found by an architecture review** (on the branch `worktree-fix-review-bugs`, not pushed; it changes the app, so a release needs its "What's new"). Each has a browser test that failed before the fix.
+- **A leech's grade corrected while looking back** kept its place in the day's leech budget until the next review was saved (`docs/cards.md`, "The daily leech budget").
+- **The Progress tab** stayed as it was when a setting changed or a sync brought something while it was open (`docs/cards.md`, "The Progress tab").
+- **Joining with a code that names a sync server of one's own**, tapped before that server had answered, went through the server from before, in Settings and the introduction (`docs/sync.md`, "The server travels with the code").
+- **Next:** the review's #1, one module holding the review history (`local/architecture-review-2026-12-26.html`), its design to be agreed with the owner first.
+
 **Handover, 2026-12-25: three bugs the owner met while studying** (pushed to `main`, so on the test copy; not in `stable`: it changes the app, so a release needs its "What's new"). Tested: `npm test` (597) and the full `npm run test:browser`, 寬 added to the writing grid (one failure, "no longer reminds of a backup once sync is on", waiting for the first sync; its file passed 3 times of 3 alone); not checked in Firefox.
 - **延 and 刷 sounded broken:** `yan2` and `shua1` now come from the word recordings 盐 and 刷 (`docs/word-page.md`, "Hearing a word"). Devices that kept the old ones fetch the new. Chosen by loudness and pitch, not by ear.
 - **垃圾's meaning gave its readings away** on cards: readings in a meaning are left out where a card asks with it (`docs/cards.md`).
@@ -128,7 +134,7 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 - **What enrichment does next** (the owner to choose): since batch 146 (2026-12-24) every word of the HSK and TOCFL lists has a note but 欸|ai3 (declined in batch 55), so `gather.mjs` finds none left. Every one of two or more characters has been through the word tips too (batch 64, the same day). A new run needs a new list of words or a different job (old notes reworked, the `ask` claims put to readers). How a run works: `data/notes/CLAUDE.md`, `local/study-aids/README.md`.
 - **The native speaker's recordings** (查荣; `docs/word-page.md`, "To do: new recordings"): each new batch is cut (`scripts/cut-recordings.js`), encoded (`scripts/encode-recordings.js words`, `sentences`) and copied (`scripts/copy-audio.js`); the "Sentences only" batches (J001 on) need nothing else. No real clap has been through the cutter yet: check the first batch with one. 喂's CC-CEDICT meaning ("hey/to feed") is still shown; a meaning fix is not built.
 - **Measure words, step 2** (`docs/words.md`, "Measure words"): the pilot Sheet's 100 pairs (link in `local/measure-words/pilot-sheet.txt`) wait for a native speaker's answers (the owner, 2026-12-08: not Claude judges); its error rate and time a pair decide how to fill the gap, then steps 3 and 4. A CSV attached to the Sheet could not be deleted from here. Giving the pairs back to CC-CEDICT or Wiktionary: not started.
-- **The rest of the architecture review** (`local/architecture-review-2026-12-02.html`; #1 to #4 and #7 are built): #6 (splitting `review.js` into modes, the forms' Learn screen with it) before the next big feature in Review or Learn; #5 (a stroke judge behind the Hanzi Writer adapter) with the next grading fixes; #8 (sync status in one module) with sync work; the characters with stroke data listed at build time, with any of them.
+- **The rest of the architecture review** (`local/architecture-review-2026-12-02.html`, followed by `local/architecture-review-2026-12-26.html`; #1 to #4 and #7 are built): #6 (splitting `review.js` into modes, the forms' Learn screen with it) before the next big feature in Review or Learn; #5 (a stroke judge behind the Hanzi Writer adapter) with the next grading fixes; #8 (sync status in one module) with sync work; the characters with stroke data listed at build time, with any of them.
 
 **Waiting on the owner:**
 

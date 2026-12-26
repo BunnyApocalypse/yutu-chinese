@@ -729,4 +729,37 @@ describe('help with a leech', { concurrency: false }, () => {
     assert.equal(await page.evaluate(`document.getElementById('trace-dialog').open`), false);
     assert.equal(await suggested(), 'Again');
   });
+
+  it("gives a leech's place in the day's budget back when its grade is corrected", async () => {
+    // One leech a day still, none missed yet: 大 is missed and takes the
+    // place, then is corrected to Good. 大小 is then within the budget.
+    const now = Date.now();
+    const leech = card('writing', { dueIn: -20 * DAY });
+    await inDatabase(`
+      stores.reviews.clear();
+      stores.cards.put(${JSON.stringify({ ...leech, id: '大|da4#writing', wordId: '大|da4' })});
+      stores.cards.get('小|xiao3#writing').onsuccess = (event) => stores.cards.put({ ...event.target.result, due: ${now + 30 * DAY} });
+    `);
+    await makeDue(card('writing', { dueIn: -10 * DAY }));
+    await meaningIs('big');
+    const area = await writingArea(page);
+    for (let count = 0; count < 3; count++) {
+      await drawStroke(page, area, [[512, 850], [512, 400], [512, -50]]);
+    }
+    for (const median of loadStrokeData('大').medians) {
+      await drawStroke(page, area, median);
+    }
+    await waitUntil(page, `!document.getElementById('trace-row').hidden`, 'the tracing');
+    await tap(page, 'skip-trace-button');
+    await waitUntil(page, grades, 'the grades');
+    const choose = (grade) => page.evaluate(`[...document.querySelectorAll('#grade-row .grade')].find((button) => button.firstChild.textContent === '${grade}').click()`);
+    await choose('Again');
+    await meaningIs('size');
+    await tap(page, 'back-button');
+    await waitUntil(page, `document.getElementById('card-type').textContent === 'Writing · 1 back'`, 'the card before');
+    await choose('Good');
+    await meaningIs('size');
+    await missBoth();
+    await waitUntil(page, `!document.getElementById('trace-row').hidden`, 'the tracing of 大小');
+  });
 });

@@ -1754,6 +1754,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       reviewTimes[held] = reviewTime(review);
       misses = null; // a grade changed: when cards were last forgotten may too
       heldResults = null; // and which character was missed
+      missedLeeches = null; // and whether it takes a place in today's budget
     }
   }
 

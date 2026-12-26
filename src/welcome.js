@@ -24,7 +24,7 @@ import { t } from './text.js';
 import { makeCode, readCode } from './syncCode.js';
 import { scanForCode } from './syncScan.js';
 import { showCode, copyCode, saveCodeFile, printCode, problemText, codeProblemText, progressText, showSyncLine } from './syncCodeView.js';
-import { createServerChoice, hostOf } from './syncServerChoice.js';
+import { createServerChoice, hostOf, serverProblemText } from './syncServerChoice.js';
 
 const byId = (id) => document.getElementById(id);
 
@@ -194,13 +194,13 @@ export function createWelcome({ settings, keepData, hasWords, onFinish, sync }) 
     const found = await scanForCode();
     if (found) {
       joinInput.value = found.code;
-      if (found.server) {
-        joinServer.useFromLink(found.server);
-      }
+      joinServer.useFromLink(found.server);
       joinNote.hidden = true;
       byId('welcome-join-submit').focus();
     }
   });
+
+  joinInput.addEventListener('input', () => joinServer.forgetLink());
 
   joinForm.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -216,11 +216,17 @@ export function createWelcome({ settings, keepData, hasWords, onFinish, sync }) 
     controls.forEach((control) => {
       control.disabled = true;
     });
-    const status = await sync.join(code);
+    // The server that came with the code, if any, first (as in syncPanel.js).
+    const serverReason = await joinServer.ready();
+    const status = serverReason ? null : await sync.join(code);
     joining = false;
     controls.forEach((control) => {
       control.disabled = false;
     });
+    if (serverReason) {
+      showSyncLine(joinNote, serverProblemText(serverReason), false);
+      return;
+    }
     if (status.problem) {
       // Sync is on all the same and tries again later; the introduction
       // stays, to be skipped or tried again.
@@ -593,9 +599,7 @@ export function createWelcome({ settings, keepData, hasWords, onFinish, sync }) 
       }
       joinInput.value = text;
       byId('welcome-from-link').hidden = false;
-      if (server) {
-        joinServer.useFromLink(server);
-      }
+      joinServer.useFromLink(server);
       openJoin({ fromLink: true });
     },
   };

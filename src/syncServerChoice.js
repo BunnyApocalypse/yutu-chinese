@@ -19,6 +19,15 @@ const byId = (id) => document.getElementById(id);
 // The server's name alone, as shown.
 export const hostOf = (address) => new URL(address).host;
 
+// What is wrong with a server, in words, from a reason: 'notAddress',
+// 'notSecure' (readServerAddress) or 'noAnswer'.
+const PROBLEMS = {
+  notAddress: 'sync.serverProblem.notAddress',
+  notSecure: 'sync.serverProblem.notSecure',
+  noAnswer: 'sync.serverProblem.noAnswer',
+};
+export const serverProblemText = (reason) => t(PROBLEMS[reason]);
+
 // Every chooser made, to show a choice made in one in the others too.
 const choosers = [];
 
@@ -44,8 +53,16 @@ export async function chooseServerFromLink(control, address) {
 //           it keeps its own text ("Self-hosting?")
 // onChosen(address): called after a server was chosen (null: the usual one)
 //
-// Returns { refresh(), useFromLink(address) }: useFromLink opens the fold
-// and tries the server from a sync link, as if typed and tapped.
+// Returns:
+//   refresh()
+//   useFromLink(address): opens the fold and tries the server from a sync
+//     link, as if typed and tapped; null for a link that names none
+//   ready(): called before joining. Waits for a server still being tried,
+//     and tries one from a link again if it didn't answer. Resolves to null,
+//     or the reason not to join (see serverProblemText): joining would go
+//     through another server than the code's.
+//   forgetLink(): the code is not the link's any more (another was typed),
+//     so neither is its server
 export function createServerChoice(prefix, control, { summary = false, onChosen = () => {} } = {}) {
   const fold = byId(`${prefix}-server-fold`);
   const form = byId(`${prefix}-server-form`);
@@ -61,7 +78,13 @@ export function createServerChoice(prefix, control, { summary = false, onChosen 
     usual.hidden = !control.usualServer || address === control.usualServer;
   }
 
+  // The server from a sync link, until it is chosen; and the try under way,
+  // a promise for null or a reason.
+  let fromLink = null;
+  let trying = null;
+
   async function chosen(address) {
+    fromLink = null;
     await control.chooseServer(address);
     note.hidden = false;
     note.textContent = t('sync.serverChosen', { host: hostOf(address || control.usualServer) });
@@ -69,30 +92,67 @@ export function createServerChoice(prefix, control, { summary = false, onChosen 
     await onChosen(address);
   }
 
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
+  // Chooses the server typed, once it answers; null, or the reason not.
+  async function tryTyped() {
     note.hidden = false;
     const { address, reason } = readServerAddress(input.value);
     if (reason) {
-      note.textContent = t(reason === 'notSecure' ? 'sync.serverProblem.notSecure' : 'sync.serverProblem.notAddress');
-      return;
+      note.textContent = serverProblemText(reason);
+      return reason;
     }
     note.textContent = t('sync.serverChecking');
     if (!(await serverAnswers(address))) {
-      note.textContent = t('sync.serverProblem.noAnswer');
-      return;
+      note.textContent = serverProblemText('noAnswer');
+      return 'noAnswer';
     }
     input.value = '';
     await chosen(address);
+    return null;
+  }
+
+  function startTrying() {
+    const attempt = tryTyped().finally(() => {
+      // (Unless another was begun meanwhile.)
+      if (trying === attempt) {
+        trying = null;
+      }
+    });
+    trying = attempt;
+    return attempt;
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    startTrying();
+  });
+  // An address of one's own, in place of the link's.
+  input.addEventListener('input', () => {
+    fromLink = null;
   });
   usual.addEventListener('click', () => chosen(null));
 
   const chooser = {
     refresh,
     useFromLink(address) {
-      fold.open = true;
-      input.value = address;
-      form.requestSubmit();
+      fromLink = address;
+      if (address) {
+        fold.open = true;
+        input.value = address;
+        startTrying();
+      }
+    },
+    async ready() {
+      if (trying) {
+        return trying;
+      }
+      if (fromLink) {
+        input.value = fromLink;
+        return startTrying();
+      }
+      return null;
+    },
+    forgetLink() {
+      fromLink = null;
     },
   };
   choosers.push(chooser);

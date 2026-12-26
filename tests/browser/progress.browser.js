@@ -207,6 +207,27 @@ describe('the Progress tab', { concurrency: false }, () => {
     assert.deepEqual(await ends(), ['4 characters', '2 words']);
   });
 
+  const stageNames = `[...document.querySelectorAll('#progress-stages .stage-row')].map((row) => row.firstChild.textContent).join()`;
+
+  it('is drawn again, in place, when a setting changes while it is open', async () => {
+    // Noted if "Loading…" takes the place of the sections meanwhile: the
+    // page would jump.
+    await page.evaluate(`(() => {
+      const panel = document.getElementById('progress-panel');
+      window.sawLoading = false;
+      window.loadingWatch = new MutationObserver(() => {
+        window.sawLoading ||= panel.classList.contains('loading');
+      });
+      window.loadingWatch.observe(panel, { attributes: true, attributeFilter: ['class'] });
+    })()`);
+    assert.equal(await page.evaluate(stageNames), 'Meaning,Writing,All cards');
+    await page.evaluate(`document.querySelector('[data-card-type="tone"]').click()`);
+    await waitUntil(page, `${stageNames} === 'Meaning,Tone,Writing,All cards'`, 'the tone cards counted', 5000);
+    await page.evaluate(`document.querySelector('[data-card-type="tone"]').click()`);
+    await waitUntil(page, `${stageNames} === 'Meaning,Writing,All cards'`, 'the tone cards left out', 5000);
+    assert.equal(await page.evaluate(`window.loadingWatch.disconnect(), window.sawLoading`), false);
+  });
+
   it('has no switch for someone learning one script', async () => {
     await inDatabase(`stores.settings.put({ key: 'bothScripts', value: false });`);
     await reloadApp(page);

@@ -7,7 +7,7 @@
 // sync on (how it went, Sync now, Show sync code, Turn off, Delete).
 
 import { makeCode, readCode } from './syncCode.js';
-import { createServerChoice, hostOf } from './syncServerChoice.js';
+import { createServerChoice, hostOf, serverProblemText } from './syncServerChoice.js';
 import { closeOnTapBeside } from './dialogs.js';
 import { showCode as fillCode, copyCode, saveCodeFile, printCode, problemText, codeProblemText, progressText, showSyncLine } from './syncCodeView.js';
 import { scanForCode } from './syncScan.js';
@@ -126,14 +126,14 @@ export async function createSyncPanel(control) {
     const found = await scanForCode();
     if (found) {
       codeInput.value = found.code;
-      if (found.server) {
-        serverChoice.useFromLink(found.server);
-      }
+      serverChoice.useFromLink(found.server);
       joinError.hidden = true;
       byId('sync-join-submit').focus();
     }
   });
   byId('sync-join-button').addEventListener('click', openJoin);
+
+  codeInput.addEventListener('input', () => serverChoice.forgetLink());
 
   joinForm.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -141,6 +141,17 @@ export async function createSyncPanel(control) {
     joinError.hidden = !reason;
     if (reason) {
       joinError.textContent = codeProblemText(reason);
+      return;
+    }
+    // The server that came with the code, if any, first: tapped before it
+    // has answered, joining went through the server from before.
+    const submitButton = byId('sync-join-submit');
+    submitButton.disabled = true;
+    const serverReason = await serverChoice.ready();
+    submitButton.disabled = false;
+    if (serverReason) {
+      joinError.hidden = false;
+      joinError.textContent = serverProblemText(serverReason);
       return;
     }
     codeInput.value = '';
@@ -234,9 +245,7 @@ export async function createSyncPanel(control) {
       showPart(off);
       codeInput.value = text;
       byId('sync-from-link').hidden = false;
-      if (server) {
-        serverChoice.useFromLink(server);
-      }
+      serverChoice.useFromLink(server);
       openJoin();
     },
   };
