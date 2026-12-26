@@ -10,8 +10,6 @@
 // saving.
 
 import {
-  getAllInParts,
-  countAll,
   putAll,
   saveReview,
   saveKnown,
@@ -25,7 +23,7 @@ import { traceAidFor, fillTraceAid, wordLinkFor, wordTipFor, fillWordLink, trace
 import { saveOwnCharTip, saveOwnWordTip } from './ownTips.js';
 import { askOwnTip } from './ownTipDialog.js';
 import { syllableAt } from './pinyinSyllables.js';
-import { gradeOptions, gradeButtons, gradeFor, retrievability, AGAIN, GOOD, RELEARNING } from './scheduler.js';
+import { gradeOptions, gradeButtons, gradeFor, retrievability, AGAIN, GOOD } from './scheduler.js';
 import { deckWithInside, isInDecks, dailyGoal, startingLevel } from './decks.js';
 import { createDeckChooser } from './deckChooser.js';
 import {
@@ -38,7 +36,6 @@ import {
   CARD_TYPES,
   startOfStudyDay,
   practiceCards,
-  lastReviewOf,
 } from './session.js';
 import { describeReading } from './tones.js';
 import { scriptFor, scriptFlagFor } from './words.js';
@@ -56,19 +53,10 @@ const PINYIN_BUTTON = {
   pinyinZhuyin: 'review.readingButton',
 };
 import {
-  isLeech,
-  isLeechAnswered,
   sameWrongTones,
   pastMissedChars,
-  lastMisses,
-  lastMissOf,
   lapsesOf,
   charsOf,
-  charResults,
-  causeOfAnswer,
-  leechesMissedToday,
-  withinLeechBudget,
-  countsTowardLeechBudget,
 } from './leeches.js';
 import { speak, hasSentenceRecording } from './speech.js';
 import { createStudyLog } from './studyLog.js';
@@ -76,7 +64,7 @@ import { ask } from './confirm.js';
 import { isSentence, sentenceWriting, learnedWhenAdded, shortForm } from './sentences.js';
 import { isRadical } from './radicals.js';
 import { cardTip } from './cardTip.js';
-import { studyByDay, studyDays, streakAt, streakLine, studyDayKey } from './streak.js';
+import { streakLine, studyDayKey } from './streak.js';
 import { createStopwatch } from './timing.js';
 import { showPastCard } from './pastCard.js';
 import { freshTaps } from './freshTap.js';
@@ -146,6 +134,8 @@ const RECHECK_MS = 15 * 1000;
 //
 // data: the words, cards and decks (studyData.js), read from and told of
 // changes
+// history: the past reviews and what they say (reviewHistory.js), told here of
+// those saved: the streak, leeches, cards missed today
 // forms: the learner's forms in the other script (otherScriptForms.js), for
 //   learning them in Learn and the tip under a card in that script
 // measureLineFor(word, script): a promise for the line of the word's
@@ -153,7 +143,7 @@ const RECHECK_MS = 15 * 1000;
 //   card's answer and a new word's first look
 //
 // Returns { activate, deactivate, practice, refresh, ... }.
-export function createReview(elements, flows, settings, editWord, showWord, noteOf, tappableText, streakScreen, catalog, data, forms, measureLineFor) {
+export function createReview(elements, flows, settings, editWord, showWord, noteOf, tappableText, streakScreen, catalog, data, history, forms, measureLineFor) {
   const {
     deckButton,
     deckTag,
@@ -216,27 +206,6 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // card ID → card for every card that has been studied. What the study log
   // saves is put there (data.keep); what changes elsewhere is told here
   // (data.onChange, below).
-  //
-  // When each review was made and of which card, for the streak (streak.js)
-  // and the Progress tab (heldReviews, below): { id, cardId, wordId, time,
-  // markedKnown, grade, duration }, the rest of each review left out.
-  let reviewTimes = [];
-  // The reviews are read after the first card is up (readReviews), since
-  // choosing a card doesn't need them and the owner has 186,000: reading
-  // them first left the writing area empty for seconds on a tablet
-  // (2026-10-26). Until they are read the first time, the streak waits and
-  // "What are tones?" is not offered.
-  let reviewsRead = false;
-  let reviewsReading = Promise.resolve();
-  // The times of reviews saved while the reviews are being read, which the
-  // reading may have missed; null when no reading is under way.
-  let savedWhileReading = null;
-  // The reviews grouped by study day as they were last read (readReviews),
-  // so the first count after startup has only today's left to do: going
-  // through all of them at once was a 1.3 s block at tablet speed (the
-  // speed review, 2026-12-03). Used only on the study day it was read, when
-  // the reviews held are still those read: { day, reviews, days }.
-  let readDays = null;
   // Which cards a word can have, how it reads, the script it is studied in.
   const { readingOf, toneAnswersOf, hasCardType, otherCardsOf } = catalog;
   // What is saved when the learner answers (studyLog.js), saved here in the
@@ -547,106 +516,10 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     // its place, for this answer only (the owner, 2026-12-01); after that
     // the card is like any other, with no tag, until forgotten again.
     const leech = leechAnswered();
-    const tamed = !leech && isLeech(current.card, settings.leechLapses, lastMissOfCard(current.card));
+    const tamed = !leech && history.isLeech(current.card);
     leechTag.hidden = !(leech || tamed);
     leechTag.classList.toggle('tamed', tamed);
     leechTag.textContent = t(tamed ? 'review.tamedTag' : 'review.leechTag');
-  }
-
-  // When each card was last forgotten (lastMisses in leeches.js), for
-  // taming: worked out once from the reviews held, and again only when they
-  // change (read afresh, one added, or one corrected). Null until the
-  // reviews are first read: until then a card with enough lapses counts as a
-  // leech, as before taming.
-  let misses = null; // { from, count, byCard }
-  function lastMissOfCard(card) {
-    if (!reviewsRead || !card) {
-      return null;
-    }
-    if (misses?.from !== reviewTimes || misses.count !== reviewTimes.length) {
-      misses = { from: reviewTimes, count: reviewTimes.length, byCard: lastMisses(reviewTimes) };
-    }
-    return lastMissOf(card, misses.byCard);
-  }
-
-  // ---- The daily leech budget (leeches.js, the owner, 2026-12-10) ----
-  //
-  // Only writing leeches are counted and held back (countsTowardLeechBudget);
-  // other kinds come in the usual order whatever the count.
-  //
-  // The leeches missed today, in order (leechesMissedToday): worked out from
-  // the reviews held once, and again when they change or a new study day
-  // begins. Until the reviews are first read, from the cards: those forgotten
-  // today and not yet answered right again (a leech missed and then got
-  // right earlier today is missed out until then, which only lets one more
-  // through).
-  let missedLeeches = null; // { from, count, day, ids }
-  function leechesMissed() {
-    const day = startOfStudyDay(Date.now());
-    const isLeechCard = (id) => {
-      const card = data.cards().get(id);
-      return countsTowardLeechBudget(card) && lapsesOf(card) >= settings.leechLapses;
-    };
-    if (!reviewsRead) {
-      return data
-        .cardList()
-        .filter(
-          (card) =>
-            countsTowardLeechBudget(card) &&
-            card.fsrsState?.state === RELEARNING &&
-            lastReviewOf(card) >= day &&
-            lapsesOf(card) >= settings.leechLapses,
-        )
-        .sort((a, b) => lastReviewOf(a) - lastReviewOf(b))
-        .map((card) => card.id);
-    }
-    if (missedLeeches?.from !== reviewTimes || missedLeeches.count !== reviewTimes.length || missedLeeches.day !== day) {
-      missedLeeches = { from: reviewTimes, count: reviewTimes.length, day, ids: leechesMissedToday(reviewTimes, day, isLeechCard) };
-    }
-    return missedLeeches.ids;
-  }
-  // How many leeches are worked on a day, or null with the setting off.
-  const leechLimit = () => (settings.leechBudget ? settings.leechesPerDay : null);
-  // A function card → true if that card is a leech beyond today's budget:
-  // it waits until the other cards are done (planSession) and isn't traced
-  // (traceIfLeech). Made once for each plan, so the leeches missed today are
-  // worked out once.
-  function beyondLeechBudget() {
-    const limit = leechLimit();
-    const missed = limit === null ? [] : leechesMissed();
-    if (limit === null || missed.length < limit) {
-      return () => false;
-    }
-    return (card) =>
-      countsTowardLeechBudget(card) &&
-      isLeech(card, settings.leechLapses, lastMissOfCard(card)) &&
-      !withinLeechBudget(card.id, missed, limit);
-  }
-
-  // What makes the writing leech just answered a leech (leechCause in
-  // leeches.js): 'character', 'characters', 'word', 'mixed' or 'unclear';
-  // null until the reviews are first read (then it is traced as one
-  // character's, as before), or for a sentence. Each character's results
-  // are worked out from the reviews held once, and again when they change.
-  let heldResults = null; // { from, count, results }
-  function causeOfCurrent(passedPerChar) {
-    if (!reviewsRead || !current?.card) {
-      return null;
-    }
-    if (heldResults?.from !== reviewTimes || heldResults.count !== reviewTimes.length) {
-      heldResults = { from: reviewTimes, count: reviewTimes.length, results: charResults(reviewTimes, (id) => data.word(id)) };
-    }
-    return causeOfAnswer(
-      current.card,
-      current.word,
-      passedPerChar,
-      pastMissed,
-      heldResults.results,
-      data.cardList(),
-      (id) => data.word(id),
-      (card) => isLeech(card, settings.leechLapses, lastMissOfCard(card)),
-      new Set(settings.knownChars || []),
-    );
   }
 
   // ---- Tracing a leech's missed characters (leechHelp.js) ----
@@ -666,22 +539,21 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (!settings.traceLeeches || practicing || lesson !== null || current?.type !== 'writing') {
       return;
     }
-    if (!isLeechAnswered(current.card, settings.leechLapses, lastMissOfCard(current.card), false, finishedAt.getTime())) {
+    if (!history.isLeechOnceAnswered(current.card, false, finishedAt.getTime())) {
       return;
     }
     // A leech beyond today's budget is answered like any card: tracing and
     // its way to remember it pay off when the card comes back in the same
     // sitting, which one beyond the budget doesn't (the owner, 2026-12-10).
     // The answer just given isn't saved yet, so it isn't among those missed.
-    const limit = leechLimit();
-    if (limit !== null && !withinLeechBudget(current.card.id, leechesMissed(), limit)) {
+    if (!history.leechFitsToday(current.card)) {
       return;
     }
     const shown = current;
     // Not one character's alone: the meanings of all its characters at once,
     // with the word's tip (the owner, 2026-12-04); a leech of the word is
     // not traced, since its characters are written well elsewhere.
-    const cause = causeOfCurrent(result.passedPerChar);
+    const cause = history.causeOf(current.card, current.word, result.passedPerChar, pastMissed);
     if (cause !== null && cause !== 'character') {
       showWordLink(shown);
       if (cause === 'word') {
@@ -1122,10 +994,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // the learner's to grade, so it goes by the card as it was.
   function leechAnswered() {
     const judged = current.type === 'writing' || current.type === 'tone';
-    return isLeechAnswered(
+    return history.isLeechOnceAnswered(
       current.card,
-      settings.leechLapses,
-      lastMissOfCard(current.card),
       judged && suggested !== null ? suggested !== AGAIN : null,
       finishedAt ? finishedAt.getTime() : Date.now(),
     );
@@ -1301,7 +1171,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
           // Without "· 1 back".
           label: past ? labelFor(word, type) : typeElement.textContent,
           // On a leech, what that is and where leeches are listed.
-          facts: isLeech(card, settings.leechLapses, lastMissOfCard(card))
+          facts: history.isLeech(card)
             ? t('review.leech', { count: lapsesOf(card) })
             : lapsesOf(card) > 0
               ? t('review.forgotten', { count: lapsesOf(card) })
@@ -1493,7 +1363,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       sitting.done += 1;
     }
     data.keep({ cards: [newCard] });
-    noteReviews([review]);
+    history.add([review]);
     remember({
       word,
       type,
@@ -1748,14 +1618,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     data.keep({ cards: [card] });
     entry.card = card;
     entry.review = review;
-    // The times held have the new grade too (they are not read again).
-    const held = reviewTimes.findIndex((time) => time.id === review.id);
-    if (held !== -1) {
-      reviewTimes[held] = reviewTime(review);
-      misses = null; // a grade changed: when cards were last forgotten may too
-      heldResults = null; // and which character was missed
-      missedLeeches = null; // and whether it takes a place in today's budget
-    }
+    history.correct(review);
   }
 
   // A grade tapped on a card looked back at: saved if it differs, and on.
@@ -1817,136 +1680,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
 
   // ---- Streaks (streak.js) ----
 
-  // (The grade is kept for practice, which takes cards missed today first,
-  // the duration for the Progress tab's time studied, and a writing
-  // review's verdicts made in the app, which say which character was
-  // missed, for a leech's cause: about 3,600 short lists in the owner's
-  // 191,000 reviews, 2026-12-04.)
-  const reviewTime = ({ id, cardId, wordId, type, time, markedKnown, grade, duration, passedPerChar }) => ({
-    id,
-    cardId,
-    wordId,
-    time,
-    markedKnown,
-    grade,
-    duration,
-    ...(type === 'writing' && Array.isArray(passedPerChar) ? { passedPerChar } : {}),
-  });
-
-  // Adds reviews just saved to those counted.
-  function noteReviews(reviews) {
-    const times = reviews.map(reviewTime);
-    reviewTimes.push(...times);
-    savedWhileReading?.push(...times);
-  }
-
-  // Reads the reviews' times from the database, in the background (see
-  // reviewsRead). Until a new reading is done, the times read before stand.
-  function readReviews() {
-    const saved = [];
-    savedWhileReading = saved;
-    reviewsReading = (async () => {
-      const times = [];
-      // Grouped by study day as they are read, for the streak (readDays).
-      const days = studyDays();
-      const day = studyDayKey(Date.now());
-      await getAllInParts('reviews', (part) => {
-        const partTimes = part.map(reviewTime);
-        times.push(...partTimes);
-        days.add(partTimes);
-      });
-      if (savedWhileReading !== saved) {
-        return; // a newer reading has begun
-      }
-      // There are only ever a few saved meanwhile, so looking for each is quick.
-      const missed = saved.filter((time) => !times.some((read) => read.id === time.id));
-      reviewTimes = [...times, ...missed];
-      readDays = { day, reviews: reviewTimes, days };
-      savedWhileReading = null;
-      reviewsRead = true;
-    })();
-  }
-
-  // Reads the reviews again only if some were saved that are not counted
-  // here: by an import, combining backups or "I know this word" elsewhere.
-  // Reviews are never deleted, so then there are more of them than are held.
-  // The words are read again after every change on the Decks tab (studyData.js), and reading the
-  // owner's 185,000 each time made adding a sentence take seconds on a
-  // tablet, more with each one added (2026-11-06).
-  //
-  // One check at a time, each after the reading before it is done: on a
-  // tablet the reading at startup can still be under way when a sentence is
-  // added, and a reading begun beside it doubled the work.
-  let reviewsChecked = Promise.resolve();
-  function readReviewsIfChanged() {
-    reviewsChecked = reviewsChecked.then(async () => {
-      await reviewsReading;
-      if (!reviewsRead || (await countAll('reviews')) !== reviewTimes.length) {
-        readReviews();
-        await reviewsReading;
-      }
-    });
-  }
-
-  // "What are tones?" on a tone card (toneFlow.js) until this many tone
-  // cards have been graded: by then the learner shows they know what a tone
-  // is (the owner, 2026-10-21). A lesson's tone step is practice and is not
-  // saved, and a word answered by "I know this word" was not answered at all,
-  // so neither counts.
-  // Reviews are never deleted, so once enough are counted it stays so,
-  // without looking through them all again for each tone card.
-  const TONE_HELP_UNTIL = 3;
-  let toneHelpOver = false;
-  function offerToneHelp() {
-    if (!reviewsRead) {
-      return false; // only for a moment, as the app starts
-    }
-    if (!toneHelpOver) {
-      // Counting stops at the number needed: going through every review
-      // took a tenth of a second on a tablet with a long history.
-      let toneReviews = 0;
-      for (const review of reviewTimes) {
-        if (/#tone(#|$)/.test(review.cardId) && !review.markedKnown && ++toneReviews >= TONE_HELP_UNTIL) {
-          break;
-        }
-      }
-      toneHelpOver = toneReviews >= TONE_HELP_UNTIL;
-    }
-    return !toneHelpOver;
-  }
   const streakGoal = () => ({ cards: settings.streakCards, words: settings.streakWords });
-
-  // What was studied before today, counted once a day: counting all the
-  // reviews after every grade took a moment the card couldn't be used in,
-  // with years of history (the owner's 186,000 from Skritter, 2026-10-24).
-  // Only today's reviews and words are counted each time. Counted afresh
-  // when the reviews are read again (after an import or combining
-  // backups), the only way the days before today can change.
-  let studyBefore = null; // { day, reviews, days }
-
-  function streakNow(now) {
-    const day = studyDayKey(now);
-    const dayStart = startOfStudyDay(now);
-    if (studyBefore?.day !== day || studyBefore.reviews !== reviewTimes) {
-      const wordsBefore = data.words().filter((word) => word.learnedAt < dayStart);
-      let days;
-      if (readDays?.day === day && readDays.reviews === reviewTimes) {
-        // Every review before today was there when they were read today.
-        days = new Map([...readDays.days.byDay(wordsBefore)].filter(([key]) => key < day));
-      } else {
-        days = studyByDay(
-          reviewTimes.filter((review) => review.time < dayStart),
-          wordsBefore,
-        );
-      }
-      studyBefore = { day, reviews: reviewTimes, days };
-    }
-    const today = studyByDay(
-      reviewTimes.filter((review) => review.time >= dayStart),
-      data.words().filter((word) => word.learnedAt >= dayStart),
-    );
-    return streakAt(new Map([...studyBefore.days, ...today]), now, streakGoal());
-  }
 
   // After a grade or a word learned, the moment today may start to count
   // (streakScreen.js says when what is shown): the streak screen at once the
@@ -1957,14 +1691,14 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (!settings.streaks) {
       return;
     }
-    if (!reviewsRead) {
-      reviewsReading.then(noteStreak);
+    if (!history.isRead()) {
+      history.whenRead().then(noteStreak);
       return;
     }
     const now = Date.now();
     const shown = atEnd || streakScreen.isFirst() ? showStreakIfWaiting() : false;
     if (!shown) {
-      streakScreen.showPill(streakNow(now), studyDayKey(now), streakGoal());
+      streakScreen.showPill(history.streak(now), studyDayKey(now), streakGoal());
     }
   }
 
@@ -1972,11 +1706,11 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // a pause in studying. then: what to do once it is closed. True if shown.
   function showStreakIfWaiting(then = null) {
     // Not yet while the app is starting: it waits for the next pause.
-    if (!settings.streaks || !reviewsRead) {
+    if (!settings.streaks || !history.isRead()) {
       return false;
     }
     const now = Date.now();
-    return streakScreen.showIfNew(streakNow(now), studyDayKey(now), streakGoal(), then);
+    return streakScreen.showIfNew(history.streak(now), studyDayKey(now), streakGoal(), then);
   }
 
   // Shows the grade buttons (four, or Wrong and Right: the setting
@@ -2274,7 +2008,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       script: cardScript(word),
       reading: readingOf(word),
       answers: toneAnswersOf(word),
-      offerHelp: offerToneHelp(),
+      offerHelp: history.newToTones(),
       // On a leech: "You said jià last time too."
       repeatsLastMiss: (position, tone) => toneRepeats(position, tone),
       onDone(result) {
@@ -2687,7 +2421,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
         script,
         reading: readingOf(word),
         answers: toneAnswersOf(word),
-        offerHelp: offerToneHelp(),
+        offerHelp: history.newToTones(),
         // Practice: nothing is saved, and the tone card comes by itself later.
         // Once answered, "Next step" takes the tone buttons' place, as the
         // grades do in Review: one row under the card (the owner, 2026-10-27).
@@ -2810,7 +2544,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       commitKnown();
     } else {
       known = await log.saveKnown(known);
-      noteReviews(known.reviews);
+      history.add(known.reviews);
     }
     // In Learn, held before it is saved: Undo takes it back (undoKnown).
     data.keep({ words: [known.word], cards: known.cards });
@@ -3053,7 +2787,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       learnedPill.hidden = true;
     }
     return log.saveKnown(pending.known).then((saved) => {
-      noteReviews(saved.reviews);
+      history.add(saved.reviews);
       // The word held is the one saved, unless it has changed since.
       if (data.words().some((entry) => entry === pending.known.word)) {
         keepWord(saved.word);
@@ -3157,7 +2891,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       list.append(item);
     }
     parts.push(list);
-    const streak = settings.streaks ? streakLine(streakNow(Date.now()), streakGoal()) : '';
+    const streak = settings.streaks ? streakLine(history.streak(Date.now()), streakGoal()) : '';
     if (streak) {
       parts.push(line(streak, 'done-streak'));
     }
@@ -3735,7 +3469,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     stopwatch.stop();
     const { word: saved, cards: newCards, reviews } = await log.formsLearned(word, data.cardList(), known);
     data.keep({ words: [saved], cards: newCards });
-    noteReviews(reviews);
+    history.add(reviews);
     formsBatch?.items.push({ ...item, word: saved });
     endFormsLesson();
     showNextForm();
@@ -3963,7 +3697,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (plan.reviewedToday > 0) {
       parts.push(line(t('review.reviewedToday', { count: plan.reviewedToday })));
     }
-    const streak = settings.streaks ? streakLine(streakNow(now), streakGoal()) : '';
+    const streak = settings.streaks ? streakLine(history.streak(now), streakGoal()) : '';
     if (streak) {
       parts.push(line(streak, 'done-streak'));
     }
@@ -4090,17 +3824,11 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // The cards to practice; nothing when the reviews are not read yet, only
   // for a moment as the app starts.
   async function cardsToPractice(which) {
-    await reviewsReading;
+    await history.whenRead();
     const now = Date.now();
-    const dayStart = startOfStudyDay(now);
-    const missedToday = new Set(
-      reviewTimes
-        .filter((review) => review.time >= dayStart && review.grade === AGAIN && !review.markedKnown)
-        .map((review) => review.cardId),
-    );
     return practiceCards(studyWords(), data.cards(), now, {
       which,
-      missedToday,
+      missedToday: history.missedToday(),
       retrievability: (card) => retrievability(card.fsrsState, now),
       catalog: reviewCatalog,
     });
@@ -4282,7 +4010,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       // sentences have settings of their own.
       enabledTypes: CARD_TYPES,
       catalog: reviewCatalog,
-      beyondLeechBudget: beyondLeechBudget(),
+      beyondLeechBudget: history.beyondLeechBudget(),
     });
     const total = plan.dueCount + plan.newCardCount;
     // The chooser's count of cards in the other script, kept up to date.
@@ -4301,9 +4029,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const limitReached = Boolean(plan.next) && sitting.limit !== null && sitting.done >= sitting.limit;
     // The end of Review shows the streak, which needs the reviews: just
     // after the app started, they may still be being read.
-    if (settings.streaks && !reviewsRead && (limitReached || !plan.next)) {
+    if (settings.streaks && !history.isRead() && (limitReached || !plan.next)) {
       const asked = showNextCalls;
-      await reviewsReading;
+      await history.whenRead();
       if (asked !== showNextCalls || !active) {
         return; // showNext was called again meanwhile
       }
@@ -4333,7 +4061,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       const still = document.createElement('p');
       still.textContent = t('review.stillToReview', { count: total });
       const parts = [heading, still];
-      const streak = settings.streaks ? streakLine(streakNow(now), streakGoal()) : '';
+      const streak = settings.streaks ? streakLine(history.streak(now), streakGoal()) : '';
       if (streak) {
         const line = document.createElement('p');
         line.className = 'done-streak';
@@ -4483,7 +4211,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     await catalog.load();
     showDeckChoice();
     if (notice.everything) {
-      readReviewsIfChanged(); // not waited for
+      history.refresh(); // not waited for
     }
     ensureForms(); // not waited for
     // A word removed or renamed (gone under its old ID) is forgotten here
@@ -4494,17 +4222,6 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   });
 
   return {
-    // The reviews held here (reviewTimes), for the Progress tab
-    // (progressPanel.js), read again first if some were saved that are not
-    // held (readReviewsIfChanged); waits for the reading after startup.
-    // Reading the owner's 190,000 again each time the tab opened took 3.4 s
-    // at tablet speed (the speed review, 2026-12-03). Not to be changed.
-    async heldReviews() {
-      readReviewsIfChanged();
-      await reviewsChecked;
-      return reviewTimes;
-    },
-
     // Shows Review. If the words are being read afresh just now (a word was
     // changed a moment ago), that is waited for, or the card shown would be
     // chosen from what was there before.
@@ -4556,13 +4273,13 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       // Back to studying the same study day, the streak screen not yet seen
       // (after the app was closed, say): now, before the next card.
       if (mode !== 'lesson') {
-        if (reviewsRead) {
+        if (history.isRead()) {
           showStreakIfWaiting();
         } else {
           // Just after the app started: once the reviews are read, unless
           // the card has been touched by then.
           const activated = activations;
-          reviewsReading.then(() => {
+          history.whenRead().then(() => {
             if (activated === activations && active && !tappedSinceArriving) {
               showStreakIfWaiting();
             }

@@ -1,7 +1,7 @@
 // Entry point: sets up the page, the three tabs (Review, Free practice and
 // Words), settings and backups.
 
-import { getAll, getSome, putAll, getSetting, setSetting, removeWord, removeDecks, renameWord, getReviewsOfWord, isOutboxOn, IMPORT_UNFINISHED, onOutboxChange } from './db.js';
+import { getAll, getSome, putAll, getSetting, setSetting, removeWord, removeDecks, renameWord, getReviewsOfWord, isOutboxOn, IMPORT_UNFINISHED, onOutboxChange, getAllInParts, countAll } from './db.js';
 import { allCardIds } from './session.js';
 import { OLD_BUILT_IN_WORD_IDS } from './oldBuiltInWords.js';
 import { createWordFlow } from './wordFlow.js';
@@ -40,6 +40,7 @@ import { createWhatsNew } from './whatsNew.js';
 import { createStreakScreen, loadStreakShown } from './streakScreen.js';
 import { createProgressPanel } from './progressPanel.js';
 import { createCardCatalog } from './cardCatalog.js';
+import { createReviewHistory } from './reviewHistory.js';
 import { createStudyData } from './studyData.js';
 import { createOtherScriptForms } from './otherScriptForms.js';
 import { loadForms } from './formsLoader.js';
@@ -234,6 +235,17 @@ const studyData = createStudyData({
   },
 });
 
+// The past reviews and what they say (reviewHistory.js), for Review, the
+// Words tab's leeches and the Progress tab.
+const reviewHistory = createReviewHistory({
+  store: {
+    readInParts: (onPart) => getAllInParts('reviews', onPart),
+    count: () => countAll('reviews'),
+  },
+  data: studyData,
+  getSettings: () => settings,
+});
+
 // Whether the suggestions under Free practice's text box are behind the words.
 let suggestionsStale = true;
 
@@ -285,6 +297,7 @@ wordInput.addEventListener('focus', fillSuggestions);
 // deck and open that tab.
 const wordsPanel = createWordsPanel(
   studyData,
+  reviewHistory,
   () => settings,
   async (deckId, newMode) => {
     // Review's decks are ticked in a list: "Review this deck" ticks this
@@ -715,9 +728,7 @@ const progressPanel = createProgressPanel({
   getSettings: () => settings,
   catalog,
   studyData,
-  // Review holds every review after startup (review.js); it is made a little
-  // later, below, so until then they are read from the database.
-  heldReviews: () => (review ? review.heldReviews() : getAll('reviews')),
+  history: reviewHistory,
 });
 
 wordForm.addEventListener('submit', (event) => {
@@ -1355,6 +1366,7 @@ async function startUp() {
     createStreakScreen(() => settings.change('streaks', false)),
     catalog,
     studyData,
+    reviewHistory,
     otherScriptForms,
     (word, script) => wordsPanel.measureLineFor(word, script),
   );

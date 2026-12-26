@@ -106,7 +106,7 @@ const byId = (id) => document.getElementById(id);
 // Returns { show(view), edit(word), showWord(word) }; call show() whenever
 // one of the two tabs is opened ('decks' or 'words') or a setting has
 // changed (without a view: the one that was showing).
-export function createWordsPanel(data, getSettings, studyDeck, practiceWord, canPractice, setMode, getMode, repeatLesson, formsOnPage, practiceCharacters) {
+export function createWordsPanel(data, history, getSettings, studyDeck, practiceWord, canPractice, setMode, getMode, repeatLesson, formsOnPage, practiceCharacters) {
 
 
   const countElement = byId('word-count');
@@ -128,10 +128,10 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
 
   // The words, cards and decks are read from `data` (studyData.js), the one
   // copy the whole app holds.
-  // The reviews, read only once the leeches are listed (see renderList);
-  // null until then, and again after anything changes.
+  // The reviews, asked for only once the leeches are listed (see
+  // renderList); null until then, and again after anything changes.
   let reviews = null;
-  // The reading of the reviews under way, if any (renderList).
+  // The promise for them, while waited for, if any (renderList).
   let readingReviews = null;
   // The leeches in the list as it is shown, for the two export buttons.
   let shownLeeches = [];
@@ -552,7 +552,7 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
   // for, and the lists are drawn again.
   data.onChange((notice) => {
     studiedWordIds = null;
-    // The leeches' list reads the reviews again: a grade added one, a word
+    // The leeches' list asks for the reviews again: a grade added one, a word
     // renamed filed its reviews under its new ID.
     reviews = null;
     // What Review and Learn save is drawn when the tab is next opened.
@@ -776,11 +776,11 @@ export function createWordsPanel(data, getSettings, studyDeck, practiceWord, can
     const leechesWaiting = onlyLeeches && reviews === null;
     if (leechesWaiting && !readingReviews) {
       // The reviews say which leeches are tamed and which character of a
-      // word is missed. They are only read when wanted, since there can be
-      // very many (seconds on a tablet); the list is shown once they are
-      // here. Listing every card with enough lapses meanwhile, then only
-      // those not tamed, made the list jump.
-      readingReviews = getAll('reviews').then((all) => {
+      // word is missed. They are held in memory (reviewHistory.js), but just
+      // after the app starts may still be being read (seconds on a tablet);
+      // the list is shown once they are here. Listing every card with enough
+      // lapses meanwhile, then only those not tamed, made the list jump.
+      readingReviews = history.list().then((all) => {
         reviews = all;
         readingReviews = null;
         renderList();
