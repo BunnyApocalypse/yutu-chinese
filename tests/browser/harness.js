@@ -239,7 +239,7 @@ process.on('exit', () => {
 // it stops.
 const TEST_BROWSERS_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'local', 'test-browsers');
 
-async function launchBrowser() {
+export async function launchBrowser() {
   // Each browser gets its own folder: an empty profile, so each has its own
   // IndexedDB and settings and nothing of yours is touched, and a place for
   // the files the app saves (backups, the leech prompt), which would

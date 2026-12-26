@@ -45,6 +45,7 @@ The owner reads Python and JavaScript comfortably but is not a developer.
 - `npm run sync-server`: the sync server on this computer, http://127.0.0.1:8787 (`server/README.md`).
 - The real sync server, `sync.yutuchinese.com` (also `yutu.bunnyapocalypse.space`, its first name, still served): Ansible playbooks in `deploy/` (`cd deploy`, then `ansible-playbook status.yml`, `deploy.yml`, `update.yml`; `deploy/README.md`).
 - `npm run test:browser`: the real app in several headless Chromium browsers at once, about four minutes (`tests/browser/CLAUDE.md`). **Don't change files while it runs**: the dev server reloads the pages and tests fail.
+- `npm run compare`: the app as it is here beside `origin/stable`, the same random actions in both, every difference in a report (`tests/browser/CLAUDE.md`, "Comparing with stable"). Run it before a release and after reorganizing code.
 
 ## Process safety
 

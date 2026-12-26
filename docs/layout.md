@@ -128,6 +128,7 @@
 - `tests/logic.test.js`, `tests/shortcuts.test.js`, `tests/standardOrders.test.js`, `tests/strokeOrder.test.js`, `tests/innerBox.test.js`, `tests/toneMark.test.js`, `tests/frame.test.js`, `tests/storageAdvice.test.js`: tests for the plain-calculation code.
 - `scripts/missing-text.js`, `tests/text.test.js`, `tests/browser/text.browser.js`: what a translation lacks (run by hand), and the checks on the interface's text and the test language.
 - `tests/browser/harness.js`: what the browser tests share: serving the app, starting the browsers, drawing strokes, reading the status line.
+- `tests/browser/compare/`: the comparison with stable (`npm run compare`, `tests/browser/CLAUDE.md`): `run.js` (both versions side by side, the rules, the report), `walk.js` (the random actions), `page.js` (what is put into and read from a page), `differences.js` (what differs), `serve.js`; the plain calculation tested in `tests/compare.test.js`.
 - `tests/browser/writing-grid.browser.js`: writes 15 characters in both stroke orders at seven positions and sizes.
 - `tests/browser/basics.browser.js`: "Basics of Chinese": its screens, the ways to it, the script of its characters, a recording played.
 - `tests/browser/words.browser.js`: the Decks tab from adding a word to finding it in Review.
