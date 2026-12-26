@@ -32,14 +32,24 @@ import { t } from './text.js';
 //
 // bytes: the whole file, as a Uint8Array
 //
-// Returns a Map from each file's name to { method, data }: `data` is the
-// file as stored and `method` how (0: as it is, 8: "deflate", the usual zip
-// compression).
+// Returns a Map from each file's name to { method, data, checksum }: `data`
+// is the file as stored, `method` how (0: as it is, 8: "deflate", the usual
+// zip compression), and `checksum` tells whether it came through whole
+// (unpack).
 //
 // A zip archive ends with a "central directory", a table of contents giving
 // each file's name, size and where it starts. Sizes are read from there, not
 // from the header before each file, which some programs leave blank.
 export function filesInZip(bytes) {
+  try {
+    return directoryOf(bytes);
+  } catch (error) {
+    // A damaged directory can point past the end of the file.
+    throw error instanceof RangeError ? new Error(t('ankiFile.damaged')) : error;
+  }
+}
+
+function directoryOf(bytes) {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   // The directory's own last record starts with the bytes 50 4B 05 06 ("PK"
   // and two numbers), somewhere in the last 64 KB (it may end with a comment).
@@ -62,6 +72,7 @@ export function filesInZip(bytes) {
       throw new Error(t('ankiFile.damaged'));
     }
     const method = view.getUint16(at + 10, true);
+    const checksum = view.getUint32(at + 16, true);
     let packedSize = view.getUint32(at + 20, true);
     const nameLength = view.getUint16(at + 28, true);
     const extraLength = view.getUint16(at + 30, true);
@@ -98,23 +109,51 @@ export function filesInZip(bytes) {
     // field may differ in length from the directory's.
     const dataStart =
       localHeader + 30 + view.getUint16(localHeader + 26, true) + view.getUint16(localHeader + 28, true);
-    files.set(name, { method, data: bytes.subarray(dataStart, dataStart + packedSize) });
+    files.set(name, { method, data: bytes.subarray(dataStart, dataStart + packedSize), checksum });
     at += 46 + nameLength + extraLength + commentLength;
   }
   return files;
 }
 
-// Unpacks one file listed by filesInZip. Deflate is undone by the browser's
-// own DecompressionStream (Node has it too). Returns a Uint8Array.
-export async function unpack({ method, data }) {
-  if (method === 0) {
-    return data;
+// The checksum zip keeps of each file ("CRC-32"): a number worked out from
+// all its bytes, which comes out different if any has changed.
+const CHECKSUM_STEPS = Uint32Array.from({ length: 256 }, (_, byte) => {
+  let value = byte;
+  for (let bit = 0; bit < 8; bit++) {
+    value = value & 1 ? (value >>> 1) ^ 0xedb88320 : value >>> 1;
   }
-  if (method !== 8) {
+  return value;
+});
+
+export function checksumOf(bytes) {
+  let value = 0xffffffff;
+  for (let at = 0; at < bytes.length; at++) {
+    value = CHECKSUM_STEPS[(value ^ bytes[at]) & 0xff] ^ (value >>> 8);
+  }
+  return (value ^ 0xffffffff) >>> 0;
+}
+
+// Unpacks one file listed by filesInZip. Deflate is undone by the browser's
+// own DecompressionStream (Node has it too). Returns a Uint8Array. Throws if
+// the file is damaged: without the checksum, a deck with some of its bytes
+// changed came in with wrong text and nothing said (2026-12-26).
+export async function unpack({ method, data, checksum }) {
+  if (method !== 0 && method !== 8) {
     throw new Error(t('ankiFile.packing'));
   }
-  const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+  let unpacked = data;
+  if (method === 8) {
+    const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    try {
+      unpacked = new Uint8Array(await new Response(stream).arrayBuffer());
+    } catch {
+      throw new Error(t('ankiFile.damaged'));
+    }
+  }
+  if (checksumOf(unpacked) !== checksum) {
+    throw new Error(t('ankiFile.damaged'));
+  }
+  return unpacked;
 }
 
 // zstd-compressed data starts with these four bytes.

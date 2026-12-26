@@ -72,6 +72,16 @@ export function checkBackup(data) {
       throw unusable('backup.recordWithoutKey', { store: storeName, key: keyName });
     }
   }
+  // One word without its characters, or with a reading that isn't text,
+  // stops Review altogether at every start (2026-12-26). Nothing else is
+  // looked at: a backup with something odd in it that works must still come
+  // back.
+  if (data.words.some((word) => typeof word.traditional !== 'string')) {
+    throw unusable('backup.recordWithoutKey', { store: 'words', key: 'traditional' });
+  }
+  if (data.words.some((word) => !['string', 'undefined'].includes(typeof (word.pinyin ?? undefined)))) {
+    throw unusable('backup.recordWithoutKey', { store: 'words', key: 'pinyin' });
+  }
 }
 
 // What a backup (or the current database, in the same shape) contains, in
