@@ -1257,4 +1257,36 @@ describe('grading in Review', { concurrency: false }, () => {
     assert.equal(await isShown(page, 'edit-cards-start-over-hint'), false);
     await tap(page, 'word-page-close');
   });
+
+  // The storage full, say: the answer must not be lost with the buttons
+  // left there doing nothing (2026-12-26).
+  it('can be graded again when saving the answer failed', async () => {
+    await makeDue(['大|da4#writing', '大|da4', 'writing']);
+    await write('大');
+    const before = (await all('reviews')).length;
+    await page.evaluate(`(() => {
+      // Told as "Something went wrong"; not to be counted as this test's own.
+      window.addEventListener('unhandledrejection', (event) => event.preventDefault());
+      const transaction = IDBDatabase.prototype.transaction;
+      window.savingFails = true;
+      IDBDatabase.prototype.transaction = function (stores, mode) {
+        if (window.savingFails && mode === 'readwrite') {
+          throw new DOMException('The storage is full.', 'QuotaExceededError');
+        }
+        return transaction.call(this, stores, mode);
+      };
+    })()`);
+    await chooseGrade('Good');
+    await waitUntil(page, `!document.getElementById('error-banner').hidden`, 'the line saying that something went wrong');
+    // (Before reading: the test's own look opens the database for writing.)
+    await page.evaluate(`window.savingFails = false`);
+    assert.equal((await all('reviews')).length, before);
+    await chooseGrade('Good');
+    await waitUntil(page, `!document.getElementById('done-panel').hidden`, 'the end of Review');
+    const reviews = await all('reviews');
+    assert.equal(reviews.length, before + 1);
+    // How long the answer took is still known.
+    assert.equal(typeof reviews.sort((a, b) => a.time - b.time).at(-1).duration, 'number');
+    await reloadApp(page);
+  });
 });

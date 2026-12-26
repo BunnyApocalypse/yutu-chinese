@@ -221,6 +221,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // which grade is suggested, and details of the answer to save.
   let finishedAt = null;
   let options = null;
+  // How long the answer took, in milliseconds, kept in case it has to be
+  // saved again (grade).
+  let answerTook = null;
   let suggested = null;
   let answerDetails = null;
   // How long the card on screen, or the word in Learn, has taken so far
@@ -947,24 +950,36 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     // With two buttons, a Hard or Easy (the suggestion, accepted by a tap on
     // the writing area) is recorded as Good: Right.
     value = gradeFor(value, settings.gradeButtons);
+    const offered = options;
     const chosen = options[value];
     options = null;
-    const duration = stopwatch.stop();
+    answerTook = stopwatch.stop() ?? answerTook;
     const { word, type, card } = current;
     // Saved, with the card suspended if it became a leech (studyLog.js).
-    const { card: newCard, review, suspended } = await log.record({
-      word,
-      type,
-      card,
-      other: Boolean(current.other),
-      script: current.script,
-      grade: value,
-      outcome: chosen,
-      suggestedGrade: suggested,
-      time: finishedAt.getTime(),
-      duration,
-      details: answerDetails,
-    });
+    let recorded;
+    try {
+      recorded = await log.record({
+        word,
+        type,
+        card,
+        other: Boolean(current.other),
+        script: current.script,
+        grade: value,
+        outcome: chosen,
+        suggestedGrade: suggested,
+        time: finishedAt.getTime(),
+        duration: answerTook,
+        details: answerDetails,
+      });
+    } catch (error) {
+      // Not saved (the storage is full, say): the grades can be tapped
+      // again, if the card is still up. errors.js says something went wrong.
+      if (current?.card === card && current.word === word && !gradeRow.hidden) {
+        options = offered;
+      }
+      throw error;
+    }
+    const { card: newCard, review, suspended } = recorded;
     if (sitting) {
       sitting.done += 1;
     }
@@ -1439,6 +1454,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     }
     if (!practicing) {
       finishedAt = new Date();
+      answerTook = null;
       options = gradeOptions(current.card ? current.card.fsrsState : null, finishedAt);
       suggested = suggestedGrade;
       answerDetails = details;
