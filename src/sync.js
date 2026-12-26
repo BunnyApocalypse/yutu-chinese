@@ -261,8 +261,13 @@ async function withCovers(local, storage, key, snapshots) {
   return found;
 }
 
-// Takes in a snapshot: a whole history (takeInWhole). Returns whether
-// anything here changed.
+// Whether changes taken in are any, and whether reviews are among them: new
+// ones, or some already here corrected or filed under another word.
+const changesAnything = ({ put, remove }) => Object.keys(put).length > 0 || Object.keys(remove).length > 0;
+const changesReviews = ({ put }) => (put.reviews?.length ?? 0) > 0;
+
+// Takes in a snapshot: a whole history (takeInWhole). Returns the changes
+// it made here.
 async function takeInSnapshot(local, storage, key, device, snapshot, taken, report) {
   const file = await readTelling(storage, snapshot.name, report);
   report({ phase: 'open' });
@@ -278,14 +283,14 @@ async function takeInSnapshot(local, storage, key, device, snapshot, taken, repo
   }
   await local.setSyncValue('taken', { ...taken });
   await local.setSyncValue('checkedSnapshot', snapshot.name);
-  return Object.keys(changes.put).length > 0 || Object.keys(changes.remove).length > 0;
+  return changes;
 }
 
 // Takes in the other devices' batches not yet taken in, each device's in
 // order, and a snapshot first where it is needed. Every change is in some
 // device's batches (a device's data from before sync was turned on too:
 // sendEverything in db.js), so a snapshot is only ever a shortcut. Returns
-// { takenIn, snapshotTakenIn, changed, problems }; a problem is
+// { takenIn, snapshotTakenIn, changed, reviewsChanged, problems }; a problem is
 // { reason, device }:
 //   'missing-batch'  a device's batch is missing and no snapshot covers it:
 //                    its later ones wait
@@ -299,6 +304,11 @@ async function takeIn(local, storage, key, device, batches, snapshots, report, r
   // The last batch taken in from each device: { device: number }.
   const taken = { ...(await local.getSyncValue('taken', {})) };
   let changed = false;
+  let reviewsChanged = false;
+  const note = (changes) => {
+    changed ||= changesAnything(changes);
+    reviewsChanged ||= changesReviews(changes);
+  };
   let snapshotTakenIn = false;
   // Whether a whole history was taken in (a snapshot, or a batch of
   // everything): then no snapshot is made in the same sync (createSync).
@@ -328,7 +338,7 @@ async function takeIn(local, storage, key, device, batches, snapshots, report, r
     }
     tried.add(next.name);
     try {
-      changed = (await takeInSnapshot(local, storage, key, device, next, taken, report)) || changed;
+      note(await takeInSnapshot(local, storage, key, device, next, taken, report));
       snapshotTakenIn = true;
       tookWhole = true;
     } catch (error) {
@@ -448,14 +458,14 @@ async function takeIn(local, storage, key, device, batches, snapshots, report, r
       await local.saveTakenIn(changes, undefined, { before: slice });
       shared = withChanges(shared, changes);
     }
-    changed ||= Object.keys(changes.put).length > 0 || Object.keys(changes.remove).length > 0;
+    note(changes);
     // Noted after each batch, so that one taken in is not taken in again
     // if the next fails.
     taken[other] = number;
     await local.setSyncValue('taken', { ...taken });
     takenIn++;
   }
-  return { takenIn, snapshotTakenIn, changed, problems, tookWhole };
+  return { takenIn, snapshotTakenIn, changed, reviewsChanged, problems, tookWhole };
 }
 
 // The stores readShared gives, with what a batch saved put in and taken
@@ -648,7 +658,7 @@ export function createSync({
     let device = await deviceId(local);
     let sending = await send(local, storage, key, device, report);
     let sent = sending?.number ?? null;
-    const nothingElse = { takenIn: 0, snapshotTakenIn: false, snapshotMade: false, startedAfresh: false, changed: false };
+    const nothingElse = { takenIn: 0, snapshotTakenIn: false, snapshotMade: false, startedAfresh: false, changed: false, reviewsChanged: false };
     if (sendOnly) {
       return { sent, ...nothingElse, problems: [] };
     }

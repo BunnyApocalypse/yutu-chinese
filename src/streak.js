@@ -80,8 +80,8 @@ export function studyByDay(reviews, words) {
   return days.byDay(words);
 }
 
-// studyByDay with the reviews given a part at a time: Review groups them by
-// day as it reads them (review.js), in the pauses reading already has, so
+// studyByDay with the reviews given a part at a time: the review history
+// groups them by day as it reads them (reviewHistory.js), in the pauses reading already has, so
 // the first streak after startup doesn't have to go through them all at
 // once (a block of 1.3 s at tablet speed with the owner's 190,000, which a
 // tap had to wait for: the speed review, 2026-12-03).

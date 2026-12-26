@@ -846,6 +846,22 @@ describe('Review after a sync', { concurrency: false }, () => {
     await tap(b, 'sync-now-button');
     await waitFor(async () => (await counted()) === 38, 'B to count the three words', 15000);
   });
+
+  it('counts a grade corrected on the other device as corrected', async () => {
+    // As many reviews as before then: only the grade is another.
+    const right = () => b.evaluate(`document.querySelectorAll('#progress-today .progress-tile b')[3].textContent`);
+    const review = { id: 'to-correct', cardId: `${words[0].id}#meaning`, wordId: words[0].id, type: 'meaning', time: Date.now(), grade: 1, script: 'traditional' };
+    const bringToB = async (record) => {
+      await a.evaluate(`import('/src/db.js').then((db) => db.putAll('reviews', [${JSON.stringify(record)}]))`);
+      await tap(a, 'sync-now-button');
+      await waitFor(() => a.evaluate(`import('/src/db.js').then(async (db) => (await db.getAll('outbox')).length === 0)`), 'A to send it');
+      await tap(b, 'sync-now-button');
+    };
+    await bringToB(review);
+    await waitFor(async () => (await right()) === '0%', 'B to count the answer', 15000);
+    await bringToB({ ...review, grade: 3, correctedAt: Date.now() });
+    await waitFor(async () => (await right()) === '100%', 'B to count the correction', 15000);
+  });
 });
 
 // Sync offered once to someone already using the app (syncInvite.js): a

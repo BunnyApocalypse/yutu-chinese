@@ -9,6 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { createReviewHistory } from '../src/reviewHistory.js';
+import { createStudyData } from '../src/studyData.js';
 import { findLeeches } from '../src/leeches.js';
 
 const MINUTE = 60 * 1000;
@@ -62,6 +63,7 @@ function historyOf(reviews, { words = [BIG, SIZE], cards = [leech(BIG), leech(SI
     word: (id) => words.find((each) => each.id === id),
     cards: () => new Map(cards.map((card) => [card.id, card])),
     cardList: () => cards,
+    onChange() {},
   };
   const history = createReviewHistory({ store, data, getSettings: () => settings, now: () => NOON });
   return { history, store };
@@ -189,4 +191,50 @@ test('the list says as much about leeches as the whole reviews', async () => {
   const found = findLeeches(words, cards, await history.list(), 6);
   assert.deepEqual(found, findLeeches(words, cards, reviews, 6));
   assert.deepEqual(found[0].missedChar, { char: '小', missed: 4, of: 4 });
+});
+
+test("a word renamed takes its reviews along, as many as before", async () => {
+  const reviews = [review(BIG, { time: NOON - 20 * DAY, grade: 1 })];
+  const renamed = { ...BIG, id: '大|da4' };
+  const card = (of) => ({ ...leech(of), lastReviewedAt: NOON - DAY });
+  const stored = { words: [BIG], cards: [card(BIG)] };
+  const data = createStudyData({
+    store: {
+      readAll: async () => ({ ...stored, decks: [] }),
+      readWord: async () => ({ word: stored.words[0], cards: stored.cards }),
+    },
+  });
+  const store = {
+    readings: 0,
+    async readInParts(onPart) {
+      store.readings += 1;
+      onPart(reviews);
+    },
+    count: async () => reviews.length,
+    ofWord: async (id) => reviews.filter((each) => each.wordId === id),
+  };
+  const history = createReviewHistory({ store, data, getSettings: () => SETTINGS, now: () => NOON });
+  await data.reload();
+  await history.refresh();
+  assert.equal(history.isLeech(card(BIG)), false); // tamed
+  // As renameWord in db.js leaves it.
+  stored.words = [renamed];
+  stored.cards = [card(renamed)];
+  reviews[0] = { ...reviews[0], wordId: renamed.id, cardId: `${renamed.id}#writing` };
+  await data.reloadWord(renamed, BIG.id);
+  assert.equal(history.isLeech(card(renamed)), false);
+  assert.deepEqual((await history.list()).map(({ wordId }) => wordId), [renamed.id]);
+  // Only that word's reviews were read for it.
+  assert.equal(store.readings, 1);
+});
+
+test('reads the reviews again when told some were changed elsewhere', async () => {
+  const first = review(BIG, { grade: 1 });
+  const { history, store } = historyOf([first]);
+  await history.refresh();
+  store.reviews[0] = { ...first, grade: 3 };
+  history.outOfDate();
+  assert.equal((await history.list())[0].grade, 3);
+  await history.list();
+  assert.equal(store.readings, 2);
 });

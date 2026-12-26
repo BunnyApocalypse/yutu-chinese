@@ -82,7 +82,7 @@ function startWorker(onProgress) {
   };
 }
 
-// onChanged(): called after a sync brought changes in, for the screens to
+// onChanged({ reviewsChanged }): called after a sync brought changes in, for the screens to
 //              read the data afresh
 // onStatus(status): called whenever `status` changes (below)
 export function createSyncControl({ onChanged = async () => {}, onStatus = () => {} } = {}) {
@@ -220,7 +220,7 @@ export function createSyncControl({ onChanged = async () => {}, onStatus = () =>
             status.progress = { phase: 'load' };
             tell();
           }
-          await onChanged();
+          await onChanged({ reviewsChanged: result.reviewsChanged });
         }
       } catch (error) {
         status.problem = error.reason || 'server-error';

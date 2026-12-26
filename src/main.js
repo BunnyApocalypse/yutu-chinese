@@ -241,6 +241,7 @@ const reviewHistory = createReviewHistory({
   store: {
     readInParts: (onPart) => getAllInParts('reviews', onPart),
     count: () => countAll('reviews'),
+    ofWord: getReviewsOfWord,
   },
   data: studyData,
   getSettings: () => settings,
@@ -1385,7 +1386,10 @@ async function startUp() {
   // After a sync brought changes in, the screens read the data afresh, as
   // after a change on the Decks tab.
   syncControl = createSyncControl({
-    onChanged: async () => {
+    onChanged: async ({ reviewsChanged }) => {
+      if (reviewsChanged) {
+        reviewHistory.outOfDate();
+      }
       await settings.reload();
       // Your own ways to remember characters, kept as settings (ownTips.js).
       await reloadOwnTips();

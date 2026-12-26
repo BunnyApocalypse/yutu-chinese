@@ -52,6 +52,7 @@ function heldOf({ id, cardId, wordId, type, script, time, markedKnown, grade, du
 // store: where the reviews are kept (db.js in the app, in memory in the tests):
 //   readInParts(onPart): hands every review to onPart, some at a time
 //   count():             a promise for how many there are
+//   ofWord(wordId):      a promise for one word's
 // data:        the words and cards in memory (studyData.js)
 // getSettings: () → the settings (settings.js)
 // now:         () → the time, another in the tests
@@ -66,6 +67,8 @@ export function createReviewHistory({ store, data, getSettings, now = Date.now }
   // The reviews saved or corrected while the reviews are being read, which
   // the reading may have missed; null when no reading is under way.
   let savedWhileReading = null;
+  // Set when reviews held were changed elsewhere (outOfDate).
+  let stale = false;
   // The look for reviews saved elsewhere (refresh).
   let checking = Promise.resolve();
 
@@ -236,7 +239,8 @@ export function createReviewHistory({ store, data, getSettings, now = Date.now }
       .catch(() => {})
       .then(async () => {
         await reading;
-        if (!read || (await store.count()) !== reviews.length) {
+        if (!read || stale || (await store.count()) !== reviews.length) {
+          stale = false;
           readAll();
           await reading;
         }
@@ -244,8 +248,34 @@ export function createReviewHistory({ store, data, getSettings, now = Date.now }
     return checking;
   }
 
+  // A word saved again, renamed or removed: its reviews are read again, by
+  // word, which is quick. A rename files them under its new ID, as many as
+  // before, so counting them (refresh) doesn't tell. Before the screens are
+  // told, this being the first to listen (main.js).
+  data.onChange(async (notice) => {
+    if (notice.kept || notice.everything) {
+      return; // told of by add() and correct(), or left to refresh()
+    }
+    const ids = [...notice.changed, ...notice.gone];
+    const found = (await Promise.all(ids.map((id) => store.ofWord(id)))).flat().map(heldOf);
+    putInPlace(found);
+    savedWhileReading?.push(...found);
+    // Which of them were "I know this word" is told by the word's ID, for
+    // the days before today.
+    if (notice.gone.length > 0 && found.some((review) => review.markedKnown)) {
+      readDays = null;
+      daysBefore = null;
+    }
+  });
+
   return {
     refresh,
+
+    // Some reviews held were changed elsewhere, as many as before (a sync
+    // that brings a corrected grade): the next refresh() reads them again.
+    outOfDate() {
+      stale = true;
+    },
 
     // Whether the reviews have been read at least once, and a promise for
     // the reading under way. They are read after the first card is up: it

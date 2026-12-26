@@ -105,7 +105,7 @@ test('syncing again with nothing new sends and takes in nothing', async () => {
   await syncB();
   await syncA();
   const files = storage.files.size;
-  const nothing = { sent: null, takenIn: 0, snapshotTakenIn: false, snapshotMade: false, startedAfresh: false, changed: false, problems: [] };
+  const nothing = { sent: null, takenIn: 0, snapshotTakenIn: false, snapshotMade: false, startedAfresh: false, changed: false, reviewsChanged: false, problems: [] };
   assert.deepEqual(await syncA(), nothing);
   assert.deepEqual(await syncB(), nothing);
   assert.equal(storage.files.size, files);
