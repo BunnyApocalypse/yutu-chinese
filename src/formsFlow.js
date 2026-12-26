@@ -1,7 +1,7 @@
 // What is on the card at each step of learning a word's forms in the other
 // script (Learn, on "简体字 forms"; docs/cards.md, "Reading the other
 // script"), and the list at the end of the sitting. Builds the elements
-// only; review.js runs the steps.
+// only; formsLesson.js runs the steps.
 //
 //   changed:   the word in the other script, its own form under it, its
 //              reading and meaning; then each change it teaches (爭 → 争)

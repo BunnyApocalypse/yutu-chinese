@@ -438,6 +438,26 @@ describe('learning forms in the other script', { concurrency: false }, () => {
     assert.deepEqual(errors, [], 'the page threw errors');
   });
 
+  // Until 2026-12-26 the button stayed from the end of Review: each screen
+  // put the others' buttons away by hand, and this one was forgotten.
+  it('offers the forms at the end of Review, not at the end of practice', async () => {
+    await waitUntil(page, `!document.getElementById('learn-forms-button').hidden && !document.getElementById('practice-round-button').hidden`, 'the end of Review');
+    await tap(page, 'practice-round-button');
+    for (let number = 1; number <= 3; number++) {
+      await waitUntil(page, `document.getElementById('card-type').textContent.includes('${number}/3') && !document.getElementById('card-face').hidden`, `card ${number}`);
+      await page.evaluate(
+        `['pointerdown', 'pointerup'].forEach((type) => document.getElementById('card-face').dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true })))`,
+      );
+      await waitUntil(page, `!document.getElementById('grade-row').hidden`, 'Next card');
+      await page.evaluate(`document.querySelector('#grade-row button').click()`);
+    }
+    await waitUntil(page, `!document.getElementById('round-back-button').hidden`, 'the end of practice');
+    assert.equal(await page.evaluate(`document.getElementById('learn-forms-button').hidden`), true);
+    // Back in Review, it is offered again.
+    await tap(page, 'round-back-button');
+    await waitUntil(page, `!document.getElementById('learn-forms-button').hidden`, 'the forms offered again');
+  });
+
   it('offers them at the end of Review, and in Learn as the first entry of the deck chooser', async () => {
     await waitUntil(page, `!document.getElementById('learn-forms-button').hidden`, 'the button for the forms');
     assert.equal(await textOf(page, 'learn-forms-button'), 'Learn 简体字 forms · 2');

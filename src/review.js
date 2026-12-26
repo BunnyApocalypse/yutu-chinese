@@ -18,7 +18,7 @@ import {
   getReviewsOfWord,
 } from './db.js';
 import { createCardLeechHelp } from './cardLeechHelp.js';
-import { gradeOptions, gradeButtons, gradeFor, retrievability, AGAIN, GOOD } from './scheduler.js';
+import { gradeOptions, gradeButtons, gradeFor, AGAIN, GOOD } from './scheduler.js';
 import { deckWithInside, isInDecks, dailyGoal, startingLevel } from './decks.js';
 import { createDeckChooser } from './deckChooser.js';
 import {
@@ -30,7 +30,6 @@ import {
   heldForGapWord,
   CARD_TYPES,
   startOfStudyDay,
-  practiceCards,
 } from './session.js';
 import { describeReading } from './tones.js';
 import { scriptFor, scriptFlagFor } from './words.js';
@@ -59,7 +58,11 @@ import { createStopwatch } from './timing.js';
 import { showPastCard } from './pastCard.js';
 import { freshTaps } from './freshTap.js';
 import { t, formatDateTime } from './text.js';
-import { FORMS_STEPS, changeShown, changedFace, elsewhereFace, readFace, summaryList, answerTip, formsContext } from './formsFlow.js';
+import { answerTip, formsContext } from './formsFlow.js';
+import { createFormsLesson, FORMS_CHOICE } from './formsLesson.js';
+import { createPracticeRound } from './practiceRound.js';
+import { nextInReview, nextInLearn } from './nextScreen.js';
+import { createStudyScreen, endHeading, endLine, stripBox, stripBoxes } from './studyScreen.js';
 
 // The same for a sentence, which has two kinds of card (see sentences.js).
 const SENTENCE_LABELS = {
@@ -425,7 +428,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     writingButtons.hidden = false;
     // Once answered (graded in Review, or "Next card" in practice at its
     // end), the way back to the grades; not while the word is unfinished.
-    gradesAway = Boolean(options || (practicing && round));
+    gradesAway = Boolean(options || (practicing && round.isOn()));
     gradeRow.hidden = true;
     practiceAgainButton.textContent = t('study.donePracticing');
     practiceAgainButton.hidden = !gradesAway;
@@ -537,18 +540,90 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   }
   leechTag.addEventListener('click', () => openAbout());
 
-  // ---- Hearing the word ----
-
-  // ---- Focus ----
+  // ---- Which screen is up ----
   //
-  // While a card is up, the name in the top bar and the line with the deck
-  // and the counts are put away (the style sheet does it, for main.focused),
-  // so that the writing area has their room; the menu button stays in the
-  // corner. Between cards, and when there is nothing to study, they are there.
+  // A card, "How many cards?", or an end with its buttons: one at a time,
+  // each declared whole (studyScreen.js). What comes next is decided in
+  // nextScreen.js.
   const page = document.querySelector('main');
-  function setFocus(on) {
-    page.classList.toggle('focused', on);
+  const screen = createStudyScreen({
+    page,
+    studyArea,
+    typeElement,
+    learnStrip,
+    donePanel,
+    doneMessage,
+    buttons: {
+      reviewNow: reviewNowButton,
+      learnNext: learnNextButton,
+      learnForms: learnFormsButton,
+      practiceRound: document.getElementById('practice-round-button'),
+      practiceAll: document.getElementById('practice-all-button'),
+      startLevel: startLevelButton,
+      addWords: addWordsButton,
+      otherLevel: otherLevelButton,
+      lessonBack: lessonBackButton,
+      more: document.getElementById('review-more-button'),
+      lookBack: document.getElementById('look-back-button'),
+      roundBack: document.getElementById('round-back-button'),
+    },
+    startPanel: document.getElementById('review-start'),
+    startCount: document.getElementById('review-start-count'),
+    allButton: document.getElementById('review-all-button'),
+    limitButtons: [...document.querySelectorAll('#review-limit-buttons [data-limit]')],
+    otherButton: document.getElementById('review-other-button'),
+    otherForm: document.getElementById('review-other-form'),
+    otherInput: document.getElementById('review-other-input'),
+  });
+
+  // No card on screen any more: an end, or the screen that asks how many
+  // (screen.end and screen.ask). showEnd returns as screen.end does.
+  function takeCardAway() {
+    current = null;
+    offerListen(false);
+    // From the end of Review, which looks again every few seconds.
+    clearTimeout(recheckTimer);
   }
+  function showEnd(what) {
+    takeCardAway();
+    return screen.end(what);
+  }
+  function showAsk(what) {
+    takeCardAway();
+    screen.ask(what);
+  }
+
+  // Puts a card of Review, or of practice, on screen. label(): writes the
+  // line above it; stepsOf(): the steps of the
+  // lesson it starts with, if it has one. False if its
+  // word can't be written after all, having no stroke data.
+  async function putCardUp(card, label, stepsOf = null) {
+    current = card;
+    screen.card();
+    showScriptFlag(card.word);
+    showPartsFor(card.type);
+    offerListen(card.type === 'writing' || card.type === 'meaning');
+    label();
+    if (card.type === 'tone') {
+      showToneCard();
+    } else if (card.type !== 'writing') {
+      showRecallCard(card.type);
+    } else {
+      if (stepsOf) {
+        lesson = { steps: stepsOf(), index: 0 };
+      }
+      const started = stepsOf ? await showLessonStep() : await showWritingCard();
+      // (null, or `current` changed: another card came up while this one's
+      // stroke data loaded, and it is shown instead.)
+      if (started === false && current === card) {
+        noStrokeData(card.word);
+        return false;
+      }
+    }
+    return true;
+  }
+
+  // ---- Hearing the word ----
 
   // The loudspeaker beside the kind of card. It is there whenever hearing
   // the word does not give the answer away: all through a new word's lesson;
@@ -802,10 +877,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const present = new Set(data.words().map((word) => word.id));
     const pastGone = graded.some((entry) => !present.has(entry.word.id)) || (left && !present.has(left.card.current.word.id));
     graded = graded.filter((entry) => present.has(entry.word.id));
-    if (round) {
-      const rest = round.cards.slice(round.done).filter((entry) => present.has(entry.word.id));
-      round.cards = [...round.cards.slice(0, round.done), ...rest];
-    }
+    round.keepOnly(present);
     const learnedBefore = batch?.ids.length;
     if (batch) {
       batch.ids = batch.ids.filter((id) => present.has(id));
@@ -814,7 +886,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     // gone word. The sitting shrinks by as many words, so the summary stays
     // a summary rather than starting a word to make up the number.
     const removedFromBatch = batch ? learnedBefore - batch.ids.length : 0;
-    if (active && !current && mode === 'learn' && !learningForms && removedFromBatch > 0 && page.classList.contains('learn-summary')) {
+    if (active && !current && mode === 'learn' && !formsLesson.isChosen() && removedFromBatch > 0 && screen.isSummary()) {
       batch.size = Math.max(0, batch.size - removedFromBatch);
       showNextToLearn();
       return;
@@ -855,13 +927,12 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // Saves the review with the chosen grade and moves on.
   async function grade(value) {
     if (practicing) {
-      if (round) {
+      if (round.isOn()) {
         // In practice at the end of Review: on to the next card, once (not
         // again for a double tap, which finds the button put away).
         if (!gradeRow.hidden) {
           hideGrades();
-          round.done += 1;
-          showNext();
+          round.cardDone();
         }
         return;
       }
@@ -964,8 +1035,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // The card ‹ was tapped on, set aside to come back to (setAside), or null.
   let left = null;
   // At the end of Review, where there is no card to tap ‹ on.
-  const lookBackButton = document.getElementById('look-back-button');
-  lookBackButton.addEventListener('click', () => {
+  document.getElementById('look-back-button').addEventListener('click', () => {
     left = null;
     lookBackAt(graded.length - 1);
   });
@@ -1043,9 +1113,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     const entry = graded[index];
     // From the end of Review, which looks again every few seconds.
     clearTimeout(recheckTimer);
-    donePanel.hidden = true;
-    studyArea.hidden = false;
-    setFocus(true);
+    screen.card();
     stopFlows();
     hideGrades();
     endLesson();
@@ -1283,7 +1351,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     gradeRow.replaceChildren();
     const buttons = practicing ? [] : gradeButtons(settings.gradeButtons);
     // A weak character practiced: "I know 学" beside "Next card".
-    const knownLink = practicing && round?.which === 'chars' ? knownWeakCharLink() : null;
+    const knownLink = practicing && round.ofCharacters() ? knownWeakCharLink() : null;
     gradeRow.classList.toggle('two', buttons.length === 2 || Boolean(knownLink));
     gradeRow.classList.toggle('one', practicing && !knownLink);
     if (practicing) {
@@ -1323,7 +1391,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     gradeRow.hidden = false;
     // Not on a weak character practiced: its word may be one made for it
     // from the dictionary, not the learner's (practiceCharacters).
-    editWordButton.hidden = round?.which === 'chars';
+    editWordButton.hidden = round.ofCharacters();
     showCardAbout();
     offerListen(true);
     showLeechTag();
@@ -1362,7 +1430,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     }
     // Free practice has nothing in the grades' place; practice at the end
     // of Review has "Next card" (renderGrades).
-    if (practicing && !round) {
+    if (practicing && !round.isOn()) {
       return;
     }
     if (!practicing) {
@@ -1653,7 +1721,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
         return;
       }
       const changes = loaded ? forms.changesToShow(word) : [];
-      const tip = changes.length > 0 ? answerTip(word, changes, formsContextOf(word), openAbout) : null;
+      const tip = changes.length > 0 ? answerTip(word, changes, formsContext(word, forms, formsHelpers), openAbout) : null;
       if (!tip) {
         addTip(word, script, still);
         return;
@@ -2003,8 +2071,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   }
 
   lessonNextButton.addEventListener('click', () => {
-    if (formsLesson) {
-      nextFormStep();
+    if (formsLesson.isUp()) {
+      formsLesson.nextStep();
     } else if (lesson) {
       nextLessonStep();
     }
@@ -2014,8 +2082,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // is out of sight; those flows listen for their own taps.)
   cardFace.addEventListener('click', () => {
     // So it does at every step of learning forms (the last: shows the answer).
-    if (formsLesson) {
-      nextFormStep();
+    if (formsLesson.isUp()) {
+      formsLesson.nextStep();
       return;
     }
     if (lesson && lesson.steps[lesson.index] === 'meet' && !lessonNextButton.hidden) {
@@ -2046,8 +2114,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // words. It still counts in "learned today".
   skipLessonButton.addEventListener('click', async () => {
     // Learning forms: "I can read this".
-    if (formsLesson) {
-      finishForm(true);
+    if (formsLesson.isUp()) {
+      formsLesson.known();
       return;
     }
     // (Not offered in a lesson repeated, which saves nothing.)
@@ -2168,28 +2236,17 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // (the owner, 2026-11-06): the learned ones in the "words" look only,
   // where they are big enough to tap; the current one always.
   function showStrip() {
-    const shown = Boolean(batch && lesson && current?.learning && mode === 'learn');
-    learnStrip.hidden = !shown;
-    typeElement.classList.toggle('for-screen-readers', shown);
-    if (!shown) {
+    if (!(batch && lesson && current?.learning && mode === 'learn')) {
+      screen.strip(null);
       return;
     }
     const box = (kind, word) => {
-      const element = document.createElement(word ? 'button' : 'span');
-      element.className = `learn-chip ${kind}`;
-      if (word) {
-        element.type = 'button';
-        element.title = t('review.aboutThisWord');
-        element.addEventListener('click', () => (kind === 'current' ? openAbout() : showWord(word)));
-        const script = scriptFor(word, settings);
-        const text = document.createElement('span');
-        text.className = 'chip-word';
-        text.lang = langFor(script);
-        // A sentence by its first characters (shortForm).
-        text.textContent = shortForm(word, script);
-        element.append(text);
-      }
-      return element;
+      const script = scriptFor(word, settings);
+      // A sentence by its first characters (shortForm).
+      const chip = stripBox(kind, { tag: 'button', text: shortForm(word, script), lang: langFor(script) });
+      chip.title = t('review.aboutThisWord');
+      chip.addEventListener('click', () => (kind === 'current' ? openAbout() : showWord(word)));
+      return chip;
     };
     const now = box('current', current.word);
     const asking = lesson.steps[lesson.index] === 'test';
@@ -2198,34 +2255,21 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (asking) {
       now.setAttribute('aria-label', t('review.aboutThisWord'));
     }
-    const bar = document.createElement('span');
-    bar.className = 'chip-steps';
-    for (let index = 0; index < lesson.steps.length; index++) {
-      const part = document.createElement('span');
-      part.classList.toggle('done', index <= lesson.index);
-      bar.append(part);
-    }
-    now.append(bar);
-    const size = Math.max(batch.size, batch.ids.length + 1);
-    const count = document.createElement('span');
-    count.className = 'chip-count';
-    count.textContent = `${batch.ids.length + 1}/${size}`;
-    learnStrip.replaceChildren(
-      count,
-      ...batchWords().map((word) => box('learned', word)),
-      now,
-      ...Array.from({ length: size - batch.ids.length - 1 }, () => box('to-come')),
-    );
-    learnStrip.setAttribute('aria-label', t('review.todaysWords', { learned: batch.ids.length, size }));
-    // (A pixel allowed for rounding.)
-    for (const look of ['words', 'squares', 'count']) {
-      learnStrip.dataset.look = look;
-      if (learnStrip.scrollWidth <= learnStrip.clientWidth + 1) {
-        break;
-      }
-    }
+    const done = batch.ids.length;
+    const size = Math.max(batch.size, done + 1);
+    const look = screen.strip({
+      label: t('review.todaysWords', { learned: done, size }),
+      boxes: stripBoxes({
+        learned: batchWords().map((word) => box('learned', word)),
+        done,
+        current: now,
+        size,
+        step: lesson.index,
+        steps: lesson.steps.length,
+      }),
+    });
     // As small squares, the learned words are too small to tap: plain boxes.
-    if (learnStrip.dataset.look !== 'words') {
+    if (look !== 'words') {
       for (const chip of learnStrip.querySelectorAll('button.learned')) {
         const plain = document.createElement('span');
         plain.className = chip.className;
@@ -2347,11 +2391,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     // As startNextWord, at the step it was at.
     current = { word, type: 'writing', card: null, learning: true };
     stopwatch.start();
-    setFocus(true);
-    page.classList.remove('learn-summary');
     lesson = { steps: pending.steps, index: pending.index };
-    donePanel.hidden = true;
-    studyArea.hidden = false;
+    screen.card();
     showScriptFlag(word);
     const shown = current;
     if ((await showLessonStep()) === false && current === shown) {
@@ -2366,25 +2407,10 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // owner, 2026-10-31) and "Learn 5 more". No "Done for today": the way
   // back is in the top bar (the owner).
   function showSummary(learnedToday, waiting, goal) {
-    showLearnMessage('', false, waiting === 0);
-    // The card's empty rows above are put away (style.css), or the summary
-    // starts a third of the way down.
-    page.classList.add('learn-summary');
     const goalReached = goal > 0 && learnedToday >= goal;
-    const heading = document.createElement('h2');
-    heading.className = 'done-heading';
-    heading.textContent = t(goalReached ? 'review.summaryGoal' : 'review.summaryAllLearned');
-    const parts = [heading];
-    const line = (text, className) => {
-      const element = document.createElement('p');
-      element.textContent = text;
-      if (className) {
-        element.className = className;
-      }
-      return element;
-    };
+    const parts = [endHeading(t(goalReached ? 'review.summaryGoal' : 'review.summaryAllLearned'))];
     if (goalReached && waiting === 0) {
-      parts.push(line(t('review.noMoreWaiting')));
+      parts.push(endLine(t('review.noMoreWaiting')));
     }
     const list = document.createElement('ul');
     list.className = 'learned-list';
@@ -2413,19 +2439,18 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       list.append(item);
     }
     parts.push(list);
-    const streak = settings.streaks ? streakLine(history.streak(Date.now()), streakGoal()) : '';
-    if (streak) {
-      parts.push(line(streak, 'done-streak'));
-    }
-    parts.push(line(t('review.summaryCards'), 'done-next'));
-    doneMessage.replaceChildren(...parts);
-    reviewNowButton.hidden = false;
-    const more = moreToLearn(waiting);
-    learnNextButton.textContent = t('review.learnMore', { count: more });
-    learnNextButton.classList.remove('primary');
-    learnNextButton.hidden = waiting === 0;
-    // "Add words" when none is left, beside the main button.
-    addWordsButton.classList.remove('primary');
+    parts.push(...streakLines(Date.now()));
+    parts.push(endLine(t('review.summaryCards'), 'done-next'));
+    showLearnEnd({
+      message: parts,
+      summary: true,
+      buttons: {
+        reviewNow: true,
+        learnNext: waiting > 0 && { text: t('review.learnMore', { count: moreToLearn(waiting) }), main: false },
+        // "Add words" when none is left, beside the main button.
+        ...(waiting === 0 && addingButtons(false)),
+      },
+    });
     // The moment for the message about long-term storage (storageMessage.js).
     document.dispatchEvent(new CustomEvent('screen-shown', { detail: 'learned' }));
   }
@@ -2481,43 +2506,25 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     return { learnedToday: plan.learnedToday, waiting: plan.waitingCount };
   }
 
-  // "Add words", which opens Decks, or nothing (on: false). With no words at
+  // "Add words", which opens Decks (buttons for screen.end). With no words at
   // all, a ready-made level to start with comes first, as the main button,
   // with "Add my own words" and "Choose another level" (roadmap item 2; the
   // owner, 2026-10-19: someone who skipped the introduction is led from
   // here rather than left on an empty screen). main.js handles the taps.
-  function offerAdding(on) {
-    const start = on && data.words().length === 0 ? startingLevel(settings) : null;
-    addWordsButton.hidden = !on;
-    addWordsButton.textContent = t(start ? 'review.addMyOwnWords' : 'review.addWordsButton');
-    // One main button on a screen.
-    addWordsButton.classList.toggle('primary', !start);
-    startLevelButton.hidden = !start;
-    otherLevelButton.hidden = !start;
-    if (start) {
-      startLevelButton.textContent = t('review.startWith', { name: start.name });
-    }
+  // main: false beside another main button (one a screen).
+  function addingButtons(main = true) {
+    const start = data.words().length === 0 ? startingLevel(settings) : null;
+    return {
+      addWords: { text: t(start ? 'review.addMyOwnWords' : 'review.addWordsButton'), main: main && !start },
+      startLevel: start && t('review.startWith', { name: start.name }),
+      otherLevel: Boolean(start),
+    };
   }
 
-  // Shows a message where the card would be, and optionally the button that
-  // goes on to the next word.
-  // canAdd: also offer "Add words", which opens Decks (offerAdding)
-  function showLearnMessage(message, canGoOn, canAdd = false) {
-    current = null;
-    setFocus(false);
-    offerListen(false);
+  // An end in Learn (what: as screen.end).
+  function showLearnEnd(what) {
     hideLearnedPill();
-    page.classList.remove('learn-summary');
-    studyArea.hidden = true;
-    typeElement.textContent = '';
-    showStrip();
-    doneMessage.textContent = message;
-    learnNextButton.classList.add('primary');
-    learnNextButton.hidden = !canGoOn;
-    reviewNowButton.hidden = true;
-    offerAdding(canAdd);
-    lessonBackButton.hidden = true;
-    donePanel.hidden = false;
+    return showEnd(what);
   }
 
   async function startNextWord() {
@@ -2531,13 +2538,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     showLearnedPill(learned);
     current = { word, type: 'writing', card: null, learning: true };
     stopwatch.start();
-    setFocus(true);
-    // After "Learn 5 more", the summary's class would keep the rows above
-    // the card put away: no strip of today's words, and the card too high.
-    page.classList.remove('learn-summary');
     lesson = { steps: stepsFor(word, true), index: 0 };
-    donePanel.hidden = true;
-    studyArea.hidden = false;
+    screen.card();
     showScriptFlag(word);
     const shown = current;
     if ((await showLessonStep()) === false && current === shown) {
@@ -2551,9 +2553,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // In Learn, "Learn 5 more" at the end of today's words starts another
   // sitting of that many.
   learnNextButton.addEventListener('click', () => {
-    if (mode === 'learn' && learningForms) {
-      formsBatch = { size: Math.min(FORMS_PER_SITTING, formsWaiting().length), items: [] };
-      showNextForm();
+    if (mode === 'learn' && formsLesson.isChosen()) {
+      formsLesson.more();
     } else if (mode === 'learn') {
       batch = { size: moreToLearn(learnCounts().waiting), ids: [] };
       startNextWord();
@@ -2578,11 +2579,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   async function startRepeat() {
     const word = data.words().find((entry) => entry.id === repeatedWord.id) || repeatedWord;
     current = { word, type: 'writing', card: null, learning: true, repeating: true };
-    setFocus(true);
     lesson = { steps: stepsFor(word, true), index: 0 };
-    donePanel.hidden = true;
-    lessonBackButton.hidden = true;
-    studyArea.hidden = false;
+    screen.card();
     showScriptFlag(word);
     const shown = current;
     if ((await showLessonStep()) === false && current === shown) {
@@ -2593,17 +2591,15 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   }
 
   function showRepeatDone() {
-    showLearnMessage(t('review.lessonDone'), true);
-    learnNextButton.textContent = t('review.repeatLesson');
-    lessonBackButton.hidden = false;
+    showLearnEnd({ message: t('review.lessonDone'), buttons: { learnNext: t('review.repeatLesson'), lessonBack: true } });
   }
 
   // What the Learn tab shows: the next word's lesson or, at the end of
   // today's words and when there is nothing to learn, the summary or a
   // message.
   function showNextToLearn() {
-    if (learningForms) {
-      showNextForm();
+    if (formsLesson.isChosen()) {
+      formsLesson.show();
       return;
     }
     const { learnedToday, waiting } = learnCounts();
@@ -2612,28 +2608,28 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (!batch) {
       batch = firstBatch(learnedToday, waiting, goal);
     }
-    const finished = batch.ids.length > 0 && (batch.ids.length >= batch.size || waiting === 0);
+    const next = nextInLearn({
+      size: batch.size,
+      learned: batch.ids.length,
+      waiting,
+      words: data.words().length,
+      inDeck: Boolean(studyDeck()),
+    });
     // The end of today's words: a moment for the streak screen.
-    atEnd = finished || waiting === 0 || batch.size === 0;
-    if (finished) {
-      showSummary(learnedToday, waiting, goal);
-    } else if (waiting === 0) {
-      showLearnMessage(
-        data.words().length === 0
-          ? t('review.noWordsYet')
-          : studyDeck()
-            ? t('review.noneWaitingInDeck')
-            : t('review.noneWaiting'),
-        false,
-        data.words().length === 0 || !studyDeck(),
-      );
-    } else if (batch.size === 0) {
-      // Nothing for today, with no word learned here today to list: a goal
-      // of 0, or one met by writing cards learned again in the other script.
-      showLearnMessage(t('review.goalReached', { learned: learnedToday, goal }), true);
-      learnNextButton.textContent = t('review.learnMore', { count: moreToLearn(waiting) });
-    } else {
+    atEnd = next !== 'word';
+    if (next === 'word') {
       startNextWord();
+    } else if (next === 'summary') {
+      showSummary(learnedToday, waiting, goal);
+    } else if (next === 'goalReached') {
+      showLearnEnd({
+        message: t('review.goalReached', { learned: learnedToday, goal }),
+        buttons: { learnNext: t('review.learnMore', { count: moreToLearn(waiting) }) },
+      });
+    } else if (next === 'noneInDeck') {
+      showLearnEnd({ message: t('review.noneWaitingInDeck') });
+    } else {
+      showLearnEnd({ message: t(next === 'noWords' ? 'review.noWordsYet' : 'review.noneWaiting'), buttons: addingButtons() });
     }
   }
 
@@ -2700,14 +2696,14 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // (otherCardsEntry), and the decks are ticked, as many as wanted: the
   // chooser is handed a list.
   function showDeckChoice() {
-    const entry = formsEntry() ?? otherCardsEntry();
+    const entry = (mode === 'learn' ? formsLesson.chooserEntry() : null) ?? otherCardsEntry();
     otherOffered = entry?.id === OTHER_CARDS_CHOICE;
     const chosen =
       mode === 'review'
         ? settings.reviewDecks.filter((id) =>
             id === OTHER_CARDS_CHOICE ? otherOffered : data.decks().some((deck) => deck.id === id),
           )
-        : learningForms && entry
+        : formsLesson.isChosen() && entry
           ? FORMS_CHOICE
           : studyDeck()
             ? settings.studyDeck
@@ -2732,26 +2728,24 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     buttons: [deckButton, deckTag],
     choose: (deckId) => {
       batch = null;
-      formsBatch = null;
       // Review: the list ticked, saved.
       if (Array.isArray(deckId)) {
         sitting = null;
-        round = null;
+        round.stop();
         settings.change('reviewDecks', deckId);
         return;
       }
       // The forms are no deck: chosen, Learn shows them; the deck studied
       // stays as it was.
       if (deckId === FORMS_CHOICE) {
-        learningForms = true;
+        formsLesson.choose(true);
         endLesson();
         showDeckChoice();
         showNext();
         return;
       }
-      if (learningForms) {
-        learningForms = false;
-        endFormsLesson();
+      if (formsLesson.isChosen()) {
+        formsLesson.choose(false);
         if (deckId === settings.studyDeck) {
           showDeckChoice();
           showNext();
@@ -2803,36 +2797,17 @@ export function createReview(elements, flows, settings, editWord, showWord, note
 
   // ---- Learning forms in the other script ----
   //
-  // The owner, 2026-11-09 (docs/cards.md, "Reading the other script"): with
-  // "Also read simplified" on, Learn's deck chooser has "简体字 forms" before
-  // the decks. Chosen, Learn takes the learner's words that teach a change
-  // between the scripts (formsToLearn in otherScript.js), one at a time, in
-  // three steps (formsFlow.js): what changed, where else it changes, and
-  // reading the word alone. At the end the word has `formsLearnedAt`, and
-  // its cards in the other script come up in Review (otherCardsOf). "I can
-  // read this" answers those cards Easy, as "I know this word" does. A
-  // sitting is five words; "Learn 5 more forms" at its end goes on, so the
-  // learner sets the pace. Nothing comes by itself.
+  // In Learn, chosen in the deck chooser (formsLesson.js).
 
-  // The entry's ID in the deck chooser (no deck has it: deck IDs are random).
-  const FORMS_CHOICE = '#forms';
-  // The same for the cards in the other script in Review, and whether the
-  // chooser offers them (see "Reviewing the cards in the other script").
+  // The entry's ID in the deck chooser for the cards in the other script in
+  // Review, and whether the chooser offers them (see "Reviewing the cards in
+  // the other script").
   const OTHER_CARDS_CHOICE = '#other-cards';
   let otherOffered = false;
-  const FORMS_PER_SITTING = 5;
-  // True while Learn shows the forms (chosen in the deck chooser, or from
-  // Review's end), until a deck is chosen or Learn is left.
-  let learningForms = false;
   // True once ensureForms has shown what was waiting for them: the word's
   // page may load them first, with the setting off (forPage in
   // otherScriptForms.js).
   let formsShown = false;
-  // The word on screen: { item, steps, index, shown } (shown: its reading,
-  // at the last step).
-  let formsLesson = null;
-  // The sitting: { size, items } (items: those learned, in order).
-  let formsBatch = null;
 
   // The other script of the deck as a whole (Settings), for its name.
   function otherScriptName() {
@@ -2859,263 +2834,50 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     });
   }
 
-  // The words with forms still to learn (waiting in otherScriptForms.js).
-  function formsWaiting() {
-    return forms.waiting();
-  }
+  // What a card's forms need to be drawn (formsContext in formsFlow.js); a
+  // meaning's Chinese in the script the word is shown in on the card.
+  const formsHelpers = { readingOf, scriptOf: cardScript, open: (of) => showWord(of), tappable: tappableText };
 
-  // What the steps need to draw a word's card (formsContext in formsFlow.js);
-  // a meaning's Chinese in the script the word is shown in on the card.
-  function formsContextOf(word) {
-    return formsContext(word, forms, { readingOf, scriptOf: cardScript, open: (of) => showWord(of), tappable: tappableText });
-  }
-
-  // What Learn shows on the forms: the next word's steps, or the end of the
-  // sitting, or that there is nothing left.
-  async function showNextForm() {
-    if (!forms.loaded()) {
-      showLearnMessage(t('learnForms.loading'), false);
-      await ensureForms();
-      if (!active || mode !== 'learn' || !learningForms) {
-        return;
-      }
-    }
-    const waiting = formsWaiting();
-    countsElement.textContent = t('learnForms.counts', { count: waiting.length });
-    if (!formsBatch) {
-      formsBatch = { size: Math.min(FORMS_PER_SITTING, waiting.length), items: [] };
-    }
-    const finished = formsBatch.items.length > 0 && (formsBatch.items.length >= formsBatch.size || waiting.length === 0);
-    atEnd = finished || waiting.length === 0;
-    if (finished) {
-      showFormsSummary(waiting.length);
-    } else if (waiting.length === 0) {
-      showLearnMessage(t('learnForms.noneLeft'), false);
-    } else {
-      startForm(waiting[0]);
-    }
-  }
-
-  function startForm(item) {
-    current = { word: item.word, type: 'meaning', card: null, learning: true, forms: true };
-    // "Where else it changes" only when there is somewhere else.
-    const somewhereElse = item.keys.some((change) => {
-      const found = forms.elsewhere(change, item.word);
-      return found.words.length > 0 || found.characters.length > 0;
-    });
-    const steps = FORMS_STEPS.filter((step) => step !== 'elsewhere' || somewhereElse);
-    formsLesson = { item, steps, index: 0, shown: false };
-    stopwatch.start();
-    setFocus(true);
-    // As in startNextWord, after "Learn 5 more forms".
-    page.classList.remove('learn-summary');
-    donePanel.hidden = true;
-    studyArea.hidden = false;
-    showScriptFlag(null);
-    showFormStep();
-  }
-
-  // The notes above the card, a step at a time.
-  const FORM_NOTES = {
-    changed: 'learnForms.noteChanged',
-    elsewhere: 'learnForms.noteElsewhere',
-    read: 'learnForms.noteRead',
-  };
-
-  function showFormStep() {
-    const { item, steps, index, shown } = formsLesson;
-    const step = steps[index];
-    const { word } = item;
-    const context = formsContextOf(word);
-    typeElement.textContent = t('learnForms.step', { step: index + 1, steps: steps.length });
-    lessonNote.textContent = t(FORM_NOTES[step], { inScript: t(context.view.other === 'simplified' ? 'learnForms.inSimplified' : 'learnForms.inTraditional') });
-    lessonNote.hidden = false;
-    skipLessonButton.textContent = t('learnForms.canRead');
-    skipLessonButton.hidden = false;
-    stopFlows();
-    hideGrades();
-    offerListen(true);
-    showPartsFor('meaning');
-    // As at a new word's first look (showLessonStep): the meaning and reading
-    // above take their room, invisible, so that the card doesn't move.
-    pinyinButton.hidden = true;
-    labeledWord = null;
-    meaningElement.textContent = word.definition;
-    showPinyin();
-    meaningElement.classList.add('ghost');
-    pinyinElement.classList.add('ghost');
-    const parts =
-      step === 'changed'
-        ? changedFace(item, context)
-        : step === 'elsewhere'
-          ? elsewhereFace(item, context)
-          : readFace(word, shown, context);
-    cardFace.classList.toggle('with-tip', step === 'changed');
-    cardFace.classList.toggle('forms-list', step === 'elsewhere');
-    cardFace.replaceChildren(...parts);
-    showFormsStrip();
-    lessonNextButton.hidden = false;
-    const last = !formsBatch || formsBatch.items.length + 1 >= formsBatch.size;
-    lessonNextButton.textContent =
-      step !== 'read'
-        ? t('study.lessonNextButton')
-        : !shown
-          ? t('learnForms.show')
-          : t(last ? 'review.done' : 'learnForms.nextForm');
-  }
-
-  async function nextFormStep() {
-    const step = formsLesson.steps[formsLesson.index];
-    if (step === 'read' && !formsLesson.shown) {
-      formsLesson.shown = true;
-      showFormStep();
-      if (settings.sound === 'auto') {
-        speakCurrent();
-      }
-      return;
-    }
-    if (formsLesson.index + 1 < formsLesson.steps.length) {
-      formsLesson.index += 1;
-      showFormStep();
-      return;
-    }
-    await finishForm(false);
-  }
-
-  // The word's forms are learned: `formsLearnedAt`, and its cards in the
-  // other script start in Review. known: "I can read this", those cards
-  // answered Easy (markedKnown).
-  async function finishForm(known) {
-    const { item } = formsLesson;
-    const word = data.words().find((entry) => entry.id === item.word.id) ?? item.word;
-    stopwatch.stop();
-    const { word: saved, cards: newCards, reviews } = await log.formsLearned(word, data.cardList(), known);
-    data.keep({ words: [saved], cards: newCards });
-    history.add(reviews);
-    formsBatch?.items.push({ ...item, word: saved });
-    endFormsLesson();
-    showNextForm();
-  }
-
-  // Leaves the steps: the buttons they relabeled get their own text back.
-  function endFormsLesson() {
-    formsLesson = null;
-    lessonNextButton.textContent = t('study.lessonNextButton');
-    skipLessonButton.textContent = t('review.skipLessonButton');
-    cardFace.classList.remove('forms-list');
-  }
-
-  // The top line: the sitting's words as small boxes, each with the new form
-  // it teaches (争), as today's words in Learn (showStrip).
-  function showFormsStrip() {
-    learnStrip.hidden = false;
-    typeElement.classList.add('for-screen-readers');
-    const shownOf = (item) => {
-      const view = forms.viewOf(item.word);
-      return item.keys.length > 0
-        ? changeShown(item.keys[0], item.word, forms.table(), view).after
-        : item.word[view.other];
-    };
-    const box = (kind, item) => {
-      const chip = document.createElement('span');
-      chip.className = `learn-chip ${kind}`;
-      if (item) {
-        const text = document.createElement('span');
-        text.className = 'chip-word';
-        text.lang = langFor(forms.viewOf(item.word).other);
-        text.textContent = shownOf(item);
-        chip.append(text);
-      }
-      return chip;
-    };
-    const now = box('current', formsLesson.item);
-    const bar = document.createElement('span');
-    bar.className = 'chip-steps';
-    formsLesson.steps.forEach((step, index) => {
-      const part = document.createElement('span');
-      part.classList.toggle('done', index <= formsLesson.index);
-      bar.append(part);
-    });
-    now.append(bar);
-    const size = Math.max(formsBatch.size, formsBatch.items.length + 1);
-    const count = document.createElement('span');
-    count.className = 'chip-count';
-    count.textContent = `${formsBatch.items.length + 1}/${size}`;
-    learnStrip.replaceChildren(
-      count,
-      ...formsBatch.items.map((item) => box('learned', item)),
-      now,
-      ...Array.from({ length: size - formsBatch.items.length - 1 }, () => box('to-come')),
-    );
-    learnStrip.setAttribute('aria-label', t('learnForms.todaysForms', { learned: formsBatch.items.length, size }));
-    for (const look of ['words', 'squares', 'count']) {
-      learnStrip.dataset.look = look;
-      if (learnStrip.scrollWidth <= learnStrip.clientWidth + 1) {
-        break;
-      }
-    }
-  }
-
-  // The end of the sitting: its words with the changes they taught, "Review
-  // them now" and "Learn 5 more forms".
-  function showFormsSummary(waiting) {
-    showLearnMessage('', false);
-    page.classList.add('learn-summary');
-    const other = otherScriptName();
-    const heading = document.createElement('h2');
-    heading.className = 'done-heading';
-    fillMixed(
-      heading,
-      t(other === 'simplified' ? 'learnForms.summarySimplified' : 'learnForms.summaryTraditional', {
-        count: formsBatch.items.length,
-      }),
-      other,
-    );
-    const list = summaryList(formsBatch.items, formsContextOf(formsBatch.items[0].word));
-    const next = document.createElement('p');
-    next.className = 'done-next';
-    next.textContent = t('review.summaryCards');
-    doneMessage.replaceChildren(heading, list, next);
-    reviewNowButton.hidden = false;
-    learnNextButton.textContent = t('learnForms.learnMore', { count: Math.min(FORMS_PER_SITTING, waiting) });
-    learnNextButton.classList.remove('primary');
-    learnNextButton.hidden = waiting === 0;
-  }
-
-  // In Review with nothing due: "Learn 简体字 forms · 12" under "Learn new
-  // words", while forms wait (main.js opens Learn on them).
-  function offerForms(on) {
-    const count = on ? formsWaiting().length : 0;
-    learnFormsButton.hidden = count === 0;
-    if (count > 0) {
-      const other = otherScriptName();
-      fillMixed(
-        learnFormsButton,
-        t(other === 'simplified' ? 'learnForms.reviewButtonSimplified' : 'learnForms.reviewButtonTraditional', { count }),
-        other,
-      );
-    }
-  }
-
-  // The chooser's entry for the forms, in Learn while there are some (or
-  // they are being learned): { id, label, note, script, title }, or null.
-  function formsEntry() {
-    if (mode !== 'learn' || settings.otherScript === 'off' || !forms.loaded()) {
-      return null;
-    }
-    const count = formsWaiting().length;
-    if (count === 0 && !learningForms) {
-      return null;
-    }
-    const other = otherScriptName();
-    return {
-      id: FORMS_CHOICE,
-      label: t(other === 'simplified' ? 'learnForms.entrySimplified' : 'learnForms.entryTraditional'),
-      note: t('learnForms.toLearn', { count }),
-      script: other,
-      title: t('learnForms.chooserTitle'),
-    };
-  }
+  const formsLesson = createFormsLesson(
+    { typeElement, countsElement, lessonNote, skipLessonButton, lessonNextButton, cardFace },
+    {
+      screen,
+      settings,
+      forms,
+      data,
+      history,
+      log,
+      stopwatch,
+      helpers: formsHelpers,
+      load: ensureForms,
+      isOpen: () => active && mode === 'learn',
+      putUp(word) {
+        current = { word, type: 'meaning', card: null, learning: true, forms: true };
+        stopwatch.start();
+        screen.card();
+        showScriptFlag(null);
+      },
+      clearFace(word) {
+        stopFlows();
+        hideGrades();
+        offerListen(true);
+        showPartsFor('meaning');
+        // As at a new word's first look (showLessonStep): the meaning and
+        // reading above take their room, invisible, so that the card doesn't
+        // move.
+        labeledWord = null;
+        meaningElement.textContent = word.definition;
+        showPinyin();
+        meaningElement.classList.add('ghost');
+        pinyinElement.classList.add('ghost');
+      },
+      speak: speakCurrent,
+      showEnd: showLearnEnd,
+      setAtEnd(on) {
+        atEnd = on;
+      },
+    },
+  );
 
   // ---- Reviewing the cards in the other script ----
   //
@@ -3199,30 +2961,22 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     return t('review.nextAt', { when });
   }
 
+  // The streak at an end: one line, or none.
+  function streakLines(now) {
+    const streak = settings.streaks ? streakLine(history.streak(now), streakGoal()) : '';
+    return streak ? [endLine(streak, 'done-streak')] : [];
+  }
+
   // The end of Review (UX review, 2026-10-17; the owner said yes to it): a
   // heading, how many cards were reviewed today, when the next comes and how
   // many more today and tomorrow, and the words waiting in Learn. A small
   // screen of its own, with room for more later (a streak, the rabbit).
   function doneSummary(plan, now, waiting) {
-    const line = (text, className) => {
-      const element = document.createElement('p');
-      element.textContent = text;
-      if (className) {
-        element.className = className;
-      }
-      return element;
-    };
-    const heading = document.createElement('h2');
-    heading.className = 'done-heading';
-    heading.textContent = t('review.allDone');
-    const parts = [heading];
+    const parts = [endHeading(t('review.allDone'))];
     if (plan.reviewedToday > 0) {
-      parts.push(line(t('review.reviewedToday', { count: plan.reviewedToday })));
+      parts.push(endLine(t('review.reviewedToday', { count: plan.reviewedToday })));
     }
-    const streak = settings.streaks ? streakLine(history.streak(now), streakGoal()) : '';
-    if (streak) {
-      parts.push(line(streak, 'done-streak'));
-    }
+    parts.push(...streakLines(now));
     const coming = [describeWait(plan.nextDueAt, now)];
     if (plan.laterToday > 1) {
       // The next card is one of those later today.
@@ -3231,15 +2985,15 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (plan.tomorrow > 0) {
       coming.push(t('review.tomorrow', { count: plan.tomorrow }));
     }
-    parts.push(line(coming.join(' · '), 'done-next'));
+    parts.push(endLine(coming.join(' · '), 'done-next'));
     // Cards are ready but kept back by another card of their word, which
     // looks like a fault with only a few words (the owner, 2026-10-20, after
     // tester 3).
     if (plan.nextHeldBack) {
-      parts.push(line(t('review.keptApart'), 'done-why'));
+      parts.push(endLine(t('review.keptApart'), 'done-why'));
     }
     if (waiting) {
-      parts.push(line(waiting));
+      parts.push(endLine(waiting));
     }
     return parts;
   }
@@ -3254,192 +3008,54 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // all, Review goes on as it did before the screen. The sitting lasts until
   // Review is left: opening it again asks again. Cards looked back at and
   // corrected don't count again.
-  const startPanel = document.getElementById('review-start');
-  const startCount = document.getElementById('review-start-count');
-  const limitButtons = [...document.querySelectorAll('#review-limit-buttons [data-limit]')];
-  const otherButton = document.getElementById('review-other-button');
-  const otherForm = document.getElementById('review-other-form');
-  const otherInput = document.getElementById('review-other-input');
-  const moreButton = document.getElementById('review-more-button');
-  // With no more cards to do than the smallest number offered, there is
-  // nothing to choose, and Review starts at once.
-  const SMALLEST_LIMIT = Math.min(...limitButtons.map((button) => Number(button.dataset.limit)));
   // { limit, done }: the number chosen (null for all) and the cards graded
   // since; null before anything is chosen.
   let sitting = null;
 
   function startSitting(limit) {
     sitting = { limit, done: 0 };
-    startPanel.hidden = true;
-    otherForm.hidden = true;
     showNext();
   }
 
-  // The same screen asks before practicing all cards (see "Practice at the
-  // end of Review"): what a choice starts.
-  let startChosen = startSitting;
-  const allButton = document.getElementById('review-all-button');
-  allButton.addEventListener('click', () => startChosen(null));
-  for (const button of limitButtons) {
-    button.addEventListener('click', () => startChosen(Number(button.dataset.limit)));
-  }
-  otherButton.addEventListener('click', () => {
-    otherForm.hidden = false;
-    otherInput.focus();
-  });
-  otherForm.addEventListener('submit', (event) => {
-    event.preventDefault(); // or the browser would reload the page
-    const limit = Math.floor(Number(otherInput.value));
-    if (limit >= 1) {
-      startChosen(limit);
-    }
-  });
-  moreButton.addEventListener('click', () => {
-    if (round) {
-      round.limit += round.step;
-      showNext();
+  document.getElementById('review-more-button').addEventListener('click', () => {
+    if (round.isOn()) {
+      round.keepGoing();
     } else {
       startSitting(sitting.limit);
     }
   });
 
-  // The screen that asks; `total` is how many cards there are to do, and
-  // `forPractice` true when they are to be practiced (see "Practice at the
-  // end of Review").
-  function showStart(total, forPractice = false) {
-    startChosen = forPractice ? startAllRound : startSitting;
-    allButton.textContent = t(forPractice ? 'review.practiceAllOfThem' : 'review.allButton');
-    current = null;
-    setFocus(false);
-    offerListen(false);
-    studyArea.hidden = true;
-    donePanel.hidden = true;
-    typeElement.textContent = '';
-    startCount.textContent = t(forPractice ? 'review.practiceStartCount' : 'review.startCount', { count: total });
-    // Only numbers smaller than what there is to do.
-    for (const button of limitButtons) {
-      button.hidden = Number(button.dataset.limit) >= total;
-    }
-    startPanel.hidden = false;
-  }
-
   // ---- Practice at the end of Review ----
   //
-  // With all of today's cards done, "Practice again" goes through them once
-  // more, those missed today first; at the end of that, "Practice all my
-  // cards" goes through every card, the most likely to be forgotten first,
-  // asking how many first as Review does (tester 4, 2026-10-27: with few
-  // cards the day was over too soon; the owner chose this). It is practice:
-  // nothing is saved, the schedule, the Progress tab and the streak are
-  // untouched, and "Next card" takes the grades' place. Cards that come due
-  // meanwhile wait for Review, which comes back when practice ends or Review
-  // is left.
-  //
-  // { which: 'today' or 'all', cards: [{ word, type, card }] in order,
-  //   done: how many went by, limit: how many to do (all of them, or the
-  //   number chosen), step: the number chosen, for "Keep going" }, or null.
-  let round = null;
-  const practiceRoundButton = document.getElementById('practice-round-button');
-  const practiceAllButton = document.getElementById('practice-all-button');
-  const roundBackButton = document.getElementById('round-back-button');
-
-  // The cards to practice; nothing when the reviews are not read yet, only
-  // for a moment as the app starts.
-  async function cardsToPractice(which) {
-    await history.whenRead();
-    const now = Date.now();
-    return practiceCards(studyWords(), data.cards(), now, {
-      which,
-      missedToday: history.missedToday(),
-      retrievability: (card) => retrievability(card.fsrsState, now),
-      catalog: reviewCatalog,
-    });
-  }
-
-  // Whether any card was reviewed today, which "Practice again" goes through.
-  function reviewedToday() {
-    return (
-      practiceCards(studyWords(), data.cards(), Date.now(), {
-        which: 'today',
-        catalog: reviewCatalog,
-      }).length > 0
-    );
-  }
-
-  async function startRound(which, limit = null) {
-    const chosen = await cardsToPractice(which);
-    round = { which, cards: chosen, done: 0, limit: limit ?? chosen.length, step: limit };
-    startPanel.hidden = true;
-    otherForm.hidden = true;
-    showNext();
-  }
-
-  // All cards: as many as chosen on the screen that asks (startChosen).
-  function startAllRound(limit) {
-    return startRound('all', limit);
-  }
-
-  // All cards, asking how many first when there are many, as Review does.
-  async function practiceAll() {
-    const total = (await cardsToPractice('all')).length;
-    if (settings.reviewStart && total > SMALLEST_LIMIT) {
-      round = null;
-      // The end of Review looks again every few seconds: not over this.
-      clearTimeout(recheckTimer);
-      donePanel.hidden = true;
-      showStart(total, true);
-      return;
-    }
-    startRound('all');
-  }
-
-  // "Practice again" goes through today's cards; with none reviewed today it
-  // is "Practice my cards", and goes through all of them.
-  practiceRoundButton.addEventListener('click', () => (reviewedToday() ? startRound('today') : practiceAll()));
-  practiceAllButton.addEventListener('click', practiceAll);
-  roundBackButton.addEventListener('click', () => {
-    round = null;
+  // Which cards, in what order and until when: practiceRound.js. While it is
+  // on, showNext asks it first.
+  const round = createPracticeRound({
+    screen,
+    settings,
+    history,
+    words: studyWords,
+    cards: () => data.cards(),
+    catalog: reviewCatalog,
+    putUp(card, place) {
+      practicing = true;
+      return putCardUp(card, () => showRoundLabel(place));
+    },
+    showAsk,
+    showEnd,
+    goOn: showNext,
+  });
+  document.getElementById('practice-round-button').addEventListener('click', () => round.start());
+  document.getElementById('practice-all-button').addEventListener('click', () => round.startAll());
+  document.getElementById('round-back-button').addEventListener('click', () => {
+    round.stop();
     showNext();
   });
-
-  // The next card to practice, or the end of practice.
-  async function showRoundCard() {
-    const entry = round.cards[round.done];
-    if (!entry || round.done >= round.limit) {
-      showRoundEnd();
-      return;
-    }
-    // The card as it is now (it may have been reviewed since practice began).
-    // A weak character's has none (practiceCharacters).
-    current = { ...entry, card: entry.card ? (data.cards().get(entry.card.id) ?? entry.card) : null };
-    practicing = true;
-    setFocus(true);
-    donePanel.hidden = true;
-    studyArea.hidden = false;
-    showScriptFlag(current.word);
-    showPartsFor(current.type);
-    offerListen(current.type === 'writing' || current.type === 'meaning');
-    showRoundLabel();
-    if (current.type === 'writing') {
-      if ((await showWritingCard()) === false) {
-        noStrokeData(current.word);
-        round.done += 1;
-        showNext();
-      }
-    } else if (current.type === 'tone') {
-      showToneCard();
-    } else {
-      showRecallCard(current.type);
-    }
-  }
 
   // "Writing · practice 3/12" above the card, or where that would take two
   // lines and move the card down (a sentence's or a radical's on a phone),
   // "Practice · 3/12": the card itself shows its kind. Measured with Edit
   // beside it, which comes once the card is answered.
-  function showRoundLabel() {
-    const number = round.done + 1;
-    const count = Math.min(round.limit, round.cards.length);
+  function showRoundLabel({ number, count }) {
     typeElement.textContent = t('review.labelOfPractice', { label: labelFor(current.word, current.type), number, count });
     const editHidden = editWordButton.hidden;
     editWordButton.hidden = false;
@@ -3449,31 +3065,6 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       typeElement.textContent = t('review.labelOfPracticeShort', { number, count });
     }
     editWordButton.hidden = editHidden;
-  }
-
-  function showRoundEnd() {
-    current = null;
-    practicing = false;
-    setFocus(false);
-    offerListen(false);
-    studyArea.hidden = true;
-    typeElement.textContent = '';
-    const heading = document.createElement('h2');
-    heading.className = 'done-heading';
-    heading.textContent = t('review.practiceDone');
-    const line = document.createElement('p');
-    line.textContent = t('review.practicedCount', { count: round.done });
-    doneMessage.replaceChildren(heading, line);
-    const left = round.cards.length - round.done;
-    // Today's cards done: on to all of them. A number of all of them done,
-    // with more left: as many again.
-    practiceAllButton.hidden = round.which !== 'today';
-    if (round.which === 'all' && left > 0) {
-      moreButton.textContent = t('review.moreButton', { count: Math.min(round.step, left) });
-      moreButton.hidden = false;
-    }
-    roundBackButton.hidden = false;
-    donePanel.hidden = false;
   }
 
   // Works out what is next and puts it on screen.
@@ -3494,25 +3085,12 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     stopFlows();
     endLesson();
     hideGrades();
-    learnNextButton.hidden = true;
-    learnNextButton.classList.add('primary');
-    reviewNowButton.hidden = true;
-    learnStrip.hidden = true;
-    typeElement.classList.remove('for-screen-readers');
-    page.classList.remove('learn-summary');
-    offerAdding(false);
-    lessonBackButton.hidden = true;
-    lookBackButton.hidden = true;
+    screen.between();
     meaningElement.textContent = '';
     pinyinElement.hidden = true;
     pinyinButton.hidden = true;
-    startPanel.hidden = true;
-    moreButton.hidden = true;
-    practiceRoundButton.hidden = true;
-    practiceAllButton.hidden = true;
-    roundBackButton.hidden = true;
-    if (round && mode === 'review') {
-      showRoundCard();
+    if (round.isOn() && mode === 'review') {
+      round.show();
       return;
     }
     if (mode === 'learn') {
@@ -3539,19 +3117,27 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (settings.otherScript !== 'off') {
       showDeckChoice();
     }
-    if (plan.next && !sitting) {
-      if (settings.reviewStart && total > SMALLEST_LIMIT) {
-        countsElement.textContent = '';
-        showStart(total);
-        return;
-      }
-      sitting = { limit: null, done: 0 };
+    const next = nextInReview({
+      plan,
+      sitting,
+      askFirst: settings.reviewStart,
+      smallestLimit: screen.smallestLimit,
+      words: data.words().length,
+      studied: studied.length,
+    });
+    if (next === 'ask') {
+      countsElement.textContent = '';
+      showAsk({
+        total,
+        heading: t('review.startCount', { count: total }),
+        all: t('review.allButton'),
+        choose: startSitting,
+      });
+      return;
     }
-    // The number chosen has been reviewed, with cards still to do.
-    const limitReached = Boolean(plan.next) && sitting.limit !== null && sitting.done >= sitting.limit;
     // The end of Review shows the streak, which needs the reviews: just
     // after the app started, they may still be being read.
-    if (settings.streaks && !history.isRead() && (limitReached || !plan.next)) {
+    if (settings.streaks && !history.isRead() && next !== 'card') {
       const asked = showNextCalls;
       await history.whenRead();
       if (asked !== showNextCalls || !active) {
@@ -3571,89 +3157,12 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       countsElement.textContent = '';
     }
 
-    if (limitReached) {
-      current = null;
-      setFocus(false);
-      offerListen(false);
-      studyArea.hidden = true;
-      typeElement.textContent = '';
-      const heading = document.createElement('h2');
-      heading.className = 'done-heading';
-      heading.textContent = t('review.limitDoneHeading', { count: sitting.done });
-      const still = document.createElement('p');
-      still.textContent = t('review.stillToReview', { count: total });
-      const parts = [heading, still];
-      const streak = settings.streaks ? streakLine(history.streak(now), streakGoal()) : '';
-      if (streak) {
-        const line = document.createElement('p');
-        line.className = 'done-streak';
-        line.textContent = streak;
-        parts.push(line);
-      }
-      doneMessage.replaceChildren(...parts);
-      moreButton.textContent = t('review.moreButton', { count: Math.min(sitting.limit, total) });
-      moreButton.hidden = false;
-      // Not "Learn new words": with cards still to do, keeping going is
-      // the one main button here.
-      lookBackButton.hidden = graded.length === 0;
-      donePanel.hidden = false;
-      // The end of Review, as when all cards are done (streakScreen.js).
-      atEnd = true;
+    if (next !== 'card') {
+      showReviewEnd(next, { plan, now, total });
       return;
     }
-
-    if (!plan.next) {
-      current = null;
-      setFocus(false);
-      offerListen(false);
-      studyArea.hidden = true;
-      typeElement.textContent = '';
-      // The app starts with no words at all, and words wait to be learned.
-      const waiting =
-        plan.waitingCount > 0
-          ? ` ${t('review.waitingInLearn', { count: plan.waitingCount })}`
-          : '';
-      if (data.words().length === 0) {
-        doneMessage.textContent = t('review.noWordsYet');
-      } else if (studied.length === 0) {
-        doneMessage.textContent = t('review.deckEmpty');
-      } else if (plan.waitingCount === studied.length) {
-        doneMessage.textContent = t('review.nothingToReview') + waiting;
-      } else {
-        // Review looks again every few seconds: put the summary in only
-        // when it has changed, or it would be read out again each time.
-        // The end of Review, after studying (the streak screen's moment).
-        atEnd = true;
-        const summary = doneSummary(plan, now, waiting.trim());
-        const fresh = document.createElement('div');
-        fresh.append(...summary);
-        if (fresh.innerHTML !== doneMessage.innerHTML) {
-          doneMessage.replaceChildren(...fresh.childNodes);
-        }
-      }
-      // Learn is not in the menu (it is opened from a deck), so Review offers
-      // the way there when words are waiting.
-      learnNextButton.textContent = t('review.learnNewWords');
-      learnNextButton.hidden = plan.waitingCount === 0;
-      offerForms(mode === 'review' && data.words().length > 0);
-      lookBackButton.hidden = !(mode === 'review' && graded.length > 0);
-      // Practice once the cards are done, when there are cards (see
-      // "Practice at the end of Review").
-      practiceRoundButton.hidden = !(mode === 'review' && atEnd);
-      practiceRoundButton.textContent = t(reviewedToday() ? 'review.practiceAgain' : 'review.practiceMyCards');
-      offerAdding(data.words().length === 0);
-      // The end of Review with words studied, as it comes up (not at each
-      // look again): the moment for the message about keeping the words
-      // (storageMessage.js).
-      const arriving = donePanel.hidden;
-      donePanel.hidden = false;
-      if (arriving && data.words().length > 0 && studied.length > 0 && plan.waitingCount < studied.length) {
-        document.dispatchEvent(new CustomEvent('screen-shown', { detail: 'reviewDone' }));
-      }
-      // Cards come back after a few minutes, so keep checking.
-      recheckTimer = setTimeout(showNext, RECHECK_MS);
-      return;
-    }
+    // (Not asked, there being few: all of them.)
+    sitting ??= { limit: null, done: 0 };
 
     // A writing card whose word has no stroke data is passed over before it
     // is shown. Found only once the card was up, its meaning flashed by at
@@ -3675,42 +3184,82 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       }
     }
 
-    current = plan.next;
+    const card = plan.next;
     stopwatch.start();
-    setFocus(true);
-    donePanel.hidden = true;
-    studyArea.hidden = false;
     // With a set number of cards, which this one is: "Writing · 3/100". (On
     // the kind of card, since the counts line is put away while a card is
     // up; short, or a sentence's label takes two lines on a phone.)
-    typeElement.textContent = sitting.limit
-      ? t('review.labelOfLimit', { label: labelFor(current.word, current.type), number: sitting.done + 1, limit: sitting.limit })
-      : labelFor(current.word, current.type);
-    showScriptFlag(current.word);
-    showPartsFor(current.type);
-    offerListen(current.type === 'writing' || current.type === 'meaning');
-
-    if (current.type === 'writing') {
-      // A writing card that is new starts with its lesson, unless the word
-      // was just taught in the Learn tab.
-      // (Not a sentence: tracing its characters would teach little.)
-      // A writing card in the other script is new writing too.
-      if (settings.lessons && !current.card && !isSentence(current.word) && (current.other || !catalog.taughtInLearn(current.word, data.cards()))) {
-        lesson = { steps: stepsFor(current.word, false), index: 0 };
-      }
-      const shown = current;
-      const started = lesson ? await showLessonStep() : await showWritingCard();
-      // (null, or `current` changed: another card came up while this one's
-      // stroke data loaded, and it is shown instead.)
-      if (started === false && current === shown) {
-        noStrokeData(current.word);
-        showNext();
-      }
-    } else if (current.type === 'tone') {
-      showToneCard();
-    } else {
-      showRecallCard(current.type);
+    const label = () => {
+      const kind = labelFor(card.word, card.type);
+      typeElement.textContent = sitting.limit
+        ? t('review.labelOfLimit', { label: kind, number: sitting.done + 1, limit: sitting.limit })
+        : kind;
+    };
+    // A writing card that is new starts with its lesson, unless the word was
+    // just taught in the Learn tab. (Not a sentence: tracing its characters
+    // would teach little.) A writing card in the other script is new writing
+    // too.
+    const withLesson =
+      card.type === 'writing' &&
+      settings.lessons &&
+      !card.card &&
+      !isSentence(card.word) &&
+      (card.other || !catalog.taughtInLearn(card.word, data.cards()));
+    if ((await putCardUp(card, label, withLesson ? () => stepsFor(card.word, false) : null)) === false) {
+      showNext();
     }
+  }
+
+  // Review with no card to show: `next` as nextInReview gives it.
+  function showReviewEnd(next, { plan, now, total }) {
+    // The end of Review after studying: the streak screen's moment.
+    atEnd = next === 'allDone' || next === 'limitReached';
+    if (next === 'limitReached') {
+      showEnd({
+        message: [
+          endHeading(t('review.limitDoneHeading', { count: sitting.done })),
+          endLine(t('review.stillToReview', { count: total })),
+          ...streakLines(now),
+        ],
+        // Not "Learn new words": with cards still to do, keeping going is
+        // the one main button here.
+        buttons: {
+          more: t('review.moreButton', { count: Math.min(sitting.limit, total) }),
+          lookBack: graded.length > 0,
+        },
+      });
+      return;
+    }
+    // Words wait to be learned.
+    const waiting = plan.waitingCount > 0 ? t('review.waitingInLearn', { count: plan.waitingCount }) : '';
+    const message = {
+      noWords: () => t('review.noWordsYet'),
+      deckEmpty: () => t('review.deckEmpty'),
+      nothingYet: () => `${t('review.nothingToReview')} ${waiting}`,
+      allDone: () => doneSummary(plan, now, waiting),
+    }[next]();
+    const arriving = showEnd({
+      message,
+      // Review looks again every few seconds.
+      keepIfSame: true,
+      buttons: {
+        // Learn is not in the menu (it is opened from a deck), so Review
+        // offers the way there when words are waiting.
+        learnNext: plan.waitingCount > 0 && t('review.learnNewWords'),
+        learnForms: next !== 'noWords' && formsLesson.reviewButton(),
+        lookBack: graded.length > 0,
+        // Practice once the cards are done, when there are cards.
+        practiceRound: next === 'allDone' && round.startLabel(),
+        ...(next === 'noWords' && addingButtons()),
+      },
+    });
+    // As it comes up, not at each look again: the moment for the message
+    // about keeping the words (storageMessage.js).
+    if (arriving && next === 'allDone') {
+      document.dispatchEvent(new CustomEvent('screen-shown', { detail: 'reviewDone' }));
+    }
+    // Cards come back after a few minutes, so keep checking.
+    recheckTimer = setTimeout(showNext, RECHECK_MS);
   }
 
   // While Review or Learn is being opened (activate), waiting for the
@@ -3763,9 +3312,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       active = true;
       mode = newMode;
       repeatedWord = word;
-      learningForms = mode === 'learn' && onForms;
-      formsBatch = null;
-      endFormsLesson();
+      formsLesson.choose(mode === 'learn' && onForms);
       // The style sheet centers the kind of card in Learn (main.learning),
       // and in a lesson repeated, which looks the same.
       page.classList.toggle('learning', mode === 'learn' || mode === 'lesson');
@@ -3780,9 +3327,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
         sitting = null;
       }
       // Leaving Review ends practice.
-      round = null;
+      round.stop();
       if (mode === 'review' && characters?.length > 0) {
-        round = { which: 'chars', cards: characters, done: 0, limit: characters.length, step: null };
+        round.startCharacters(characters);
       }
       opening += 1;
       try {
@@ -3825,35 +3372,20 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     deactivate() {
       lookingBack = null;
       left = null;
-      setFocus(false);
+      screen.away();
       page.classList.remove('learning');
       countsRow.hidden = false;
       showNotice('');
       offerListen(false);
       active = false;
       practicing = false;
-      round = null;
+      round.stop();
       // The card is put away unanswered; its time is not kept.
       stopwatch.stop();
       clearTimeout(recheckTimer);
       stopFlows();
-      donePanel.hidden = true;
-      startPanel.hidden = true;
-      learnNextButton.hidden = true;
-      reviewNowButton.hidden = true;
-      learnFormsButton.hidden = true;
-      learningForms = false;
-      endFormsLesson();
-      learnStrip.hidden = true;
-      typeElement.classList.remove('for-screen-readers');
-      page.classList.remove('learn-summary');
+      formsLesson.choose(false);
       hideLearnedPill();
-      lookBackButton.hidden = true;
-      practiceRoundButton.hidden = true;
-      practiceAllButton.hidden = true;
-      roundBackButton.hidden = true;
-      offerAdding(false);
-      studyArea.hidden = false;
       endLesson();
       showScriptFlag(null);
       showPartsFor('writing');
@@ -3871,9 +3403,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
         batch = null;
       }
       // The setting switched off while the forms were learned: back to words.
-      if (settings.otherScript === 'off' && learningForms) {
-        learningForms = false;
-        endFormsLesson();
+      if (settings.otherScript === 'off' && formsLesson.isChosen()) {
+        formsLesson.choose(false);
       }
       ensureForms();
       showDeckChoice(); // the deck studied may have been chosen elsewhere
@@ -3886,7 +3417,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     // (docs/sync.md, "Never in the way"); the counts are put away behind it,
     // and the next card is chosen from the synced cards anyway.
     showSynced() {
-      if (active && mode === 'review' && !round && current === null && lookingBack === null) {
+      if (active && mode === 'review' && !round.isOn() && current === null && lookingBack === null) {
         return showNext();
       }
     },

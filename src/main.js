@@ -554,7 +554,7 @@ byId('review-now-button').addEventListener('click', () => setMode('review'));
 // Review or Learn with no words (or none left to learn): words are added in Decks.
 byId('add-words-button').addEventListener('click', () => setMode('decks'));
 // With no words at all, Review and Learn offer a ready-made level to start
-// with (offerAdding in review.js; roadmap item 2, the owner, 2026-10-19): it
+// with (addingButtons in review.js; roadmap item 2, the owner, 2026-10-19): it
 // is added as the introduction adds one, and Learn opens on its first word.
 byId('start-level-button').addEventListener('click', async (event) => {
   const button = event.currentTarget;
