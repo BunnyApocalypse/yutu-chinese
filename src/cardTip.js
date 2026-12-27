@@ -1,6 +1,6 @@
 // A word's learning tip on the face of a card: at a new word's first look in
-// a lesson, and under the answer of a meaning or pinyin card (review.js and
-// recallCard.js). Asked for by the owner on 2026-10-14, who feared learners
+// a lesson, and under the answer of a meaning or pinyin card (review.js,
+// lesson.js, recallCard.js). Asked for by the owner on 2026-10-14, who feared learners
 // would take a long time to find the tips on the word's page. It shows the
 // start of the tip and the example sentence, with "About this word",
 // which opens the word's page.

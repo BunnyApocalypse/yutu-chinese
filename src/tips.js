@@ -45,7 +45,7 @@ const TIPS = {
     target: '#grade-row',
     side: 'below',
   },
-  // The first step of a lesson, which shows "I know this word" (review.js).
+  // The first step of a lesson, which shows "I know this word" (lesson.js).
   // Until 2026-10-15 this was the Learn tab's tip ('learn'), shown when the
   // tab opened, before the button was there.
   lesson: {

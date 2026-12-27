@@ -16,7 +16,7 @@
 //                             records just saved are held as they are, with
 //                             no reading (the study log's answers). Also
 //                             what Learn holds before saving: "I know this
-//                             word" waits for Undo (review.js).
+//                             word" waits for Undo (learn.js).
 //
 // (Moving the saving itself in here, so that nothing can save without the
 // copy knowing, is a later step: docs/history.md.)
@@ -135,7 +135,7 @@ export function createStudyData({ store }) {
 
     // before() is called, and waited for, before anything is read: what is
     // held but not yet saved is saved then, or the reading would undo it
-    // (review.js: "I know this word" waiting for Undo).
+    // (learn.js: "I know this word" waiting for Undo).
     beforeReading(before) {
       beforeReads.push(before);
     },

@@ -129,7 +129,7 @@ export const SETTINGS = {
   // all or a set number (review.js; the owner, 2026-10-22).
   reviewStart: { default: true, control: { checkbox: 'review-start-checkbox' } },
   // true to teach a word before it is first written from memory (tones,
-  // tracing; review.js).
+  // tracing; lesson.js).
   lessons: { default: true, control: { checkbox: 'lessons-checkbox' } },
   // How many times a card has to be forgotten to be pointed out as a leech
   // (leeches.js).

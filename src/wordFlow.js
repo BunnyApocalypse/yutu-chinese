@@ -1060,7 +1060,7 @@ export function createWordFlow(elements) {
     //   hideOutline:   true to switch the outline off first
     //   showOutline:   true to switch the outline on first
     //   demoStrokes:   true to show each stroke, over and over, until it is
-    //                  written (the lesson for a new word, see review.js)
+    //                  written (the lesson for a new word, see lesson.js)
     //   showCharacters: true to show the characters still to be written in
     //                  their slots, faintly, instead of "·": for steps where
     //                  the character is on screen anyway (a lesson's tracing

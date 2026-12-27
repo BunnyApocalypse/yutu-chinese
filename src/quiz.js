@@ -236,7 +236,7 @@ export function createQuiz(target, size, handlers) {
 
   // ---- Showing the next stroke ----
   //
-  // In the lesson for a new word (see review.js) the stroke to write next is
+  // In the lesson for a new word (see lesson.js) the stroke to write next is
   // shown over and over, in color, until it has been written; then the one
   // after it. Hanzi Writer can animate a stroke, but not while its quiz is
   // running, so this is drawn here, the way Hanzi Writer does it: a thick

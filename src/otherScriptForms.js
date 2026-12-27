@@ -1,7 +1,7 @@
 // The learner's forms in the other script, held in one place (docs/cards.md,
 // "Reading the other script"): the change table they are worked out from,
 // which words still have forms to learn and in what order, and where else
-// each change is. Read by Learn (the forms' steps in review.js), Review (the
+// each change is. Read by Learn (the forms' steps in formsLesson.js), Review (the
 // tip under a card in the other script), the word's page (its fold-out) and
 // the menu (the count). No page here: what is shown is built by formsFlow.js.
 //

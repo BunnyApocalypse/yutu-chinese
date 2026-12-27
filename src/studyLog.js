@@ -127,14 +127,14 @@ export function createStudyLog({ store, catalog, getSettings, newId, now = () =>
     return { ...saved, suspended };
   }
 
-  // An answer corrected when looking back at it (review.js, "Looking back"):
+  // An answer corrected when looking back at it (lookBack.js):
   // the review is saved again under its own ID and time with grade `grade`
   // (and these verdicts on a writing or tone card, and `extra` fields), and
   // the card as that grade would have left the card before it. It is the one
   // change ever made to a saved review (the owner: "this is a correction,
   // not an addition").
   //
-  // entry: { type, cardBefore, card, review }, as review.js remembers it.
+  // entry: { type, cardBefore, card, review }, as lookBack.js remembers it.
   // Returns { card, review } as saved.
   async function correct(entry, grade, passedPerChar, extra = {}) {
     const time = entry.review.time;
@@ -157,7 +157,7 @@ export function createStudyLog({ store, catalog, getSettings, newId, now = () =>
 
   // "I know this word": what marking it as known saves (markedKnown in
   // cardManager.js), its cards of the kinds it has, in its script. Not saved
-  // yet: in Learn it waits for Undo first (review.js, commitKnown).
+  // yet: in Learn it waits for Undo first (learn.js, commitKnown).
   // cards: all card records. Returns { word, cards, reviews }.
   function known(word, cards) {
     return markedKnown(

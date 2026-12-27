@@ -20,7 +20,7 @@
 //
 // The browser's events used: visibilitychange (the page shown or put
 // away), focus (the window chosen again) and online (the connection back); and the app's own screen-shown,
-// which review.js sends with 'reviewDone' and 'learned' at those ends.
+// which review.js and learn.js send with 'reviewDone' and 'learned' at those ends.
 
 const SEND_AFTER_MS = 30 * 1000;
 const SEND_AT_LEAST_EVERY_MS = 5 * 60 * 1000;

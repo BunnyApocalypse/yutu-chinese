@@ -1,7 +1,7 @@
 // A card already graded, looked back at from Review (the ‹ arrow; the
 // owner, 2026-10-21: "the last 10 or so cards I've studied should be able
 // to be kept and I should be able to go back and change my grading").
-// This file only fills the card's face; review.js keeps the cards graded,
+// This file only fills the card's face; lookBack.js keeps the cards graded,
 // shows the grades under the face, and saves a change.
 //
 // A writing card shows your raw input on each character as you wrote it

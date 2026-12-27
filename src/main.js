@@ -1486,7 +1486,7 @@ async function startUp() {
   // With addExampleSentences on (Settings › Chinese, Sentences; on by
   // default since 2026-12-14), a word learned in Learn brings its example
   // sentence along, as the Add sentence button on its page would add it:
-  // into the word's deck (review.js chooses which), the word as the gap to
+  // into the word's deck (learn.js chooses which), the word as the gap to
   // write. Its cards come up in Review at once, as any sentence's do.
   document.addEventListener('word-learned', async ({ detail: { word, deckId } }) => {
     if (!settings.addExampleSentences || deckId === null) {
