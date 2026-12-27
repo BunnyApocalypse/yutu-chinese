@@ -95,17 +95,37 @@ function makeCopy(number) {
 }
 
 // Whether the tests pass in a copy. One that takes a minute counts as
-// noticed: it hangs.
+// noticed: it hangs. The test runner starts a process of its own for each
+// test file, which goes on when only the runner is stopped (two did, for
+// eleven hours and 9 GB, 2026-12-27): `detached` puts them in one group, and
+// the minus sign stops the whole group.
+const TIME_LIMIT_MS = Number(process.env.TIME_LIMIT_MS) || 60_000;
 function passes(folder, tests) {
   return new Promise((resolve) => {
     const child = spawn(process.execPath, ['--test', ...tests], {
       cwd: folder,
       env: { ...process.env, COUNT: process.env.COUNT ?? '40' },
       stdio: 'ignore',
-      timeout: 60_000,
-      killSignal: 'SIGKILL',
+      detached: true,
     });
-    child.on('close', (code) => resolve(code === 0));
+    running.add(child.pid);
+    const timer = setTimeout(() => process.kill(-child.pid, 'SIGKILL'), TIME_LIMIT_MS);
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      running.delete(child.pid);
+      resolve(code === 0);
+    });
+  });
+}
+
+// A group of its own is not stopped with this script (Ctrl+C), so it is here.
+const running = new Set();
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
+  process.on(signal, () => {
+    for (const pid of running) {
+      process.kill(-pid, 'SIGKILL');
+    }
+    process.exit(1);
   });
 }
 
