@@ -8,7 +8,7 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 
 **Each session adds its handover just below this list** (what was built, tests, what is open); the next cleanup folds them back into the list.
 
-**Handover, 2026-12-27: eight ways of looking for bugs, and what they found** (the owner: "all of these seem good. go as planned"; on the branch `worktree-bug-hunt`, **not pushed**; it changes the app, so a release needs its "What's new"). Each fix has a test that failed before it.
+**Handover, 2026-12-27: eight ways of looking for bugs, and what they found** (the owner: "all of these seem good. go as planned"; pushed to `main`, so on the test copy; not in `stable`: it changes the app, so a release needs its "What's new"). Each fix has a test that failed before it.
 - **Random edits on syncing devices** (`tests/randomSync.test.js`): six bugs in syncing and combining, one of which could lose a review (`docs/sync.md`, `docs/merging.md`).
 - **Random walks by rules** (`npm run walk`, `tests/browser/CLAUDE.md`): "I know this word" and "I can read this" tapped twice saved their reviews twice; ‹ just after a grade gave an error.
 - **Looking for the same bug elsewhere:** the bulk "I know these words" and the new-deck form too.
