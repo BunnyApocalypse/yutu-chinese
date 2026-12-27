@@ -13,6 +13,27 @@ import { formatDate } from './text.js';
 
 export const CHANGES = [
   {
+    id: '2026-12-27',
+    items: [
+      'Syncing and combining backups are more reliable: a review can no longer go missing when the connection drops at the wrong moment, removed words stay removed, and corrected words are no longer doubled or lost.',
+      'A quick double tap counts once: "I know this word" and "I can read this" no longer save their reviews twice, and adding a deck no longer makes two.',
+      'With the app open in two tabs, an answer in one no longer undoes the answer in the other. If an answer can\'t be saved, you can now grade it again.',
+      'A damaged backup, Anki or Skritter file is now refused with a clear reason.',
+    ],
+    it: [
+      'La sincronizzazione e l\'unione dei backup sono più affidabili: un ripasso non va più perso se la connessione cade nel momento sbagliato, le parole rimosse restano rimosse e quelle corrette non vengono più raddoppiate o perse.',
+      'Un doppio tocco veloce conta una volta sola: "La conosco già" e "So leggerla" non salvano più i ripassi due volte, e aggiungendo un mazzo non se ne creano più due.',
+      'Con l\'app aperta in due schede del browser, una risposta in una non annulla più quella data nell\'altra. Se una risposta non può essere salvata, ora puoi valutarla di nuovo.',
+      'Un file di backup, Anki o Skritter danneggiato ora viene rifiutato con una spiegazione chiara.',
+    ],
+    de: [
+      'Das Synchronisieren und das Zusammenführen von Sicherungen sind zuverlässiger: Eine Wiederholung geht nicht mehr verloren, wenn die Verbindung im falschen Moment abbricht, entfernte Wörter bleiben entfernt, und korrigierte Wörter werden nicht mehr verdoppelt oder verloren.',
+      'Schnelles doppeltes Tippen zählt einmal: „Kenne ich schon“ und „Kann ich lesen“ speichern ihre Wiederholungen nicht mehr doppelt, und beim Hinzufügen eines Stapels entstehen nicht mehr zwei.',
+      'Ist die App in zwei Browser-Tabs offen, macht eine Antwort in dem einen die Antwort im anderen nicht mehr rückgängig. Kann eine Antwort nicht gespeichert werden, kannst du sie jetzt noch einmal bewerten.',
+      'Eine beschädigte Sicherung, Anki- oder Skritter-Datei wird jetzt mit einer klaren Begründung abgelehnt.',
+    ],
+  },
+  {
     id: '2026-12-26',
     items: [
       'Writing: 寬 and a few others like it now accept 艹 in three strokes, and 20 characters, such as 兜, 髓 and 翰, are taught in the standard stroke order.',
