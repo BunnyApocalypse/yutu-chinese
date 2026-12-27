@@ -648,6 +648,11 @@ export function suggestGrade({ passedPerChar, suggestedPerChar = [], hintPerChar
   return GOOD;
 }
 
+// The same for a tone card: one wrong tone fails it.
+export function suggestToneGrade(passedPerChar) {
+  return passedPerChar.every(Boolean) ? GOOD : AGAIN;
+}
+
 // Describes a length of time briefly, for the grade buttons: "10m", "3d".
 export function formatInterval(milliseconds) {
   const minutes = milliseconds / 60000;
