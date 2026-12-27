@@ -368,6 +368,28 @@ test('the first Review after learning a few words mixes kinds of card (tester 3)
   assert.deepEqual([later.next.word.id, later.next.type], ['w0', 'pinyin']);
 });
 
+// Found missing by planting bugs on purpose (scripts/plant-bugs.js).
+test('a card due, or a gap over, at this very moment is ready, and a word offers one new card at a time', () => {
+  const now = at('2026-10-12T10:00:00');
+  const old = now - 3 * DAY;
+  const dueNow = new Map([studied('w0', 'writing', { due: now, first: old })]);
+  assert.equal(planSession(makeWords(1), dueNow, now, WRITING_ONLY).dueCount, 1);
+  assert.equal(planSession(makeWords(1), dueNow, now - 1, WRITING_ONLY).dueCount, 0);
+  // Learned, nothing studied yet: four new cards, the first on offer.
+  const learned = makeWords(1).map((word) => ({ ...word, learnedAt: now - DAY }));
+  const plan = planSession(learned, new Map(), now, ALL_TYPES);
+  assert.equal(plan.newCardCount, 4);
+  assert.equal(plan.cardsByWord.get('w0'), 4);
+  // One answered: the next waits for the gap, and is what comes next.
+  const [first] = [plan.next.type];
+  const cards = new Map([[cardId('w0', first), { due: now + 3 * DAY, firstReviewedAt: now, lastReviewedAt: now }]]);
+  const waiting = planSession(learned, cards, now + SIBLING_GAP_MS - 1, ALL_TYPES);
+  assert.equal(waiting.next, null);
+  assert.equal(waiting.nextDueAt, now + SIBLING_GAP_MS);
+  assert.equal(waiting.nextHeldBack, true);
+  assert.equal(planSession(learned, cards, now + SIBLING_GAP_MS, ALL_TYPES).next.word.id, 'w0');
+});
+
 test('nothing is said to be held back when the next card is simply not due', () => {
   const now = at('2026-10-12T10:00:00');
   const old = now - 3 * DAY;

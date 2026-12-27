@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import { createStudyLog, verdictsFor } from '../src/studyLog.js';
 import { createCardCatalog } from '../src/cardCatalog.js';
 import { CARD_TYPES, cardIdFor } from '../src/session.js';
-import { gradeOptions, AGAIN, GOOD, EASY } from '../src/scheduler.js';
+import { gradeOptions, replay, AGAIN, GOOD, EASY } from '../src/scheduler.js';
 
 const toneTable = JSON.parse(fs.readFileSync('data/cedict/tones.json', 'utf8'));
 
@@ -31,9 +31,11 @@ function memoryStore() {
     words,
     cards,
     reviews,
-    async saveReview(card, review) {
-      cards.set(card.id, card);
-      reviews.set(review.id, review);
+    async saveReview(card, review, onStored = () => null) {
+      const saved = onStored(cards.get(card.id)) ?? { card, review };
+      cards.set(saved.card.id, saved.card);
+      reviews.set(saved.review.id, saved.review);
+      return saved;
     },
     async saveKnown(entries) {
       return entries.map(({ word, cards: newCards, reviews: newReviews }) => {
@@ -185,7 +187,7 @@ test('forgotten once too often: suspended with the setting, only pointed out wit
   assert.deepEqual(suspended, { ...STUDY, suspended: ['tone'], changedAt: SAVED_AT });
   assert.deepEqual(suspending.store.words.get(STUDY.id), suspended);
   // Not again for a card that was not forgotten this time.
-  const right = await suspending.log.record({ ...answer, word: suspended, card: { ...before, fsrsState: { lapses: 3 } }, grade: GOOD });
+  const right = await suspending.log.record({ ...answer, word: suspended, card: { ...before, lastReviewedAt: NOW, fsrsState: { lapses: 3 } }, grade: GOOD });
   assert.equal(right.suspended, null);
 });
 
@@ -281,4 +283,29 @@ test('suspending and starting over: the word as saved, and the cards removed', a
   assert.deepEqual(word, { ...STUDY, startedOverAt: { writing: NOW }, changedAt: SAVED_AT });
   assert.ok(cardIds.includes(writing) && cardIds.includes(`${writing}#simplified`));
   assert.deepEqual([...store.cards.keys()], [meaning], 'only the writing cards go');
+});
+
+// The app open in two tabs, each with its own copy of the cards: the answer
+// given in the second must not undo the first (2026-12-27).
+test('an answer goes on from the card as stored, graded in another tab since it was read', async () => {
+  const { log, store } = await logWith();
+  const DAY = 24 * 60 * 60 * 1000;
+  const answer = (card, grade, time) => {
+    const outcome = gradeOptions(card?.fsrsState ?? null, new Date(time))[grade];
+    return log.record({ word: YOU, type: 'meaning', card, grade, outcome, suggestedGrade: grade, time, duration: 1000, details: {} });
+  };
+  const { card: read } = await answer(null, GOOD, NOW - 40 * DAY);
+  const { card: missed } = await answer(read, AGAIN, NOW);
+  // The other tab still has the card as `read`.
+  const later = await answer(read, GOOD, NOW + 60 * 1000);
+  const reviews = [...store.reviews.values()];
+  assert.equal(reviews.length, 3);
+  assert.deepEqual({ fsrsState: later.card.fsrsState, due: later.card.due }, replay(reviews));
+  assert.deepEqual(store.cards.get(missed.id), later.card);
+  assert.deepEqual(later.review.log, gradeOptions(missed.fsrsState, new Date(NOW + 60 * 1000))[GOOD].log);
+
+  // An answer finished before the other tab's: the card stays as stored.
+  const early = await answer(read, GOOD, NOW + 30 * 1000);
+  assert.deepEqual(early.card, later.card);
+  assert.equal(store.reviews.size, 4);
 });

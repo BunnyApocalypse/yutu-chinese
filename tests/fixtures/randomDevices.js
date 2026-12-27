@@ -116,9 +116,11 @@ export async function runHistory({ seed, key, clock, skew = false, actionCount =
     };
     // As db.js does each of these.
     const store = {
-      async saveReview(card, review) {
-        noteReview(review);
-        local.change({ put: { cards: [card], reviews: [review] } }, [['reviews', review.id]]);
+      async saveReview(card, review, onStored = () => null) {
+        const saved = onStored(local.data().cards.find((each) => each.id === card.id)) ?? { card, review };
+        noteReview(saved.review);
+        local.change({ put: { cards: [saved.card], reviews: [saved.review] } }, [['reviews', review.id]]);
+        return saved;
       },
       async saveKnown(entries) {
         return entries.map(({ word, cards, reviews }) => {

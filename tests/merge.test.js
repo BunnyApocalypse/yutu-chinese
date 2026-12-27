@@ -472,3 +472,33 @@ test('a word removed and added again is not learned because an old copy was', ()
     assert.deepEqual(mergeBackups(one, other).data.words, [added]);
   }
 });
+
+// The gaps that planting bugs on purpose found (scripts/plant-bugs.js,
+// 2026-12-27): each of these could be broken without a test failing.
+test('of two versions saved at the same moment, this device keeps its own', () => {
+  const mine = device({ words: [word('大', 'da4', { day: 1, definition: 'mine' })] });
+  const theirs = device({ words: [word('大', 'da4', { day: 1, definition: 'theirs' })] });
+  assert.equal(mergeBackups(mine, theirs).data.words[0].definition, 'mine');
+});
+
+test('a word saved, or reviewed, at the very moment it was removed is not kept', () => {
+  const big = word('大', 'da4', { day: 1 });
+  const removal = { id: big.id, removedAt: START + DAY };
+  const studied = [{ word: big, grades: [[1, GOOD]] }];
+  assert.deepEqual(mergeBackups(device({ words: [big] }), device({ removed: [removal] })).data.words, []);
+  // Added again later, it starts from scratch.
+  const again = word('大', 'da4', { day: 2 });
+  const { data: merged } = mergeBackups(device({ words: [big], studied }), device({ words: [again], removed: [removal] }));
+  assert.equal(merged.words.length, 1);
+  assert.deepEqual(merged.cards, []);
+  assert.equal(merged.reviews.length, 1);
+});
+
+test('a card without any review is kept as stored, once, and only with its word', () => {
+  const big = word('大', 'da4', { day: 1 });
+  const card = (name) => ({ id: `${big.id}#meaning`, wordId: big.id, type: 'meaning', due: START, fsrsState: null, name });
+  const withCard = (name) => ({ ...device({ words: [big] }), cards: [card(name)] });
+  assert.deepEqual(mergeBackups(withCard('mine'), withCard('theirs')).data.cards, [card('mine')]);
+  assert.deepEqual(mergeBackups(device({ words: [big] }), withCard('theirs')).data.cards, [card('theirs')]);
+  assert.deepEqual(mergeBackups(device(), { ...device(), cards: [card('stray')] }).data.cards, []);
+});

@@ -13,7 +13,10 @@
 // (studyStore in review.js); in the tests, one that keeps the records in
 // memory (tests/studyLog.test.js). The same idea as `local` in sync.js.
 //
-//   store.saveReview(card, review)   saves a card and its review together
+//   store.saveReview(card, review, onStored)
+//                                    saves a card and its review together, or
+//                                    what `onStored` makes of the card as
+//                                    stored now; returns { card, review }
 //   store.saveKnown(entries)         saves [{ word, cards, reviews }] together;
 //                                    returns the words as saved
 //   store.saveWord(word)             saves a word; returns it as saved
@@ -95,14 +98,33 @@ export function createStudyLog({ store, catalog, getSettings, newId, now = () =>
       ...answered,
       ...(duration !== null && duration !== undefined && { duration }),
     };
-    await store.saveReview(newCard, review);
+    // The app open in two tabs: each has its own copy of the cards, and the
+    // card may have been graded in the other one since this copy was read.
+    // Then the answer goes on from the card as stored, or the schedule the
+    // other answer gave would be lost (a card missed there came back in 278
+    // days, not 3; 2026-12-27). If the other answer is the later one, its
+    // card stands, and this review is only logged.
+    const goOnFromStored = (stored) => {
+      if (!stored || stored.lastReviewedAt <= (card?.lastReviewedAt ?? 0)) {
+        return null;
+      }
+      if (stored.lastReviewedAt > time) {
+        return { card: stored, review };
+      }
+      const { due, fsrsState, log } = gradeOptions(stored.fsrsState, new Date(time))[grade];
+      return {
+        card: { ...newCard, due, fsrsState, firstReviewedAt: stored.firstReviewedAt },
+        review: { ...review, log },
+      };
+    };
+    const saved = await store.saveReview(newCard, review, goOnFromStored);
     // Forgotten once too often: with that setting, the card is suspended.
     const settings = getSettings();
     const suspended =
-      settings.leechAction === 'suspend' && becameLeech(card, newCard, settings.leechLapses)
+      settings.leechAction === 'suspend' && becameLeech(card, saved.card, settings.leechLapses)
         ? await suspend(word, type)
         : null;
-    return { card: newCard, review, suspended };
+    return { ...saved, suspended };
   }
 
   // An answer corrected when looking back at it (review.js, "Looking back"):

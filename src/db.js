@@ -473,13 +473,24 @@ export function moveCards(moves) {
 }
 
 // Saves a card and the review that changed it together, so the two can never
-// get out of step.
-export function saveReview(card, review) {
-  return changing(['cards', 'reviews'], (tx, note) => {
-    tx.objectStore('cards').put(card);
-    tx.objectStore('reviews').put(review);
+// get out of step. Returns them as saved: { card, review }.
+//
+// onStored: looks at the card as stored now (undefined if there is none),
+//           in the same transaction, and returns { card, review } to save
+//           instead, or null; for a card graded in another tab
+//           (studyLog.js, record)
+export async function saveReview(card, review, onStored = () => null) {
+  let saved = { card, review };
+  await changing(['cards', 'reviews'], (tx, note) => {
+    const cards = tx.objectStore('cards');
+    cards.get(card.id).onsuccess = (event) => {
+      saved = onStored(event.target.result) ?? saved;
+      cards.put(saved.card);
+      tx.objectStore('reviews').put(saved.review);
+    };
     note('reviews', review.id);
   });
+  return saved;
 }
 
 export async function getSetting(key, fallback) {

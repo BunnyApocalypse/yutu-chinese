@@ -238,3 +238,29 @@ test('reads the reviews again when told some were changed elsewhere', async () =
   await history.list();
   assert.equal(store.readings, 2);
 });
+
+// The gaps that planting bugs on purpose found (scripts/plant-bugs.js,
+// 2026-12-27): each of these could be broken without a test failing.
+test('until the reviews are read, the leeches missed today are told by the cards', () => {
+  const missedNow = (of, minutes, extra = {}) => ({
+    ...leech(of),
+    lastReviewedAt: NOON - minutes * MINUTE,
+    fsrsState: { state: 3, lapses: 6 },
+    ...extra,
+  });
+  const beyond = (cards) => historyOf([], { cards }).history.beyondLeechBudget()(leech(SIZE));
+  // One missed today, at exactly the lapses of a leech, takes the one place.
+  assert.equal(beyond([missedNow(BIG, 5), leech(SIZE)]), true);
+  // Not one missed yesterday, with fewer lapses, answered right since, or of another kind.
+  assert.equal(beyond([missedNow(BIG, 24 * 60), leech(SIZE)]), false);
+  assert.equal(beyond([missedNow(BIG, 5, { fsrsState: { state: 3, lapses: 5 } }), leech(SIZE)]), false);
+  assert.equal(beyond([missedNow(BIG, 5, { fsrsState: { state: 2, lapses: 6 } }), leech(SIZE)]), false);
+  assert.equal(beyond([missedNow(BIG, 5, { type: 'tone' }), leech(SIZE)]), false);
+});
+
+test('a miss of a card that is no leech takes no place in the budget', async () => {
+  const few = { ...leech(BIG), fsrsState: { state: 2, lapses: 5 } };
+  const { history } = historyOf([review(BIG, { grade: 1 })], { cards: [few, leech(SIZE)] });
+  await history.refresh();
+  assert.equal(history.leechFitsToday(leech(SIZE)), true);
+});
