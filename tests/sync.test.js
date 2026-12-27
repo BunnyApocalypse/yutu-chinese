@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 
 import { createSync, encodeFile, decodeFile, SNAPSHOT_FORMAT } from '../src/sync.js';
 import { BATCH_FORMAT } from '../src/syncBatch.js';
+import { DEFAULT_DECK } from '../src/decks.js';
 import { mergeBackups, DEVICE_SETTINGS } from '../src/merge.js';
 import { makeCode, keysFor } from '../src/syncCode.js';
 import { START, DAY, word, sorted, twoDevices, memoryDevice, memoryStorage, learnersData } from './fixtures/devices.js';
@@ -626,6 +627,19 @@ test('a device with no words left takes in a snapshot without undoing its own ch
   assert.equal(b.data().decks[0].name, 'New');
   await syncA();
   assert.deepEqual(learnersData(a.data()), learnersData(b.data()));
+});
+
+// A new device makes the starter deck by itself, with the time of that
+// moment: later than any change to it on the device joined.
+test('a new device joining takes the starter deck as renamed on the first device', async () => {
+  const storage = memoryStorage();
+  const renamed = { ...DEFAULT_DECK, name: 'My words', changedAt: START + DAY };
+  const a = memoryDevice({ words: [word('茶', 'cha2', { day: 1 })], decks: [renamed] });
+  const b = memoryDevice({ decks: [{ ...DEFAULT_DECK, changedAt: START + 5 * DAY }] });
+  const syncB = createSync({ local: b, storage, key }).syncNow;
+  await createSync({ local: a, storage, key, snapshotAfterBatches: 0 }).syncNow();
+  assert.ok((await syncB()).snapshotTakenIn);
+  assert.equal(b.data().decks[0].name, 'My words');
 });
 
 test('a new word under the ID another had before it was corrected reaches the other device', async () => {

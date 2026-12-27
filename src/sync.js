@@ -49,6 +49,7 @@
 // stopped syncing (turned off, its browser data cleared, a phone replaced)
 // don't stay on the server for ever (the review of 2026-11-09).
 
+import { DEFAULT_DECK } from './decks.js';
 import { buildBatch, isEmptyBatch, applyBatch, wordsTouched, wholeAsChanges, BATCH_FORMAT } from './syncBatch.js';
 import { DEVICE_SETTINGS } from './merge.js';
 import { encrypt, decrypt } from './syncCode.js';
@@ -166,14 +167,18 @@ function readTelling(storage, name, report) {
 // combining 190,000 records with nothing; otherwise combined with
 // everything here. (Decks and removal marks count as its own: a device
 // whose words were all removed had them brought back, and a deck changed
-// here went back to its older name, 2026-12-26.) Saved telling its progress. Returns the changes.
+// here went back to its older name, 2026-12-26. Not the deck every new
+// device starts with, as it was made: its time is later than any change to
+// it on the device joined, whose name for it would be undone.) Saved telling
+// its progress. Returns the changes.
 //
 // The page stays in use meanwhile (the worker, syncWorker.js), so the save
 // is given this device's data as it was read (`before`): a record the
 // learner changed here since then is kept as it is (saveTakenIn in db.js).
 async function takeInWhole(local, data, report) {
-  let empty = true;
-  for (const storeName of ['words', 'reviews', 'decks', 'removed']) {
+  const untouched = (deck) => Object.keys(DEFAULT_DECK).every((field) => deck[field] === DEFAULT_DECK[field]);
+  let empty = (await local.getAll('decks')).every(untouched);
+  for (const storeName of ['words', 'reviews', 'removed']) {
     empty &&= (await local.countAll(storeName)) === 0;
   }
   let changes;
