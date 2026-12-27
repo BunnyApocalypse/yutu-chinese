@@ -43,3 +43,11 @@ The app as it is here beside `origin/stable`, given the same random actions; wha
 - **Rules** (`broken` in `run.js`), told apart and the only thing, besides a walk that could not go on, that makes the command fail: no error, one study screen at a time, no review deleted, practice saves nothing, starting again changes nothing saved.
 - **Never tapped:** what leaves the app, syncing, importing, installing, sound, the language (`LEFT_ALONE` in `walk.js`). Tips are off, and the recordings are those here for both. It runs in Chromium, so it says nothing about Firefox.
 - The stable version is unpacked in `local/compare/versions/`, only the last one kept.
+
+## Walks by the rules (`npm run walk`)
+
+The app as it is here, alone, taking random walks; after each action it is held against rules that must always be true (`tests/browser/compare/rules.js`; the owner, 2026-12-26). Unlike the comparing it finds bugs stable has too. The driving is shared with it (`drive.js`).
+
+- **Run it:** `npm run walk` (`-- --walks 30 --from 100`, `-- --walk 7` for one alone, saying each action). The report: `local/compare/walks/report.md`. Thirty walks take about five minutes.
+- **`-- --rough yes`:** some taps come twice at once, and the app is closed right after a tap. This found the double saves of "I know this word" and "I can read this".
+- **The freshness rule** reads a tab, starts the app again and reads it once more: what differs was stale. It gives a false alarm if a new tab part draws late or remembers nothing; leave such a part out there.

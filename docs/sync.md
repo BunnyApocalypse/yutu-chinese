@@ -215,3 +215,5 @@ The owner isn't a developer, so the safety has to come from the design and from 
 - **Host: Hetzner** (the owner, 2026-11-07, over OVHcloud, Infomaniak and Netcup: hourly billing, no contract): ARM, Germany, AlmaLinux 10, €7.13 a month with VAT; the name `sync.yutuchinese.com` since 2026-11-10.
 - **A reminder of the sync code: none** (the owner, 2026-11-12; learners already confirm they saved it when it is first shown).
 - **The numbers** as built: a send 30 s after the last change and at least every 5 minutes; a snapshot after 2 MB or 200 batches not covered (`SNAPSHOT_AFTER_BYTES`, `SNAPSHOT_AFTER_BATCHES`); none tuned since.
+
+**A joining device counts as empty** (and takes everything in as it is) with no words, reviews or removal marks, and no deck but the starter deck as it was made (`takeInWhole` in `src/sync.js`, 2026-12-27). The starter deck is stamped when the device first opens, so combined as its own it would undo the name given to that deck on the first device.

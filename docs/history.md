@@ -8,6 +8,17 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 
 **Each session adds its handover just below this list** (what was built, tests, what is open); the next cleanup folds them back into the list.
 
+**Handover, 2026-12-27: eight ways of looking for bugs, and what they found** (the owner: "all of these seem good. go as planned"; on the branch `worktree-bug-hunt`, **not pushed**; it changes the app, so a release needs its "What's new"). Each fix has a test that failed before it.
+- **Random edits on syncing devices** (`tests/randomSync.test.js`): six bugs in syncing and combining, one of which could lose a review (`docs/sync.md`, `docs/merging.md`).
+- **Random walks by rules** (`npm run walk`, `tests/browser/CLAUDE.md`): "I know this word" and "I can read this" tapped twice saved their reviews twice; ‹ just after a grade gave an error.
+- **Looking for the same bug elsewhere:** the bulk "I know these words" and the new-deck form too.
+- **Damaged files:** damaged Anki and Skritter files are refused with a reason; a backup that would break the app is refused.
+- **Awkward timing:** an answer that could not be saved left the grades dead; a card graded in two tabs lost the first answer's schedule (`docs/cards.md`). Tests in seven time zones: only a test depended on one. A clock set back: nothing a learner can reach.
+- **Planted bugs** (`scripts/plant-bugs.js`): tests added for the gaps that matter. Not run to the end: `sync.js`, `syncBatch.js`.
+- **Recorded handwriting written again** (`scripts/replay-handwriting.js`): the change of 2026-12-04 refuses one stroke it used to accept. **For the owner to decide** (`docs/writing.md`, "Recording raw input").
+- **For the owner:** `docs/device-check.md`, a quarter of an hour on the tablet.
+- **Tested:** `npm test` (657), the full `npm run test:browser` (no failures), `npm run compare` (24 walks, no differences; before the last sync fix, which it can't see), 30 rough walks (no rule broken; before the last three app fixes). Not checked in Firefox.
+
 **Handover, 2026-12-26: release to stable, "What's new" `2026-12-26`** (the owner: "you can also push test to stable"; its text written by Claude, not read by the owner first). Everything `main` had, so what the entries below say isn't in `stable` now is. Tested before the push: `npm test`, a build, the "What's new", text, review, offline and settings browser files, and `npm run compare` (below). **Not checked in Firefox. For the owner to check** on the tablet and phone: the entry on the study screen below (the end of Review, practice, Learn to the summary, looking back), writing 寬 and 兜, the animation of 肠, and the sound of 延 and 刷.
 
 **Handover, 2026-12-26: `npm run compare`, the version here beside stable** (the owner: "yes, build the stable-against-test comparison"; pushed to `main`; nothing in the app changes, so no "What's new"). The same random actions in both versions, every difference in a report with pictures (`tests/browser/CLAUDE.md`, "Comparing with stable"). Tried with three bugs planted in the version here: all found. The first full run, `main` against `stable`: 24 walks, 1,224 actions, about three minutes, no rule broken, two differences, both meant (the forms button left over in stable, now also known to have shown at the end of the forms' own lesson; 房's corrected tip). Tested: `npm test` (636); the full browser suite not run (`harness.js` only exports one function more). Chromium only.

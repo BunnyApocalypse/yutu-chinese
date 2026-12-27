@@ -149,6 +149,11 @@
 - `tests/leeches.test.js`, `tests/browser/leeches.browser.js`: leeches and suspending, as a calculation and in the app.
 - `tests/browser/tabs.browser.js`: what the Decks tab and the Words tab each show; `wordPage.browser.js`, `sentences.browser.js`, `sound.browser.js`: the word page, sentences, and hearing a word.
 - `tests/merge.test.js`, `tests/browser/merge.browser.js`: combining backups, as a calculation and in the app.
+- `tests/randomSync.test.js`, `tests/fixtures/randomDevices.js`: random edits on several syncing devices, held against rules; a failing history is cut down to its shortest. `SEED`, `FROM` and `COUNT` choose others.
+- `tests/damagedFiles.test.js`: backups, Anki and Skritter files damaged at random: opened, or refused with a reason.
+- `tests/browser/compare/rules.js`: `npm run walk`, random walks held against rules; `drive.js`: opening the app and acting in it, shared with `run.js`.
+- `scripts/plant-bugs.js`: plants small bugs in copies of a file and says which the unit tests don't notice.
+- `scripts/replay-handwriting.js`: writes recorded raw input again in the app as it is now.
 - `tests/words.test.js`, `tests/dictionary.test.js`: tests for `src/words.js` and `src/dictionary.js`; the second also checks every line of the real dictionary.
 - `tests/wordsWithCharacter.test.js`: tests for `src/wordsWithCharacter.js`, on made-up lists and the real HSK and TOCFL lists.
 - The other tests are named after what they test: `tests/<file or feature>.test.js` for the plain calculation (e.g. `sync.test.js`, `syncServer.test.js`, `weakChars.test.js`), `tests/browser/<feature>.browser.js` in the app (e.g. `accessibility`, `backButton`, `sync`, `zhuyin`); `tests/browser/run.js` starts them all (`tests/browser/CLAUDE.md`).
