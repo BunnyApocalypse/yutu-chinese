@@ -279,8 +279,8 @@ describe('recordings over a slow connection', { concurrency: false }, () => {
     assert.deepEqual(errors, [], 'the page threw errors');
   });
 
-  // The size of niao3 as kept on the device, or null if it isn't.
-  const kept = `caches.open('offline-audio').then((c) => c.match(new URL('audio/s/niao3.mp3', location.href).href))
+  // The size of tuo4 as kept on the device, or null if it isn't.
+  const kept = `caches.open('offline-audio').then((c) => c.match(new URL('audio/s/tuo4.mp3', location.href).href))
     .then((r) => r ? r.arrayBuffer().then((b) => b.byteLength) : null)`;
   // Taps the loudspeaker of the card in Learn; how the word was spoken.
   const tapListen = async () => {
@@ -293,19 +293,21 @@ describe('recordings over a slow connection', { concurrency: false }, () => {
   };
 
   it('keeps the old copy of a replaced recording until the new one has come', async () => {
+    // 拓: no recording of its own, so it is spoken from its syllable's, a
+    // replaced one (鳥 until 查荣 recorded it).
     await openDeckPage(page);
-    await type(page, 'add-traditional', '鳥');
-    await type(page, 'add-simplified', '鸟');
-    await type(page, 'add-pinyin', 'niao3');
-    await type(page, 'add-definition', 'bird');
+    await type(page, 'add-traditional', '拓');
+    await type(page, 'add-simplified', '拓');
+    await type(page, 'add-pinyin', 'tuo4');
+    await type(page, 'add-definition', 'to expand');
     await page.evaluate(`document.getElementById('add-word-form').requestSubmit()`);
     await waitUntil(page, `document.querySelectorAll('#word-list li').length === 1`, 'the word');
-    const newSize = await page.evaluate(`fetch('audio/s/niao3.mp3').then((r) => r.arrayBuffer()).then((b) => b.byteLength)`);
-    // An "old" niao3 that plays (ma1's sound), kept under version 5.
+    const newSize = await page.evaluate(`fetch('audio/s/tuo4.mp3').then((r) => r.arrayBuffer()).then((b) => b.byteLength)`);
+    // An "old" tuo4 that plays (ma1's sound), kept under version 5.
     await page.evaluate(`(async () => {
       const old = await (await fetch('audio/s/ma1.mp3')).arrayBuffer();
       const cache = await caches.open('offline-audio');
-      await cache.put(new URL('audio/s/niao3.mp3', location.href).href, new Response(old, { headers: { 'Content-Type': 'audio/mpeg' } }));
+      await cache.put(new URL('audio/s/tuo4.mp3', location.href).href, new Response(old, { headers: { 'Content-Type': 'audio/mpeg' } }));
       for (const key of Object.keys(localStorage)) if (key.startsWith('audio-version')) localStorage.removeItem(key);
       localStorage.setItem('audio-version', '5');
     })()`);
@@ -314,14 +316,14 @@ describe('recordings over a slow connection', { concurrency: false }, () => {
     await reloadApp(page);
     // The first word spoken reads the list of recordings, which starts the
     // new one's fetching: the tap plays the old copy, still there.
-    assert.equal(await tapListen(), '鳥|niao3 syllables');
+    assert.equal(await tapListen(), '拓|tuo4 syllables');
     // Watched while the new one is fetched: never missing.
     const seen = new Set();
     const end = Date.now() + 20000;
     while (Date.now() < end && (await page.evaluate(`localStorage.getItem('audio-version')`)) === '5') {
       seen.add(await page.evaluate(kept));
     }
-    assert.ok(!seen.has(null), 'niao3 was missing from the device for a while');
+    assert.ok(!seen.has(null), 'tuo4 was missing from the device for a while');
     assert.equal(await page.evaluate(kept), newSize);
     app.audioDelayMs = 0;
   });
