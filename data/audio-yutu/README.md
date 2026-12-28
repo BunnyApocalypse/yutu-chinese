@@ -2,8 +2,8 @@
 
 Spoken Mandarin recorded for this app by 查荣, a native speaker from Inner Mongolia, in standard Putonghua, with simplified characters as the text.
 
-- `syllables/<pinyin><tone>.mp3` (`v` stands for ü; tone 5 is the neutral tone): the 43 syllables whose audio-cmn recording was faulty, cut and joined in the middle of the vowel so that the pitch jumps (`docs/word-page.md`). `scripts/copy-audio.js` plays these in place of audio-cmn's. Also `shuo1.mp3`, a copy of her recording of 说: audio-cmn's shuo1 sounded glitchy to the app's author (2026-12-14).
-- `words/<simplified>_<pinyin>.mp3` (named by the word's ID in the app, `|` written `_`): HSK words that had no recording the app could use. Played for exactly that reading, so a character with several readings (干 gān, gàn) gets the right one.
+- `syllables/<pinyin><tone>.mp3` (`v` stands for ü; tone 5 is the neutral tone): 148 syllables common words need, and the 43 whose audio-cmn recording was faulty, cut and joined in the middle of the vowel so that the pitch jumps (`docs/word-page.md`). `scripts/copy-audio.js` plays these in place of audio-cmn's. Also `shuo1.mp3`, a copy of her recording of 说: audio-cmn's shuo1 sounded glitchy to the app's author (2026-12-14).
+- `words/<simplified>_<pinyin>.mp3` (named by the word's ID in the app, `|` written `_`): words of HSK levels 1 to 3, which are being recorded in full so that the app has one voice. Played for exactly that reading, so a character with several readings (干 gān, gàn) gets the right one.
 - `sentences/<sentence>.mp3`: example sentences of the app's learning notes, named by the sentence she read in simplified characters, punctuation and spaces left out (`孩子们都在说话.mp3`). The app plays one wherever that sentence is shown: a word's example, or a sentence card with the same characters.
 
 ## Source

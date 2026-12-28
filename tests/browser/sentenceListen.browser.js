@@ -2,7 +2,8 @@
 // end of the sentence on a card's tip and on the word's page, and a sentence
 // card's own loudspeaker, play the native speaker's recording of it, and are
 // hidden for a sentence she has not read. 說話's sentence (孩子們都在說話。)
-// has a recording; 謝謝's (謝謝你的茶。) has none.
+// has a recording; 胃口's (我今天沒有胃口。) has none
+// (HSK 7–9: take another word once she has read it).
 //
 // Run with: npm run test:browser
 
@@ -45,7 +46,7 @@ describe('hearing an example sentence', { concurrency: false }, () => {
     await openDeckPage(page);
     for (const [traditional, simplified, pinyin, meaning] of [
       ['說話', '说话', 'shuo1hua4', 'to speak'],
-      ['謝謝', '谢谢', 'xie4xie5', 'thanks'],
+      ['胃口', '胃口', 'wei4kou3', 'appetite'],
     ]) {
       await type(page, 'add-traditional', traditional);
       await type(page, 'add-simplified', simplified);
@@ -68,9 +69,9 @@ describe('hearing an example sentence', { concurrency: false }, () => {
     assert.deepEqual(await page.evaluate(fetched), [RECORDING]);
     assert.equal(await page.evaluate(`document.getElementById('card-type').textContent`), step);
 
-    // 謝謝: known, so on to the next word's first look.
+    // 胃口: known, so on to the next word's first look.
     await tap(page, 'skip-lesson-button');
-    await waitUntil(page, `document.querySelector('#card-face .face-tip-sentence')?.textContent.includes('謝謝你的茶')`, '謝謝\'s tip');
+    await waitUntil(page, `document.querySelector('#card-face .face-tip-sentence')?.textContent.includes('我今天沒有胃口')`, '胃口\'s tip');
     await sleep(500);
     assert.equal(await page.evaluate(sentenceSpeaker('#card-face')), 'hidden');
     await tap(page, 'skip-lesson-button');
@@ -78,7 +79,7 @@ describe('hearing an example sentence', { concurrency: false }, () => {
 
   it('does the same on the word\'s page', async () => {
     await openDeckPage(page);
-    for (const [id, expected] of [['說話|shuo1hua4', 'shown'], ['謝謝|xie4xie5', 'hidden']]) {
+    for (const [id, expected] of [['說話|shuo1hua4', 'shown'], ['胃口|wei4kou3', 'hidden']]) {
       await page.evaluate(`[...document.querySelectorAll('#word-list li')].find((li) => li.textContent.includes('${id.split('|')[0]}')).querySelector('button').click()`);
       await waitUntil(page, `document.getElementById('word-page').dataset.shown === '${id}' && document.querySelector('#word-page-body .page-sentence')`, `${id}'s page`);
       await sleep(500);
@@ -94,7 +95,7 @@ describe('hearing an example sentence', { concurrency: false }, () => {
 
   it('gives a sentence card its loudspeaker only where the sentence is recorded', async () => {
     // Its own page: the loudspeaker beside its reading.
-    for (const [search, id, expected] of [['都在說話', '孩子們都在說話。|sentence', false], ['你的茶', '謝謝你的茶。|sentence', true]]) {
+    for (const [search, id, expected] of [['都在說話', '孩子們都在說話。|sentence', false], ['今天沒有', '我今天沒有胃口。|sentence', true]]) {
       await type(page, 'word-search', search);
       await waitUntil(page, `document.querySelectorAll('#word-list li').length === 1`, 'the sentence in the list');
       await page.evaluate(`document.querySelector('#word-list li button').click()`);
@@ -132,10 +133,10 @@ describe('hearing an example sentence', { concurrency: false }, () => {
       // The sentence asked, on the card's face (reading) or in the prompt
       // above it (writing, with a gap for the word to write).
       const shown = `(() => { const asked = document.getElementById('review-header').textContent + document.getElementById('card-face').textContent;
-        return [['孩子們都在說話', '在說話'], ['謝謝你的茶', '你的茶']].find(([, part]) => asked.includes(part) && !${JSON.stringify(seen)}.includes(part))?.[0] || null; })()`;
+        return [['孩子們都在說話', '在說話'], ['我今天沒有胃口', '今天沒有']].find(([, part]) => asked.includes(part) && !${JSON.stringify(seen)}.includes(part))?.[0] || null; })()`;
       await waitUntil(page, `${shown} !== null`, 'a sentence card');
       const sentence = await page.evaluate(shown);
-      seen.push(sentence === '孩子們都在說話' ? '在說話' : '你的茶');
+      seen.push(sentence === '孩子們都在說話' ? '在說話' : '今天沒有');
       if (sentence === '孩子們都在說話') {
         await waitUntil(page, `!document.getElementById('listen-button').hidden`, 'the loudspeaker');
         await page.evaluate(`delete document.getElementById('listen-button').dataset.spoken`);

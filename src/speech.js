@@ -66,8 +66,8 @@ async function refreshReplaced(index) {
       return;
     }
     const cache = await caches.open(AUDIO_CACHE);
-    for (const syllable of index.replaced) {
-      const url = address(`s/${syllable}.mp3`);
+    for (const file of index.replaced) {
+      const url = address(`${file}.mp3`);
       if (!(await cache.match(url))) {
         continue; // never played here: it will be fetched new when it is
       }
