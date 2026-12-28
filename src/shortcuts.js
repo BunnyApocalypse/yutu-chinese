@@ -79,7 +79,16 @@ const AVERAGE_TOLERANCE = 130; // how far off the stroke may be on average
 
 // The drawn stroke's length must be within these fractions of the reference's.
 const MIN_LENGTH_RATIO = 0.6;
-const MAX_LENGTH_RATIO = 1.7;
+// (Up to 2 since 2026-12-27: the owner writes the top of 辶 with a long tail,
+// 1.8 to 1.96 times the textbook's.)
+const MAX_LENGTH_RATIO = 2;
+
+// How much nearer a joined stroke may begin to where the second stroke takes
+// over than to where the first one begins (times the frame's scale). In a
+// small pair, such as the top of 辶 or the 子 of 熟, the two places are so close
+// that a stroke begun a little low or to the side is nearer the second (the
+// owner's recording, 2026-12-27: up to 63 units nearer, at full size).
+const START_SLACK = 70;
 
 // The drawn stroke's shape must be this many times closer to the joined pair
 // than to either of the two strokes alone. Above 1 means "clearly closer", so a doubtful
@@ -182,8 +191,9 @@ export function isShortcutStroke(charData, strokeNum, drawnPoints, leniency, sca
   }
 
   // A joined stroke begins where the first stroke begins. One that begins
-  // nearer to where the second stroke takes over is the second stroke alone.
-  if (distance(drawn[0], first[0]) >= distance(drawn[0], rest[0])) {
+  // clearly nearer to where the second stroke takes over is the second
+  // stroke alone.
+  if (distance(drawn[0], first[0]) >= distance(drawn[0], rest[0]) + START_SLACK * scale) {
     return false;
   }
 

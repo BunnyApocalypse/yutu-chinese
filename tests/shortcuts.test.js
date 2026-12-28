@@ -155,6 +155,35 @@ test('the top of 辶 may be joined even where 辶 is small', () => {
   }
 });
 
+// The joined pair at `strokeNum` as a hand writes it: its first part `right`
+// and `lower` units off the printed place, and its second part `tail` times as long.
+function joinedByHand(data, strokeNum, { right, lower, tail }) {
+  const first = toPoints(data.medians[strokeNum]).map(({ x, y }) => ({ x: x + right, y: y - lower }));
+  const second = toPoints(data.medians[strokeNum + 1]);
+  const from = first.at(-1);
+  const longer = second.slice(1).map(({ x, y }) => ({
+    x: from.x + (x - second[0].x) * tail,
+    y: from.y + (y - second[0].y) * tail,
+  }));
+  return [...first, ...longer];
+}
+
+test('a joined stroke may have a long tail, and begin nearer the second stroke', () => {
+  // As in the owner's recording of 2026-12-27, where these were refused
+  // (made up here; their own strokes stay out of the repository).
+  const byHand = [
+    ['連', 8, { right: 70, lower: 60, tail: 1.8 }],
+    ['造', 8, { right: 50, lower: 90, tail: 1.4 }],
+    ['遍', 10, { right: 50, lower: 90, tail: 1 }],
+    ['熟', 5, { right: 50, lower: 60, tail: 1.4 }],
+    ['除', 0, { right: 30, lower: 90, tail: 1.4 }],
+  ];
+  for (const [char, strokeNum, how] of byHand) {
+    const data = charData(char, 'traditional');
+    assert.ok(isShortcutStroke(data, strokeNum, joinedByHand(data, strokeNum, how), LENIENCY), char);
+  }
+});
+
 test('the short ノ of 亟 may be joined to the ㇆ after it', () => {
   // In the Taiwan 極 they are two strokes, the ノ 149 units long; the big set
   // has them as one (the owner, 2026-11-01).

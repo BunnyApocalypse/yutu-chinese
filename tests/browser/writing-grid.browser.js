@@ -113,9 +113,9 @@ async function writeChar(page, char, strokeOrder, position, random, shapes = {})
       `document.getElementById('writing-area').getAttribute('data-zoom')`,
     );
     const [zoomScale, zoomX, zoomY] = zoom ? zoom.split(' ').map(Number) : [1, 0, 0];
-    const median = Array.isArray(strokeNum)
-      ? strokeNum.flatMap((part) => data.medians[part])
-      : shapes[strokeNum] || data.medians[strokeNum];
+    // (A pair [8, 9] is looked up in `shapes` under the key "8,9".)
+    const median = shapes[strokeNum] ??
+      (Array.isArray(strokeNum) ? strokeNum.flatMap((part) => data.medians[part]) : data.medians[strokeNum]);
     const points = median.map(([x, y]) => [
       zoomScale * (position.scale * x + position.dx) + zoomX + (random() * 2 - 1) * JITTER,
       zoomScale * (position.scale * y + position.dy) + zoomY + (random() * 2 - 1) * JITTER,
@@ -277,6 +277,33 @@ describe('writing grid', { concurrency: BROWSER_COUNT }, () => {
           );
         });
       }
+    }
+  }
+
+  // Two strokes joined the way a hand does it (the owner's recording,
+  // 2026-12-27, where they were refused): begun lower and further right than printed, so nearer
+  // to where the second stroke begins, or with a long tail. The top of 辶, the
+  // 子 of 熟, the 阝 of 除. For each: the first stroke of the pair, how far
+  // right and how much lower it is, how many times as long its second part is.
+  const JOINED_BY_HAND = { 連: [8, 70, 60, 1.8], 造: [8, 50, 90, 1.4], 熟: [5, 50, 60, 1.4], 除: [0, 30, 90, 1.4] };
+  for (const [char, [at, right, lower, tail]] of Object.entries(JOINED_BY_HAND)) {
+    const { medians } = loadStrokeData(char);
+    const first = medians[at].map(([x, y]) => [x + right, y - lower]);
+    const [fromX, fromY] = first.at(-1);
+    const [[startX, startY], ...rest] = medians[at + 1];
+    const joined = [...first, ...rest.map(([x, y]) => [fromX + (x - startX) * tail, fromY + (y - startY) * tail])];
+    const strokeOrder = [...medians.keys()].filter((strokeNum) => strokeNum !== at + 1);
+    strokeOrder[at] = [at, at + 1];
+    for (const positionName of FEWER_POSITIONS) {
+      const name = `${char} with two strokes joined by hand, ${positionName}`;
+      it(name, { timeout: 120000 }, async () => {
+        const result = await browsers.use((page) =>
+          writeChar(page, char, strokeOrder, POSITIONS[positionName], makeRandom(name), { [[at, at + 1]]: joined }),
+        );
+        const passed = result.status === 'No mistakes';
+        tally[positionName][passed ? 'passed' : 'failed'] += 1;
+        assert.equal(result.status, 'No mistakes', `stroke ${result.strokesDrawn} of ${strokeOrder.length} was not accepted`);
+      });
     }
   }
 
