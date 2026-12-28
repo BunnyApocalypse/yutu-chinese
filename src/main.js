@@ -13,7 +13,7 @@ import { createWordsPanel } from './wordsPanel.js';
 import { scriptFor, scriptFlagFor } from './words.js';
 import { fillMixed } from './lang.js';
 import { fileCardsByScript } from './scriptCards.js';
-import { missingReadyMadeDecks, wordsWithListsAsDecks, homeForEveryWord, flattenedReadyMadeDecks, startingLevel } from './decks.js';
+import { missingReadyMadeDecks, wordsWithListsAsDecks, homeForEveryWord, flattenedReadyMadeDecks, renamedOldHskDecks, startingLevel } from './decks.js';
 import { setUpOffline, keepData } from './offline.js';
 import { createStorageMessage } from './storageMessage.js';
 import { createWelcome } from './welcome.js';
@@ -1177,6 +1177,11 @@ async function fileListWordsInDecks() {
   }
   if (flattened.removed.length > 0) {
     await removeDecks(flattened.removed);
+  }
+  // The HSK 3.0 list of 2021 says so in its decks' names since 2026-12-28.
+  const renamed = renamedOldHskDecks(await getAll('decks'));
+  if (renamed.length > 0) {
+    await putAll('decks', renamed, { stamp: false });
   }
   // Every word is in a deck, and there is always a deck: a new device gets
   // "Chinese 中文", and words from before there were decks are put in it.

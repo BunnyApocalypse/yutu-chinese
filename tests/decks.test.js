@@ -24,13 +24,15 @@ import {
   flattenedReadyMadeDecks,
   movedDeckOrder,
   isReadyMadeGroup,
+  renamedOldHskDecks,
 } from '../src/decks.js';
 import { parseReadyList, levelsOfReadyList, listTag } from '../src/words.js';
 
 test('a ready-made list\'s levels have decks with fixed IDs, each on its own except the radicals\'', () => {
   // HSK and TOCFL levels stand on their own, after the decks made by hand.
   assert.equal(readyMadeDeck('hsk-3.0'), null);
-  assert.deepEqual(readyMadeDeck('hsk-3.0/7-9'), { id: 'hsk-3.0/7-9', name: 'HSK 7-9 (3.0)', parentId: null, order: 106 });
+  assert.deepEqual(readyMadeDeck('hsk-3.0/7-9'), { id: 'hsk-3.0/7-9', name: 'HSK 7-9 (3.0, 2021)', parentId: null, order: 106 });
+  assert.deepEqual(readyMadeDeck('hsk-2025/1'), { id: 'hsk-2025/1', name: 'HSK 1 (3.0)', parentId: null, order: 140 });
   assert.deepEqual(readyMadeDeck('hsk-2.0/1'), { id: 'hsk-2.0/1', name: 'HSK 1 (2.0)', parentId: null, order: 110 });
   assert.deepEqual(readyMadeDeck('tocfl/Novice 2'), { id: 'tocfl/Novice 2', name: 'TOCFL Novice 2', parentId: null, order: 121 });
   // The radicals' levels are inside a deck of the radicals.
@@ -57,6 +59,7 @@ test('the levels listed for the decks are those in the list files', () => {
     'hsk-2.0': 'hsk/hsk-2.0.tsv',
     tocfl: 'tocfl/tocfl.tsv',
     radicals: 'radicals/radicals.tsv',
+    'hsk-2025': 'hsk/hsk-2025.tsv',
   };
   assert.deepEqual(READY_MADE_LISTS.map((list) => list.id), Object.keys(files));
   for (const list of READY_MADE_LISTS) {
@@ -80,6 +83,7 @@ test('the levels listed for the decks are those in the list files', () => {
 
 test('the lower levels of each list are divided into groups, with every word in one', () => {
   const grouped = {
+    'hsk/hsk-2025.tsv': { 1: 17, 2: 11, 3: 22, 4: 37, 5: 58, 6: 69 },
     'hsk/hsk-3.0.tsv': { 1: 28, 2: 39, 3: 47, 4: 60, 5: 70, 6: 78 },
     'hsk/hsk-2.0.tsv': { 1: 11, 2: 10, 3: 17, 4: 37, 5: 77 },
     'tocfl/tocfl.tsv': { 'Novice 1': 11, 'Novice 2': 12, 1: 12, 2: 12, 3: 74 },
@@ -131,7 +135,7 @@ test('levels stored inside their list\'s deck come out of it, and the list\'s de
   const { changed, removed } = flattenedReadyMadeDecks(decks, [{ id: 'a', decks: ['hsk-3.0/1/01'] }]);
   assert.deepEqual(changed, [
     // Renamed, unless it was renamed by hand; its time of change is the store's to give.
-    { id: 'hsk-3.0/1', name: 'HSK 1 (3.0)', parentId: null, order: 100 },
+    { id: 'hsk-3.0/1', name: 'HSK 1 (3.0, 2021)', parentId: null, order: 100 },
     { id: 'hsk-3.0/2', name: 'Year one', parentId: null, order: 101 },
     { id: 'mine', name: 'Extra', parentId: null, order: 4 },
   ]);
@@ -259,9 +263,22 @@ test('the groups inside ready-made levels are told apart from other decks', () =
   assert.equal(isReadyMadeGroup('a1b2c3'), false);
 });
 
+test('the decks of the HSK 3.0 list of 2021 say so, unless renamed by hand', () => {
+  const decks = [
+    { id: 'hsk-3.0/1', name: 'HSK 1 (3.0)', order: 100 },
+    { id: 'hsk-3.0/2', name: 'Year one', order: 101 },
+    { id: 'hsk-3.0/1/01', name: 'Numbers', parentId: 'hsk-3.0/1' },
+    { id: 'hsk-2025/1', name: 'HSK 1 (3.0)', order: 140 },
+    { id: 'mine', name: 'HSK 1 (3.0)', order: 1 },
+  ];
+  const renamed = renamedOldHskDecks(decks);
+  assert.deepEqual(renamed, [{ id: 'hsk-3.0/1', name: 'HSK 1 (3.0, 2021)', order: 100 }]);
+  assert.deepEqual(renamedOldHskDecks(renamed), []);
+});
+
 test('the level suggested to start with follows the script and pronunciation', () => {
   assert.deepEqual(startingLevel({ script: 'simplified', pronunciation: 'mainlandOnly' }), {
-    listId: 'hsk-3.0',
+    listId: 'hsk-2025',
     level: '1',
     name: 'HSK 1 (3.0)',
   });

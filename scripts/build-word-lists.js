@@ -31,10 +31,14 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 
 import { tidyPinyin, splitCsvLine } from '../src/words.js';
-import { readDictionary, lookUp } from '../src/dictionary.js';
+import { readDictionary, lookUp, readTypedPinyin } from '../src/dictionary.js';
 import { filesInZip, sheetsOf } from './spreadsheet.js';
 
-// HSK 3.0 (2021): https://github.com/ivankra/hsk30, MIT license.
+// HSK 3.0 as the test uses it: the examination syllabus of November 2025, from
+// the query service of the test's own site (https://www.chinesetest.cn/syllabus).
+const HSK2025_SOURCE = 'https://www.chinesetest.cn/api/hsk/outline/glossaryPage?current=1&size=12000';
+// HSK 3.0 as the standard of 2021 had it (GF 0025-2021), which the app offered
+// until 2026-12-28: https://github.com/ivankra/hsk30, MIT license.
 const HSK3_VERSION = '4ff9e3915ce87baaecd7ebe263085573a4ea3192';
 const HSK3_SOURCE = `https://raw.githubusercontent.com/ivankra/hsk30/${HSK3_VERSION}/hsk30-expanded.csv`;
 // HSK 2.0 (2012): https://github.com/glxxyz/hskhsk.com, MIT license.
@@ -248,7 +252,7 @@ const formFixes = fs
   });
 
 // `words` of the list `listId`, with each form correction applied ("hsk"
-// stands for both HSK lists).
+// stands for all HSK lists).
 function withFormFixes(listId, words) {
   return words.map((word) => {
     const fix = formFixes.find(
@@ -256,7 +260,9 @@ function withFormFixes(listId, words) {
         (candidate.list === listId || (candidate.list === 'hsk' && listId.startsWith('hsk-'))) &&
         candidate.simplified === word.simplified &&
         candidate.pinyin === word.pinyin &&
-        candidate.wrong === word.traditional,
+        // The right form already: put right in the dictionary's lookup
+        // (preferred-forms.tsv, which takes these corrections too).
+        (candidate.wrong === word.traditional || candidate.right === word.traditional),
     );
     if (!fix) {
       return word;
@@ -270,8 +276,6 @@ function withFormFixes(listId, words) {
     return { ...word, traditional: fix.right };
   });
 }
-
-
 
 // ---- HSK 3.0 ----
 
@@ -329,6 +333,138 @@ writeList('hsk-3.0.tsv', 'HSK 3.0 (2021): levels 1 to 6 and 7-9', `ivankra/hsk30
 if (hsk3LeftOut.length > 0) {
   console.log(`  Left out, for want of a reading: ${hsk3LeftOut.join(' ')}`);
 }
+
+// ---- HSK 3.0, the examination syllabus of 2025 ----
+//
+// The official list has each word in simplified characters with its pinyin in
+// tone marks as it is spoken (不客气 bú kèqi), its parts of speech and its
+// level: no traditional forms and no meanings. A word that is also on the
+// list of 2021 above, read the same, takes its forms from there, corrections
+// by hand and all, so it is the same word with the same ID. Any other is
+// matched to the dictionary.
+
+// The syllabus's list: from local/word-list-sources/ if it is there,
+// otherwise from the site (which answers only to POST).
+async function hsk2025Records() {
+  const kept = `${SOURCES}/hsk-2025-glossary.json`;
+  if (!fs.existsSync(kept)) {
+    console.log(`Downloading ${HSK2025_SOURCE}`);
+    const response = await fetch(HSK2025_SOURCE, { method: 'POST' });
+    if (!response.ok) {
+      throw new Error(`Could not download ${HSK2025_SOURCE}: ${response.status}`);
+    }
+    fs.mkdirSync(SOURCES, { recursive: true });
+    fs.writeFileSync(kept, Buffer.from(await response.arrayBuffer()));
+  }
+  // Type 1 is the numbered word list; the others are 231 proper names (春节, 老张).
+  const records = JSON.parse(fs.readFileSync(kept, 'utf8')).data.records.filter((record) => record.type === 1);
+  if (records.length !== 11000) {
+    throw new Error(`The HSK syllabus has 11,000 words, not ${records.length}`);
+  }
+  return records;
+}
+
+// How far a dictionary reading ("bu4ke4qi5") is from the list's in tone marks
+// ("bú kèqi"): null if the letters differ, otherwise how many syllables have
+// another tone, one that is neutral in only one of the two counting half. The
+// tones of 不 and 一 are left out, since the list writes them as spoken.
+function toneDistance(simplified, numbered, marked) {
+  const listed = readTypedPinyin(marked);
+  const syllables = numbered.toLowerCase().match(/[a-z:']+[1-5]/g) || [];
+  if (listed === null || listed.letters !== withoutTones(numbered).replace(/u:/g, 'v')) {
+    return null;
+  }
+  const characters = Array.from(simplified);
+  let end = 0; // where the syllable ends among the letters
+  let distance = 0;
+  for (const [index, syllable] of syllables.entries()) {
+    const start = end;
+    end += syllable.replace(/[^a-z]/g, '').length;
+    const own = Number(syllable.at(-1));
+    const theirs = listed.tones.find(({ at }) => at >= start && at < end)?.tone ?? 5;
+    if (own !== theirs && !'不一'.includes(characters[index])) {
+      distance += own === 5 || theirs === 5 ? 0.5 : 1;
+    }
+  }
+  return distance;
+}
+
+// Entries that stand for another word in traditional, or for two, decided by
+// hand (data/wordlists/hsk/forms-2025.tsv): "于 yú" → its forms and reading.
+const hsk2025Forms = new Map(
+  fs
+    .readFileSync(`${FOLDER}/forms-2025.tsv`, 'utf8')
+    .split('\n')
+    .filter((line) => line !== '' && !line.startsWith('#'))
+    .map((line) => line.split('\t'))
+    .map(([listed, marked, forms, pinyin]) => [`${listed} ${marked}`, { forms: forms.split('/'), pinyin, used: false }]),
+);
+
+const HSK2025_LEVELS = { 一: '1', 二: '2', 三: '3', 四: '4', 五: '5', 六: '6', 七: '7-9' };
+const hsk2025 = [];
+const hsk2025LeftOut = [];
+const hsk2025Unsure = [];
+const hsk3Forms = new Map();
+for (const word of hsk3) {
+  hsk3Forms.set(word.simplified, [...(hsk3Forms.get(word.simplified) || []), word]);
+}
+for (const record of await hsk2025Records()) {
+  // 花1 and 花2 are one word to the app where they are read alike.
+  const simplified = record.word.replace(/\d+$/, '');
+  // "四级（五级）": level 4, with a further use at level 5.
+  const level = HSK2025_LEVELS[record.levelName[0]];
+  // "shéi/shuí": two ways of saying it, the first the usual one.
+  const marked = record.pinyin.split('/')[0];
+  const nearest = (candidates) =>
+    candidates
+      .map((candidate) => ({ candidate, distance: toneDistance(simplified, candidate.pinyin, marked) }))
+      .filter(({ distance }) => distance !== null)
+      // sort() keeps the order of those that fit equally.
+      .sort((a, b) => a.distance - b.distance)[0];
+  // As the app looks a word up, with Taiwan's usual spelling first
+  // (preferred-forms.tsv).
+  const entries = lookUp(appDictionary, simplified).filter((entry) => entry.simplified === simplified);
+  const byHand = hsk2025Forms.get(`${record.word} ${marked}`);
+  if (byHand) {
+    byHand.used = true;
+    for (const form of byHand.forms) {
+      const own = entries.filter((entry) => entry.traditional === form);
+      const entry = byHand.pinyin ? own.find(({ pinyin }) => pinyin === byHand.pinyin) : nearest(own)?.candidate;
+      if (!entry) {
+        throw new Error(`forms-2025.tsv: the dictionary has no ${form} for ${record.word} ${marked}`);
+      }
+      hsk2025.push({ level, simplified, traditional: entry.traditional, pinyin: entry.pinyin });
+    }
+    continue;
+  }
+  const before = nearest(hsk3Forms.get(simplified) || []);
+  const inDictionaryNow = nearest(entries);
+  const found = before && before.distance <= (inDictionaryNow?.distance ?? Infinity) + 0.5 ? before : inDictionaryNow;
+  if (found) {
+    if (found.distance > 0) {
+      hsk2025Unsure.push(`${level} ${simplified} ${marked} → ${found.candidate.pinyin}`);
+    }
+    const { traditional, pinyin, meaning } = found.candidate;
+    hsk2025.push({ level, simplified, traditional, pinyin, meaning });
+  } else if (extra.has(simplified)) {
+    const own = extra.get(simplified);
+    hsk2025.push({ level, simplified, traditional: own.traditional, pinyin: tidyPinyin(own.pinyin), meaning: own.meaning });
+  } else {
+    hsk2025LeftOut.push(`${level} ${simplified} ${marked}`);
+  }
+}
+const unusedForms2025 = [...hsk2025Forms].filter(([, { used }]) => !used).map(([listed]) => listed);
+if (unusedForms2025.length > 0) {
+  throw new Error(`forms-2025.tsv: not on the list: ${unusedForms2025.join(', ')}`);
+}
+writeList(
+  'hsk-2025.tsv',
+  'HSK 3.0, the examination syllabus of November 2025: levels 1 to 6 and 7-9',
+  'https://www.chinesetest.cn/syllabus',
+  withGroups(withFormFixes('hsk-2025', corrected('hsk-2025', hsk2025)), 'hsk-2025'),
+);
+fs.writeFileSync(`${SOURCES}/hsk-2025-report.txt`, `Left out:\n${hsk2025LeftOut.join('\n')}\n\nRead otherwise:\n${hsk2025Unsure.join('\n')}\n`);
+console.log(`  ${hsk2025LeftOut.length} left out, ${hsk2025Unsure.length} read otherwise than listed: see ${SOURCES}/hsk-2025-report.txt`);
 
 // ---- HSK 2.0 ----
 

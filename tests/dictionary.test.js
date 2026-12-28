@@ -456,7 +456,7 @@ test('the HSK and TOCFL lists agree with the lookup wherever they have a word in
   // form has to come out of the lookup the same way, in both directions.
   const dictionary = readDictionary(realText, preferredText);
   const forms = new Map(); // "simplified|reading" → Set of traditional forms, over all the lists
-  for (const file of ['hsk/hsk-2.0.tsv', 'hsk/hsk-3.0.tsv', 'tocfl/tocfl.tsv']) {
+  for (const file of ['hsk/hsk-2025.tsv', 'hsk/hsk-2.0.tsv', 'hsk/hsk-3.0.tsv', 'tocfl/tocfl.tsv']) {
     for (const line of fs.readFileSync(`data/wordlists/${file}`, 'utf8').split('\n')) {
       if (line === '' || line.startsWith('#')) continue;
       const [, simplified, traditional, pinyin] = line.split('\t');

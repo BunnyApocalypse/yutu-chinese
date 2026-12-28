@@ -1,0 +1,300 @@
+1	Greetings and pronouns	你	ni3
+1	Greetings and pronouns	好	hao3
+1	Greetings and pronouns	你好	ni3hao3
+1	Greetings and pronouns	我	wo3
+1	Greetings and pronouns	您	nin2
+1	Greetings and pronouns	他	ta1
+1	Greetings and pronouns	她	ta1
+1	Greetings and pronouns	它	ta1
+1	Greetings and pronouns	我们	wo3men5
+1	Greetings and pronouns	你们	ni3men5
+1	Greetings and pronouns	他们	ta1men5
+1	Greetings and pronouns	她们	ta1men5
+1	Greetings and pronouns	它们	ta1men5
+1	Greetings and pronouns	谢谢	xie4xie5
+1	Greetings and pronouns	不客气	bu4ke4qi5
+1	Greetings and pronouns	对不起	dui4bu5qi3
+1	Greetings and pronouns	没关系	mei2guan1xi5
+1	Greetings and pronouns	再见	zai4jian4
+2	Numbers	一	yi1
+2	Numbers	二	er4
+2	Numbers	三	san1
+2	Numbers	四	si4
+2	Numbers	五	wu3
+2	Numbers	六	liu4
+2	Numbers	七	qi1
+2	Numbers	八	ba1
+2	Numbers	九	jiu3
+2	Numbers	十	shi2
+2	Numbers	零	ling2
+2	Numbers	两	liang3
+2	Numbers	半	ban4
+2	Numbers	百	bai3
+2	Numbers	千	qian1
+2	Numbers	几	ji3
+2	Numbers	多少	duo1shao5
+2	Numbers	第	di4
+3	Being and having	是	shi4
+3	Being and having	不	bu4
+3	Being and having	很	hen3
+3	Being and having	有	you3
+3	Being and having	没有	mei2you3
+3	Being and having	的	de5
+3	Being and having	吗	ma5
+3	Being and having	呢	ne5
+3	Being and having	人	ren2
+3	Being and having	叫	jiao4
+3	Being and having	名字	ming2zi5
+3	Being and having	什么	shen2me5
+3	Being and having	谁	shei2
+3	Being and having	太	tai4
+3	Being and having	真	zhen1
+3	Being and having	也	ye3
+3	Being and having	都	dou1
+3	Being and having	和	he2
+4	Family	家	jia1
+4	Family	家人	jia1ren2
+4	Family	爸爸	ba4ba5
+4	Family	妈妈	ma1ma5
+4	Family	哥哥	ge1ge5
+4	Family	姐姐	jie3jie5
+4	Family	弟弟	di4di5
+4	Family	妹妹	mei4mei5
+4	Family	孩子	hai2zi5
+4	Family	儿子	er2zi5
+4	Family	女儿	nv3'er2
+4	Family	爱	ai4
+4	Family	个	ge4
+4	Family	口	kou3
+5	This, that and where	这	zhe4
+5	This, that and where	那	na4
+5	This, that and where	哪	na3
+5	This, that and where	这个	zhe4ge5
+5	This, that and where	那个	na4ge5
+5	This, that and where	哪个	na3ge5
+5	This, that and where	这些	zhe4xie1
+5	This, that and where	那些	na4xie1
+5	This, that and where	哪些	na3xie1
+5	This, that and where	这里	zhe4li3
+5	This, that and where	那里	na4li5
+5	This, that and where	哪里	na3li3
+5	This, that and where	这儿	zhe4r5
+5	This, that and where	那儿	na4r5
+5	This, that and where	哪儿	na3r5
+5	This, that and where	这边	zhe4bian1
+5	This, that and where	那边	na4bian5
+5	This, that and where	在	zai4
+6	Days and dates	今天	jin1tian1
+6	Days and dates	明天	ming2tian1
+6	Days and dates	昨天	zuo2tian1
+6	Days and dates	天	tian1
+6	Days and dates	日	ri4
+6	Days and dates	号	hao4
+6	Days and dates	月	yue4
+6	Days and dates	年	nian2
+6	Days and dates	今年	jin1nian2
+6	Days and dates	明年	ming2nian2
+6	Days and dates	去年	qu4nian2
+6	Days and dates	星期	xing1qi1
+6	Days and dates	星期日	Xing1qi1ri4
+6	Days and dates	星期天	Xing1qi1tian1
+6	Days and dates	岁	sui4
+6	Days and dates	现在	xian4zai4
+7	Food and drink	吃	chi1
+7	Food and drink	喝	he1
+7	Food and drink	水	shui3
+7	Food and drink	茶	cha2
+7	Food and drink	牛奶	niu2nai3
+7	Food and drink	饭	fan4
+7	Food and drink	米饭	mi3fan4
+7	Food and drink	面包	mian4bao1
+7	Food and drink	面条儿	mian4tiao2r5
+7	Food and drink	包子	bao1zi5
+7	Food and drink	饺子	jiao3zi5
+7	Food and drink	鸡蛋	ji1dan4
+7	Food and drink	菜	cai4
+7	Food and drink	苹果	ping2guo3
+7	Food and drink	水果	shui3guo3
+7	Food and drink	好吃	hao3chi1
+7	Food and drink	杯子	bei1zi5
+7	Food and drink	点	dian3
+8	Time of day	早	zao3
+8	Time of day	早上	zao3shang5
+8	Time of day	上午	shang4wu3
+8	Time of day	中午	zhong1wu3
+8	Time of day	下午	xia4wu3
+8	Time of day	晚上	wan3shang5
+8	Time of day	晚	wan3
+8	Time of day	白天	bai2tian1
+8	Time of day	早饭	zao3fan4
+8	Time of day	午饭	wu3fan4
+8	Time of day	晚饭	wan3fan4
+8	Time of day	时候	shi2hou5
+8	Time of day	时间	shi2jian1
+8	Time of day	分	fen1
+8	Time of day	分钟	fen1zhong1
+8	Time of day	小时	xiao3shi2
+8	Time of day	起床	qi3chuang2
+8	Time of day	睡	shui4
+8	Time of day	睡觉	shui4jiao4
+9	People	朋友	peng2you5
+9	People	男	nan2
+9	People	女	nv3
+9	People	男朋友	nan2peng2you5
+9	People	女朋友	nv3peng2you5
+9	People	先生	xian1sheng5
+9	People	女士	nv3shi4
+9	People	小朋友	xiao3peng2you3
+9	People	大家	da4jia1
+9	People	医生	yi1sheng1
+9	People	老师	lao3shi1
+9	People	学生	xue2sheng5
+9	People	同学	tong2xue2
+9	People	大学生	da4xue2sheng1
+9	People	中学生	zhong1xue2sheng1
+9	People	小学生	xiao3xue2sheng1
+9	People	认识	ren4shi5
+9	People	们	men5
+10	School and study	学	xue2
+10	School and study	学习	xue2xi2
+10	School and study	学校	xue2xiao4
+10	School and study	大学	da4xue2
+10	School and study	中学	zhong1xue2
+10	School and study	小学	xiao3xue2
+10	School and study	上学	shang4xue2
+10	School and study	课	ke4
+10	School and study	上课	shang4ke4
+10	School and study	下课	xia4ke4
+10	School and study	书	shu1
+10	School and study	本	ben3
+10	School and study	读	du2
+10	School and study	读书	du2shu1
+10	School and study	写	xie3
+10	School and study	字	zi4
+10	School and study	汉字	han4zi4
+10	School and study	汉语	Han4yu3
+10	School and study	中文	Zhong1wen2
+10	School and study	中国	Zhong1guo2
+11	Everyday things	东西	dong1xi5
+11	Everyday things	手机	shou3ji1
+11	Everyday things	电脑	dian4nao3
+11	Everyday things	电视	dian4shi4
+11	Everyday things	桌子	zhuo1zi5
+11	Everyday things	椅子	yi3zi5
+11	Everyday things	衣服	yi1fu5
+11	Everyday things	房间	fang2jian1
+11	Everyday things	住	zhu4
+11	Everyday things	找	zhao3
+11	Everyday things	坐	zuo4
+11	Everyday things	猫	mao1
+11	Everyday things	狗	gou3
+11	Everyday things	只	zhi1
+12	Coming, going and shopping	去	qu4
+12	Coming, going and shopping	来	lai2
+12	Coming, going and shopping	到	dao4
+12	Coming, going and shopping	回	hui2
+12	Coming, going and shopping	车	che1
+12	Coming, going and shopping	开车	kai1che1
+12	Coming, going and shopping	开	kai1
+12	Coming, going and shopping	出租车	chu1zu1che1
+12	Coming, going and shopping	火车	huo3che1
+12	Coming, going and shopping	飞机	fei1ji1
+12	Coming, going and shopping	商店	shang1dian4
+12	Coming, going and shopping	超市	chao1shi4
+12	Coming, going and shopping	书店	shu1dian4
+12	Coming, going and shopping	买	mai3
+12	Coming, going and shopping	卖	mai4
+12	Coming, going and shopping	钱	qian2
+12	Coming, going and shopping	元	yuan2
+12	Coming, going and shopping	块	kuai4
+12	Coming, going and shopping	贵	gui4
+12	Coming, going and shopping	便宜	pian2yi5
+12	Coming, going and shopping	件	jian4
+13	Seeing, hearing, saying	看	kan4
+13	Seeing, hearing, saying	看见	kan4jian4
+13	Seeing, hearing, saying	见	jian4
+13	Seeing, hearing, saying	听	ting1
+13	Seeing, hearing, saying	听见	ting1jian4
+13	Seeing, hearing, saying	说	shuo1
+13	Seeing, hearing, saying	说话	shuo1hua4
+13	Seeing, hearing, saying	问	wen4
+13	Seeing, hearing, saying	请问	qing3wen4
+13	Seeing, hearing, saying	问题	wen4ti2
+13	Seeing, hearing, saying	事	shi4
+13	Seeing, hearing, saying	没事	mei2shi4
+13	Seeing, hearing, saying	打电话	da3dian4hua4
+13	Seeing, hearing, saying	电话	dian4hua4
+13	Seeing, hearing, saying	请	qing3
+13	Seeing, hearing, saying	给	gei3
+13	Seeing, hearing, saying	国	guo2
+14	Wanting, being able, liking	想	xiang3
+14	Wanting, being able, liking	要	yao4
+14	Wanting, being able, liking	不要	bu4yao4
+14	Wanting, being able, liking	会	hui4
+14	Wanting, being able, liking	能	neng2
+14	Wanting, being able, liking	可以	ke3yi3
+14	Wanting, being able, liking	喜欢	xi3huan5
+14	Wanting, being able, liking	觉得	jue2de5
+14	Wanting, being able, liking	知道	zhi1dao4
+14	Wanting, being able, liking	做	zuo4
+14	Wanting, being able, liking	做饭	zuo4fan4
+14	Wanting, being able, liking	再	zai4
+14	Wanting, being able, liking	还	hai2
+14	Wanting, being able, liking	多	duo1
+14	Wanting, being able, liking	少	shao3
+14	Wanting, being able, liking	些	xie1
+14	Wanting, being able, liking	一些	yi1xie1
+15	Work, health and places	工作	gong1zuo4
+15	Work, health and places	上班	shang4ban1
+15	Work, health and places	下班	xia4ban1
+15	Work, health and places	公司	gong1si1
+15	Work, health and places	店	dian4
+15	Work, health and places	饭店	fan4dian4
+15	Work, health and places	医院	yi1yuan4
+15	Work, health and places	病	bing4
+15	Work, health and places	生病	sheng1bing4
+15	Work, health and places	看病	kan4bing4
+15	Work, health and places	忙	mang2
+15	Work, health and places	休息	xiu1xi5
+15	Work, health and places	上	shang4
+15	Work, health and places	下	xia4
+15	Work, health and places	里	li3
+15	Work, health and places	前	qian2
+15	Work, health and places	后	hou4
+15	Work, health and places	外	wai4
+15	Work, health and places	外边	wai4bian5
+15	Work, health and places	边	bian1
+16	Describing things	大	da4
+16	Describing things	小	xiao3
+16	Describing things	新	xin1
+16	Describing things	冷	leng3
+16	Describing things	热	re4
+16	Describing things	高兴	gao1xing4
+16	Describing things	漂亮	piao4liang5
+16	Describing things	好看	hao3kan4
+16	Describing things	好听	hao3ting1
+16	Describing things	好玩儿	hao3wan2r5
+16	Describing things	非常	fei1chang2
+16	Describing things	有点儿	you3dian3r5
+16	Describing things	一点儿	yi1dian3r5
+16	Describing things	一半	yi1ban4
+16	Describing things	对	dui4
+16	Describing things	怎么	zen3me5
+16	Describing things	怎么样	zen3me5yang4
+17	Free time and weather	玩	wan2
+17	Free time and weather	唱	chang4
+17	Free time and weather	歌	ge1
+17	Free time and weather	电影	dian4ying3
+17	Free time and weather	电影院	dian4ying3yuan4
+17	Free time and weather	天气	tian1qi4
+17	Free time and weather	雨	yu3
+17	Free time and weather	下雨	xia4yu3
+17	Free time and weather	雪	xue3
+17	Free time and weather	穿	chuan1
+17	Free time and weather	正在	zheng4zai4
+17	Free time and weather	一下	yi1xia4
+17	Free time and weather	有的	you3de5
+17	Free time and weather	有些	you3xie1
+17	Free time and weather	吧	ba5
+17	Free time and weather	了	le5
+17	Free time and weather	喂	wei4

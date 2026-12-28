@@ -258,7 +258,7 @@ test('the ready-made lists are well formed, and every word can get a meaning', a
     fs.readFileSync('data/cedict/dictionary.tsv', 'utf8'),
     fs.readFileSync('data/cedict/preferred-forms.tsv', 'utf8'),
   );
-  for (const [file, count, levels] of [['hsk/hsk-3.0.tsv', 11041, 7], ['hsk/hsk-2.0.tsv', 5008, 6], ['tocfl/tocfl.tsv', 7433, 7]]) {
+  for (const [file, count, levels] of [['hsk/hsk-2025.tsv', 10969, 7], ['hsk/hsk-3.0.tsv', 11041, 7], ['hsk/hsk-2.0.tsv', 5008, 6], ['tocfl/tocfl.tsv', 7433, 7]]) {
     const entries = parseReadyList(fs.readFileSync(`data/wordlists/${file}`, 'utf8'));
     assert.equal(entries.length, count, file);
     assert.equal(levelsOfReadyList(entries, []).length, levels, file);

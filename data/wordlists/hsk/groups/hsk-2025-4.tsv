@@ -1,0 +1,997 @@
+1	Home life	窗	chuang1
+1	Home life	窗户	chuang1hu5
+1	Home life	厨房	chu2fang2
+1	Home life	客厅	ke4ting1
+1	Home life	院子	yuan4zi5
+1	Home life	家具	jia1ju4
+1	Home life	钥匙	yao4shi5
+1	Home life	镜子	jing4zi5
+1	Home life	毛巾	mao2jin1
+1	Home life	牙膏	ya2gao1
+1	Home life	桶	tong3
+1	Home life	盒子	he2zi5
+1	Home life	袋子	dai4zi5
+1	Home life	垃圾	la1ji1
+1	Home life	房东	fang2dong1
+1	Home life	房租	fang2zu1
+1	Home life	租	zu1
+1	Home life	台	tai2
+1	Home life	家庭	jia1ting2
+1	Home life	家长	jia1zhang3
+1	Home life	父亲	fu4qin1
+1	Home life	母亲	mu3qin1
+1	Home life	父母	fu4mu3
+1	Home life	父女	fu4nv3
+1	Home life	父子	fu4zi3
+1	Home life	母女	mu3nv3
+1	Home life	母子	mu3zi3
+1	Home life	刀	dao1
+1	Home life	坏处	huai4chu5
+1	Home life	好处	hao3chu5
+2	Relatives and friends	孙子	sun1zi5
+2	Relatives and friends	孙女	sun1nv3
+2	Relatives and friends	兄弟	xiong1di4
+2	Relatives and friends	亲戚	qin1qi5
+2	Relatives and friends	师傅	shi1fu5
+2	Relatives and friends	姑娘	gu1niang5
+2	Relatives and friends	小伙子	xiao3huo3zi5
+2	Relatives and friends	儿童	er2tong2
+2	Relatives and friends	少年	shao4nian2
+2	Relatives and friends	青年	qing1nian2
+2	Relatives and friends	中年	zhong1nian2
+2	Relatives and friends	老年	lao3nian2
+2	Relatives and friends	童年	tong2nian2
+2	Relatives and friends	俩	lia3
+2	Relatives and friends	网友	wang3you3
+2	Relatives and friends	友情	you3qing2
+2	Relatives and friends	友谊	you3yi4
+2	Relatives and friends	友好	you3hao3
+2	Relatives and friends	约	yue1
+2	Relatives and friends	约会	yue1hui4
+2	Relatives and friends	聚	ju4
+2	Relatives and friends	聚会	ju4hui4
+2	Relatives and friends	聚餐	ju4can1
+2	Relatives and friends	陪	pei2
+2	Relatives and friends	红包	hong2bao1
+3	Cooking and eating	餐厅	can1ting1
+3	Cooking and eating	早餐	zao3can1
+3	Cooking and eating	午餐	wu3can1
+3	Cooking and eating	晚餐	wan3can1
+3	Cooking and eating	中餐	zhong1can1
+3	Cooking and eating	快餐	kuai4can1
+3	Cooking and eating	美食	mei3shi2
+3	Cooking and eating	小吃	xiao3chi1
+3	Cooking and eating	零食	ling2shi2
+3	Cooking and eating	食品	shi2pin3
+3	Cooking and eating	食物	shi2wu4
+3	Cooking and eating	厨师	chu2shi1
+3	Cooking and eating	烤	kao3
+3	Cooking and eating	盐	yan2
+3	Cooking and eating	油	you2
+3	Cooking and eating	汤	tang1
+3	Cooking and eating	酸	suan1
+3	Cooking and eating	辣	la4
+3	Cooking and eating	苦	ku3
+3	Cooking and eating	咸	xian2
+3	Cooking and eating	香	xiang1
+3	Cooking and eating	味	wei4
+3	Cooking and eating	味道	wei4dao5
+3	Cooking and eating	饼干	bing3gan1
+3	Cooking and eating	馒头	man2tou5
+3	Cooking and eating	月饼	yue4bing3
+3	Cooking and eating	食堂	shi2tang2
+4	Fruit, drinks and sweets	葡萄	pu2tao5
+4	Fruit, drinks and sweets	葡萄酒	pu2tao5jiu3
+4	Fruit, drinks and sweets	西红柿	xi1hong2shi4
+4	Fruit, drinks and sweets	果汁	guo3zhi1
+4	Fruit, drinks and sweets	酸奶	suan1nai3
+4	Fruit, drinks and sweets	汽水	qi4shui3
+4	Fruit, drinks and sweets	白酒	bai2jiu3
+4	Fruit, drinks and sweets	茶叶	cha2ye4
+4	Fruit, drinks and sweets	巧克力	qiao3ke4li4
+4	Fruit, drinks and sweets	干杯	gan1bei1
+4	Fruit, drinks and sweets	倒	dao4
+4	Fruit, drinks and sweets	鲜	xian1
+4	Fruit, drinks and sweets	塑料	su4liao4
+4	Fruit, drinks and sweets	纸巾	zhi3jin1
+4	Fruit, drinks and sweets	擦	ca1
+4	Fruit, drinks and sweets	棵	ke1
+4	Fruit, drinks and sweets	植物	zhi2wu4
+4	Fruit, drinks and sweets	叶子	ye4zi5
+4	Fruit, drinks and sweets	鲜花	xian1hua1
+4	Fruit, drinks and sweets	森林	sen1lin2
+4	Fruit, drinks and sweets	树林	shu4lin2
+4	Fruit, drinks and sweets	老虎	lao3hu3
+4	Fruit, drinks and sweets	熊	xiong2
+5	Clothes and looks	戴	dai4
+5	Clothes and looks	帽子	mao4zi5
+5	Clothes and looks	眼镜	yan3jing4
+5	Clothes and looks	外套	wai4tao4
+5	Clothes and looks	毛衣	mao2yi1
+5	Clothes and looks	袜子	wa4zi5
+5	Clothes and looks	皮鞋	pi2xie2
+5	Clothes and looks	脱	tuo1
+5	Clothes and looks	样子	yang4zi5
+5	Clothes and looks	帅	shuai4
+5	Clothes and looks	美	mei3
+5	Clothes and looks	美丽	mei3li4
+5	Clothes and looks	性别	xing4bie2
+5	Clothes and looks	性	xing4
+5	Clothes and looks	男士	nan2shi4
+5	Clothes and looks	男性	nan2xing4
+5	Clothes and looks	女性	nv3xing4
+5	Clothes and looks	年龄	nian2ling2
+5	Clothes and looks	胳膊	ge1bo5
+5	Clothes and looks	肚子	du4zi5
+5	Clothes and looks	鼻子	bi2zi5
+5	Clothes and looks	皮肤	pi2fu1
+5	Clothes and looks	汗	han4
+6	Health	大夫	dai4fu5
+6	Health	护士	hu4shi5
+6	Health	厕所	ce4suo3
+6	Health	咳	ke2
+6	Health	咳嗽	ke2sou5
+6	Health	头痛	tou2tong4
+6	Health	痛	tong4
+6	Health	受伤	shou4shang1
+6	Health	难受	nan2shou4
+6	Health	打针	da3zhen1
+6	Health	体检	ti3jian3
+6	Health	体温	ti3wen1
+6	Health	体重	ti3zhong4
+6	Health	减轻	jian3qing1
+6	Health	健身	jian4shen1
+6	Health	健身房	jian4shen1fang2
+6	Health	烟	yan1
+6	Health	压力	ya1li4
+6	Health	压	ya1
+6	Health	死	si3
+6	Health	生命	sheng1ming4
+6	Health	减	jian3
+6	Health	困	kun4
+6	Health	醒	xing3
+6	Health	梦	meng4
+6	Health	身	shen1
+6	Health	卫生	wei4sheng1
+6	Health	血	xie3
+7	Weather and land	气候	qi4hou4
+7	Weather and land	气温	qi4wen1
+7	Weather and land	温度	wen1du4
+7	Weather and land	低温	di1wen1
+7	Weather and land	高温	gao1wen1
+7	Weather and land	零下	ling2xia4
+7	Weather and land	摄氏度	She4shi4du4
+7	Weather and land	降温	jiang4wen1
+7	Weather and land	暖和	nuan3huo5
+7	Weather and land	凉	liang2
+7	Weather and land	寒冷	han2leng3
+7	Weather and land	云	yun2
+7	Weather and land	阳光	yang2guang1
+7	Weather and land	星星	xing1xing5
+7	Weather and land	空气	kong1qi4
+7	Weather and land	地球	di4qiu2
+7	Weather and land	海洋	hai3yang2
+7	Weather and land	大自然	da4zi4ran2
+7	Weather and land	自然	zi4ran2
+7	Weather and land	土	tu3
+7	Weather and land	风景	feng1jing3
+7	Weather and land	景色	jing3se4
+7	Weather and land	美景	mei3jing3
+7	Weather and land	环保	huan2bao3
+7	Weather and land	污染	wu1ran3
+7	Weather and land	亚洲	Ya4zhou1
+7	Weather and land	火	huo3
+7	Weather and land	江	jiang1
+8	On the road	动车	dong4che1
+8	On the road	大巴	da4ba1
+8	On the road	电动车	dian4dong4che1
+8	On the road	公路	gong1lu4
+8	On the road	高速	gao1su4
+8	On the road	街道	jie1dao4
+8	On the road	桥	qiao2
+8	On the road	停车	ting2che1
+8	On the road	停车场	ting2che1chang3
+8	On the road	车位	che1wei4
+8	On the road	车速	che1su4
+8	On the road	堵车	du3che1
+8	On the road	交通	jiao1tong1
+8	On the road	交警	jiao1jing3
+8	On the road	加油	jia1you2
+8	On the road	加油站	jia1you2zhan4
+8	On the road	乘	cheng2
+8	On the road	乘客	cheng2ke4
+8	On the road	乘坐	cheng2zuo4
+8	On the road	换乘	huan4cheng2
+8	On the road	十字路口	shi2zi4lu4kou3
+8	On the road	公里	gong1li3
+8	On the road	距离	ju4li2
+8	On the road	停	ting2
+8	On the road	停止	ting2zhi3
+8	On the road	转	zhuan3
+8	On the road	转机	zhuan3ji1
+8	On the road	赶	gan3
+8	On the road	道	dao4
+8	On the road	道路	dao4lu4
+8	On the road	速度	su4du4
+8	On the road	航班	hang2ban1
+8	On the road	座	zuo4
+8	On the road	座位	zuo4wei4
+9	Traveling	旅行	lv3xing2
+9	Traveling	旅客	lv3ke4
+9	Traveling	旅馆	lv3guan3
+9	Traveling	导游	dao3you2
+9	Traveling	签证	qian1zheng4
+9	Traveling	登机	deng1ji1
+9	Traveling	入住	ru4zhu4
+9	Traveling	度假	du4jia4
+9	Traveling	游玩	you2wan2
+9	Traveling	景点	jing3dian3
+9	Traveling	景区	jing3qu1
+9	Traveling	参观	can1guan1
+9	Traveling	逛	guang4
+9	Traveling	出行	chu1xing2
+9	Traveling	目的地	mu4di4di4
+9	Traveling	地址	di4zhi3
+9	Traveling	入口	ru4kou3
+9	Traveling	出口	chu1kou3
+9	Traveling	入	ru4
+9	Traveling	路过	lu4guo4
+9	Traveling	首都	shou3du1
+9	Traveling	国籍	guo2ji2
+9	Traveling	使馆	shi3guan3
+9	Traveling	国际	guo2ji4
+9	Traveling	安检	an1jian3
+9	Traveling	躺	tang3
+9	Traveling	订	ding4
+9	Traveling	出租	chu1zu1
+9	Traveling	外出	wai4chu1
+9	Traveling	难忘	nan2wang4
+10	Town and country	城	cheng2
+10	Town and country	村	cun1
+10	Town and country	农村	nong2cun1
+10	Town and country	市区	shi4qu1
+10	Town and country	郊区	jiao1qu1
+10	Town and country	区	qu1
+10	Town and country	首	shou3
+10	Town and country	民族	min2zu2
+10	Town and country	社会	she4hui4
+10	Town and country	工厂	gong1chang3
+10	Town and country	厂	chang3
+10	Town and country	公共	gong1gong4
+10	Town and country	剧院	ju4yuan4
+10	Town and country	操场	cao1chang3
+10	Town and country	学院	xue2yuan4
+10	Town and country	各地	ge4di4
+10	Town and country	东部	dong1bu4
+10	Town and country	南部	nan2bu4
+10	Town and country	西部	xi1bu4
+10	Town and country	北部	bei3bu4
+10	Town and country	部	bu4
+10	Town and country	警察	jing3cha2
+10	Town and country	家乡	jia1xiang1
+10	Town and country	老家	lao3jia1
+10	Town and country	大厅	da4ting1
+10	Town and country	对面	dui4mian4
+10	Town and country	院长	yuan4zhang3
+11	Shopping and money	购物	gou4wu4
+11	Shopping and money	购买	gou4mai3
+11	Shopping and money	网购	wang3gou4
+11	Shopping and money	顾客	gu4ke4
+11	Shopping and money	商品	shang1pin3
+11	Shopping and money	货	huo4
+11	Shopping and money	牌子	pai2zi5
+11	Shopping and money	牌	pai2
+11	Shopping and money	质量	zhi4liang4
+11	Shopping and money	价格	jia4ge2
+11	Shopping and money	价钱	jia4qian5
+11	Shopping and money	高价	gao1jia4
+11	Shopping and money	低价	di1jia4
+11	Shopping and money	降价	jiang4jia4
+11	Shopping and money	打折	da3zhe2
+11	Shopping and money	零钱	ling2qian2
+11	Shopping and money	零花钱	ling2hua1qian2
+11	Shopping and money	现金	xian4jin1
+11	Shopping and money	付	fu4
+11	Shopping and money	支付	zhi1fu4
+11	Shopping and money	费	fei4
+11	Shopping and money	费用	fei4yong4
+11	Shopping and money	收费	shou1fei4
+11	Shopping and money	收入	shou1ru4
+11	Shopping and money	工资	gong1zi1
+11	Shopping and money	免费	mian3fei4
+11	Shopping and money	结账	jie2zhang4
+11	Shopping and money	赚	zhuan4
+11	Shopping and money	省	sheng3
+11	Shopping and money	值	zhi2
+11	Shopping and money	市场	shi4chang3
+12	Counting	数	shu4
+12	Counting	数字	shu4zi4
+12	Counting	数量	shu4liang4
+12	Counting	量	liang2
+12	Counting	倍	bei4
+12	Counting	分数	fen1shu4
+12	Counting	千克	qian1ke4
+12	Counting	秒	miao3
+12	Counting	份	fen4
+12	Counting	幅	fu2
+12	Counting	篇	pian1
+12	Counting	片	pian4
+12	Counting	趟	tang4
+12	Counting	顿	dun4
+12	Counting	组	zu3
+12	Counting	步	bu4
+12	Counting	项	xiang4
+12	Counting	场	chang3
+12	Counting	部分	bu4fen5
+12	Counting	全部	quan2bu4
+12	Counting	多数	duo1shu4
+12	Counting	少数	shao3shu4
+12	Counting	大量	da4liang4
+12	Counting	少量	shao3liang4
+12	Counting	少见	shao3jian4
+12	Counting	大约	da4yue1
+12	Counting	左右	zuo3you4
+12	Counting	估计	gu1ji4
+12	Counting	算	suan4
+12	Counting	列	lie4
+12	Counting	另	ling4
+12	Counting	够	gou4
+12	Counting	不够	bu4gou4
+13	School	上门	shang4men2
+13	School	本科	ben3ke1
+13	School	博士	bo2shi4
+13	School	硕士	shuo4shi4
+13	School	研究生	yan2jiu1sheng1
+13	School	课程	ke4cheng2
+13	School	课堂	ke4tang2
+13	School	教育	jiao4yu4
+13	School	教学	jiao4xue2
+13	School	教师	jiao4shi1
+13	School	教授	jiao4shou4
+13	School	教练	jiao4lian4
+13	School	学费	xue2fei4
+13	School	奖学金	jiang3xue2jin1
+13	School	毕业	bi4ye4
+13	School	毕业生	bi4ye4sheng1
+13	School	入学	ru4xue2
+13	School	期末	qi1mo4
+13	School	期中	qi1zhong1
+13	School	期	qi1
+13	School	寒假	han2jia4
+13	School	暑假	shu3jia4
+13	School	报名	bao4ming2
+13	School	师生	shi1sheng1
+13	School	考生	kao3sheng1
+13	School	功课	gong1ke4
+13	School	语法	yu3fa3
+13	School	预习	yu4xi2
+13	School	自习	zi4xi2
+13	School	自学	zi4xue2
+13	School	小组	xiao3zu3
+13	School	报考	bao4kao3
+14	Tests and writing	笔试	bi3shi4
+14	Tests and writing	面试	mian4shi4
+14	Tests and writing	高考	gao1kao3
+14	Tests and writing	试题	shi4ti2
+14	Tests and writing	答	da2
+14	Tests and writing	答案	da2'an4
+14	Tests and writing	打印	da3yin4
+14	Tests and writing	打印机	da3yin4ji1
+14	Tests and writing	复印	fu4yin4
+14	Tests and writing	表格	biao3ge2
+14	Tests and writing	表	biao3
+14	Tests and writing	填写	tian2xie3
+14	Tests and writing	词语	ci2yu3
+14	Tests and writing	文字	wen2zi4
+14	Tests and writing	文章	wen2zhang1
+14	Tests and writing	作文	zuo4wen2
+14	Tests and writing	作者	zuo4zhe3
+14	Tests and writing	作家	zuo4jia1
+14	Tests and writing	阅读	yue4du2
+14	Tests and writing	读者	du2zhe3
+14	Tests and writing	小说	xiao3shuo1
+14	Tests and writing	日记	ri4ji4
+14	Tests and writing	标准	biao1zhun3
+14	Tests and writing	普通话	pu3tong1hua4
+14	Tests and writing	口语	kou3yu3
+14	Tests and writing	翻译	fan1yi4
+14	Tests and writing	听力	ting1li4
+14	Tests and writing	流利	liu2li4
+14	Tests and writing	熟悉	shu2xi1
+14	Tests and writing	证	zheng4
+14	Tests and writing	证明	zheng4ming2
+14	Tests and writing	查找	cha2zhao3
+14	Tests and writing	查看	cha2kan4
+15	Work	办公	ban4gong1
+15	Work	办事	ban4shi4
+15	Work	办理	ban4li3
+15	Work	加班	jia1ban1
+15	Work	出差	chu1chai1
+15	Work	打工	da3gong1
+15	Work	招聘	zhao1pin4
+15	Work	应聘	ying4pin4
+15	Work	职业	zhi2ye4
+15	Work	工人	gong1ren2
+15	Work	律师	lv4shi1
+15	Work	记者	ji4zhe3
+15	Work	售票员	shou4piao4yuan2
+15	Work	演员	yan3yuan2
+15	Work	歌手	ge1shou3
+15	Work	专业	zhuan1ye4
+15	Work	部门	bu4men2
+15	Work	单位	dan1wei4
+15	Work	负责	fu4ze2
+15	Work	负责人	fu4ze2ren2
+15	Work	任务	ren4wu5
+15	Work	经验	jing1yan4
+15	Work	能力	neng2li4
+15	Work	技术	ji4shu4
+15	Work	会员	hui4yuan2
+15	Work	人员	ren2yuan2
+15	Work	奖金	jiang3jin1
+15	Work	资料	zi1liao4
+15	Work	材料	cai2liao4
+15	Work	合格	he2ge2
+15	Work	广告	guang3gao4
+15	Work	管	guan3
+15	Work	指出	zhi3chu1
+15	Work	专门	zhuan1men2
+16	Phone and internet	互联网	Hu4lian2wang3
+16	Phone and internet	网页	wang3ye4
+16	Phone and internet	网址	wang3zhi3
+16	Phone and internet	密码	mi4ma3
+16	Phone and internet	信号	xin4hao4
+16	Phone and internet	信息	xin4xi1
+16	Phone and internet	消息	xiao1xi5
+16	Phone and internet	短信	duan3xin4
+16	Phone and internet	文件	wen2jian4
+16	Phone and internet	视频	shi4pin2
+16	Phone and internet	图	tu2
+16	Phone and internet	图片	tu2pian4
+16	Phone and internet	扫码	sao3ma3
+16	Phone and internet	发送	fa1song4
+16	Phone and internet	转发	zhuan3fa1
+16	Phone and internet	回复	hui2fu4
+16	Phone and internet	回信	hui2xin4
+16	Phone and internet	线上	xian4shang4
+16	Phone and internet	线下	xian4xia4
+16	Phone and internet	联系	lian2xi4
+16	Phone and internet	通知	tong1zhi1
+16	Phone and internet	快递	kuai4di4
+16	Phone and internet	寄	ji4
+16	Phone and internet	留	liu2
+16	Phone and internet	留下	liu2xia4
+16	Phone and internet	时间表	shi2jian1biao3
+16	Phone and internet	日期	ri4qi1
+16	Phone and internet	广播	guang3bo1
+16	Phone and internet	播放	bo1fang4
+16	Phone and internet	收听	shou1ting1
+16	Phone and internet	证件	zheng4jian4
+16	Phone and internet	身份证	shen1fen4zheng4
+16	Phone and internet	存	cun2
+16	Phone and internet	等到	deng3dao4
+17	Music, film and sport	京剧	Jing1ju4
+17	Music, film and sport	话剧	hua4ju4
+17	Music, film and sport	电视剧	dian4shi4ju4
+17	Music, film and sport	演	yan3
+17	Music, film and sport	演出	yan3chu1
+17	Music, film and sport	演唱	yan3chang4
+17	Music, film and sport	歌声	ge1sheng1
+17	Music, film and sport	琴	qin2
+17	Music, film and sport	钢琴	gang1qin2
+17	Music, film and sport	弹	tan2
+17	Music, film and sport	艺术	yi4shu4
+17	Music, film and sport	作品	zuo4pin3
+17	Music, film and sport	精彩	jing1cai3
+17	Music, film and sport	著名	zhu4ming2
+17	Music, film and sport	杂志	za2zhi4
+17	Music, film and sport	听众	ting1zhong4
+17	Music, film and sport	观众	guan1zhong4
+17	Music, film and sport	观看	guan1kan4
+17	Music, film and sport	队	dui4
+17	Music, film and sport	队员	dui4yuan2
+17	Music, film and sport	队长	dui4zhang3
+17	Music, film and sport	球队	qiu2dui4
+17	Music, film and sport	球迷	qiu2mi2
+17	Music, film and sport	排球	pai2qiu2
+17	Music, film and sport	乒乓球	ping1pang1qiu2
+17	Music, film and sport	赢	ying2
+17	Music, film and sport	赢得	ying2de2
+17	Music, film and sport	输	shu1
+17	Music, film and sport	打败	da3bai4
+17	Music, film and sport	大赛	da4sai4
+17	Music, film and sport	参赛	can1sai4
+17	Music, film and sport	获奖	huo4jiang3
+17	Music, film and sport	活动	huo2dong4
+17	Music, film and sport	动作	dong4zuo4
+17	Music, film and sport	棒	bang4
+17	Music, film and sport	顺利	shun4li4
+18	Talking with people	谈	tan2
+18	Talking with people	商量	shang1liang5
+18	Talking with people	讨论	tao3lun4
+18	Talking with people	解释	jie3shi4
+18	Talking with people	说明	shuo1ming2
+18	Talking with people	说明书	shuo1ming2shu1
+18	Talking with people	提	ti2
+18	Talking with people	提到	ti2dao4
+18	Talking with people	提出	ti2chu1
+18	Talking with people	提醒	ti2xing3
+18	Talking with people	批评	pi1ping2
+18	Talking with people	表扬	biao3yang2
+18	Talking with people	鼓励	gu3li4
+18	Talking with people	建议	jian4yi4
+18	Talking with people	意见	yi4jian4
+18	Talking with people	主意	zhu3yi5
+18	Talking with people	邀请	yao1qing3
+18	Talking with people	答应	da1ying5
+18	Talking with people	拒绝	ju4jue2
+18	Talking with people	打招呼	da3zhao1hu5
+18	Talking with people	打扰	da3rao3
+18	Talking with people	麻烦	ma2fan5
+18	Talking with people	抱歉	bao4qian4
+18	Talking with people	道歉	dao4qian4
+18	Talking with people	原谅	yuan2liang4
+18	Talking with people	客气	ke4qi5
+18	Talking with people	开玩笑	kai1wan2xiao4
+18	Talking with people	笑话	xiao4hua5
+18	Talking with people	误会	wu4hui4
+18	Talking with people	喊	han3
+18	Talking with people	祝	zhu4
+18	Talking with people	祝贺	zhu4he4
+18	Talking with people	再说	zai4shuo1
+18	Talking with people	交	jiao1
+18	Talking with people	交流	jiao1liu2
+18	Talking with people	表示	biao3shi4
+18	Talking with people	表现	biao3xian4
+18	Talking with people	接受	jie1shou4
+19	Good feelings	爱情	ai4qing2
+19	Good feelings	爱心	ai4xin1
+19	Good feelings	心	xin1
+19	Good feelings	心情	xin1qing2
+19	Good feelings	感动	gan3dong4
+19	Good feelings	感觉	gan3jue2
+19	Good feelings	感情	gan3qing2
+19	Good feelings	感人	gan3ren2
+19	Good feelings	感受	gan3shou4
+19	Good feelings	感谢	gan3xie4
+19	Good feelings	激动	ji1dong4
+19	Good feelings	兴奋	xing1fen4
+19	Good feelings	愉快	yu2kuai4
+19	Good feelings	幸福	xing4fu2
+19	Good feelings	浪漫	lang4man4
+19	Good feelings	羡慕	xian4mu4
+19	Good feelings	满	man3
+19	Good feelings	美好	mei3hao3
+19	Good feelings	好笑	hao3xiao4
+19	Good feelings	有趣	you3qu4
+19	Good feelings	幽默	you1mo4
+19	Good feelings	热闹	re4nao5
+19	Good feelings	轻松	qing1song1
+19	Good feelings	放松	fang4song1
+19	Good feelings	流行	liu2xing2
+19	Good feelings	梦想	meng4xiang3
+19	Good feelings	理想	li3xiang3
+19	Good feelings	尊重	zun1zhong4
+19	Good feelings	理解	li3jie3
+19	Good feelings	感	gan3
+20	Hard feelings	伤心	shang1xin1
+20	Hard feelings	失望	shi1wang4
+20	Hard feelings	烦	fan2
+20	Hard feelings	烦恼	fan2nao3
+20	Hard feelings	紧张	jin3zhang1
+20	Hard feelings	害羞	hai4xiu1
+20	Hard feelings	后悔	hou4hui3
+20	Hard feelings	骄傲	jiao1'ao4
+20	Hard feelings	得意	de2yi4
+20	Hard feelings	吃惊	chi1jing1
+20	Hard feelings	怀疑	huai2yi2
+20	Hard feelings	讨厌	tao3yan4
+20	Hard feelings	无聊	wu2liao2
+20	Hard feelings	可惜	ke3xi1
+20	Hard feelings	不满	bu4man3
+20	Hard feelings	恐怕	kong3pa4
+20	Hard feelings	敢	gan3
+20	Hard feelings	勇敢	yong3gan3
+20	Hard feelings	困难	kun4nan5
+20	Hard feelings	失败	shi1bai4
+20	Hard feelings	失去	shi1qu4
+20	Hard feelings	放弃	fang4qi4
+20	Hard feelings	危险	wei1xian3
+20	Hard feelings	受不了	shou4bu4liao3
+20	Hard feelings	辛苦	xin1ku3
+20	Hard feelings	冷静	leng3jing4
+20	Hard feelings	气	qi4
+20	Hard feelings	功夫	gong1fu5
+21	What people are like	性格	xing4ge2
+21	What people are like	脾气	pi2qi5
+21	What people are like	诚实	cheng2shi2
+21	What people are like	耐心	nai4xin1
+21	What people are like	细心	xi4xin1
+21	What people are like	粗心	cu1xin1
+21	What people are like	信心	xin4xin1
+21	What people are like	自信	zi4xin4
+21	What people are like	礼貌	li3mao4
+21	What people are like	活泼	huo2po5
+21	What people are like	优秀	you1xiu4
+21	What people are like	笨	ben4
+21	What people are like	懒	lan3
+21	What people are like	巧	qiao3
+21	What people are like	积极	ji1ji2
+21	What people are like	仔细	zi3xi4
+21	What people are like	严格	yan2ge2
+21	What people are like	内心	nei4xin1
+21	What people are like	优点	you1dian3
+21	What people are like	缺点	que1dian3
+21	What people are like	特点	te4dian3
+21	What people are like	印象	yin4xiang4
+21	What people are like	态度	tai4du5
+21	What people are like	看法	kan4fa3
+21	What people are like	想法	xiang3fa3
+21	What people are like	目的	mu4di4
+21	What people are like	目标	mu4biao1
+21	What people are like	说法	shuo1fa5
+21	What people are like	做法	zuo4fa3
+21	What people are like	方式	fang1shi4
+21	What people are like	方面	fang1mian4
+21	What people are like	生意	sheng1yi5
+21	What people are like	情况	qing2kuang4
+21	What people are like	奖	jiang3
+21	What people are like	值得	zhi2de5
+21	What people are like	有着	you3zhe5
+22	Everyday actions 1	抱	bao4
+22	Everyday actions 1	背	bei1
+22	Everyday actions 1	背包	bei1bao1
+22	Everyday actions 1	抬	tai2
+22	Everyday actions 1	抬头	tai2tou2
+22	Everyday actions 1	拉	la1
+22	Everyday actions 1	推	tui1
+22	Everyday actions 1	敲	qiao1
+22	Everyday actions 1	拍	pai1
+22	Everyday actions 1	扔	reng1
+22	Everyday actions 1	掉	diao4
+22	Everyday actions 1	吹	chui1
+22	Everyday actions 1	吸	xi1
+22	Everyday actions 1	挂	gua4
+22	Everyday actions 1	举	ju3
+22	Everyday actions 1	指	zhi3
+22	Everyday actions 1	取	qu3
+22	Everyday actions 1	猜	cai1
+22	Everyday actions 1	闻	wen2
+22	Everyday actions 1	弄	nong4
+22	Everyday actions 1	排	pai2
+22	Everyday actions 1	排队	pai2dui4
+23	Everyday actions 2	点头	dian3tou2
+23	Everyday actions 2	点名	dian3ming2
+23	Everyday actions 2	散步	san4bu4
+23	Everyday actions 2	理发	li3fa4
+23	Everyday actions 2	整理	zheng3li3
+23	Everyday actions 2	修	xiu1
+23	Everyday actions 2	修理	xiu1li3
+23	Everyday actions 2	收拾	shou1shi5
+23	Everyday actions 2	干活儿	gan4huo2r5
+23	Everyday actions 2	装	zhuang1
+23	Everyday actions 2	落	luo4
+23	Everyday actions 2	养成	yang3cheng2
+23	Everyday actions 2	起到	qi3dao4
+23	Everyday actions 2	用来	yong4lai2
+23	Everyday actions 2	干	gan1
+23	Everyday actions 2	待	dai1
+23	Everyday actions 2	力气	li4qi5
+23	Everyday actions 2	叫作	jiao4zuo4
+23	Everyday actions 2	着	zhao2
+23	Everyday actions 2	剩	sheng4
+23	Everyday actions 2	响	xiang3
+23	Everyday actions 2	快速	kuai4su4
+24	Changes 1	增加	zeng1jia1
+24	Changes 1	增长	zeng1zhang3
+24	Changes 1	减少	jian3shao3
+24	Changes 1	提供	ti2gong1
+24	Changes 1	提前	ti2qian2
+24	Changes 1	推迟	tui1chi2
+24	Changes 1	推出	tui1chu1
+24	Changes 1	改	gai3
+24	Changes 1	改变	gai3bian4
+24	Changes 1	降	jiang4
+24	Changes 1	降低	jiang4di1
+24	Changes 1	降落	jiang4luo4
+24	Changes 1	下降	xia4jiang4
+24	Changes 1	加入	jia1ru4
+24	Changes 1	加上	jia1shang4
+24	Changes 1	加快	jia1kuai4
+24	Changes 1	加强	jia1qiang2
+24	Changes 1	获得	huo4de2
+24	Changes 1	获取	huo4qu3
+24	Changes 1	取得	qu3de2
+24	Changes 1	取消	qu3xiao1
+24	Changes 1	达到	da2dao4
+25	Changes 2	超过	chao1guo4
+25	Changes 2	出现	chu1xian4
+25	Changes 2	产生	chan3sheng1
+25	Changes 2	发出	fa1chu1
+25	Changes 2	引起	yin3qi3
+25	Changes 2	吸引	xi1yin3
+25	Changes 2	积累	ji1lei3
+25	Changes 2	适应	shi4ying4
+25	Changes 2	成为	cheng2wei2
+25	Changes 2	成功	cheng2gong1
+25	Changes 2	使	shi3
+25	Changes 2	使用	shi3yong4
+25	Changes 2	进入	jin4ru4
+25	Changes 2	通过	tong1guo4
+25	Changes 2	通	tong1
+25	Changes 2	支持	zhi1chi2
+25	Changes 2	反对	fan3dui4
+25	Changes 2	错过	cuo4guo4
+25	Changes 2	举办	ju3ban4
+25	Changes 2	举行	ju3xing2
+25	Changes 2	进行	jin4xing2
+25	Changes 2	不断	bu4duan4
+26	Thinking and knowing 1	考虑	kao3lv4
+26	Thinking and knowing 1	回忆	hui2yi4
+26	Thinking and knowing 1	判断	pan4duan4
+26	Thinking and knowing 1	调查	diao4cha2
+26	Thinking and knowing 1	研究	yan2jiu1
+26	Thinking and knowing 1	分为	fen1wei2
+26	Thinking and knowing 1	科学	ke1xue2
+26	Thinking and knowing 1	科技	ke1ji4
+26	Thinking and knowing 1	知识	zhi1shi5
+26	Thinking and knowing 1	经历	jing1li4
+26	Thinking and knowing 1	经济	jing1ji4
+26	Thinking and knowing 1	管理	guan3li3
+26	Thinking and knowing 1	规定	gui1ding4
+26	Thinking and knowing 1	法	fa3
+26	Thinking and knowing 1	法律	fa3lv4
+26	Thinking and knowing 1	禁止	jin4zhi3
+26	Thinking and knowing 1	允许	yun3xu3
+26	Thinking and knowing 1	安排	an1pai2
+26	Thinking and knowing 1	计划	ji4hua4
+26	Thinking and knowing 1	总结	zong3jie2
+26	Thinking and knowing 1	举例	ju3li4
+26	Thinking and knowing 1	例子	li4zi5
+27	Thinking and knowing 2	例如	li4ru2
+27	Thinking and knowing 2	重点	zhong4dian3
+27	Thinking and knowing 2	重视	zhong4shi4
+27	Thinking and knowing 2	关键	guan1jian4
+27	Thinking and knowing 2	基础	ji1chu3
+27	Thinking and knowing 2	条件	tiao2jian4
+27	Thinking and knowing 2	过程	guo4cheng2
+27	Thinking and knowing 2	结果	jie2guo3
+27	Thinking and knowing 2	效果	xiao4guo3
+27	Thinking and knowing 2	作用	zuo4yong4
+27	Thinking and knowing 2	责任	ze2ren4
+27	Thinking and knowing 2	内容	nei4rong2
+27	Thinking and knowing 2	区别	qu1bie2
+27	Thinking and knowing 2	原因	yuan2yin1
+27	Thinking and knowing 2	申请	shen1qing3
+27	Thinking and knowing 2	保护	bao3hu4
+27	Thinking and knowing 2	保证	bao3zheng4
+27	Thinking and knowing 2	定	ding4
+27	Thinking and knowing 2	面对	mian4dui4
+27	Thinking and knowing 2	不必	bu4bi4
+27	Thinking and knowing 2	做梦	zuo4meng4
+28	What things are like 1	深	shen1
+28	What things are like 1	厚	hou4
+28	What things are like 1	粗	cu1
+28	What things are like 1	细	xi4
+28	What things are like 1	轻	qing1
+28	What things are like 1	重	zhong4
+28	What things are like 1	低	di1
+28	What things are like 1	亮	liang4
+28	What things are like 1	光	guang1
+28	What things are like 1	强	qiang2
+28	What things are like 1	破	po4
+28	What things are like 1	假	jia3
+28	What things are like 1	熟	shu2
+28	What things are like 1	乱	luan4
+28	What things are like 1	空	kong1
+28	What things are like 1	空	kong4
+28	What things are like 1	普通	pu3tong1
+28	What things are like 1	普遍	pu3bian4
+28	What things are like 1	复杂	fu4za2
+28	What things are like 1	丰富	feng1fu4
+28	What things are like 1	详细	xiang2xi4
+28	What things are like 1	准确	zhun3que4
+29	What things are like 2	正确	zheng4que4
+29	What things are like 2	正常	zheng4chang2
+29	What things are like 2	正式	zheng4shi4
+29	What things are like 2	准	zhun3
+29	What things are like 2	准时	zhun3shi2
+29	What things are like 2	厉害	li4hai5
+29	What things are like 2	严重	yan2zhong4
+29	What things are like 2	错误	cuo4wu4
+29	What things are like 2	缺	que1
+29	What things are like 2	缺少	que1shao3
+29	What things are like 2	流	liu2
+29	What things are like 2	浪费	lang4fei4
+29	What things are like 2	节约	jie2yue1
+29	What things are like 2	竞争	jing4zheng1
+29	What things are like 2	多样	duo1yang4
+29	What things are like 2	永远	yong3yuan3
+29	What things are like 2	平常	ping2chang2
+29	What things are like 2	活	huo2
+29	What things are like 2	生	sheng1
+29	What things are like 2	赶上	gan3shang4
+29	What things are like 2	来不及	lai2bu5ji2
+29	What things are like 2	来得及	lai2de5ji2
+30	Time 1	当时	dang1shi2
+30	Time 1	目前	mu4qian2
+30	Time 1	今后	jin1hou4
+30	Time 1	将来	jiang1lai2
+30	Time 1	从此	cong2ci3
+30	Time 1	此	ci3
+30	Time 1	其中	qi2zhong1
+30	Time 1	日常	ri4chang2
+30	Time 1	日子	ri4zi5
+30	Time 1	月份	yue4fen4
+30	Time 1	年底	nian2di3
+30	Time 1	节假日	jie2jia4ri4
+30	Time 1	假日	jia4ri4
+30	Time 1	世纪	shi4ji4
+30	Time 1	夜	ye4
+30	Time 1	夜晚	ye4wan3
+30	Time 1	早晨	zao3chen2
+30	Time 1	晚安	wan3'an1
+30	Time 1	庆祝	qing4zhu4
+30	Time 1	按时	an4shi2
+30	Time 1	及时	ji2shi2
+30	Time 1	忽然	hu1ran2
+31	Time 2	重	chong2
+31	Time 2	重新	chong2xin1
+31	Time 2	再次	zai4ci4
+31	Time 2	暂时	zan4shi2
+31	Time 2	暂停	zan4ting2
+31	Time 2	往往	wang3wang3
+31	Time 2	偶尔	ou3'er3
+31	Time 2	从来	cong2lai2
+31	Time 2	老是	lao3shi5
+31	Time 2	然而	ran2'er2
+31	Time 2	一生	yi1sheng1
+31	Time 2	人生	ren2sheng1
+31	Time 2	接着	jie1zhe5
+31	Time 2	将要	jiang1yao4
+31	Time 2	之前	zhi1qian2
+31	Time 2	之后	zhi1hou4
+31	Time 2	迟	chi2
+31	Time 2	末	mo4
+31	Time 2	同时	tong2shi2
+31	Time 2	已	yi3
+31	Time 2	到来	dao4lai2
+31	Time 2	正好	zheng4hao3
+32	Where and which 1	底	di3
+32	Where and which 1	底下	di3xia5
+32	Where and which 1	内	nei4
+32	Where and which 1	以内	yi3nei4
+32	Where and which 1	之间	zhi1jian1
+32	Where and which 1	之中	zhi1zhong1
+32	Where and which 1	前方	qian2fang1
+32	Where and which 1	前后	qian2hou4
+32	Where and which 1	对方	dui4fang1
+32	Where and which 1	周围	zhou1wei2
+32	Where and which 1	眼前	yan3qian2
+32	Where and which 1	从中	cong2zhong1
+32	Where and which 1	整	zheng3
+32	Where and which 1	整个	zheng3ge4
+32	Where and which 1	全	quan2
+32	Where and which 1	全球	quan2qiu2
+32	Where and which 1	全身	quan2shen1
+32	Where and which 1	全都	quan2dou1
+32	Where and which 1	各	ge4
+32	Where and which 1	各个	ge4ge4
+32	Where and which 1	各位	ge4wei4
+33	Where and which 2	各种	ge4zhong3
+33	Where and which 2	任何	ren4he2
+33	Where and which 2	许多	xu3duo1
+33	Where and which 2	所有	suo3you3
+33	Where and which 2	一切	yi1qie4
+33	Where and which 2	其次	qi2ci4
+33	Where and which 2	首先	shou3xian1
+33	Where and which 2	另外	ling4wai4
+33	Where and which 2	此外	ci3wai4
+33	Where and which 2	此次	ci3ci4
+33	Where and which 2	相同	xiang1tong2
+33	Where and which 2	相反	xiang1fan3
+33	Where and which 2	同样	tong2yang4
+33	Where and which 2	是否	shi4fou3
+33	Where and which 2	能否	neng2fou3
+33	Where and which 2	能够	neng2gou4
+33	Where and which 2	种	zhong4
+33	Where and which 2	连	lian2
+33	Where and which 2	人数	ren2shu4
+33	Where and which 2	自	zi4
+34	How 1	尤其	you2qi2
+34	How 1	十分	shi2fen1
+34	How 1	更加	geng4jia1
+34	How 1	稍	shao1
+34	How 1	稍微	shao1wei1
+34	How 1	多么	duo1me5
+34	How 1	完全	wan2quan2
+34	How 1	实在	shi2zai4
+34	How 1	确实	que4shi2
+34	How 1	真正	zhen1zheng4
+34	How 1	究竟	jiu1jing4
+34	How 1	到底	dao4di3
+34	How 1	竟然	jing4ran2
+34	How 1	难道	nan2dao4
+34	How 1	千万	qian1wan4
+34	How 1	肯定	ken3ding4
+34	How 1	故意	gu4yi4
+34	How 1	顺便	shun4bian4
+34	How 1	尽管	jin3guan3
+34	How 1	至少	zhi4shao3
+34	How 1	仅	jin3
+34	How 1	仅仅	jin3jin3
+34	How 1	却	que4
+35	How 2	只好	zhi3hao3
+35	How 2	差点儿	cha4dian3r5
+35	How 2	本来	ben3lai2
+35	How 2	原来	yuan2lai2
+35	How 2	甚至	shen4zhi4
+35	How 2	仍	reng2
+35	How 2	仍然	reng2ran2
+35	How 2	就是	jiu4shi4
+35	How 2	共	gong4
+35	How 2	共同	gong4tong2
+35	How 2	互相	hu4xiang1
+35	How 2	相互	xiang1hu4
+35	How 2	赶快	gan3kuai4
+35	How 2	赶紧	gan3jin3
+35	How 2	基本	ji1ben3
+35	How 2	基本上	ji1ben3shang5
+35	How 2	实际	shi2ji4
+35	How 2	实际上	shi2ji4shang4
+35	How 2	最终	zui4zhong1
+35	How 2	直接	zhi2jie1
+35	How 2	大大	da4da4
+35	How 2	好好	hao3hao3
+35	How 2	随便	sui2bian4
+36	Linking words	既	ji4
+36	Linking words	既然	ji4ran2
+36	Linking words	即使	ji2shi3
+36	Linking words	不管	bu4guan3
+36	Linking words	不论	bu4lun4
+36	Linking words	无论	wu2lun4
+36	Linking words	不过	bu4guo4
+36	Linking words	不仅	bu4jin3
+36	Linking words	不光	bu4guang1
+36	Linking words	不得不	bu4de2bu4
+36	Linking words	并	bing4
+36	Linking words	并且	bing4qie3
+36	Linking words	而	er2
+36	Linking words	与	yu3
+36	Linking words	于是	yu2shi4
+36	Linking words	因此	yin1ci3
+36	Linking words	由于	you2yu2
+36	Linking words	由	you2
+36	Linking words	要是	yao4shi5
+36	Linking words	否则	fou3ze2
+36	Linking words	对于	dui4yu2
+36	Linking words	按	an4
+36	Linking words	按照	an4zhao4
+36	Linking words	随着	sui2zhe5
+36	Linking words	当	dang1
+36	Linking words	将	jiang1
+36	Linking words	为	wei2
+36	Linking words	之	zhi1
+36	Linking words	者	zhe3
+36	Linking words	也许	ye3xu3
+36	Linking words	不如	bu4ru2
+36	Linking words	无	wu2
+36	Linking words	无法	wu2fa3
+36	Linking words	嗯	en4
+36	Linking words	啊	a1
+36	Linking words	作为	zuo4wei2
+36	Linking words	克	ke4
+36	Linking words	现有	xian4you3
+36	Linking words	继续	ji4xu4
+37	Comparing and fitting	顺序	shun4xu4
+37	Comparing and fitting	符合	fu2he2
+37	Comparing and fitting	适合	shi4he2
+37	Comparing and fitting	相比	xiang1bi3
+37	Comparing and fitting	有效	you3xiao4
+37	Comparing and fitting	高于	gao1yu2
+37	Comparing and fitting	低于	di1yu2
+37	Comparing and fitting	用于	yong4yu2
+37	Comparing and fitting	便于	bian4yu2
+37	Comparing and fitting	不便	bu4bian4
+37	Comparing and fitting	远离	yuan3li2
+37	Comparing and fitting	着火	zhao2huo3

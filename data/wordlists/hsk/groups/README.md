@@ -6,7 +6,7 @@ One file per level, named `<list>-<level>.tsv` (`hsk-3.0-1.tsv` is HSK 3.0 level
 
 ## Where they come from
 
-They were written for this project in October 2026, at the owner's request, and are not part of the HSK or of the projects the word lists come from. The grouping is a matter of judgment, not an official order: it was made by AI models (Anthropic's Claude) working to a brief, checked by a script for completeness (every word of the level exactly once, groups of 12 to 40 words) and read through once more afterwards. A word may well sit better elsewhere; the files are meant to be corrected by hand.
+They were written for this project in October 2026 (those of `hsk-2025` in December 2026), at the owner's request, and are not part of the HSK or of the projects the word lists come from. The grouping is a matter of judgment, not an official order: it was made by AI models (Anthropic's Claude) working to a brief, checked by a script for completeness (every word of the level exactly once, groups of 12 to 40 words) and read through once more afterwards. A word may well sit better elsewhere; the files are meant to be corrected by hand.
 
 Only the grouping and the group names are this project's own. The words themselves are those of the lists in the folder above, whose README has their sources and license.
 

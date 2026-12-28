@@ -1,0 +1,198 @@
+1	Around the house	门	men2
+1	Around the house	门口	men2kou3
+1	Around the house	床	chuang2
+1	Around the house	花	hua1
+1	Around the house	画	hua4
+1	Around the house	楼	lou2
+1	Around the house	里面	li3mian4
+1	Around the house	外面	wai4mian4
+1	Around the house	上面	shang4mian4
+1	Around the house	下面	xia4mian4
+1	Around the house	前面	qian2mian4
+1	Around the house	后面	hou4mian5
+1	Around the house	旁边	pang2bian1
+1	Around the house	左	zuo3
+1	Around the house	左边	zuo3bian5
+1	Around the house	右	you4
+1	Around the house	右边	you4bian5
+1	Around the house	路	lu4
+1	Around the house	站	zhan4
+2	Family and people	爷爷	ye2ye5
+2	Family and people	奶奶	nai3nai5
+2	Family and people	妻子	qi1zi5
+2	Family and people	丈夫	zhang4fu5
+2	Family and people	男孩儿	nan2hai2r5
+2	Family and people	女孩儿	nv3hai2r5
+2	Family and people	小孩儿	xiao3hai2r5
+2	Family and people	姓	xing4
+2	Family and people	姓名	xing4ming2
+2	Family and people	名	ming2
+2	Family and people	位	wei4
+2	Family and people	头	tou2
+2	Family and people	眼睛	yan3jing5
+2	Family and people	手	shou3
+2	Family and people	个子	ge4zi5
+2	Family and people	高	gao1
+2	Family and people	长	chang2
+2	Family and people	身体	shen1ti3
+3	Going out	出	chu1
+3	Going out	出去	chu1qu4
+3	Going out	出来	chu1lai2
+3	Going out	出门	chu1men2
+3	Going out	出国	chu1guo2
+3	Going out	走	zou3
+3	Going out	飞	fei1
+3	Going out	地铁	di4tie3
+3	Going out	公交车	gong1jiao1che1
+3	Going out	打车	da3che1
+3	Going out	车站	che1zhan4
+3	Going out	机场	ji1chang3
+3	Going out	机票	ji1piao4
+3	Going out	票	piao4
+3	Going out	路上	lu4shang5
+3	Going out	酒店	jiu3dian4
+3	Going out	旅游	lv3you2
+3	Going out	近	jin4
+3	Going out	远	yuan3
+3	Going out	离	li2
+3	Going out	走路	zou3lu4
+4	Coming in and up	进	jin4
+4	Coming in and up	进来	jin4lai2
+4	Coming in and up	进去	jin4qu4
+4	Coming in and up	回来	hui2lai5
+4	Coming in and up	回去	hui2qu5
+4	Coming in and up	上来	shang4lai2
+4	Coming in and up	上去	shang4qu4
+4	Coming in and up	下来	xia4lai5
+4	Coming in and up	下去	xia4qu4
+4	Coming in and up	过来	guo4lai2
+4	Coming in and up	过去	guo4qu4
+4	Coming in and up	过	guo4
+4	Coming in and up	起来	qi3lai5
+4	Coming in and up	拿	na2
+4	Coming in and up	从	cong2
+4	Coming in and up	往	wang3
+5	Colors and clothes	颜色	yan2se4
+5	Colors and clothes	白色	bai2se4
+5	Colors and clothes	黑色	hei1se4
+5	Colors and clothes	红色	hong2se4
+5	Colors and clothes	绿色	lv4se4
+5	Colors and clothes	裤子	ku4zi5
+5	Colors and clothes	手表	shou3biao3
+5	Colors and clothes	书包	shu1bao1
+5	Colors and clothes	包	bao1
+5	Colors and clothes	条	tiao2
+5	Colors and clothes	洗	xi3
+5	Colors and clothes	洗手间	xi3shou3jian1
+5	Colors and clothes	晴	qing2
+5	Colors and clothes	阴	yin1
+5	Colors and clothes	鸟	niao3
+5	Colors and clothes	鱼	yu2
+5	Colors and clothes	肉	rou4
+5	Colors and clothes	球	qiu2
+6	Food and shopping	咖啡	ka1fei1
+6	Food and shopping	红茶	hong2cha2
+6	Food and shopping	绿茶	lv4cha2
+6	Food and shopping	奶茶	nai3cha2
+6	Food and shopping	饭馆	fan4guan3
+6	Food and shopping	商场	shang1chang3
+6	Food and shopping	药	yao4
+6	Food and shopping	药店	yao4dian4
+6	Food and shopping	舒服	shu1fu5
+6	Food and shopping	疼	teng2
+6	Food and shopping	累	lei4
+6	Food and shopping	坏	huai4
+6	Food and shopping	错	cuo4
+6	Food and shopping	不错	bu4cuo4
+6	Food and shopping	打开	da3kai1
+6	Food and shopping	打	da3
+6	Food and shopping	让	rang4
+7	Sport and fun	运动	yun4dong4
+7	Sport and fun	跑	pao3
+7	Sport and fun	跑步	pao3bu4
+7	Sport and fun	游	you2
+7	Sport and fun	游泳	you2yong3
+7	Sport and fun	篮球	lan2qiu2
+7	Sport and fun	足球	zu2qiu2
+7	Sport and fun	踢	ti1
+7	Sport and fun	跳舞	tiao4wu3
+7	Sport and fun	爱好	ai4hao4
+7	Sport and fun	快乐	kuai4le4
+7	Sport and fun	笑	xiao4
+7	Sport and fun	上网	shang4wang3
+7	Sport and fun	网上	wang3shang4
+7	Sport and fun	动	dong4
+7	Sport and fun	快	kuai4
+7	Sport and fun	慢	man4
+7	Sport and fun	帮	bang1
+7	Sport and fun	帮忙	bang1mang2
+7	Sport and fun	一起	yi1qi3
+7	Sport and fun	门票	men2piao4
+8	At school	教	jiao1
+8	At school	教室	jiao4shi4
+8	At school	高中	gao1zhong1
+8	At school	开学	kai1xue2
+8	At school	考	kao3
+8	At school	考试	kao3shi4
+8	At school	班	ban1
+8	At school	笔	bi3
+8	At school	本子	ben3zi5
+8	At school	词	ci2
+8	At school	题	ti2
+8	At school	懂	dong3
+8	At school	记得	ji4de5
+8	At school	忘	wang4
+8	At school	意思	yi4si5
+8	At school	有意思	you3yi4si5
+8	At school	没意思	mei2yi4si5
+8	At school	不好意思	bu4hao3yi4si5
+9	Saying when	时	shi2
+9	Saying when	生日	sheng1ri4
+9	Saying when	周	zhou1
+9	Saying when	经常	jing1chang2
+9	Saying when	有时	you3shi2
+9	Saying when	已经	yi3jing1
+9	Saying when	快要	kuai4yao4
+9	Saying when	小时候	xiao3shi2hou5
+9	Saying when	从小	cong2xiao3
+9	Saying when	过年	guo4nian2
+9	Saying when	一会儿	yi1hui4r5
+9	Saying when	次	ci4
+9	Saying when	过	guo5
+9	Saying when	着	zhe5
+9	Saying when	正	zheng4
+9	Saying when	就	jiu4
+10	Little grammar words	但	dan4
+10	Little grammar words	但是	dan4shi4
+10	Little grammar words	因为	yin1wei4
+10	Little grammar words	所以	suo3yi3
+10	Little grammar words	虽然	sui1ran2
+10	Little grammar words	为什么	wei4shen2me5
+10	Little grammar words	比	bi3
+10	Little grammar words	跟	gen1
+10	Little grammar words	得	de5
+10	Little grammar words	地	de5
+10	Little grammar words	等	deng3
+10	Little grammar words	别	bie2
+10	Little grammar words	每	mei3
+10	Little grammar words	最	zui4
+10	Little grammar words	万	wan4
+10	Little grammar words	完	wan2
+10	Little grammar words	还是	hai2shi5
+10	Little grammar words	啊	a5
+10	Little grammar words	间	jian1
+10	Little grammar words	面	mian4
+11	Hopes and ways	介绍	jie4shao4
+11	Hopes and ways	准备	zhun3bei4
+11	Hopes and ways	告诉	gao4su5
+11	Hopes and ways	送	song4
+11	Hopes and ways	开始	kai1shi3
+11	Hopes and ways	希望	xi1wang4
+11	Hopes and ways	可能	ke3neng2
+11	Hopes and ways	自己	zi4ji3
+11	Hopes and ways	事情	shi4qing5
+11	Hopes and ways	这么	zhe4me5
+11	Hopes and ways	那么	na4me5
+11	Hopes and ways	这样	zhe4yang4
+11	Hopes and ways	那样	na4yang4
+11	Hopes and ways	外国	wai4guo2

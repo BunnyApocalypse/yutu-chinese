@@ -116,7 +116,7 @@ describe('the introduction', { concurrency: false }, () => {
     await click('input[name="welcome-script"][value="simplified"]');
     await click('input[name="welcome-pronunciation"][value="mainlandOnly"]');
     await tap(page, 'welcome-next');
-    assert.equal(await page.evaluate(start), 'hsk-3.0|1');
+    assert.equal(await page.evaluate(start), 'hsk-2025|1');
     await tap(page, 'welcome-back');
     await click('input[name="welcome-script"][value="traditional"]');
     await click('input[name="welcome-pronunciation"][value="taiwan"]');
