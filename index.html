@@ -1030,6 +1030,26 @@
            app on this device (syncInvite.js; the owner, 2026-11-09). One
            part shown at a time: the invitation, the new code, a code from
            another device, sync on. -->
+      <dialog id="hsk-offer-dialog" class="settings-panel anki-dialog hsk-offer" aria-labelledby="hsk-offer-title">
+        <h2 id="hsk-offer-title" data-t="hskOffer.title"></h2>
+        <p data-t="hskOffer.why"></p>
+        <p data-t="hskOffer.kept"></p>
+        <fieldset class="setting">
+          <legend data-t="hskOffer.levels"></legend>
+          <!-- One checkbox a level (hskOffer.js). -->
+          <div id="hsk-offer-levels" class="anki-choices"></div>
+        </fieldset>
+        <div class="anki-choices">
+          <label><input id="hsk-offer-first" type="checkbox" checked /> <span><span data-t="hskOffer.first"></span><br /><span class="soft" data-t="hskOffer.firstMeans"></span></span></label>
+        </div>
+        <div class="buttons">
+          <button id="hsk-offer-add" class="primary" type="button"></button>
+          <button id="hsk-offer-not-now" type="button" data-t="offer.notNow"></button>
+        </div>
+        <p id="hsk-offer-status" class="note" role="status"></p>
+        <p class="hint" data-t="hskOffer.later"></p>
+      </dialog>
+
       <dialog id="sync-invite-dialog" class="settings-panel sync-invite" aria-labelledby="sync-invite-title">
         <div id="sync-invite-start">
           <h2 id="sync-invite-title" data-t="syncInvite.title"></h2>

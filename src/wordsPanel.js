@@ -1134,6 +1134,7 @@ export function createWordsPanel(data, history, getSettings, studyDeck, practice
 
   return {
     addReadyLevels: (listId, levels) => readyDecks.addReadyLevels(listId, levels),
+    readyEntries: (listId) => dictionaryLoader.readyEntries(listId),
     noteOf: (word) => wordPage.noteOf(word),
     // The list of grammar patterns (grammarPage.js), from the menu.
     openGrammar: () => wordPage.openGrammar(),

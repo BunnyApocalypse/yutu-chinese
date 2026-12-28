@@ -6,7 +6,8 @@
 // in Italian (`it`) and German (`de`), shown to readers in that language
 // (whatsNew.js). The entries before stay in English (the owner, 2026-10-22).
 // Each line is a short sentence about what a learner will notice, not how it
-// was built. Characters in a line are written in their traditional forms
+// was built. `toldBy`: a pop-up of its own that says the same, after which
+// the entry is left out (hskOffer.js). Characters in a line are written in their traditional forms
 // (whatsNew.js marks them so).
 
 import { formatDate } from './text.js';
@@ -14,6 +15,7 @@ import { formatDate } from './text.js';
 export const CHANGES = [
   {
     id: '2026-12-28-2',
+    toldBy: 'newHskDecks',
     items: [
       'The HSK 3.0 decks now follow the syllabus of November 2025, which the new test goes by. In levels 1 to 6 most words are at another level than before, and level 1 is down from 509 words to 300. You find them under "Ready-made decks".',
       'Nothing you have learned is lost: a word you know already counts in the new decks. Decks you added from the earlier HSK 3.0 list stay as they are, now with "2021" in their name.',

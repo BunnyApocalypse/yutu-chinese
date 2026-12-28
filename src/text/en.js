@@ -1460,6 +1460,18 @@ export default {
   'whatsNew.whatsNewFeedback': 'Send feedback',
   'whatsNew.somethingNotWorkingOr': 'Something not working, or an idea?',
 
+  // The offer of the new HSK decks (hskOffer.js)
+  'hskOffer.title': 'New HSK word lists',
+  'hskOffer.why': 'The HSK has followed a new syllabus since July 2026, and many words have moved to other levels.',
+  'hskOffer.kept': 'Everything you have learned counts in the new decks too. Your earlier HSK decks stay, now with “2021” in their name.',
+  'hskOffer.levels': 'Add the new decks for your levels',
+  'hskOffer.words': { one: '{count} word', other: '{count} words' },
+  'hskOffer.first': 'Learn the new decks’ words first',
+  'hskOffer.firstMeans': 'Before the other words waiting in Learn.',
+  'hskOffer.add': { one: 'Add {count} deck', other: 'Add {count} decks' },
+  'hskOffer.later': 'You can add any level later, under “Ready-made decks”.',
+  'hskOffer.failed': 'The decks could not be added. Please try again.',
+
   // The streak pop-up (index.html)
   'streak.streakContinue': 'Continue',
   'streak.streakOff': "Don't count streaks",
