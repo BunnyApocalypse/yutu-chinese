@@ -72,7 +72,7 @@ describe('hearing a word', { concurrency: false }, () => {
     await choose(page, 'sound-select', 'auto');
     await tap(page, 'settings-close');
     await waitUntil(page, `${spoken} === '學習|xue2xi2 word'`, 'the word spoken by itself');
-    assert.deepEqual(await page.evaluate(fetched), ['w/5b66-4e60.mp3']);
+    assert.deepEqual(await page.evaluate(fetched), ['r/5b66-4e60_xue2xi2.mp3']);
   });
 
   it('speaks a Taiwan reading from the recordings of its syllables', async () => {
@@ -89,7 +89,7 @@ describe('hearing a word', { concurrency: false }, () => {
     await waitUntil(page, `document.getElementById('card-face').textContent.includes('xīngqí')`, 'the Taiwan reading');
     await tap(page, 'listen-button');
     await waitUntil(page, `${spoken} === '星期|xing1qi1 syllables'`, 'the word spoken syllable by syllable');
-    assert.deepEqual(await page.evaluate(fetched), ['s/qi2.mp3', 's/xing1.mp3', 'w/5b66-4e60.mp3']);
+    assert.deepEqual(await page.evaluate(fetched), ['r/5b66-4e60_xue2xi2.mp3', 's/qi2.mp3', 's/xing1.mp3']);
 
   });
 
@@ -126,7 +126,7 @@ describe('hearing a word', { concurrency: false }, () => {
       slider.dispatchEvent(new Event('change', { bubbles: true }));
     })()`);
     // Letting go of the slider speaks a sample: 中文, which has a recording.
-    await waitUntil(page, `${fetched}.includes('w/4e2d-6587.mp3')`, 'the sample spoken');
+    await waitUntil(page, `${fetched}.includes('r/4e2d-6587_zhong1wen2.mp3')`, 'the sample spoken');
     await tap(page, 'settings-close');
     const saved = await page.evaluate(`new Promise((resolve) => {
       const request = indexedDB.open('hanzi-trainer');
