@@ -111,8 +111,15 @@ const DATA = [
     url: 'https://github.com/antijingoist/opendyslexic',
   },
   {
+    name: 'HSK examination syllabus (中文水平考试 HSK 考试大纲), word list',
+    description: 'HSK 3.0 word list, adapted (data/wordlists/hsk/hsk-2025.tsv)',
+    version: '2025-11',
+    licenses: [{ license: { name: 'No open license; reproduction with the source named, https://www.chinesetest.cn/legal-notice' } }],
+    url: 'https://www.chinesetest.cn/syllabus',
+  },
+  {
     name: 'hsk30',
-    description: 'HSK 3.0 word list, adapted (data/wordlists/hsk/)',
+    description: 'HSK 3.0 word list of 2021, adapted (data/wordlists/hsk/)',
     version: '4ff9e3915ce87baaecd7ebe263085573a4ea3192',
     licenses: [{ license: { id: 'MIT' } }],
     url: 'https://github.com/ivankra/hsk30',

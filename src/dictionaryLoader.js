@@ -12,14 +12,17 @@ import dictionaryUrl from '../data/cedict/dictionary.tsv?url';
 // Small (the words written several ways), so it goes in with the code.
 import preferredFormsText from '../data/cedict/preferred-forms.tsv?raw';
 // The ready-made lists are separate files in the same way (data/wordlists/).
+import hsk2025Url from '../data/wordlists/hsk/hsk-2025.tsv?url';
 import hsk3Url from '../data/wordlists/hsk/hsk-3.0.tsv?url';
 import hsk2Url from '../data/wordlists/hsk/hsk-2.0.tsv?url';
 import tocflUrl from '../data/wordlists/tocfl/tocfl.tsv?url';
 import radicalsUrl from '../data/wordlists/radicals/radicals.tsv?url';
 
 // Where each ready-made list is fetched from, by the `data-list` of its row
-// in the Ready-made decks section (index.html).
-const READY_LIST_URLS = { 'hsk-3.0': hsk3Url, 'hsk-2.0': hsk2Url, tocfl: tocflUrl, radicals: radicalsUrl };
+// in the Ready-made decks section (index.html). 'hsk-3.0', the list of 2021,
+// has no row any more: devices have its decks, and it has 1,283 words the
+// new one lacks.
+const READY_LIST_URLS = { 'hsk-2025': hsk2025Url, 'hsk-3.0': hsk3Url, 'hsk-2.0': hsk2Url, tocfl: tocflUrl, radicals: radicalsUrl };
 
 // onReady(): called when the dictionary has arrived, and again when the
 // usual readings have (the add form's suggestions are shown afresh then).
@@ -41,21 +44,24 @@ export function createDictionaryLoader(onReady) {
   }
 
   // The reading a word usually has, where the dictionary has several: the
-  // first one the HSK 3.0 list gives it (the list goes from the lowest level
+  // first one the HSK 3.0 list of 2021 gives it (it goes from the lowest level
   // up, so that is the reading learned first: 行 xíng, not háng), else the
-  // TOCFL list's. By either form; filled in once both lists are fetched,
-  // which happens with the dictionary. (The dictionary itself lists a
-  // word's readings alphabetically, which says nothing of which is usual.)
+  // TOCFL list's, else that of the HSK list of 2025. By either
+  // form; filled in once the lists are fetched, which happens with the
+  // dictionary. (The dictionary itself lists a word's readings
+  // alphabetically, which says nothing of which is usual.)
   const usualReading = new Map();
-  // The words of both lists, HSK 3.0's first: what lists words looked up by
-  // pinyin the likeliest first (lookUpByPinyin). Replaced, never changed,
+  // The words of these lists, the HSK list of 2021 first (it has 只 as zhǐ
+  // before zhī, which the list of 2025 has at level 1 as a measure word):
+  // what lists words looked up by pinyin the likeliest first
+  // (lookUpByPinyin). Replaced, never changed,
   // since lookUpByPinyin keeps what it works out from it.
   let readyListWords = [];
   let usualReadingsLoading = null;
   function loadUsualReadings() {
     usualReadingsLoading =
       usualReadingsLoading ||
-      Promise.all(['hsk-3.0', 'tocfl'].map((listId) => readyEntries(listId).catch(() => [])))
+      Promise.all(['hsk-3.0', 'tocfl', 'hsk-2025'].map((listId) => readyEntries(listId).catch(() => [])))
         .then((lists) => {
           for (const entry of lists.flat()) {
             for (const form of [entry.simplified, entry.traditional]) {

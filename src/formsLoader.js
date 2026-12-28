@@ -11,6 +11,7 @@ import charactersUrl from '../data/makemeahanzi/dictionary.txt?url';
 // Each part change checked against the whole dictionary
 // (scripts/build-part-keys.js; checkPartKeys in scriptKeys.js).
 import partKeysUrl from '../data/script-keys/part-keys.tsv?url';
+import hsk2025Url from '../data/wordlists/hsk/hsk-2025.tsv?url';
 import hsk3Url from '../data/wordlists/hsk/hsk-3.0.tsv?url';
 import tocflUrl from '../data/wordlists/tocfl/tocfl.tsv?url';
 
@@ -54,13 +55,13 @@ let loading = null;
 export function loadForms() {
   loading =
     loading ||
-    Promise.all([fetchText(charactersUrl), fetchText(hsk3Url), fetchText(tocflUrl), fetchText(partKeysUrl)]).then(
-      ([charactersText, hsk, tocfl, partKeysText]) => {
+    Promise.all([fetchText(charactersUrl), fetchText(hsk3Url), fetchText(hsk2025Url), fetchText(tocflUrl), fetchText(partKeysUrl)]).then(
+      ([charactersText, hsk, hsk2025, tocfl, partKeysText]) => {
         // Without the checks file (it couldn't be read), the changes as
         // worked out, unchecked.
         const checks = partKeysText ? parsePartKeyChecks(partKeysText) : null;
         const table = createChangeTable(parseCharacters(charactersText), checks);
-        const morePairs = [...listPairs(hsk), ...listPairs(tocfl)];
+        const morePairs = [...listPairs(hsk), ...listPairs(hsk2025), ...listPairs(tocfl)];
         table.add(morePairs);
         return { table, morePairs };
       },

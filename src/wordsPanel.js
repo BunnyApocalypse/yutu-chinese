@@ -375,9 +375,9 @@ export function createWordsPanel(data, history, getSettings, studyDeck, practice
       await loadDictionary();
       await loadUsualReadings();
       const [hsk, tocfl] = await Promise.all(
-        ['hsk-3.0', 'tocfl'].map((listId) => dictionaryLoader.readyEntries(listId).catch(() => [])),
+        ['hsk-2025', 'tocfl'].map((listId) => dictionaryLoader.readyEntries(listId).catch(() => [])),
       );
-      return { 'hsk-3.0': hsk, tocfl };
+      return { 'hsk-2025': hsk, tocfl };
     },
     // "Practice" on a word's page: Free practice with that word (main.js).
     practice: (word) => practiceWord(word),

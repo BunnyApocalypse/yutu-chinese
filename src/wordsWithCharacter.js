@@ -15,7 +15,7 @@ import { isRadical } from './radicals.js';
 
 // char:   the character (either script)
 // own:    the learner's word records (getWords)
-// lists:  { 'hsk-3.0': entries, tocfl: entries } (parseReadyList in
+// lists:  { 'hsk-2025': entries, tocfl: entries } (parseReadyList in
 //         words.js), each in the list's order, which goes from the easiest
 //         level up; either may be []
 // script: the script the page is in. Traditional takes TOCFL's order first
@@ -44,7 +44,7 @@ export function wordsWithCharacter(char, { own, lists, script, except = [] }) {
     .map(({ word }) => word);
 
   const seen = new Set(ownWords.flatMap((word) => [word.traditional, word.simplified]));
-  const order = script === 'traditional' ? ['tocfl', 'hsk-3.0'] : ['hsk-3.0', 'tocfl'];
+  const order = script === 'traditional' ? ['tocfl', 'hsk-2025'] : ['hsk-2025', 'tocfl'];
   const listed = [];
   for (const listId of order) {
     for (const entry of lists[listId] || []) {

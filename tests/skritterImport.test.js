@@ -273,7 +273,7 @@ test('importing again with a list named since moves its words out of "Skritter"'
 
 test('a name is suggested where nearly all of a list’s words are one ready-made level', () => {
   const entries = [...'一二三四五六七八九十'].map((simplified, index) => ({ level: index < 9 ? '1' : '2', simplified }));
-  const levels = readyLevels([{ list: READY_MADE_LISTS.find((list) => list.id === 'hsk-3.0'), entries }]);
+  const levels = readyLevels([{ list: READY_MADE_LISTS.find((list) => list.id === 'hsk-2025'), entries }]);
   assert.equal(levels[0].name, 'HSK 1 (3.0)');
   // 9 of 10 words.
   assert.equal(suggestName(new Set('一二三四五六七八九百'), levels), 'HSK 1 (3.0)');

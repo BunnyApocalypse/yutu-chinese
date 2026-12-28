@@ -187,9 +187,9 @@ test('every form correction in the real file has the right form in the dictionar
         .filter((line) => line !== '' && !line.startsWith('#'))
         .map((line) => line.split('\t')),
     );
-  // "hsk" is both HSK lists.
+  // "hsk" is all HSK lists.
   const lists = {
-    hsk: rowsOf(['data/wordlists/hsk/hsk-3.0.tsv', 'data/wordlists/hsk/hsk-2.0.tsv']),
+    hsk: rowsOf(['data/wordlists/hsk/hsk-3.0.tsv', 'data/wordlists/hsk/hsk-2.0.tsv', 'data/wordlists/hsk/hsk-2025.tsv']),
     tocfl: rowsOf(['data/wordlists/tocfl/tocfl.tsv']),
   };
   for (const fix of fixes) {

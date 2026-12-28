@@ -21,11 +21,18 @@
 // months, so nobody takes on the whole list as one deck (the owner,
 // 2026-10-14). The list then has no deck. The radicals keep a deck of their
 // own with their two levels inside it.
+//
+// 'hsk-3.0' is the HSK 3.0 standard of 2021, no longer offered since
+// 2026-12-28: the test goes by the examination syllabus of November 2025, in
+// force since July 2026 ('hsk-2025'), which puts most words of levels 1 to 6
+// elsewhere. It stays here for the devices that have its decks. A new list goes at the end,
+// since a list's place decides the order its decks were stored with.
 export const READY_MADE_LISTS = [
-  { id: 'hsk-3.0', name: 'HSK 3.0', levels: ['1', '2', '3', '4', '5', '6', '7-9'], levelName: (level) => `HSK ${level} (3.0)` },
+  { id: 'hsk-3.0', name: 'HSK 3.0 (2021)', levels: ['1', '2', '3', '4', '5', '6', '7-9'], levelName: (level) => `HSK ${level} (3.0, 2021)` },
   { id: 'hsk-2.0', name: 'HSK 2.0', levels: ['1', '2', '3', '4', '5', '6'], levelName: (level) => `HSK ${level} (2.0)` },
   { id: 'tocfl', name: 'TOCFL', levels: ['Novice 1', 'Novice 2', '1', '2', '3', '4', '5'], levelName: (level) => `TOCFL ${level}` },
   { id: 'radicals', name: 'Radicals 部首', levels: ['Common', 'Uncommon'] },
+  { id: 'hsk-2025', name: 'HSK 3.0', levels: ['1', '2', '3', '4', '5', '6', '7-9'], levelName: (level) => `HSK ${level} (3.0)` },
 ];
 
 // The ready-made level suggested to someone starting: Taiwan's list for
@@ -39,7 +46,7 @@ export const READY_MADE_LISTS = [
 // Returns { listId, level, name }, the name as its deck is called.
 export function startingLevel({ script, pronunciation }) {
   const taiwanese = script === 'traditional' || pronunciation === 'taiwan';
-  const listId = taiwanese ? 'tocfl' : 'hsk-3.0';
+  const listId = taiwanese ? 'tocfl' : 'hsk-2025';
   const level = taiwanese ? 'Novice 1' : '1';
   const list = READY_MADE_LISTS.find((entry) => entry.id === listId);
   return { listId, level, name: list.levelName(level) };
@@ -158,6 +165,19 @@ export function flattenedReadyMadeDecks(decks, words) {
     }
   }
   return { changed, removed };
+}
+
+// The levels of the HSK 3.0 list of 2021 were called "HSK 1 (3.0)" until
+// 2026-12-28, the name the levels of the new syllabus have now. Returns the
+// stored `decks` of the old list still under that name, with "2021" in it; one
+// renamed by hand keeps its name. Doing it again changes nothing.
+export function renamedOldHskDecks(decks) {
+  const list = READY_MADE_LISTS.find(({ id }) => id === 'hsk-3.0');
+  return list.levels.flatMap((level) =>
+    decks
+      .filter((deck) => deck.id === `${list.id}/${level}` && deck.name === `HSK ${level} (3.0)`)
+      .map((deck) => ({ ...deck, name: list.levelName(level) })),
+  );
 }
 
 // Until 2026-10-13 a word from a ready-made list carried the list and level

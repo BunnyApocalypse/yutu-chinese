@@ -12,7 +12,7 @@ const entry = (level, simplified, traditional, pinyin) => ({ level, simplified, 
 const word = (traditional, simplified, pinyin, extra = {}) => ({ id: `${traditional}|${pinyin}`, traditional, simplified, pinyin, definition: '', ...extra });
 
 const LISTS = {
-  'hsk-3.0': [
+  'hsk-2025': [
     entry('1', '学生', '學生', 'xue2sheng5'),
     entry('1', '医生', '醫生', 'yi1sheng1'),
     entry('2', '生日', '生日', 'sheng1ri4'),
@@ -62,25 +62,25 @@ test('sentences and radicals of yours are not words with the character', () => {
     word('生活', '生活', 'sheng1huo2'),
     word('生', '生', 'sheng1'),
   ];
-  const found = wordsWithCharacter('活', { own, lists: { 'hsk-3.0': [], tocfl: [] }, script: 'traditional' });
+  const found = wordsWithCharacter('活', { own, lists: { 'hsk-2025': [], tocfl: [] }, script: 'traditional' });
   assert.deepEqual(found.own.map((w) => w.traditional), ['生活']);
 });
 
 test('shorter words of yours come first', () => {
   const own = [word('大學生', '大学生', 'da4xue2sheng1'), word('學生', '学生', 'xue2sheng5'), word('留學生', '留学生', 'liu2xue2sheng1')];
-  const found = wordsWithCharacter('生', { own, lists: { 'hsk-3.0': [], tocfl: [] }, script: 'traditional' });
+  const found = wordsWithCharacter('生', { own, lists: { 'hsk-2025': [], tocfl: [] }, script: 'traditional' });
   assert.deepEqual(found.own.map((w) => w.traditional), ['學生', '大學生', '留學生']);
 });
 
 test('the real lists: 先 in traditional starts with TOCFL, 祖先 still before 首先 there', () => {
   const lists = {
-    'hsk-3.0': parseReadyList(fs.readFileSync('data/wordlists/hsk/hsk-3.0.tsv', 'utf8')),
+    'hsk-2025': parseReadyList(fs.readFileSync('data/wordlists/hsk/hsk-2025.tsv', 'utf8')),
     tocfl: parseReadyList(fs.readFileSync('data/wordlists/tocfl/tocfl.tsv', 'utf8')),
   };
   const traditional = wordsWithCharacter('先', { own: [], lists, script: 'traditional', except: ['先生'] }).listed.map((e) => e.traditional);
   // Within TOCFL, level 3 (祖先) is easier than level 4 (首先).
   assert.ok(traditional.indexOf('祖先') < traditional.indexOf('首先'));
-  // In simplified, HSK's order: 首先 is HSK 3, 祖先 HSK 7-9.
+  // In simplified, HSK's order: 首先 is HSK 4, 祖先 HSK 6.
   const simplified = wordsWithCharacter('先', { own: [], lists, script: 'simplified', except: ['先生'] }).listed.map((e) => e.simplified);
   assert.ok(simplified.indexOf('首先') < simplified.indexOf('祖先'));
   // 生 has dozens, each once.

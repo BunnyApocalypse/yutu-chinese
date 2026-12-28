@@ -13,6 +13,21 @@ import { formatDate } from './text.js';
 
 export const CHANGES = [
   {
+    id: '2026-12-28-2',
+    items: [
+      'The HSK 3.0 decks now follow the syllabus of November 2025, which the new test goes by. In levels 1 to 6 most words are at another level than before, and level 1 is down from 509 words to 300. You find them under "Ready-made decks".',
+      'Nothing you have learned is lost: a word you know already counts in the new decks. Decks you added from the earlier HSK 3.0 list stay as they are, now with "2021" in their name.',
+    ],
+    it: [
+      'I mazzi HSK 3.0 seguono ora il programma di novembre 2025, su cui si basa il nuovo esame. Nei livelli da 1 a 6 la maggior parte delle parole è a un livello diverso da prima, e il livello 1 passa da 509 parole a 300. Li trovi in «Mazzi pronti».',
+      'Non perdi nulla di ciò che hai imparato: una parola che conosci conta già nei nuovi mazzi. I mazzi aggiunti dalla lista HSK 3.0 precedente restano come sono, ora con «2021» nel nome.',
+    ],
+    de: [
+      'Die Stapel zu HSK 3.0 folgen jetzt dem Lehrplan vom November 2025, nach dem sich die neue Prüfung richtet. In den Stufen 1 bis 6 stehen die meisten Wörter auf einer anderen Stufe als bisher, und Stufe 1 hat statt 509 Wörtern nur noch 300. Du findest sie unter „Fertige Stapel“.',
+      'Von dem, was du gelernt hast, geht nichts verloren: Ein Wort, das du schon kennst, zählt auch in den neuen Stapeln. Stapel aus der früheren HSK-3.0-Liste bleiben, wie sie sind, jetzt mit „2021“ im Namen.',
+    ],
+  },
+  {
     id: '2026-12-28',
     items: [
       'More than 1,000 words and their example sentences, most of them from HSK 1 to 3, are now spoken by 查荣, a native speaker from Inner Mongolia, along with 147 more syllables. Tap the loudspeaker beside an example sentence to hear it.',

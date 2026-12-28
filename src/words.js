@@ -463,7 +463,7 @@ export function levelsOfReadyList(entries, existing) {
 // with no reading is a radical of its own (see radicals.js).
 export const entryId = (entry) => (entry.pinyin === '' ? radicalId(entry.traditional) : wordId(entry));
 
-// The ID of the deck for one level of a ready-made list ('hsk-3.0/1'), or,
+// The ID of the deck for one level of a ready-made list ('hsk-2025/1'), or,
 // given a group as parseReadyList reads it ("03 Education 教育"), for that
 // group inside the level: 'tocfl/1/03'. A word from the list carries the ID
 // of its group, or of its level if it is in no group, in its `decks` field

@@ -37,7 +37,7 @@ On a phone or tablet, choose "Install app" or "Add to Home Screen" from the brow
 ### Words and decks
 
 - **Add your own words**, filled in from the built-in dictionary, or whole lists from a file.
-- **Ready-made lists:** HSK 3.0, HSK 2.0, TOCFL and the 214 Kangxi radicals.
+- **Ready-made lists:** HSK 3.0 (syllabus of November 2025), HSK 2.0, TOCFL and the 214 Kangxi radicals.
 - **Decks and sub-decks.** A word can be in several decks and keeps one schedule.
 - **A page for every word:** how its characters are built, tips for remembering them, an example sentence, and its cards.
 - **Recordings** of native speakers for most words.
@@ -134,7 +134,7 @@ It is built on the work of others, each under its own license (each data folder 
 - **Dictionary and tones:** [CC-CEDICT](https://cc-cedict.org/wiki/) (`data/cedict/`), CC BY-SA 4.0.
 - **Recordings:** [audio-cmn](https://github.com/hugolpz/audio-cmn) (`data/audio-cmn/`), CC BY-SA.
 - **Learning notes, example sentences and character tips** (`data/notes/`, `data/character-tips/`): written for this app by an AI model (Anthropic's Claude), CC BY-SA 4.0. Not all have been checked by a fluent speaker; the app says which have.
-- **Word lists:** HSK from [ivankra/hsk30](https://github.com/ivankra/hsk30) and [glxxyz/hskhsk.com](https://github.com/glxxyz/hskhsk.com) (MIT); TOCFL from the list published by Taiwan's Steering Committee for the Test of Proficiency-Huayu, which states no license; the Kangxi radicals from Unicode's CJKRadicals.txt (`data/wordlists/`).
+- **Word lists:** HSK 3.0 from the test's syllabus of November 2025 (source: [www.chinesetest.cn](https://www.chinesetest.cn/syllabus), no open license), its list of 2021 from [ivankra/hsk30](https://github.com/ivankra/hsk30) and HSK 2.0 from [glxxyz/hskhsk.com](https://github.com/glxxyz/hskhsk.com) (MIT); TOCFL from the list published by Taiwan's Steering Committee for the Test of Proficiency-Huayu, which states no license; the Kangxi radicals from Unicode's CJKRadicals.txt (`data/wordlists/`).
 - **The OpenDyslexic font** (`public/fonts/opendyslexic/`): SIL Open Font License 1.1, kept as separate font files.
 - **Libraries:** [Hanzi Writer](https://github.com/chanind/hanzi-writer), [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs), [sql.js](https://github.com/sql-js/sql.js) and [fzstd](https://github.com/101arrowz/fzstd) (reading Anki files), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) and [jsQR](https://github.com/cozmo/jsQR) (Apache 2.0) for the sync code's QR code.
 

@@ -92,7 +92,7 @@ function element(tag, className, text) {
 // showCards(word):    fills in the part of the page that has the word's
 //                     cards and which of them are suspended
 // readyLists():       a promise for the HSK 3.0 and TOCFL lists, read
-//                     ({ 'hsk-3.0': entries, tocfl: entries }, each [] if it
+//                     ({ 'hsk-2025': entries, tocfl: entries }, each [] if it
 //                     could not be had), for the words a character is used in
 //
 // Returns { open(word), openText(characters), openEntry(entry) }.

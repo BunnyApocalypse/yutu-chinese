@@ -29,9 +29,9 @@ export function parseReadingFixes(text) {
 
 // True if the word is in a deck of the list `listId` ('hsk-3.0'): the list
 // itself, one of its levels or a group inside one (see listTag in words.js).
-// 'hsk' stands for both HSK lists.
+// 'hsk' stands for all HSK lists.
 const inList = (word, listId) => {
-  const lists = listId === 'hsk' ? ['hsk-3.0', 'hsk-2.0'] : [listId];
+  const lists = listId === 'hsk' ? ['hsk-3.0', 'hsk-2.0', 'hsk-2025'] : [listId];
   return (word.decks || []).some((deck) => lists.some((list) => deck === list || deck.startsWith(`${list}/`)));
 };
 
