@@ -29,7 +29,7 @@ const OWN = 'data/audio-yutu';
 const TARGET = 'public/audio';
 // Raise this when the script changes what it writes, or existing copies
 // will not be made again.
-const AUDIO_VERSION = 8;
+const AUDIO_VERSION = 9;
 
 // Syllable recordings that are faulty in the source, each replaced by the
 // recording of a one-character word saying exactly that syllable (the other
@@ -128,9 +128,14 @@ const ownSentences = fs.existsSync(`${OWN}/sentences`)
   ? fs.readdirSync(`${OWN}/sentences`).filter((name) => name.endsWith('.mp3')).sort()
   : [];
 
+// Words and sentences of our own that were read again after the first reading
+// was already in the app (its files in data/audio-yutu, without .mp3).
+const READ_AGAIN = { words: ['读_du2'], sentences: ['请读一下这个字'] };
+
 const indexFile = `${TARGET}/index.json`;
-// `replaced`: the syllables whose file is not audio-cmn's own (ours, or a
-// word saying it). A device keeps every recording it has played, so when
+// `replaced`: the files under audio/ (without .mp3) that say something else
+// than they once did: the syllables whose file is not audio-cmn's own (ours,
+// or a word saying it), and what was read again. A device keeps every recording it has played, so when
 // `version` changes the app fetches these again if it has them (speech.js).
 const index = {
   version: AUDIO_VERSION,
@@ -138,10 +143,15 @@ const index = {
   syllables: syllables.map(itemOf).sort(),
   readings: ownWords.map((name) => readingKey(ownWord(name).simplified, ownWord(name).pinyin)),
   sentences: ownSentences.map((name) => sentenceKey(path.basename(name, '.mp3'))),
-  replaced: syllables
-    .map(itemOf)
-    .filter((item) => REPLACED_SYLLABLES[item] || fs.existsSync(`${OWN}/syllables/${item}.mp3`))
-    .sort(),
+  replaced: [
+    ...syllables
+      .map(itemOf)
+      .filter((item) => REPLACED_SYLLABLES[item] || fs.existsSync(`${OWN}/syllables/${item}.mp3`))
+      .sort()
+      .map((item) => `s/${item}`),
+    ...READ_AGAIN.words.map((name) => `r/${readingFileName(ownWord(name).simplified, ownWord(name).pinyin)}`),
+    ...READ_AGAIN.sentences.map(sentenceFileName),
+  ],
 };
 
 function isUpToDate() {
