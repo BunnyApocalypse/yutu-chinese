@@ -23,3 +23,5 @@ Read again on 2026-12-25 by Claude agents, all 2,157 beside the sources: 69 corr
 ## License
 
 Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), <https://creativecommons.org/licenses/by-sa/4.0/>. Credit: the 玉兔中文 (Yutu Chinese) contributors. The origin sentences draw on Wiktionary (<https://en.wiktionary.org>), whose text is available under CC BY-SA, and the tips on Make Me a Hanzi's dictionary (LGPL). They are not covered by the GPL that applies to the app's code, and are kept as separate data files.
+
+On 2026-12-28, 77 more tips, for the characters of the words new on the HSK 3.0 list of November 2025, in both scripts (judged once, then settled).
