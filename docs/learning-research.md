@@ -64,6 +64,23 @@ Three things follow, and they matter more than any single paper below:
 - **Streaks.** The evidence on streaks is almost all Duolingo's own, and correlational (learners with a 7-day streak are more likely to come back; checked). Duolingo also reports that allowing a missed day or two raised daily use slightly. Keeping streaks off-switchable and never mean is the careful position.
 - **Learn's from-memory step comes straight after the outline.** Recall right after seeing an answer is easy and does little; recall after a short gap is harder and helps more (the retrieval effort hypothesis, Pyc and Rawson 2009; from memory). The new cards' 1- and 10-minute steps in Review supply that gap, so this matters little.
 
+## Grammar (2026-12-28)
+
+Four papers fetched by the owner and read in full, for the grammar supplement on the roadmap (`docs/history.md`, "Grammar patterns"). **None of them studied Chinese:** the languages were English, Spanish, French, Japanese and an invented one, mostly verb forms and word order. What follows for Chinese patterns is by analogy. Effect sizes (d) in this field: about 0.4 small, 0.7 medium, 1.0 large.
+
+- **Explaining a rule helps** (Spada and Tomita 2010, 41 studies of English). Teaching with an explanation did better than teaching without one, for complex forms (0.88 against 0.39) and simple ones (0.73 against 0.33), still so at the first later test, and also when learners used the grammar freely (few studies there). None had more than 10 hours of teaching, which may be too short for learning without explanations to show.
+- **Understanding and producing both work** (Shintani, Li and Ellis 2013, 35 experiments). Understanding practice was better at first for understanding (1.09), a lead mostly gone after a week (0.25, not significant); producing practice was slightly better later for producing (0.21). The first lead came only from exercises where the sentence can't be understood without attending to the grammar (2.14); other understanding exercises did a little worse than producing (-0.28). The authors suggest understanding first, for new grammar, and say this is not tested.
+- **Mixing similar patterns beats one at a time** (Nakata and Suzuki 2019, 115 Japanese students who had met the forms before). Fifty gapped sentences with a translation, four choices, and the answer with its rule shown after each. Mixed practice had more mistakes on the day (77% right against 87%), no reliable difference right after, and a better result a week later (0.64). The learners did not notice the advantage. One at a time and then mixed came between the two, not reliably different from either. One session, tested only by judging sentences, and mixing also spaced the practice out, so the two can't be told apart.
+- **No special spacing for grammar** (Suzuki 2017, 60 students, an invented language, spoken answers). Sessions 3.3 days apart beat 7 days apart, a week and four weeks later (0.49 to 0.60). Two earlier studies with written exercises, as it reports them, found the longer gap better. Its explanation: a gap so long that the rule is forgotten wastes the next session.
+
+**What it means for the app** (Claude's reading; the owner has not decided on it):
+
+1. A pattern's page explains the rule in a few lines, and the rule is shown again after an answer.
+2. A plain reading card is weak grammar practice where the sentence is understood without the pattern. Better sentences are those whose meaning turns on it (他八点就来了 against 他八点才来).
+3. Choosing between similar patterns (就 or 才, 了 or 过) is the exercise with the most direct support, so it should come early. Each pattern is met by itself first, then mixed.
+4. Practice of one pattern goes into Review among everything else, not in a block of its own.
+5. FSRS schedules the sentences as it does any card.
+
 ## Recommendations and the owner's decisions
 
 Gone through with the owner on 2026-12-11, after three more measurements on the backup of 2026-12-04 (counts only; `local/learning-research/`).
@@ -90,5 +107,7 @@ Gone through with the owner on 2026-12-11, after three more measurements on the 
 ## Papers read in full, and what is still unread
 
 **Read in full (2026-12-11):** Dunlosky and Rawson 2012; Rawson and Dunlosky 2013; Wang and Thomas 1992; Kuo and Hooper 2004 (these four fetched by the owner); Lu, Ostrow and Heffernan 2019 (open access). What reading them changed: self-grading of the meaning card is a smaller worry than the abstracts suggested; the mnemonic studies tested meanings, not writing, and Kuo and Hooper's self-made mnemonics cost three to four times the time; "Save Your Strokes" was one session of copying, so it says little against spaced writing from memory; and relearning over later sessions outweighs the details of the first one.
+
+**Read in full (2026-12-28), on grammar:** Spada and Tomita 2010 (*Language Learning* 60:263); Shintani, Li and Ellis 2013 (*Language Learning* 63:296); Suzuki 2017 (*Language Learning* 67:512); Nakata and Suzuki 2019 (*Modern Language Journal* 103:629). Without their online appendices.
 
 **Still at abstract or summary level**, if any becomes important: Guan and others 2011 (open, Perfetti lab), Pelzl and others 2019 (open, NSF repository), Mondria and Wiersma 2004, Webb 2009, Grimaldi and Karpicke 2012 (open, Purdue), Rawson and Dunlosky 2011 (the criterion of three recalls). No study of a word's other cards answered the same day priming each other in spaced-repetition data was found; that question is best answered from the app's own data (recommendation 2).
