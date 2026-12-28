@@ -13,6 +13,18 @@ import { formatDate } from './text.js';
 
 export const CHANGES = [
   {
+    id: '2026-12-28',
+    items: [
+      'More than 1,000 words and their example sentences, most of them from HSK 1 to 3, are now spoken by 查荣, a native speaker from Inner Mongolia, along with 147 more syllables. Tap the loudspeaker beside an example sentence to hear it.',
+    ],
+    it: [
+      'Più di 1.000 parole con le loro frasi d\'esempio, quasi tutte dei livelli HSK da 1 a 3, sono ora lette da 查荣, madrelingua della Mongolia Interna, insieme ad altre 147 sillabe. Tocca l\'altoparlante accanto a una frase d\'esempio per ascoltarla.',
+    ],
+    de: [
+      'Über 1.000 Wörter und ihre Beispielsätze, die meisten aus HSK 1 bis 3, werden jetzt von 查荣 gesprochen, einer Person aus der Inneren Mongolei mit Chinesisch als Muttersprache, dazu 147 weitere Silben. Tippe auf den Lautsprecher neben einem Beispielsatz, um ihn zu hören.',
+    ],
+  },
+  {
     id: '2026-12-27',
     items: [
       'Syncing and combining backups are more reliable: a review can no longer go missing when the connection drops at the wrong moment, removed words stay removed, and corrected words are no longer doubled or lost.',
