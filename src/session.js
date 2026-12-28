@@ -140,7 +140,7 @@ export function lastReviewOf(card) {
 // been through the Learn tab (which sets its `learnedAt`), or has any studied
 // card (words from before there was a Learn tab). Only learned words are
 // reviewed.
-function isLearned(word, studiedCards) {
+export function isLearned(word, studiedCards) {
   return word.learnedAt !== undefined || studiedCards.length > 0;
 }
 

@@ -1413,6 +1413,18 @@ export default {
   'whatsNew.whatsNewFeedback': 'Invia un commento',
   'whatsNew.somethingNotWorkingOr': "Qualcosa non funziona, o hai un'idea?",
 
+  // The offer of the new HSK decks (hskOffer.js)
+  'hskOffer.title': 'Nuove liste di parole HSK',
+  'hskOffer.why': 'Da luglio 2026 l’HSK segue un nuovo programma, e molte parole sono passate ad altri livelli.',
+  'hskOffer.kept': 'Tutto ciò che hai imparato conta anche nei nuovi mazzi. I tuoi mazzi HSK precedenti restano, ora con «2021» nel nome.',
+  'hskOffer.levels': 'Aggiungi i nuovi mazzi dei tuoi livelli',
+  'hskOffer.words': { one: '{count} parola', other: '{count} parole' },
+  'hskOffer.first': 'Impara prima le parole dei nuovi mazzi',
+  'hskOffer.firstMeans': 'Prima delle altre parole in attesa in Impara.',
+  'hskOffer.add': { one: 'Aggiungi {count} mazzo', other: 'Aggiungi {count} mazzi' },
+  'hskOffer.later': 'Puoi aggiungere altri livelli più tardi, in «Mazzi pronti».',
+  'hskOffer.failed': 'Non è stato possibile aggiungere i mazzi. Riprova.',
+
   // The streak pop-up (index.html)
   'streak.streakContinue': 'Continua',
   'streak.streakOff': 'Non contare le serie',

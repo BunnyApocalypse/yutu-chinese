@@ -2853,6 +2853,19 @@ button.slot {
   margin-block-start: var(--space-small);
 }
 
+.hsk-offer .soft {
+  color: var(--text-soft);
+  font-size: var(--size-small);
+}
+
+.hsk-offer input[type='checkbox'] {
+  flex: none;
+}
+
+.hsk-offer > .hint {
+  margin: var(--space-medium) 0 0;
+}
+
 .sync-invite-buttons {
   display: flex;
   flex-direction: column;

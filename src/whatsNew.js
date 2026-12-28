@@ -40,7 +40,7 @@ function markAllSeen() {
 }
 
 // openFeedback: opens "Send feedback", from the line at the pop-up's bottom.
-// Returns { openIfNew(isFirstUse), openAll() }.
+// Returns { openIfNew(isFirstUse, told), openAll() }.
 export function createWhatsNew(openFeedback) {
   const dialog = byId('whats-new-dialog');
   const intro = byId('whats-new-intro');
@@ -92,14 +92,19 @@ export function createWhatsNew(openFeedback) {
   return {
     // Called once the app has started. On the very first use (before the
     // introduction) nothing is new: everything is marked as seen.
-    openIfNew(isFirstUse) {
+    //
+    // told: what a pop-up just before this one already said (`toldBy` of an
+    // entry): those entries are left out, and with no others nothing opens.
+    openIfNew(isFirstUse, told = []) {
       if (isFirstUse) {
         markAllSeen();
         return;
       }
-      const entries = changesSince(CHANGES, readSeen());
+      const entries = changesSince(CHANGES, readSeen()).filter((entry) => !told.includes(entry.toldBy));
       if (entries.length > 0) {
         show(entries, true);
+      } else {
+        markAllSeen();
       }
     },
     openAll() {

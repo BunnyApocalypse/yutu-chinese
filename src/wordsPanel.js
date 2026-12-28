@@ -1115,6 +1115,7 @@ export function createWordsPanel(data, history, getSettings, studyDeck, practice
 
   return {
     addReadyLevels: (listId, levels) => readyDecks.addReadyLevels(listId, levels),
+    readyEntries: (listId) => dictionaryLoader.readyEntries(listId),
     noteOf: (word) => wordPage.noteOf(word),
     // Adds a sentence to a deck (addSentenceForm.js), for the setting
     // addExampleSentences (main.js).

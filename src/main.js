@@ -49,6 +49,7 @@ import { setUpTesterSettings } from './testerSettings.js';
 import { createSyncControl } from './syncControl.js';
 import { createSyncPanel } from './syncPanel.js';
 import { createSyncInvite } from './syncInvite.js';
+import { createHskOffer } from './hskOffer.js';
 import { createSyncNote } from './syncNote.js';
 import { takeCodeFromLink } from './syncCodeView.js';
 import { startSyncTiming, syncIsLate } from './syncTiming.js';
@@ -1381,6 +1382,7 @@ async function startUp() {
   syncPanel = await createSyncPanel(syncControl);
   // Sync offered once to someone already using the app (syncInvite.js).
   syncInvite = createSyncInvite(syncControl);
+  const hskOffer = createHskOffer({ data: studyData, settings, wordsPanel });
   // The quiet line on the start and end of Review and the end of Learn.
   syncNote = createSyncNote(syncControl);
   // Syncing by itself (syncTiming.js), never while a character is being
@@ -1578,12 +1580,20 @@ async function startUp() {
       syncPanel.offerJoin(linkCode);
     }
   }
-  // Sync offered once to someone already using the app, then what changed
-  // since the app was last opened here, so that the two never open on top
+  // Sync offered once to someone already using the app, then the new HSK
+  // decks to someone with the old ones (hskOffer.js), then what changed
+  // since the app was last opened here, so that they never open on top
   // of each other. Before the screen is shown, so that its tip waits for
   // them to be closed (tips.js). Not with a sync link: Settings is open.
   const invited = linkCode ? Promise.resolve() : syncInvite.openIfNew(firstUse);
-  invited.then(() => whatsNew.openIfNew(firstUse));
+  invited
+    .then(() => !linkCode && hskOffer.openIfNew(firstUse))
+    .then(async (offered) => {
+      if (offered) {
+        await setMode(mode); // the screen under it, with the decks added
+      }
+      whatsNew.openIfNew(firstUse, offered ? ['newHskDecks'] : []);
+    });
   // Syncing failing too long: from now on, after What's new, which it
   // doesn't go over.
   syncLate = syncLateMessage;

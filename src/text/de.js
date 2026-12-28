@@ -1415,6 +1415,18 @@ export default {
   'whatsNew.whatsNewFeedback': 'Feedback senden',
   'whatsNew.somethingNotWorkingOr': 'Etwas funktioniert nicht, oder du hast eine Idee?',
 
+  // The offer of the new HSK decks (hskOffer.js)
+  'hskOffer.title': 'Neue HSK-Wortlisten',
+  'hskOffer.why': 'Seit Juli 2026 gilt für den HSK ein neuer Lehrplan, und viele Wörter stehen jetzt auf anderen Stufen.',
+  'hskOffer.kept': 'Alles, was du gelernt hast, zählt auch in den neuen Stapeln. Deine bisherigen HSK-Stapel bleiben, jetzt mit „2021“ im Namen.',
+  'hskOffer.levels': 'Die neuen Stapel für deine Stufen hinzufügen',
+  'hskOffer.words': { one: '{count} Wort', other: '{count} Wörter' },
+  'hskOffer.first': 'Zuerst die Wörter der neuen Stapel lernen',
+  'hskOffer.firstMeans': 'Vor den anderen Wörtern, die in Lernen warten.',
+  'hskOffer.add': { one: '{count} Stapel hinzufügen', other: '{count} Stapel hinzufügen' },
+  'hskOffer.later': 'Weitere Stufen kannst du später unter „Fertige Stapel“ hinzufügen.',
+  'hskOffer.failed': 'Die Stapel konnten nicht hinzugefügt werden. Bitte versuche es noch einmal.',
+
   // The streak pop-up (index.html)
   'streak.streakContinue': 'Weiter',
   'streak.streakOff': 'Serien nicht zählen',
