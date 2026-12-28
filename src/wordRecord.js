@@ -50,6 +50,8 @@ export const WORD_FIELDS = {
 
   // 'sentence' or 'radical'; none for a word.
   kind: { role: 'kept', combine: 'withRecord' },
+  // For a grammar pattern's card (a sentence): the pattern's ID (grammar.js).
+  pattern: { role: 'kept', combine: 'withRecord' },
   // Its place in the queue of new words, lowest first; may be negative.
   order: { role: 'kept', combine: 'withRecord' },
   addedAt: { role: 'kept', combine: 'withRecord' },

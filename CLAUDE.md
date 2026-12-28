@@ -22,7 +22,7 @@ The owner would not use the app without these:
 
 - App code: GPL-3.0-only (`LICENSE`).
 - Stroke data (`data/animcjk/`, `hanzi-writer-data`): Arphic Public License, GPL-incompatible. Kept as separate data files the app loads; never paste it into source or relicense it.
-- `data/cedict/` (dictionary, tone table): CC BY-SA 4.0.
+- `data/cedict/` (dictionary, tone table) and `data/grammar/`: CC BY-SA 4.0.
 - `public/fonts/opendyslexic/` (the OpenDyslexic font, a setting): SIL Open Font License 1.1, which the FSF counts as GPL-incompatible; kept as separate font files like the stroke data.
 - New dependencies must be GPL-compatible (MIT, BSD, Apache-2.0, LGPL, GPL). New data or code keeps its license in its own folder with a README (source and license), and gets a line in "Credits and licenses" (`credits-dialog` in `index.html`).
 
@@ -82,6 +82,7 @@ Each area's file in `docs/` (index `docs/README.md`) has the names in the code, 
 - Syncing between devices, the sync server: `docs/sync.md`
 - Dependencies, updates, Dependabot, the SBOM, the deploy's actions: `docs/supply-chain.md`
 - The word page, sentences, sound: `docs/word-page.md`
+- Grammar patterns and their cards: `docs/grammar.md`
 - Writing a character (raw input, shortcuts, the frame, stroke orders, gestures): `docs/writing.md`
 - **Before touching the study area, `src/quiz.js`, `src/wordFlow.js`, Hanzi Writer, or anything that changes heights on the review screen: `docs/pitfalls.md`**
 - Service worker, offline packs, the two deployed copies: `docs/offline.md`
@@ -97,7 +98,7 @@ Each area's file in `docs/` (index `docs/README.md`) has the names in the code, 
 
 ## Rules that cut across the code
 
-- **IDs are the same on every device.** A word's ID is `<traditional>|<pinyin>` (a sentence `<traditional>|sentence`, a radical `<traditional>|radical`); review IDs are random (`randomId()` in `src/db.js`; `crypto.randomUUID()` fails on the LAN address), except reviews brought over from Anki or Skritter, named after their own (`anki-…`, `docs/anki.md`; `skritter-…`, `docs/skritter.md`) so a second import adds nothing. Never auto-incrementing keys.
+- **IDs are the same on every device.** A word's ID is `<traditional>|<pinyin>` (a sentence `<traditional>|sentence`, a grammar pattern's card `<traditional>|pattern`, a radical `<traditional>|radical`); review IDs are random (`randomId()` in `src/db.js`; `crypto.randomUUID()` fails on the LAN address), except reviews brought over from Anki or Skritter, named after their own (`anki-…`, `docs/anki.md`; `skritter-…`, `docs/skritter.md`) so a second import adds nothing. Never auto-incrementing keys.
 - **Every review is logged and never deleted**, and never changed except when corrected in the same sitting of Review (looking back, `docs/cards.md`); what an answer saves is built in `src/studyLog.js`, nowhere else; cards can be rebuilt from reviews (`replay` in `src/scheduler.js`). Removing a word deletes its cards, never its reviews, and leaves a mark in `removed`.
 - **`changedAt` is stamped by `src/db.js`'s saving functions, never by callers**; a change the app makes by itself to old records passes `{ stamp: false }`. Compare records without it (`changedFields`, `withoutBookkeeping` in `src/wordRecord.js`).
 - **Every field of a word record is declared in `src/wordRecord.js`**: whether the pop-up panel's form owns it or editing carries it over, and how combining devices treats it. A new field gets its line there; `tests/wordRecord.test.js` fails for a field not declared.

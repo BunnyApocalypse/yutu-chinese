@@ -1,0 +1,383 @@
+[
+  {
+    "id": "ba",
+    "title": {
+      "traditional": "把",
+      "simplified": "把"
+    },
+    "meaning": "what you do to something",
+    "level": "TBCL level 3",
+    "words": [
+      "把|ba3"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "把",
+          "simplified": "把",
+          "key": true
+        },
+        {
+          "traditional": "thing",
+          "simplified": "thing"
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "result",
+          "simplified": "result"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "Use 把 to say what someone does to a particular thing and what becomes of it: it ends up somewhere, or it is finished, changed or gone.",
+        "simplified": "Use 把 to say what someone does to a particular thing and what becomes of it: it ends up somewhere, or it is finished, changed or gone."
+      },
+      {
+        "traditional": "The thing moves in front of the verb. The verb needs something after it, usually the result: 在桌子上, 好, 了.",
+        "simplified": "The thing moves in front of the verb. The verb needs something after it, usually the result: 在桌子上, 好, 了."
+      },
+      {
+        "traditional": "沒 and 不 go before 把.",
+        "simplified": "没 and 不 go before 把."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "我*把*書放在桌子上。",
+        "simplified": "我*把*书放在桌子上。",
+        "pinyin": "Wǒ bǎ shū fàng zài zhuōzi shàng.",
+        "english": "I put the book on the table.",
+        "source": "TBCL 197"
+      },
+      {
+        "traditional": "他*把*菜洗好了。",
+        "simplified": "他*把*菜洗好了。",
+        "pinyin": "Tā bǎ cài xǐ hǎo le.",
+        "english": "He has finished washing the vegetables.",
+        "source": "TBCL 196"
+      },
+      {
+        "traditional": "請你*把*車開到停車場。",
+        "simplified": "请你*把*车开到停车场。",
+        "pinyin": "Qǐng nǐ bǎ chē kāi dào tíngchēchǎng.",
+        "english": "Please drive the car to the parking lot.",
+        "source": "TBCL 194"
+      },
+      {
+        "traditional": "我沒*把*門關上。",
+        "simplified": "我没*把*门关上。",
+        "pinyin": "Wǒ méi bǎ mén guān shàng.",
+        "english": "I didn’t close the door.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我把書放。",
+          "simplified": "我把书放。"
+        },
+        "right": {
+          "traditional": "我把書放在桌子上。",
+          "simplified": "我把书放在桌子上。"
+        },
+        "why": {
+          "traditional": "Say where the book ends up.",
+          "simplified": "Say where the book ends up."
+        }
+      },
+      {
+        "wrong": {
+          "traditional": "我把他喜歡。",
+          "simplified": "我把他喜欢。"
+        },
+        "right": {
+          "traditional": "我喜歡他。",
+          "simplified": "我喜欢他。"
+        },
+        "why": {
+          "traditional": "Liking someone does nothing to them, so there is no 把.",
+          "simplified": "Liking someone does nothing to them, so there is no 把."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "traditional": "被",
+        "simplified": "被",
+        "why": {
+          "traditional": "what happens to someone or something",
+          "simplified": "what happens to someone or something"
+        }
+      }
+    ]
+  },
+  {
+    "id": "jiu-cai",
+    "title": {
+      "traditional": "就 / 才",
+      "simplified": "就 / 才"
+    },
+    "meaning": "sooner or later than expected",
+    "level": "TBCL levels 2 and 3",
+    "words": [
+      "就|jiu4",
+      "才|cai2"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "time",
+          "simplified": "time"
+        },
+        {
+          "traditional": "就",
+          "simplified": "就",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "了",
+          "simplified": "了"
+        }
+      ],
+      [
+        {
+          "traditional": "time",
+          "simplified": "time"
+        },
+        {
+          "traditional": "才",
+          "simplified": "才",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "Both go after the time and before the verb. The time can be the same: 就 says it is early or quick, 才 says it is late or slow.",
+        "simplified": "Both go after the time and before the verb. The time can be the same: 就 says it is early or quick, 才 says it is late or slow."
+      },
+      {
+        "traditional": "About the past, 就 usually has 了 at the end, and 才 usually does not.",
+        "simplified": "About the past, 就 usually has 了 at the end, and 才 usually does not."
+      },
+      {
+        "traditional": "After a condition, 就 says “then”, and 才 says “only then”.",
+        "simplified": "After a condition, 就 says “then”, and 才 says “only then”."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "他八點*就*起床了。",
+        "simplified": "他八点*就*起床了。",
+        "pinyin": "Tā bā diǎn jiù qǐchuáng le.",
+        "english": "He was already up at eight.",
+        "source": "note 就"
+      },
+      {
+        "traditional": "他八點*才*起床。",
+        "simplified": "他八点*才*起床。",
+        "pinyin": "Tā bā diǎn cái qǐchuáng.",
+        "english": "He didn’t get up until eight.",
+        "source": "new"
+      },
+      {
+        "traditional": "你回到家*就*給我打電話。",
+        "simplified": "你回到家*就*给我打电话。",
+        "pinyin": "Nǐ huí dào jiā jiù gěi wǒ dǎ diànhuà.",
+        "english": "Call me as soon as you get home.",
+        "source": "TBCL 31"
+      },
+      {
+        "traditional": "學語言要多練習，*才*能學得好。",
+        "simplified": "学语言要多练习，*才*能学得好。",
+        "pinyin": "Xué yǔyán yào duō liànxí, cái néng xué de hǎo.",
+        "english": "You only learn a language well if you practice a lot.",
+        "source": "TBCL 172"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "他八點才起床了。",
+          "simplified": "他八点才起床了。"
+        },
+        "right": {
+          "traditional": "他八點才起床。",
+          "simplified": "他八点才起床。"
+        },
+        "why": {
+          "traditional": "With 才 for “not until”, leave out 了.",
+          "simplified": "With 才 for “not until”, leave out 了."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "traditional": "才",
+        "simplified": "才",
+        "why": {
+          "traditional": "also “only” before a number: 才十一歲",
+          "simplified": "also “only” before a number: 才十一岁"
+        }
+      }
+    ],
+    "practice": {
+      "choices": [
+        "就",
+        "才"
+      ],
+      "cards": [
+        {
+          "example": 0,
+          "answer": "就",
+          "rule": "就: earlier than expected.",
+          "compare": 1
+        },
+        {
+          "example": 1,
+          "answer": "才",
+          "rule": "才: later than expected.",
+          "compare": 0
+        },
+        {
+          "example": 2,
+          "answer": "就",
+          "rule": "就: “then”."
+        },
+        {
+          "example": 3,
+          "answer": "才",
+          "rule": "才: “only then”."
+        }
+      ]
+    }
+  },
+  {
+    "id": "suiran",
+    "title": {
+      "traditional": "雖然…但是",
+      "simplified": "虽然…但是"
+    },
+    "meaning": "although …",
+    "level": "TBCL level 2",
+    "words": [
+      "雖然|sui1ran2",
+      "但是|dan4shi4",
+      "可是|ke3shi4",
+      "但|dan4"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "雖然",
+          "simplified": "虽然",
+          "key": true
+        },
+        {
+          "traditional": "A",
+          "simplified": "A"
+        },
+        {
+          "traditional": "，",
+          "simplified": "，"
+        },
+        {
+          "traditional": "但是",
+          "simplified": "但是",
+          "key": true
+        },
+        {
+          "traditional": "B",
+          "simplified": "B"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "English says “although” or “but”. Chinese usually says both: 雖然 in the first half, 但是 or 可是 in the second.",
+        "simplified": "English says “although” or “but”. Chinese usually says both: 虽然 in the first half, 但是 or 可是 in the second."
+      },
+      {
+        "traditional": "When both halves are about the same person, 雖然 can also come after that person: 她雖然年紀小…",
+        "simplified": "When both halves are about the same person, 虽然 can also come after that person: 她虽然年纪小…"
+      },
+      {
+        "traditional": "You can leave out 雖然 and keep 但是. The other way round, the second half needs a word such as 還是 or 仍.",
+        "simplified": "You can leave out 虽然 and keep 但是. The other way round, the second half needs a word such as 还是 or 仍."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "*雖然*很累，*但是*我很開心。",
+        "simplified": "*虽然*很累，*但是*我很开心。",
+        "pinyin": "Suīrán hěn lèi, dànshì wǒ hěn kāixīn.",
+        "english": "Although I’m tired, I’m very happy.",
+        "source": "note 虽然"
+      },
+      {
+        "traditional": "*雖然*他不是很有錢，*可是*他很快樂。",
+        "simplified": "*虽然*他不是很有钱，*可是*他很快乐。",
+        "pinyin": "Suīrán tā bù shì hěn yǒu qián, kěshì tā hěn kuàilè.",
+        "english": "Although he isn’t very rich, he is happy.",
+        "source": "TBCL 45"
+      },
+      {
+        "traditional": "她*雖然*年紀小，*但*很懂事。",
+        "simplified": "她*虽然*年纪小，*但*很懂事。",
+        "pinyin": "Tā suīrán niánjì xiǎo, dàn hěn dǒngshì.",
+        "english": "Although she is young, she is very sensible.",
+        "source": "note 懂事"
+      },
+      {
+        "traditional": "這個箱子很大，*但是*裡面的東西很輕。",
+        "simplified": "这个箱子很大，*但是*里面的东西很轻。",
+        "pinyin": "Zhège xiāngzi hěn dà, dànshì lǐmiàn de dōngxi hěn qīng.",
+        "english": "This box is big, but what is in it is light.",
+        "source": "TBCL 28"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "雖然很累，我很開心。",
+          "simplified": "虽然很累，我很开心。"
+        },
+        "right": {
+          "traditional": "雖然很累，但是我很開心。",
+          "simplified": "虽然很累，但是我很开心。"
+        },
+        "why": {
+          "traditional": "English stops at “although”. Chinese goes on to 但是.",
+          "simplified": "English stops at “although”. Chinese goes on to 但是."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "traditional": "因為…所以",
+        "simplified": "因为…所以",
+        "why": {
+          "traditional": "the same idea of a pair: “because … so”",
+          "simplified": "the same idea of a pair: “because … so”"
+        }
+      }
+    ]
+  }
+]

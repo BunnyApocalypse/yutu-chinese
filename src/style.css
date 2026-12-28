@@ -6355,3 +6355,157 @@ button.deck-open {
   display: block;
   overflow: visible;
 }
+
+/* ---- Grammar patterns (grammarPage.js; the owner liked the drafts' look,
+   2026-12-28) ---- */
+
+/* In the list and on a word's page: the pattern, and what it says. */
+button.pattern-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-medium);
+  width: 100%;
+  margin: 0 0 var(--space-small);
+  padding: var(--space-small) var(--space-medium);
+  text-align: left;
+}
+
+.pattern-row-title {
+  font-size: var(--size-large);
+}
+
+.pattern-row-meaning {
+  color: var(--muted);
+}
+
+.pattern-label {
+  margin: 0 0 var(--space-tiny);
+  padding-inline: var(--space-huge); /* clear of the ✕ */
+  font-size: var(--size-tiny);
+  color: var(--muted);
+}
+
+.page-word.pattern-title {
+  font-size: 2.4rem;
+}
+
+/* The pattern as boxes in a row: who, 把, thing, verb, result. */
+.formula {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-tiny);
+  margin: var(--space-small) 0;
+}
+
+.formula > span {
+  padding: 2px var(--space-small);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.formula > span.key {
+  border-color: var(--accent);
+  background: var(--selected);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.formula > span.mark {
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.pattern-key {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pattern-example {
+  margin: 0 0 var(--space-medium);
+}
+
+.pattern-example p {
+  margin: 0;
+}
+
+.pattern-zh {
+  font-size: var(--size-big);
+  line-height: 1.5;
+}
+
+.pattern-english {
+  color: var(--text-soft);
+}
+
+.pattern-zh.no > .pattern-sign {
+  color: var(--danger);
+}
+
+.pattern-zh.yes > .pattern-sign {
+  color: var(--success-text);
+}
+
+/* A card asking for one of two similar words (choiceCard.js), in Review and
+   in a pattern's own practice. There, as tall as with the answer, so the
+   buttons under it stay where they are. */
+.pattern-card {
+  min-height: 15rem;
+  text-align: center;
+}
+
+.pattern-card-english,
+.pattern-card-zh,
+.pattern-card-pinyin,
+.pattern-rule,
+.pattern-compare,
+.pattern-compare + .hint {
+  margin: var(--space-small) 0 0;
+}
+
+.pattern-card-english {
+  font-size: var(--size-large);
+}
+
+.pattern-card-zh {
+  font-size: 1.8rem;
+  line-height: 1.4;
+}
+
+.pattern-card-pinyin {
+  color: var(--accent);
+}
+
+.pattern-rule {
+  font-weight: 600;
+}
+
+.pattern-compare {
+  font-size: var(--size-large);
+}
+
+.pattern-compare + .hint {
+  margin-top: 0;
+}
+
+/* The words to choose from and, once answered, "Next card" beside them: one
+   row, always (docs/pitfalls.md). */
+.grade-row.choice {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grade-row.choice:has(> .primary) {
+  grid-template-columns: 1fr 1fr 1.4fr;
+}
+
+.grade-row .pattern-choice {
+  font-size: var(--size-big);
+}
+
+#grammar-body .grade-row {
+  margin-inline: auto;
+}

@@ -14,6 +14,7 @@ CLAUDE.md keeps the rules and points here. Each file has what an area does now, 
 | `sync.md` | Syncing between devices: batches of changes, snapshots, encryption and the sync code, the server, what is built |
 | `supply-chain.md` | What the app and the sync server take from others: the SBOM, how far each package is trusted, taking updates, when one goes wrong |
 | `word-page.md` | The word page, sentences, hearing a word |
+| `grammar.md` | Grammar patterns: their pages, choosing between similar words, their cards in Review |
 | `writing.md` | Raw input, shortcuts, following the frame, two stroke orders, the stroke count, gestures |
 | `pitfalls.md` | Things that are easy to get wrong |
 | `device-check.md` | A quarter of an hour on the tablet: what no test here can see |

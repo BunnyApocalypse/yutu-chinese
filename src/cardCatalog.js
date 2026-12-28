@@ -32,6 +32,7 @@ import { scriptFor } from './words.js';
 import { isSuspended } from './leeches.js';
 import { isSentence, sentenceCardTypes } from './sentences.js';
 import { isRadical, RADICAL_CARD_TYPES } from './radicals.js';
+import { isPatternCard } from './grammar.js';
 import { differingPairs } from './otherScript.js';
 
 // import() fetches the tone table as its own file, so it doesn't make the
@@ -120,6 +121,11 @@ export function createCardCatalog({ getSettings, loadToneTable = importToneTable
   // only meaning and writing cards, writing needs stroke data in `script`,
   // and a tone card a reading with one syllable per character.
   function kindFits(word, type, script) {
+    // A grammar pattern's card is one kind only, and added on purpose: the
+    // settings for sentences don't turn it off.
+    if (isPatternCard(word)) {
+      return type === 'meaning';
+    }
     const settings = getSettings();
     const wanted = isSentence(word) ? sentenceCardTypes(settings) : settings.enabledTypes;
     if (!wanted.includes(type)) {

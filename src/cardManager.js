@@ -7,6 +7,7 @@ import { CARD_TYPES, cardIdFor, otherScriptCardId } from './session.js';
 import { lapsesOf } from './leeches.js';
 import { isSentence, SENTENCE_CARD_TYPES } from './sentences.js';
 import { isRadical, RADICAL_CARD_TYPES } from './radicals.js';
+import { isPatternCard } from './grammar.js';
 
 // ---- Starting a card over ----
 //
@@ -22,7 +23,7 @@ import { isRadical, RADICAL_CARD_TYPES } from './radicals.js';
 // The kinds of card a word can have: a sentence (sentences.js) or a radical
 // with no reading (radicals.js) has no pinyin or tone card.
 const kindsOf = (word) =>
-  isSentence(word) ? SENTENCE_CARD_TYPES : isRadical(word) ? RADICAL_CARD_TYPES : CARD_TYPES;
+  isPatternCard(word) ? ['meaning'] : isSentence(word) ? SENTENCE_CARD_TYPES : isRadical(word) ? RADICAL_CARD_TYPES : CARD_TYPES;
 
 export function withStartedOver(word, type, now) {
   return { ...word, startedOverAt: { ...(word.startedOverAt || {}), [type]: now } };

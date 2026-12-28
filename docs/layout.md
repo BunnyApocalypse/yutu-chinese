@@ -70,6 +70,7 @@
 - `data/notes/`: learning notes and example sentences per level, CC BY-SA 4.0. `data/character-tips/`: "How to remember it" for characters, CC BY-SA 4.0. `data/word-tips/`: which characters make up a word, for a leech of the word, CC BY-SA 4.0. `local/`: development-only downloads, git-ignored.
 - `src/confirm.js`: the app's own panel for asking before something that cannot be undone.
 - `src/sentences.js`: sentences as things to study (`docs/word-page.md`). Plain calculation.
+- `src/grammar.js` (plain calculation), `src/grammarLoader.js` (fetching the texts once), `src/grammarPage.js` (the pop-up), `src/choiceCard.js` (a card asking for one of two words), `data/grammar/patterns.json`: grammar patterns (`docs/grammar.md`); tested in `tests/grammar.test.js`.
 - `src/speechPlan.js`, `src/speech.js`: speaking a word (`docs/word-page.md`): which recordings to play, as plain calculation, and playing them.
 - `src/sentenceListen.js`: the loudspeaker at the end of an example sentence (card tip, word page), shown only for a sentence with a recording.
 - `scripts/copy-audio.js`, `data/audio-cmn/`: the recordings, and the script that puts them in the git-ignored `public/audio/` under plain file names with an `index.json` listing them.
@@ -132,6 +133,7 @@
 - `tests/browser/compare/`: the comparison with stable (`npm run compare`, `tests/browser/CLAUDE.md`): `run.js` (both versions side by side, the rules, the report), `walk.js` (the random actions), `page.js` (what is put into and read from a page), `differences.js` (what differs), `serve.js`; the plain calculation tested in `tests/compare.test.js`.
 - `tests/browser/writing-grid.browser.js`: writes 15 characters in both stroke orders at seven positions and sizes.
 - `tests/browser/basics.browser.js`: "Basics of Chinese": its screens, the ways to it, the script of its characters, a recording played.
+- `tests/browser/grammar.browser.js`: grammar patterns: the pages, practice, and their cards added to Review, answered and removed.
 - `tests/browser/words.browser.js`: the Decks tab from adding a word to finding it in Review.
 - `tests/browser/settings.browser.js`: the Script and Pronunciation settings, on cards and on the Decks tab; then the Look, raw input and saving a backup.
 - `tests/browser/review.browser.js`: grading in Review: the suggested grade, what a grade saves, the hint setting and Card types.

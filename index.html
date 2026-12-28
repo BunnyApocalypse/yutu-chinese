@@ -94,6 +94,14 @@
             </svg>
             <span data-t="menu.basics"></span>
           </button>
+          <!-- Grammar patterns, in the test copy only for now (grammarPage.js). -->
+          <button id="grammar-button" type="button" hidden>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <!-- Three boxes in a row, as a pattern is shown. -->
+              <path d="M2 9h5v6H2zM9.5 9h5v6h-5zM17 9h5v6h-5z" />
+            </svg>
+            <span data-t="grammar.title"></span>
+          </button>
           <!-- Where strangers find it (the owner, 2026-10-18; feedback.js). -->
           <button id="feedback-button" type="button">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
@@ -861,6 +869,7 @@
             <li data-t-html="credits.hskWordListsFrom"></li>
             <li data-t-html="credits.tocflWordListThe"></li>
             <li data-t-html="credits.radicalsThe214Kangxi"></li>
+            <li data-t-html="credits.grammar"></li>
             <li data-t-html="credits.openDyslexic"></li>
             <li data-t-html="credits.appIcon"></li>
           </ul>
@@ -1177,6 +1186,17 @@
       </dialog>
 
       <!-- Everything about one word or character, to read: wordPage.js fills it in. -->
+      <!-- Grammar patterns: the list, a pattern's page and its practice, filled
+           in by grammarPage.js. -->
+      <dialog id="grammar-dialog" class="settings-panel word-page" data-t-aria-label="grammar.title">
+        <div id="grammar-body" class="word-page-body"></div>
+        <div class="buttons">
+          <button id="grammar-back" class="small with-arrow" type="button" hidden><svg class="back-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19" /></svg><span data-t="page.back"></span></button>
+          <button id="grammar-practice" class="small primary" type="button" hidden data-t="grammar.practice"></button>
+        </div>
+        <button id="grammar-close" class="dialog-close" type="button" data-t-aria-label="common.close" data-t-title="common.close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18" /></svg></button>
+      </dialog>
+
       <dialog id="word-page" class="settings-panel word-page" aria-labelledby="word-page-title">
         <div id="word-page-body" class="word-page-body">
           <!-- Filled in by wordPage.js. -->

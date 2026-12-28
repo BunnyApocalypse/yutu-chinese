@@ -291,6 +291,28 @@ describe('accessibility', { concurrency: false }, () => {
     await tap(page, 'basics-close');
   });
 
+  it('Grammar: the list, each pattern, a card before and after its answer', async () => {
+    await tap(page, 'grammar-button');
+    const shows = (what) => waitUntil(page, `document.getElementById('grammar-dialog').dataset.shown === '${what}'`, what);
+    await shows('list');
+    await check('the grammar patterns');
+    for (const [index, id] of ['ba', 'suiran', 'jiu-cai'].entries()) {
+      const at = [0, 2, 1][index];
+      await page.evaluate(`document.querySelectorAll('#grammar-body .pattern-row')[${at}].click()`);
+      await shows(id);
+      await check(`the grammar pattern ${id}`);
+      if (id !== 'jiu-cai') {
+        await tap(page, 'grammar-back');
+      }
+    }
+    await tap(page, 'grammar-practice');
+    await shows('card');
+    await check('a grammar card');
+    await page.evaluate(`document.querySelector('#grammar-body .pattern-choice').click()`);
+    await check('a grammar card answered');
+    await tap(page, 'grammar-close');
+  });
+
   it('the Words tab and a word\'s page', async () => {
     await tap(page, 'words-tab');
     await waitUntil(page, `document.querySelector('#word-list li')`, 'the words');

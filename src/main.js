@@ -18,6 +18,7 @@ import { setUpOffline, keepData } from './offline.js';
 import { createStorageMessage } from './storageMessage.js';
 import { createWelcome } from './welcome.js';
 import { createBasics } from './basics.js';
+import { GRAMMAR_SHOWN } from './grammarPage.js';
 import { createTips } from './tips.js';
 import { backupFile, buildBackup, describeBackup } from './backup.js';
 import { describeMerge } from './merge.js';
@@ -1461,6 +1462,9 @@ async function startUp() {
   // screen on tones: onWhatAreTones above.)
   basics = createBasics(settings);
   byId('basics-button').addEventListener('click', () => basics.open());
+  // The grammar patterns, in the test copy only for now (grammarPage.js).
+  byId('grammar-button').hidden = !GRAMMAR_SHOWN;
+  byId('grammar-button').addEventListener('click', () => wordsPanel.openGrammar());
   byId('settings-basics-button').addEventListener('click', () => basics.open());
   byId('welcome-basics-button').addEventListener('click', () => basics.open());
 

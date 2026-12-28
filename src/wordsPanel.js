@@ -6,7 +6,7 @@
 // What is typed is checked by the plain-calculation code in words.js; this
 // file is the page side, and saves the results in the database.
 
-import { getAll, putAll, getReviewsOfWord } from './db.js';
+import { getAll, putAll, removeWords, getReviewsOfWord } from './db.js';
 import { formatPinyin, wordId } from './wordList.js';
 import {
   deckTree,
@@ -66,6 +66,8 @@ import { isSentence } from './sentences.js';
 import { isRadical } from './radicals.js';
 import { differingPairs } from './otherScript.js';
 import { loadOwnTips } from './ownTips.js';
+import { allCardIds } from './session.js';
+import { ask } from './confirm.js';
 import { t } from './text.js';
 
 // With thousands of words, building a row for each would make the page slow,
@@ -338,6 +340,23 @@ export function createWordsPanel(data, history, getSettings, studyDeck, practice
     addSentence: async (sentence, deckId) => {
       const { result, word } = await sentenceForm.saveSentence(sentence, deckId);
       return { result, word };
+    },
+    // A grammar pattern's cards (grammarPage.js), added and removed together.
+    savePatternCards: async (records) => {
+      await putAll('words', records);
+      await afterChange();
+    },
+    removePatternCards: async (words) => {
+      const sure = await ask({
+        question: t('grammar.removeQuestion', { count: words.length }),
+        detail: t('grammar.removeDetail'),
+        yes: t('edit.remove'),
+      });
+      if (sure) {
+        await removeWords(words.map((word) => ({ wordId: word.id, cardIds: allCardIds(word) })));
+        await afterChange();
+      }
+      return sure;
     },
     addEntry: (entry, deckId) => addEntry(entry, deckId),
     learnNow: (id, deckId) => learnNow(id, deckId),
@@ -1116,6 +1135,8 @@ export function createWordsPanel(data, history, getSettings, studyDeck, practice
   return {
     addReadyLevels: (listId, levels) => readyDecks.addReadyLevels(listId, levels),
     noteOf: (word) => wordPage.noteOf(word),
+    // The list of grammar patterns (grammarPage.js), from the menu.
+    openGrammar: () => wordPage.openGrammar(),
     // Adds a sentence to a deck (addSentenceForm.js), for the setting
     // addExampleSentences (main.js).
     addSentence: (sentence, deckId) => sentenceForm.addSentence(sentence, deckId),

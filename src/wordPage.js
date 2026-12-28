@@ -38,6 +38,8 @@ import { wordsWithCharacter } from './wordsWithCharacter.js';
 import { measureWordsOf } from './measureWords.js';
 import { loadMeasureWords } from './measureWordsLoader.js';
 import { loadPartsOfSpeech, partOfSpeechLabel } from './partOfSpeechLabel.js';
+import { createGrammarPage } from './grammarPage.js';
+import { isPatternCard } from './grammar.js';
 
 // Every notes file there is: { path: address }. ("?url" makes Vite hand us
 // each file's address instead of its contents.)
@@ -109,6 +111,8 @@ export function createWordPage({
   remove,
   ownTipSaved,
   addSentence,
+  savePatternCards,
+  removePatternCards,
   addEntry,
   learnNow,
   isLearned,
@@ -1229,6 +1233,11 @@ export function createWordPage({
     if (note) {
       parts.push(showNote(note, forms, script));
     }
+    // The grammar patterns it belongs to (就: "sooner or later than expected").
+    const grammarLinks = await grammar.sectionFor(word ? [word.id] : shown.entries.map(wordId), word);
+    if (grammarLinks) {
+      parts.push(grammarLinks);
+    }
     const [characters, tips] = await Promise.all([loadCharacters(), loadTips()]);
     // The word's tip, for a word of several characters (wordTips.js): looked
     // up by the word's ID, whether one of yours or the dictionary's.
@@ -1306,7 +1315,8 @@ export function createWordPage({
     addBar.hidden = !adding;
     scroller.scrollTop = 0;
     backButton.hidden = trail.length < 2;
-    editButton.hidden = !shown.word;
+    // A grammar pattern's card is not edited: its text is the pattern's.
+    editButton.hidden = !shown.word || isPatternCard(shown.word);
     practiceButton.hidden = !shown.word || !canPractice();
     removeButton.hidden = !shown.word || !canPractice();
     showLessonButton(shown.word, Boolean(word && target.addedTo));
@@ -1658,7 +1668,7 @@ export function createWordPage({
     trail = [target];
     // The buttons work at once; the rest is filled in as the files arrive.
     shown = target.word ? { word: target.word } : { text: target.text, entries: [] };
-    editButton.hidden = !target.word;
+    editButton.hidden = !target.word || isPatternCard(target.word);
     practiceButton.hidden = !target.word || !canPractice();
     removeButton.hidden = !target.word || !canPractice();
     showLessonButton(target.word);
@@ -1673,7 +1683,21 @@ export function createWordPage({
     return show(target);
   }
 
+  // The pages on grammar patterns (grammarPage.js), linked from a word's page.
+  const grammar = createGrammarPage({
+    getSettings,
+    openText: (text) => start({ text }),
+    trustBadge,
+    deckChooser,
+    getWords,
+    isStudying: () => !canPractice(),
+    saveCards: savePatternCards,
+    removeCards: removePatternCards,
+  });
+
   return {
+    // The list of grammar patterns, from the menu.
+    openGrammar: () => grammar.open(),
     // The learning note of one of your words, or null (for the tip on a
     // card: cardTip.js). The notes are fetched the first time.
     noteOf: async (word) => noteFor(await loadNotes(), word),
