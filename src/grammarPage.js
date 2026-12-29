@@ -1,9 +1,9 @@
 // "Grammar": a pop-up with grammar patterns (把, 就 / 才, 雖然…但是), listed by
-// HSK level or by Taiwan's (TBCL), each with a page (how it works, examples, common mistakes) and, where two
-// words are easily mixed up, cards that ask to choose between them: added to
-// Review, or gone through once here without being saved. See docs/grammar.md.
-// Opened from the menu, and from the page of a word that belongs to a pattern
-// (wordPage.js).
+// HSK level or by Taiwan's (TBCL), each with its page (grammarText.js) and
+// its sentences to practice, once and without being saved. They are learned
+// in Learn (grammarLesson.js). See docs/grammar.md. Opened from the menu,
+// from a level's deck, from the page of a word that belongs to a pattern
+// (wordPage.js), and from a pattern's card and lesson.
 //
 // **Only in the test copy** and while developing (GRAMMAR_SHOWN) until
 // speakers of Chinese have read the texts (the owner, 2026-12-28).
@@ -11,9 +11,10 @@
 // The texts are content, in English like the learning notes, from
 // data/grammar/patterns.json, a file of its own fetched the first time.
 
-import { patternsForWords, levelsFor, patternsByLevel, questionOf, newPatternCards, createPatternRound } from './grammar.js';
+import { patternsForWords, levelsFor, patternsByLevel, createPatternRound, glossesFor, knownFrom, sentencesToTry } from './grammar.js';
 import { loadPatterns } from './grammarLoader.js';
-import { markedSentence, questionParts, answerParts, choiceButtons } from './choiceCard.js';
+import { answerParts, askSentence } from './grammarCard.js';
+import { levelName, pageOf } from './grammarText.js';
 import { closeOnTapBeside } from './dialogs.js';
 import { langFor, fillMixed } from './lang.js';
 import { TESTER_SETTINGS_SHOWN } from './testerSettings.js';
@@ -29,6 +30,9 @@ const LINKED_AT_ONCE = 3;
 // committee (https://tocfl.edu.tw/assets/files/announcement/TOCFLandTBCL01.pdf,
 // read 2026-12-29).
 const TOCFL_NEAR = { 1: 'grammar.tocfl1', 2: 'grammar.tocfl2', 3: 'grammar.tocfl3' };
+
+// How many sentences "Practice this pattern" goes through.
+const SENTENCES_IN_PRACTICE = 6;
 
 const byId = (id) => document.getElementById(id);
 
@@ -50,26 +54,16 @@ function button(className, text, onClick) {
   return made;
 }
 
-function shuffled(list) {
-  const left = [...list];
-  const order = [];
-  while (left.length > 0) {
-    order.push(...left.splice(Math.floor(Math.random() * left.length), 1));
-  }
-  return order;
-}
-
 // getSettings: () → the settings, for the script being learned
 // openText:    (characters) → opens the page of a word
 // trustBadge:  the box saying how far to trust a text (wordPage.js)
-// deckChooser: (titleKey) → { deckSelect, deckButton }, to choose a deck
-// getWords, isStudying: the learner's words; whether Review or Learn is open
-// saveCards:   (records) → saves them as words; removeCards: (words) → asks,
-//              removes them, and resolves to whether it did
+// getWords, getCards: the learner's words, and a Map of their cards
+// isStudying:  whether Review or Learn is open
 // setLevels:   ('hsk' or 'tbcl') → saves which levels the list is sorted by
 //
-// Returns { open(), sectionFor(ids) }.
-export function createGrammarPage({ getSettings, openText, trustBadge, deckChooser, getWords, isStudying, saveCards, removeCards, setLevels }) {
+// Returns { open(), openLevel(by, level), openPattern(pattern),
+// pageOf(pattern), sectionFor(ids, word) }.
+export function createGrammarPage({ getSettings, openText, trustBadge, getWords, getCards, isStudying, setLevels }) {
   const dialog = byId('grammar-dialog');
   const body = byId('grammar-body');
   const backButton = byId('grammar-back');
@@ -83,35 +77,10 @@ export function createGrammarPage({ getSettings, openText, trustBadge, deckChoos
   const unfolded = new Set(['hsk 1', 'tbcl 1']);
   let listScroll = 0;
 
-  // English with Chinese in it, or a whole Chinese sentence whose pattern
-  // words are marked with asterisks.
-  function mixed(tag, className, text) {
-    const made = element(tag, className);
-    fillMixed(made, text, getSettings().script);
-    return made;
-  }
-  const sentence = (className, text) => markedSentence(className, text, getSettings().script);
-
   function section(heading, ...parts) {
     const made = element('section', 'page-section');
     made.append(element('h3', '', heading), ...parts);
     return made;
-  }
-
-  function formulaRow(formula) {
-    const { script } = getSettings();
-    const row = element('p', 'formula');
-    row.append(
-      ...formula.map((part) => {
-        const punctuation = /^\p{P}$/u.test(part[script]);
-        const box = mixed('span', part.key ? 'key' : punctuation ? 'mark' : '', part[script]);
-        if (punctuation) {
-          box.lang = langFor(script);
-        }
-        return box;
-      }),
-    );
-    return row;
   }
 
   // "把: what you do to something", a button to its page.
@@ -121,21 +90,10 @@ export function createGrammarPage({ getSettings, openText, trustBadge, deckChoos
     const title = element('span', 'pattern-row-title', pattern.title[script]);
     title.lang = langFor(script);
     made.append(title, element('span', 'pattern-row-meaning', pattern.meaning));
-    if (pattern.practice) {
-      made.append(element('span', 'pattern-row-cards', t('grammar.cardCount', { count: pattern.practice.cards.length })));
-    }
     return made;
   }
 
   const openPattern = (pattern) => go({ screen: 'pattern', pattern });
-
-  // "HSK 1", or "TBCL 1" with about where that is in TOCFL.
-  function levelName(by, level) {
-    if (level === null) {
-      return t('grammar.noTbcl');
-    }
-    return t(by === 'hsk' ? 'grammar.hskLevel' : 'grammar.tbclLevel', { level });
-  }
 
   function levelFold(by, { level, patterns: inLevel }) {
     const key = `${by} ${level}`;
@@ -176,162 +134,70 @@ export function createGrammarPage({ getSettings, openText, trustBadge, deckChoos
     ];
   }
 
+  const known = () => knownFrom(getWords(), getCards());
+
   function patternParts(pattern) {
     const { script } = getSettings();
-    const heading = element('div', 'page-heading');
-    const title = element('h2', 'page-word pattern-title', pattern.title[script]);
-    title.lang = langFor(script);
-    heading.append(element('p', 'pattern-label', t('grammar.label', { level: [levelName('hsk', pattern.hsk), ...(pattern.tbcl ? [levelName('tbcl', pattern.tbcl)] : [])].join(' · ') })), title);
-
-    const [badge, badgeText] = trustBadge(t('page.noteBadgeAi'), t('page.noteUncheckedLabel'), t('grammar.unchecked'), 'unchecked');
-    const how = section(
-      t('grammar.howItWorks'),
-      badgeText,
-      ...pattern.explanation.map((text) => mixed('p', 'page-note', text[script])),
-    );
-    how.querySelector('h3').append(badge);
-
-    const examples = section(
-      t('grammar.examples'),
-      ...pattern.examples.map((example) => {
-        const block = element('div', 'pattern-example');
-        block.append(
-          sentence('pattern-zh', example[script]),
-          element('p', 'page-pinyin', example.pinyin),
-          element('p', 'pattern-english', example.english),
-        );
-        return block;
-      }),
-    );
-
-    const mistakes = pattern.mistakes.length === 0 ? null : section(
-      t('grammar.mistakes'),
-      ...pattern.mistakes.map((mistake) => {
-        const block = element('div', 'pattern-example');
-        // The ✕ and ✓ are pictures; a screen reader is told in words.
-        const line = (kind, sign, label, text) => {
-          const made = element('p', `pattern-zh ${kind}`);
-          const mark = element('span', 'pattern-sign', sign);
-          mark.setAttribute('role', 'img');
-          mark.setAttribute('aria-label', label);
-          const chinese = element('span', '', text);
-          chinese.lang = langFor(script);
-          made.append(mark, ' ', chinese);
-          return made;
-        };
-        block.append(
-          line('no', '✕', t('grammar.wrong'), mistake.wrong[script]),
-          line('yes', '✓', t('grammar.right'), mistake.right[script]),
-          mixed('p', 'hint', mistake.why[script]),
-        );
-        return block;
-      }),
-    );
-
     const seeAlso = section(
       t('grammar.seeAlso'),
       ...pattern.seeAlso.map((other) => {
         const line = element('p', 'page-note');
         // Another pattern, or a word with a page of its own.
-        const pattern = other.pattern && patterns.find((each) => each.id === other.pattern);
-        const name = pattern
-          ? button('note-word', pattern.title[script], () => openPattern(pattern))
+        const linked = other.pattern && patterns.find((each) => each.id === other.pattern);
+        const name = linked
+          ? button('note-word', linked.title[script], () => openPattern(linked))
           : button('note-word', other[script], () => {
               dialog.close();
               openText(other[script]);
             });
         name.lang = langFor(script);
-        line.append(name, ': ', mixed('span', '', other.why[script]));
+        const why = element('span');
+        fillMixed(why, other.why[script], script);
+        line.append(name, ': ', why);
         return line;
       }),
     );
-
-    const inReview = pattern.practice ? [reviewSection(pattern)] : [];
-
-    const sources = element('div', 'page-sources');
-    sources.append(
-      element('p', 'hint', t(pattern.tbcl ? 'grammar.sources' : 'grammar.sourcesHsk')),
-      button('link-button', t('page.allCredits'), () => byId('credits-dialog').showModal()),
-    );
-    const meaning = element('p', 'page-meaning own', pattern.meaning);
-    return [heading, meaning, ...pattern.formulas.map(formulaRow), how, examples, ...inReview, ...(mistakes ? [mistakes] : []), seeAlso, sources];
+    return pageOf(pattern, { settings: getSettings(), known: known(), trustBadge, extra: pattern.seeAlso.length > 0 ? [seeAlso] : [] });
   }
 
-  // The pattern's cards in Review: a way to add them, or how many there are,
-  // with a way to take them all out again.
-  function reviewSection(pattern) {
-    const made = section(t('grammar.inReview'));
-    const heading = made.firstElementChild;
-    const words = pattern.title[getSettings().script];
-    const fill = () => {
-      const mine = getWords().filter((word) => word.pattern === pattern.id);
-      const missing = newPatternCards(pattern, getWords(), '', 0).length;
-      if (missing === 0) {
-        const parts = [element('p', 'page-note', t('grammar.cardsThere', { count: mine.length }))];
-        // Not over a card or lesson, which may be one of them.
-        if (!isStudying()) {
-          parts.push(
-            button('small', t('grammar.removeCards'), async () => {
-              if (await removeCards(mine)) {
-                fill();
-              }
-            }),
-          );
-        }
-        made.replaceChildren(heading, ...parts);
-        return;
-      }
-      const row = element('div', 'page-add-sentence');
-      const { deckSelect, deckButton } = deckChooser('grammar.deckForCards');
-      const add = button('small', t('grammar.addCards', { count: missing }), async () => {
-        add.disabled = true; // a double tap
-        await saveCards(newPatternCards(pattern, getWords(), deckSelect.value, Date.now()));
-        fill();
-      });
-      row.append(element('span', '', t('grammar.putThemIn')), deckButton, add);
-      made.replaceChildren(heading, mixed('p', 'page-note', t('grammar.cardsExplained', { words })), row);
-    };
-    fill();
-    return made;
-  }
-
-  // ---- Practice: choosing between the pattern's words ----
+  // ---- Practice: the pattern's sentences, once ----
 
   function startRound(pattern) {
-    const round = createPatternRound(shuffled(pattern.practice.cards));
-    showCard(pattern, round);
+    showCard(pattern, createPatternRound(sentencesToTry(pattern, known(), SENTENCES_IN_PRACTICE)));
   }
 
   function showCard(pattern, round) {
-    const { script } = getSettings();
+    const settings = getSettings();
+    const { script } = settings;
     const card = round.card();
     if (card === null) {
       showRoundEnd(pattern, round);
       return;
     }
-    const question = questionOf(pattern, card);
-    // Read out when the answer replaces the gap.
+    // Read out when the answer replaces the question.
     const face = element('div', 'pattern-card');
     face.setAttribute('role', 'status');
-    face.append(...questionParts(question, script));
-
-    const next = button('primary', t('review.practiceNextCard'), () => {
-      round.next();
-      showCard(pattern, round);
+    const row = element('div', 'grade-row');
+    const showButtons = (buttons) => {
+      row.className = `grade-row ${buttons.length > 1 ? 'choice' : 'one'}`;
+      row.replaceChildren(...buttons);
+    };
+    const glosses = glossesFor(card, known());
+    const asked = askSentence(card, script, glosses, (answer) => {
+      round.answered(answer.right);
+      face.replaceChildren(...answerParts(card, script, glosses, answer, settings));
+      const next = button('primary', t('grammar.nextSentence'), () => {
+        round.next();
+        showCard(pattern, round);
+      });
+      showButtons([next]);
+      next.focus();
     });
-    // Its room is kept from the start, so the buttons beside it don't move.
-    next.style.visibility = 'hidden';
-    const row = element('div', 'grade-row choice');
-    row.append(
-      ...choiceButtons(question, script, (chosen) => {
-        round.answer(chosen);
-        face.replaceChildren(...answerParts(question, script));
-        next.style.visibility = '';
-        next.focus();
-      }),
-      next,
-    );
-    body.replaceChildren(mixed('h2', '', t('grammar.choose', { words: pattern.title[script] })), face, row);
+    face.append(...asked.face);
+    showButtons(asked.buttons);
+    const title = element('h2', '', pattern.title[script]);
+    title.lang = langFor(script);
+    body.replaceChildren(title, face, row);
     dialog.dataset.shown = 'card';
   }
 
@@ -364,7 +230,8 @@ export function createGrammarPage({ getSettings, openText, trustBadge, deckChoos
       startRound(pattern);
     }
     backButton.hidden = trail.length < 2;
-    practiceButton.hidden = screen !== 'pattern' || !pattern.practice;
+    // Not over a card or lesson, which may be of the same pattern.
+    practiceButton.hidden = screen !== 'pattern' || isStudying();
     body.scrollTop = screen === 'list' ? listScroll : 0;
   }
   function go(place) {
@@ -403,6 +270,25 @@ export function createGrammarPage({ getSettings, openText, trustBadge, deckChoos
       patterns = await loadPatterns();
       start({ screen: 'list' });
     },
+    // The list at one level, from a level's deck: that one alone unfolded.
+    // by: 'hsk' or 'tbcl'
+    async openLevel(by, level) {
+      patterns = await loadPatterns();
+      if (levelsFor(getSettings()) !== by) {
+        await setLevels(by);
+      }
+      unfolded.clear();
+      unfolded.add(`${by} ${level}`);
+      listScroll = 0;
+      start({ screen: 'list' });
+    },
+    // A pattern's page, over its card in Review or its lesson in Learn.
+    async openPattern(pattern) {
+      patterns = await loadPatterns();
+      start({ screen: 'pattern', pattern });
+    },
+    // The same page as elements, for the lesson.
+    pageOf: (pattern) => pageOf(pattern, { settings: getSettings(), known: known(), trustBadge, inLesson: true }),
     // For a word's page: a section linking to the patterns the word belongs
     // to, or null. ids: the word's ID, or those of its dictionary entries;
     // word: its record, if it is one of the learner's.

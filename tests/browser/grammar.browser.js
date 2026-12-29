@@ -1,12 +1,15 @@
-// Grammar patterns (grammarPage.js, choiceCard.js, review.js): the pages, the
-// practice on them, and a pattern's cards in Review.
+// Grammar patterns: the pages and the practice on them (grammarPage.js), a
+// pattern's lesson in Learn (grammarLesson.js), its card in Review
+// (review.js), the setting (grammarSetting.js) and the line on a level's deck
+// (grammarDeckLine.js).
 //
 // Run with: npm run test:browser
 
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 
-import { startApp, startBrowsers, tap, type, textOf, isShown, waitUntil, openDeckPage, reloadApp, ANSWER_YES } from './harness.js';
+import { startApp, startBrowsers, tap, type, textOf, isShown, waitUntil, openDeckPage, openSettings, reloadApp } from './harness.js';
 
 const stored = (page, storeName) =>
   page.evaluate(`new Promise((resolve, reject) => {
@@ -22,9 +25,8 @@ const stored = (page, storeName) =>
   })`);
 
 const SHOWN = `document.getElementById('grammar-dialog').dataset.shown`;
-const face = `document.getElementById('card-face').textContent`;
-// Which word goes in the gap of the card up in Review, by its English.
-const ANSWERS = { 'He was already up at eight.': '就', 'He didn’t get up until eight.': '才', 'Call me as soon as you get home.': '就', 'You only learn a language well if you practice a lot.': '才' };
+const patterns = JSON.parse(fs.readFileSync('data/grammar/patterns.json', 'utf8'));
+const DAY = 24 * 60 * 60 * 1000;
 
 describe('grammar patterns', { concurrency: false }, () => {
   let app;
@@ -32,8 +34,29 @@ describe('grammar patterns', { concurrency: false }, () => {
   let page;
 
   const click = (selector) => page.evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
-  const choose = (within, word) =>
-    page.evaluate(`[...document.querySelectorAll('${within} .pattern-choice')].find((button) => button.textContent === '${word}').click()`);
+  // Taps a button by its text, in one place.
+  const press = (within, text) =>
+    page.evaluate(`(() => {
+      const button = [...document.querySelectorAll('${within} button')].find((each) => each.textContent === ${JSON.stringify(text)});
+      if (!button) throw new Error('no button "${text}" among: ' + document.querySelector('${within}').textContent);
+      button.click();
+    })()`);
+  // Answers the sentence that is up, rightly or wrongly. Returns it.
+  async function answer(right, face = '#card-face', row = '#grade-row') {
+    const english = await page.evaluate(`document.querySelector('${face} .pattern-card-english').firstChild.textContent`);
+    const card = patterns.flatMap((pattern) => pattern.cards).find((each) => each.english === english);
+    if (card.kind === 'choose') {
+      await press(row, (right ? card.answer : card.others[0]).traditional);
+      return card;
+    }
+    const pieces = card.pieces.traditional.slice(card.firstGiven ? 1 : 0);
+    for (const piece of right ? pieces : [...pieces].reverse()) {
+      await press(`${face} .sentence-pool`, piece);
+    }
+    await press(row, 'Check');
+    return card;
+  }
+  const signs = (face = '#card-face') => page.evaluate(`[...document.querySelectorAll('${face} .pattern-sign')].map((sign) => sign.textContent).join('')`);
 
   // The reviews saved, once there are `count` (saving takes a moment).
   async function waitForReview(count) {
@@ -76,15 +99,16 @@ describe('grammar patterns', { concurrency: false }, () => {
     await click('#grammar-body .grammar-level:last-child summary');
     await click('#grammar-body .grammar-level:last-child .pattern-row');
     await waitUntil(page, `${SHOWN} === 'ba'`, "把's page");
-    assert.equal(await isShown(page, 'grammar-practice'), false);
-    assert.equal(await page.evaluate(`document.querySelectorAll('#grammar-body .pattern-example .pattern-key').length`), 4);
+    assert.ok(await page.evaluate(`document.querySelectorAll('#grammar-body .pattern-example .pattern-key').length > 2`));
+    assert.match(await textOf(page, '#grammar-body .pattern-short'), /In short/);
+    assert.match(await textOf(page, '#grammar-body .page-sources'), /on Tatoeba \(CC BY\)/);
     await tap(page, 'grammar-back');
     assert.equal(await page.evaluate(SHOWN), 'list');
     assert.equal((await page.evaluate(levels)).at(-1)[1], true, 'its level is still unfolded');
     assert.equal(await isShown(page, 'grammar-back'), false);
     // From a page to another it names, and back again.
     await click('#grammar-body .grammar-level:last-child .pattern-row');
-    await click('#grammar-body .page-note .note-word');
+    await press('#grammar-body', patterns.find((pattern) => pattern.id === 'bei').title.traditional);
     await waitUntil(page, `${SHOWN} === 'bei'`, 'the page it points to');
     await tap(page, 'grammar-back');
     assert.equal(await page.evaluate(SHOWN), 'ba');
@@ -104,87 +128,168 @@ describe('grammar patterns', { concurrency: false }, () => {
     await click('#word-page .pattern-row');
     await waitUntil(page, `${SHOWN} === 'jiu-cai'`, "the pattern's page");
     await tap(page, 'grammar-practice');
-    // Always 才: two right, two wrong, which then come back.
-    for (let card = 0; card < 4; card += 1) {
-      assert.equal(await page.evaluate(SHOWN), 'card');
-      await choose('#grammar-body', '才');
-      assert.equal(await page.evaluate(`document.querySelectorAll('#grammar-body .pattern-rule').length`), 1);
-      await click('#grammar-body .grade-row .primary');
-    }
-    for (let card = 0; card < 2; card += 1) {
-      await choose('#grammar-body', '就');
+    // Six sentences, the first missed, which then comes back.
+    assert.equal(await page.evaluate(SHOWN), 'card');
+    for (let card = 0; card < 7; card += 1) {
+      await answer(card > 0, '#grammar-body', '#grammar-body .grade-row');
+      assert.equal(await signs('#grammar-body'), card > 0 ? '✓' : '✕✓');
       await click('#grammar-body .grade-row .primary');
     }
     assert.equal(await page.evaluate(SHOWN), 'end');
-    assert.match(await textOf(page, 'grammar-body'), /2 of 4 right the first time/);
+    assert.match(await textOf(page, 'grammar-body'), /5 of 6 right the first time/);
     assert.deepEqual(await stored(page, 'reviews'), []);
-    await tap(page, 'grammar-back');
-  });
-
-  it('adds its cards to a deck, once', async () => {
-    assert.equal(await page.evaluate(SHOWN), 'jiu-cai');
-    await click('#grammar-body .page-add-sentence > button:last-child');
-    await waitUntil(page, `/4 cards of this pattern are in Review/.test(document.getElementById('grammar-body').textContent)`, 'the cards added');
-    const cards = (await stored(page, 'words')).filter((word) => word.pattern === 'jiu-cai');
-    assert.equal(cards.length, 4);
-    assert.ok(cards.every((card) => card.id.endsWith('|pattern') && card.decks.length === 1 && card.changedAt));
     await tap(page, 'grammar-close');
     await tap(page, 'word-page-close');
   });
 
-  it('asks them in Review: right is Good, wrong is Again', async () => {
-    await tap(page, 'review-tab');
-    for (const right of [true, false]) {
-      await waitUntil(page, `document.getElementById('card-type').textContent.startsWith('Grammar') && document.querySelectorAll('#grade-row .pattern-choice:not(.verdict)').length === 2`, 'a grammar card');
-      assert.match(await page.evaluate(face), /＿＿/);
-      const answer = ANSWERS[await textOf(page, '#card-face .pattern-card-english')];
-      const other = answer === '就' ? '才' : '就';
-      const count = (await stored(page, 'reviews')).length;
-      await choose('#grade-row', right ? answer : other);
-      assert.doesNotMatch(await page.evaluate(face), /＿/);
-      assert.equal(await page.evaluate(`document.querySelectorAll('#grade-row > button').length`), 3);
-      assert.equal(await isShown(page, 'edit-word-button'), false);
-      assert.equal((await stored(page, 'reviews')).length, count, 'saved only at Next card');
-      await click('#grade-row .primary');
-      const reviews = await waitForReview(count + 1);
-      const review = reviews.sort((a, b) => a.time - b.time).at(-1);
-      assert.equal(review.grade, right ? 3 : 1);
-      assert.equal(review.chosen, right ? answer : other);
-      assert.match(review.cardId, /\|pattern#meaning$/);
-    }
-  });
-
-  it('goes back to a grammar card answered, and forward to the one left', async () => {
-    await waitUntil(page, `document.getElementById('recall-back-button')`, 'the arrow back');
-    const before = await textOf(page, '#card-face .pattern-card-english');
-    await tap(page, 'recall-back-button');
-    await waitUntil(page, `document.querySelectorAll('#grade-row .grade').length === 4`, 'its grades');
-    assert.equal(await page.evaluate(`document.getElementById('grade-row').classList.contains('choice')`), false);
-    await page.evaluate(`document.querySelector('#card-face .side-arrow.forward').click()`);
-    await waitUntil(page, `document.querySelectorAll('#grade-row .pattern-choice').length === 2`, 'the card left');
-    assert.equal(await textOf(page, '#card-face .pattern-card-english'), before);
-  });
-
-  it('is asked again after a restart, and its page opens without Edit', async () => {
+  // The words of HSK 1 learned but the last three, in its deck, and a goal
+  // of three a day.
+  async function learnHsk1() {
+    const rows = fs.readFileSync('data/wordlists/hsk/hsk-2025.tsv', 'utf8').split('\n').map((line) => line.split('\t')).filter((row) => row[0] === '1');
+    const words = rows.map(([, simplified, traditional, pinyin], index) => ({
+      id: `${traditional}|${pinyin}`, traditional, simplified, pinyin, definition: 'meaning', order: index, addedAt: 1, decks: ['hsk-2025/1'],
+      ...(index < rows.length - 3 && { learnedAt: Date.now() - 5 * DAY }),
+    }));
+    await page.evaluate(`new Promise((resolve, reject) => {
+      const request = indexedDB.open('hanzi-trainer');
+      request.onsuccess = () => {
+        const saving = request.result.transaction(['words', 'decks', 'settings'], 'readwrite');
+        for (const word of ${JSON.stringify(words)}) saving.objectStore('words').put(word);
+        saving.objectStore('decks').put({ id: 'hsk-2025/1', name: 'HSK 1', order: 5 });
+        saving.objectStore('settings').put({ key: 'studyDeck', value: 'hsk-2025/1' });
+        saving.objectStore('settings').put({ key: 'reviewDecks', value: [] });
+        saving.objectStore('settings').put({ key: 'newWordsPerDay', value: 1 });
+        saving.oncomplete = () => { request.result.close(); resolve(); };
+        saving.onabort = saving.onerror = () => reject(saving.error);
+      };
+    })`);
     await reloadApp(page);
-    await tap(page, 'words-tab');
-    await waitUntil(page, `document.querySelectorAll('#word-list li').length === 5`, 'the words');
-    await type(page, 'word-search', '電話');
-    await waitUntil(page, `document.querySelectorAll('#word-list li').length === 1`, 'the card');
-    await click('#word-list li button');
-    await waitUntil(page, `document.querySelector('#word-page .pattern-row')`, 'its page, linking to the pattern');
-    assert.equal(await isShown(page, 'word-page-edit'), false);
+  }
+
+  it('is taught in Learn: explained once, read, tried, and counted as a word', async () => {
+    await learnHsk1();
+    await tap(page, 'learn-tab');
+    await waitUntil(page, `document.getElementById('grammar-intro-dialog').open`, 'the pop-up');
+    await tap(page, 'grammar-intro-start');
+    assert.match(await textOf(page, 'card-face'), /New grammar · HSK 1/);
+    assert.equal((await stored(page, 'words')).filter((word) => word.pattern).length, 0, 'nothing is saved yet');
+    await press('#grade-row', 'Try it');
+    // Missed: the same sentence again, with the page a tap away.
+    await answer(false);
+    assert.equal(await signs(), '✕✓');
+    await press('#grade-row', 'Look at the page');
+    await waitUntil(page, `document.getElementById('grammar-dialog').open`, 'the page');
+    assert.equal(await isShown(page, 'grammar-practice'), false, 'no practice over a lesson');
+    await tap(page, 'grammar-close');
+    await press('#grade-row', 'Try again');
+    for (const next of ['Next', 'Next', 'Done']) {
+      await answer(true);
+      await press('#grade-row', next);
+    }
+    await waitUntil(page, `/1 of 1 learned today/.test(document.getElementById('review-counts').textContent)`, 'the end, the pattern counted');
+    const [word] = (await stored(page, 'words')).filter((each) => each.pattern);
+    assert.ok(word.id.endsWith('|pattern') && word.learnedAt > word.addedAt && word.changedAt);
+    assert.deepEqual(word.decks, ['hsk-2025/1']);
+    assert.equal((await stored(page, 'reviews')).length, 0, 'trying it is not graded');
+    // No second one the same day, and the pop-up not again.
+    await tap(page, 'learn-next-button');
+    await waitUntil(page, `document.querySelector('#learn-strip .current')`, 'the next word');
+    assert.equal(await page.evaluate(`document.getElementById('card-face').classList.contains('grammar')`), false);
   });
 
-  it('removes them all together, keeping the reviews', async () => {
-    await page.evaluate(ANSWER_YES);
-    await click('#word-page .pattern-row');
-    await waitUntil(page, `${SHOWN} === 'jiu-cai'`, "the pattern's page");
-    await page.evaluate(`[...document.querySelectorAll('#grammar-body button')].find((button) => button.textContent === 'Remove them').click()`);
-    await waitUntil(page, `/Add 4 cards/.test(document.getElementById('grammar-body').textContent)`, 'the cards removed');
-    assert.equal((await stored(page, 'words')).filter((word) => word.pattern).length, 0);
-    assert.equal((await stored(page, 'cards')).filter((card) => card.id.includes('|pattern')).length, 0);
-    assert.equal((await stored(page, 'removed')).filter((mark) => mark.id.endsWith('|pattern')).length, 4);
-    assert.equal((await stored(page, 'reviews')).length, 2);
+  // Only the pattern is left to review.
+  async function onlyThePattern() {
+    await page.evaluate(`new Promise((resolve) => {
+      const request = indexedDB.open('hanzi-trainer');
+      request.onsuccess = () => {
+        const saving = request.result.transaction(['words'], 'readwrite');
+        const store = saving.objectStore('words');
+        store.getAll().onsuccess = (event) => event.target.result.filter((word) => !word.pattern).forEach((word) => store.delete(word.id));
+        saving.oncomplete = () => { request.result.close(); resolve(); };
+      };
+    })`);
+    await reloadApp(page);
+  }
+  // Its card due again, all its reviews long ago.
+  async function makeDue() {
+    await page.evaluate(`new Promise((resolve) => {
+      const request = indexedDB.open('hanzi-trainer');
+      request.onsuccess = () => {
+        const saving = request.result.transaction(['cards'], 'readwrite');
+        const store = saving.objectStore('cards');
+        store.getAll().onsuccess = (event) => event.target.result.forEach((card) => store.put({ ...card, due: 1 }));
+        saving.oncomplete = () => { request.result.close(); resolve(); };
+      };
+    })`);
+    await reloadApp(page);
+    await tap(page, 'review-tab');
+  }
+  const asking = `document.querySelector('#card-face .pattern-card-english') && !document.querySelector('#card-face .pattern-sign')`;
+
+  it('is asked in Review, another sentence each time, its page offered after three misses', async () => {
+    await onlyThePattern();
+    await tap(page, 'review-tab');
+    const asked = [];
+    for (const right of [true, false, false, false]) {
+      await waitUntil(page, asking, 'a grammar card');
+      assert.match(await textOf(page, 'card-type'), /^Grammar/);
+      const count = asked.length;
+      const card = await answer(right);
+      const plain = card.traditional.replaceAll('*', '');
+      assert.equal(await signs(), right ? '✓' : '✕✓');
+      assert.equal(await isShown(page, 'edit-word-button'), false);
+      const lost = count === 3;
+      assert.equal(await page.evaluate(`Boolean(document.querySelector('#card-face .pattern-another-look'))`), lost);
+      if (lost) {
+        await press('#grade-row', 'Read the page');
+        await waitUntil(page, `document.getElementById('grammar-dialog').open`, 'the page');
+        await tap(page, 'grammar-close');
+      }
+      assert.equal((await stored(page, 'reviews')).length, count, 'saved only at Next card');
+      await press('#grade-row', 'Next card');
+      const review = (await waitForReview(count + 1)).sort((a, b) => a.time - b.time).at(-1);
+      assert.equal(review.grade, right ? 3 : 1);
+      assert.equal(review.asked, plain);
+      assert.ok(review.chosen);
+      assert.match(review.cardId, /\|pattern#meaning$/);
+      asked.push(plain);
+      await makeDue();
+    }
+    assert.equal(new Set(asked).size, 4);
+  });
+
+  it('can be turned off, taken out of Review, and turned on again', async () => {
+    await waitUntil(page, asking, 'a grammar card');
+    await openSettings(page, 'settings-studying');
+    assert.equal(await isShown(page, 'grammar-off'), false);
+    await tap(page, 'grammar-checkbox');
+    assert.match(await textOf(page, 'grammar-off'), /The 1 you have learned still comes up/);
+    await tap(page, 'grammar-remove');
+    assert.match(await textOf(page, 'confirm-question'), /Remove 1 grammar card/);
+    await tap(page, 'confirm-yes');
+    await waitUntil(page, `/no grammar cards in Review/.test(document.getElementById('grammar-off').textContent)`, 'the cards out of Review');
+    await tap(page, 'settings-close');
+    await waitUntil(page, `!document.getElementById('done-panel').hidden`, 'nothing to review');
+    assert.equal((await stored(page, 'words')).filter((word) => word.pattern).length, 1, 'nothing was deleted');
+    await openSettings(page, 'settings-studying');
+    await tap(page, 'grammar-checkbox');
+    await tap(page, 'settings-close');
+    await waitUntil(page, asking, 'the card again');
+    const kept = Object.fromEntries((await stored(page, 'settings')).map(({ key, value }) => [key, value]));
+    assert.equal(kept.grammarInLearn, true);
+    assert.equal(kept.grammarCards, true);
+  });
+
+  it("is listed from its level's deck", async () => {
+    await tap(page, 'decks-tab');
+    const row = `[...document.querySelectorAll('#deck-list li')].find((each) => each.querySelector('.entry-characters').textContent === 'HSK 1')`;
+    await waitUntil(page, row, 'the deck');
+    await page.evaluate(`${row}.querySelector('.deck-open').click()`);
+    await waitUntil(page, `!document.getElementById('deck-grammar').hidden`, 'the line');
+    assert.match(await textOf(page, 'deck-grammar'), /17 patterns, such as /);
+    await tap(page, 'deck-grammar');
+    await waitUntil(page, `document.getElementById('grammar-dialog').open`, 'the list');
+    assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('#grammar-body .grammar-level')].map((fold) => fold.open)`), [true, false, false]);
+    await tap(page, 'grammar-close');
   });
 });

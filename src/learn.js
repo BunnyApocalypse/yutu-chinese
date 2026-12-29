@@ -24,6 +24,8 @@ import { t } from './text.js';
 // elements: countsElement, learnStrip, learnedPill (review.js)
 // screen, settings, catalog, data, history, log, stopwatch: as in review.js
 // lesson:    the steps of a word's lesson (lesson.js)
+// grammar:   a grammar pattern's lesson, one a day among the words
+//            (grammarLesson.js)
 // card:      the card on screen and what draws it (cardUp in review.js)
 // isOpen():  whether Learn is on screen
 // words():   the words of the deck studied; studyDeck(): that deck, or null
@@ -38,7 +40,7 @@ import { t } from './text.js';
 // setAtEnd(on): whether the end of today's words is on screen
 export function createLearn(
   { countsElement, learnStrip, learnedPill },
-  { screen, settings, catalog, data, history, log, stopwatch, lesson, card, isOpen, words, studyDeck, goal, addingButtons, streakLines, showEnd, noStrokeData, openAbout, showWord, goOn, noteStreak, setAtEnd },
+  { screen, settings, catalog, data, history, log, stopwatch, lesson, grammar, card, isOpen, words, studyDeck, goal, addingButtons, streakLines, showEnd, noStrokeData, openAbout, showWord, goOn, noteStreak, setAtEnd },
 ) {
   // The word just learned, for the pill over the next word; null otherwise.
   let justLearned = null;
@@ -53,9 +55,10 @@ export function createLearn(
   // when no word is left) a summary lists them, with "Review them now" and
   // "Learn 5 more" (showSummary).
 
-  // The sitting: how many words it has (`size`) and the IDs of those
-  // learned so far, in order. Made when Learn opens (show), again at
-  // "Learn 5 more"; null until then.
+  // The sitting: how many words it has (`size`), the IDs of those learned so
+  // far, in order, and the grammar pattern that comes up among them, if one
+  // does (`pattern`, once `patternAt` of them are learned). Made when Learn
+  // opens (show), again at "Learn 5 more"; null until then.
   let batch = null;
   // How many more "Learn 5 more" offers when the goal is 0.
   const LEARN_MORE_WITHOUT_GOAL = 5;
@@ -80,9 +83,23 @@ export function createLearn(
     const today = words()
       .filter((word) => !learnedWhenAdded(word) && word.learnedAt >= dayStart)
       .sort((a, b) => a.learnedAt - b.learnedAt);
-    const left = Math.min(Math.max(0, todaysGoal - learnedToday), waiting);
-    return { size: today.length + left, ids: today.map((word) => word.id), first: true };
+    const pattern = grammar.next(learnWords());
+    const left = Math.min(Math.max(0, todaysGoal - learnedToday), waiting + (pattern ? 1 : 0));
+    return {
+      size: today.length + left,
+      ids: today.map((word) => word.id),
+      first: true,
+      ...(left > 0 && patternAmong(pattern, today.length + left)),
+    };
   }
+
+  // A pattern's place in a sitting of `size`: after two of its words, at once
+  // if as many were learned before, or as its last.
+  const WORDS_BEFORE_PATTERN = 2;
+  const patternAmong = (pattern, size) => pattern && { pattern, patternAt: Math.min(WORDS_BEFORE_PATTERN, size - 1) };
+
+  // Words left to learn, the sitting's pattern among them.
+  const left = (waiting) => waiting + (batch?.pattern ? 1 : 0);
 
   // How many words "Learn 5 more" offers.
   function moreToLearn(waiting) {
@@ -95,7 +112,7 @@ export function createLearn(
     if (!batch || !card.current()?.learning) {
       return true;
     }
-    return batch.ids.length + 1 >= batch.size || learnCounts().waiting <= 1;
+    return batch.ids.length + 1 >= batch.size || left(learnCounts().waiting) <= 1;
   }
 
   // The words of the sitting learned so far.
@@ -117,7 +134,7 @@ export function createLearn(
   // where they are big enough to tap; the current one always.
   function showStrip() {
     const current = card.current();
-    const place = lesson.place();
+    const place = grammar.place() ?? lesson.place();
     if (!(batch && place && current?.learning && isOpen())) {
       screen.strip(null);
       return;
@@ -127,7 +144,7 @@ export function createLearn(
       // A sentence by its first characters (shortForm).
       const chip = stripBox(kind, { tag: 'button', text: shortForm(word, script), lang: langFor(script) });
       chip.title = t('review.aboutThisWord');
-      chip.addEventListener('click', () => (kind === 'current' ? openAbout() : showWord(word)));
+      chip.addEventListener('click', () => (kind !== 'current' ? showWord(word) : grammar.isUp() ? grammar.openPage() : openAbout()));
       return chip;
     };
     const now = box('current', current.word);
@@ -267,6 +284,7 @@ export function createLearn(
     stopwatch.stop();
     card.stopFlows();
     lesson.end();
+    grammar.end();
     const { learnedToday, waiting } = learnCounts();
     countsElement.textContent = t('review.learnCounts', { learned: learnedToday, goal: goal(), waiting });
     setAtEnd(false);
@@ -405,6 +423,11 @@ export function createLearn(
     const learned = justLearned;
     justLearned = null;
     const word = nextToLearn(learnWords(), data.cards());
+    if (batch?.pattern && (batch.ids.length >= batch.patternAt || !word)) {
+      showLearnedPill(learned);
+      grammar.start(batch.pattern, learnWords());
+      return;
+    }
     if (!word) {
       show();
       return;
@@ -470,7 +493,7 @@ export function createLearn(
     const next = nextInLearn({
       size: batch.size,
       learned: batch.ids.length,
-      waiting,
+      waiting: left(waiting),
       words: data.words().length,
       inDeck: Boolean(studyDeck()),
     });
@@ -524,10 +547,22 @@ export function createLearn(
 
     // "Learn 5 more", another sitting of that many.
     more() {
-      batch = { size: moreToLearn(learnCounts().waiting), ids: [] };
+      const size = moreToLearn(learnCounts().waiting);
+      batch = { size, ids: [], ...(size > 0 && patternAmong(grammar.next(learnWords()), size)) };
       startNextWord();
     },
     repeat: startRepeat,
+
+    // The sitting's grammar pattern is learned (grammarLesson.js).
+    patternDone(word) {
+      if (batch) {
+        batch.pattern = null;
+        batch.ids.push(word.id);
+      }
+      justLearned = word;
+      goOn();
+      noteStreak();
+    },
 
     // The word's lesson is done.
     async lessonDone() {

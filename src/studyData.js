@@ -12,11 +12,13 @@
 //   reloadWord(word, oldId)   one word and its cards are read afresh, under
 //                             its ID before too if it was renamed (its
 //                             pop-up panel saved it)
-//   keep({ words, cards, goneCardIds })
+//   keep({ words, added, cards, goneCardIds })
 //                             records just saved are held as they are, with
 //                             no reading (the study log's answers). Also
 //                             what Learn holds before saving: "I know this
-//                             word" waits for Undo (learn.js).
+//                             word" waits for Undo (learn.js). `added`:
+//                             words there were none of before (a grammar
+//                             pattern learned, grammarLesson.js).
 //
 // (Moving the saving itself in here, so that nothing can save without the
 // copy knowing, is a later step: docs/history.md.)
@@ -188,10 +190,14 @@ export function createStudyData({ store }) {
     // keeps its words here (beforeReading). A word is put in place of the
     // one held under its ID; one no longer held (removed meanwhile) is left
     // out. The listeners are told, not waited for.
-    keep({ words: kept = [], cards: keptCards = [], goneCardIds = [] }) {
+    keep({ words: kept = [], added = [], cards: keptCards = [], goneCardIds = [] }) {
       const keptById = new Map(kept.map((word) => [word.id, word]));
       if (keptById.size > 0) {
         setWords(words.map((entry) => keptById.get(entry.id) ?? entry));
+      }
+      const newOnes = added.filter((word) => !words.some((entry) => entry.id === word.id));
+      if (newOnes.length > 0) {
+        setWords([...words, ...newOnes]);
       }
       for (const id of goneCardIds) {
         cards.delete(id);
@@ -202,7 +208,7 @@ export function createStudyData({ store }) {
       if (keptCards.length > 0 || goneCardIds.length > 0) {
         cardsChanged();
       }
-      const changed = new Set([...keptById.keys(), ...keptCards.map((card) => card.wordId)]);
+      const changed = new Set([...keptById.keys(), ...newOnes.map((word) => word.id), ...keptCards.map((card) => card.wordId)]);
       tell({ changed: [...changed], gone: [], kept: true }).catch((error) => console.error(error));
     },
   };

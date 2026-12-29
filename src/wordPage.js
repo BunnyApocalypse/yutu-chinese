@@ -111,8 +111,7 @@ export function createWordPage({
   remove,
   ownTipSaved,
   addSentence,
-  savePatternCards,
-  removePatternCards,
+  getCards,
   setGrammarLevels,
   addEntry,
   learnNow,
@@ -1689,17 +1688,16 @@ export function createWordPage({
     getSettings,
     openText: (text) => start({ text }),
     trustBadge,
-    deckChooser,
     getWords,
+    getCards,
     isStudying: () => !canPractice(),
-    saveCards: savePatternCards,
-    removeCards: removePatternCards,
     setLevels: setGrammarLevels,
   });
 
   return {
     // The list of grammar patterns, from the menu.
     openGrammar: () => grammar.open(),
+    grammar,
     // The learning note of one of your words, or null (for the tip on a
     // card: cardTip.js). The notes are fetched the first time.
     noteOf: async (word) => noteFor(await loadNotes(), word),

@@ -311,7 +311,11 @@ describe('accessibility', { concurrency: false }, () => {
     await tap(page, 'grammar-practice');
     await shows('card');
     await check('a grammar card');
-    await page.evaluate(`document.querySelector('#grammar-body .pattern-choice').click()`);
+    // Building or choosing: the pieces put on the line as they come.
+    await page.evaluate(`(document.querySelector('#grammar-body .pattern-choice') ?? document.querySelector('#grammar-body .sentence-pool button')).click()`);
+    await page.evaluate(`document.querySelectorAll('#grammar-body .sentence-pool button').forEach((piece) => piece.click())`);
+    await check('a grammar card, its pieces placed');
+    await page.evaluate(`document.querySelector('#grammar-body .grade-row .primary').click()`);
     await check('a grammar card answered');
     await tap(page, 'grammar-close');
   });

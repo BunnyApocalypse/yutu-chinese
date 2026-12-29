@@ -121,12 +121,13 @@ export function createCardCatalog({ getSettings, loadToneTable = importToneTable
   // only meaning and writing cards, writing needs stroke data in `script`,
   // and a tone card a reading with one syllable per character.
   function kindFits(word, type, script) {
-    // A grammar pattern's card is one kind only, and added on purpose: the
-    // settings for sentences don't turn it off.
-    if (isPatternCard(word)) {
-      return type === 'meaning';
-    }
     const settings = getSettings();
+    // A grammar pattern's card is one kind only. The settings for sentences
+    // don't turn it off; "Remove them from Review" does, once grammar in
+    // Learn is off (grammarSetting.js).
+    if (isPatternCard(word)) {
+      return type === 'meaning' && (settings.grammarInLearn !== false || settings.grammarCards !== false);
+    }
     const wanted = isSentence(word) ? sentenceCardTypes(settings) : settings.enabledTypes;
     if (!wanted.includes(type)) {
       return false;

@@ -50,9 +50,10 @@ import { createStudyLog } from './studyLog.js';
 import { ask } from './confirm.js';
 import { isSentence, sentenceWriting } from './sentences.js';
 import { isRadical } from './radicals.js';
-import { isPatternCard, questionFor } from './grammar.js';
+import { glossesFor, isPatternCard, knownFrom, missedLately, plain, sentenceToAsk } from './grammar.js';
 import { loadPatterns } from './grammarLoader.js';
-import { questionParts, answerParts, choiceButtons } from './choiceCard.js';
+import { answerParts, askSentence, makeButton } from './grammarCard.js';
+import { anotherLook, createGrammarLesson } from './grammarLesson.js';
 import { faceArrow, BACK } from './faceArrow.js';
 import { cardTip } from './cardTip.js';
 import { streakLine, studyDayKey } from './streak.js';
@@ -134,9 +135,11 @@ const RECHECK_MS = 15 * 1000;
 // measureLineFor(word, script): a promise for the line of the word's
 //   measure words, or null (wordPage.js), under the meaning of a meaning
 //   card's answer and a new word's first look
+// grammar: { pageOf(pattern), open(pattern), openSetting() }: a grammar
+//   pattern's page (grammarPage.js), and the setting for them in Learn
 //
 // Returns { activate, deactivate, practice, refresh, ... }.
-export function createReview(elements, flows, settings, editWord, showWord, noteOf, tappableText, streakScreen, catalog, data, history, forms, measureLineFor) {
+export function createReview(elements, flows, settings, editWord, showWord, noteOf, tappableText, streakScreen, catalog, data, history, forms, measureLineFor, grammar) {
   const {
     deckButton,
     deckTag,
@@ -335,7 +338,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // hides the rest.
   function showPartsFor(type) {
     // A tip on the face belongs to the card it was put on (addTip).
-    cardFace.classList.remove('with-tip');
+    cardFace.classList.remove('with-tip', 'grammar');
     gradeRow.classList.remove('choice');
     const writing = type === 'writing';
     const tone = type === 'tone';
@@ -639,7 +642,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (card.type === 'tone') {
       showToneCard();
     } else if (isPatternCard(card.word)) {
-      await showChoiceCard();
+      await showPatternCard();
     } else if (card.type !== 'writing') {
       showRecallCard(card.type);
     } else {
@@ -1379,51 +1382,55 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     });
   }
 
-  // A grammar pattern's card (grammar.js, docs/grammar.md): its sentence with
-  // a gap, and the words to choose from in the grades' place. The choice is
-  // the grade, Good or Again, saved at "Next card"; the answer, the rule and
-  // the opposite sentence are shown first. All in one row of buttons
-  // (docs/pitfalls.md).
-  async function showChoiceCard() {
+  // A grammar pattern's card (docs/grammar.md): one of its sentences to
+  // build or complete, another each time. The answer is the grade, Good or
+  // Again, saved at "Next card"; the sentence and why are shown first.
+  async function showPatternCard() {
     const card = current;
     const { word } = card;
     const script = cardScript(word);
-    const question = questionFor(await loadPatterns().catch(() => []), word);
+    const [patterns, reviews] = await Promise.all([loadPatterns().catch(() => []), getReviewsOfWord(word.id)]);
     if (current !== card) {
       return; // another card came up meanwhile
     }
-    if (!question) {
-      showRecallCard('meaning');
+    const pattern = patterns.find((each) => each.id === word.pattern);
+    if (!pattern) {
+      showRecallCard('meaning'); // a plain sentence, without the file
       return;
     }
-    cardFace.replaceChildren(...questionParts(question, script));
+    const known = knownFrom(data.words(), data.cards());
+    const sentence = sentenceToAsk(pattern, reviews, known);
+    const glosses = glossesFor(sentence, known);
+    clearForGrammar();
+    const showButtons = (...shown) => {
+      gradeRow.replaceChildren(...shown);
+      gradeRow.classList.remove('one', 'two', 'choice');
+      gradeRow.classList.add(shown.length > 1 ? 'choice' : 'one');
+      gradeRow.hidden = false;
+    };
+    const asked = askSentence(sentence, script, glosses, (answer) => {
+      // Missed again and again: its page is offered first.
+      const lost = !answer.right && missedLately(reviews, AGAIN);
+      cardFace.replaceChildren(
+        ...answerParts(sentence, script, glosses, answer, settings),
+        ...(lost ? [anotherLook(script)] : [makeButton('link-button', t('grammar.readPage', { title: pattern.title[script] }), () => grammar.open(pattern))]),
+      );
+      offerGrades(answer.right ? GOOD : AGAIN, { asked: plain(sentence.traditional), chosen: answer.given.replaceAll('*', '') });
+      // `suggested` is this card's grade; practice saves none.
+      const next = makeButton(lost ? '' : 'primary', t('review.practiceNextCard'), () => grade(practicing ? GOOD : suggested));
+      showButtons(...(lost ? [makeButton('primary', t('grammar.readThePage'), () => grammar.open(pattern))] : []), next);
+      // Its text is the pattern's, not the learner's.
+      editWordButton.hidden = true;
+      gradeRow.querySelector('.primary').focus({ preventScroll: true });
+    });
+    cardFace.replaceChildren(...asked.face);
     const back = backToCard();
     if (back) {
       const arrow = faceArrow('recall-back-button', t('write.backToCard'), BACK);
       arrow.addEventListener('click', back);
       cardFace.append(arrow);
     }
-    const buttons = choiceButtons(question, script, (chosen, right) => {
-      cardFace.replaceChildren(...answerParts(question, script));
-      offerGrades(right ? GOOD : AGAIN, { chosen });
-      const next = document.createElement('button');
-      next.type = 'button';
-      next.className = 'primary';
-      next.textContent = t('review.practiceNextCard');
-      // `suggested` is this card's grade; practice saves none.
-      next.addEventListener('click', () => grade(practicing ? GOOD : suggested));
-      showButtons(...buttons, next);
-      // Its text is the pattern's, not the learner's.
-      editWordButton.hidden = true;
-      next.focus();
-    });
-    const showButtons = (...shown) => {
-      gradeRow.replaceChildren(...shown);
-      gradeRow.classList.remove('one', 'two');
-      gradeRow.classList.add('choice');
-      gradeRow.hidden = false;
-    };
-    showButtons(...buttons);
+    showButtons(...asked.buttons);
   }
 
   // A word with several readings (好 hǎo and hào, 得 dé, de and děi) is
@@ -1625,6 +1632,44 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     showNext();
   });
 
+  // ---- A grammar pattern among the new words (grammarLesson.js) ----
+
+  const grammarLesson = createGrammarLesson(elements, {
+    settings,
+    data,
+    log,
+    history,
+    stopwatch,
+    pages: grammar,
+    openSetting: grammar.openSetting,
+    putUp(word) {
+      current = { word, type: 'meaning', card: null, learning: true };
+      screen.card();
+      showScriptFlag(null);
+    },
+    clearFace: clearForGrammar,
+    showStrip: () => learn.showStrip(),
+    isLast: () => learn.isLastWord(),
+    onDone: (word) => learn.patternDone(word),
+  });
+
+  // The card's place for grammar: as tall as what is in it, the lines above
+  // it for a word's meaning and reading put away (style.css).
+  function clearForGrammar() {
+    stopFlows();
+    hideGrades();
+    offerListen(false);
+    showPartsFor('meaning');
+    // The rows for writing and tones keep no room here: a page needs it.
+    wordRow.hidden = true;
+    statusRow.hidden = true;
+    labeledWord = null;
+    meaningElement.textContent = '';
+    pinyinElement.hidden = true;
+    pinyinButton.hidden = true;
+    cardFace.classList.add('grammar');
+  }
+
   // ---- Learning new words: the Learn tab, and a lesson repeated (learn.js) ----
 
   const learn = createLearn(elements, {
@@ -1636,6 +1681,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     log,
     stopwatch,
     lesson,
+    grammar: grammarLesson,
     card: cardUp,
     isOpen: () => active && mode === 'learn',
     words: studyWords,
@@ -2134,6 +2180,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     atEnd = false;
     stopFlows();
     lesson.end();
+    grammarLesson.end();
     hideGrades();
     screen.between();
     meaningElement.textContent = '';
@@ -2385,6 +2432,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       opening += 1;
       try {
         await data.settled();
+        if (mode === 'learn') {
+          await grammarLesson.load();
+        }
       } finally {
         opening -= 1;
       }
@@ -2437,6 +2487,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       formsLesson.choose(false);
       learn.hidePill();
       lesson.end();
+      grammarLesson.end();
       showScriptFlag(null);
       showPartsFor('writing');
       hideGrades();

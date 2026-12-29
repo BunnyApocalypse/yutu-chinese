@@ -377,6 +377,11 @@
               <button id="deck-learn-button" class="primary" type="button" data-t="decks.deckLearnButton"></button>
               <button id="deck-review-button" type="button" data-t="decks.deckReviewButton"></button>
             </div>
+            <!-- An HSK or TOCFL level's grammar (grammarDeckLine.js). -->
+            <button id="deck-grammar" class="deck-grammar" type="button" hidden>
+              <span><span class="deck-grammar-title" data-t="grammar.forThisLevel"></span><span id="deck-grammar-examples" class="hint"></span></span>
+              <span aria-hidden="true">›</span>
+            </button>
           </div>
 
           <!-- The heading, with the buttons for a new deck and for editing the
@@ -1030,6 +1035,19 @@
            app on this device (syncInvite.js; the owner, 2026-11-09). One
            part shown at a time: the invitation, the new code, a code from
            another device, sync on. -->
+      <!-- Once, over the first grammar page in Learn (grammarLesson.js). -->
+      <dialog id="grammar-intro-dialog" class="settings-panel grammar-intro" aria-labelledby="grammar-intro-title">
+        <h2 id="grammar-intro-title" data-t="grammar.introTitle"></h2>
+        <p data-t="grammar.introWhat"></p>
+        <p data-t="grammar.introWhich"></p>
+        <p data-t="grammar.introHowMany"></p>
+        <div class="buttons">
+          <button id="grammar-intro-start" class="primary" type="button" data-t="grammar.introStart"></button>
+          <button id="grammar-intro-setting" type="button" data-t="grammar.introSetting"></button>
+        </div>
+        <p class="hint" data-t="grammar.introOff"></p>
+      </dialog>
+
       <dialog id="hsk-offer-dialog" class="settings-panel anki-dialog hsk-offer" aria-labelledby="hsk-offer-title">
         <h2 id="hsk-offer-title" data-t="hskOffer.title"></h2>
         <p data-t="hskOffer.why"></p>
@@ -1863,6 +1881,16 @@
           <span data-t="settings.newWordsPerDay"></span>
           <input id="new-words-input" type="number" min="0" max="50" inputmode="numeric" />
         </label>
+
+        <!-- Only in the test copy so far (grammarSetting.js). -->
+        <div id="grammar-setting" class="setting">
+          <label><input id="grammar-checkbox" type="checkbox" /> <span data-t="settings.grammarInLearn"></span></label>
+          <p class="hint" data-t="settings.grammarInLearnHint"></p>
+          <div id="grammar-off" hidden>
+            <p id="grammar-off-line" class="hint"></p>
+            <button id="grammar-remove" class="small" type="button" data-t="grammar.removeFromReview"></button>
+          </div>
+        </div>
 
         <label class="setting">
           <span data-t="settings.gradeButtons"></span>

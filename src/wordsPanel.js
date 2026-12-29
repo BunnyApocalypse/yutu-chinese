@@ -6,7 +6,7 @@
 // What is typed is checked by the plain-calculation code in words.js; this
 // file is the page side, and saves the results in the database.
 
-import { getAll, putAll, removeWords, getReviewsOfWord } from './db.js';
+import { getAll, putAll, getReviewsOfWord } from './db.js';
 import { formatPinyin, wordId } from './wordList.js';
 import {
   deckTree,
@@ -68,6 +68,7 @@ import { differingPairs } from './otherScript.js';
 import { loadOwnTips } from './ownTips.js';
 import { allCardIds } from './session.js';
 import { ask } from './confirm.js';
+import { isPatternCard } from './grammar.js';
 import { t } from './text.js';
 
 // With thousands of words, building a row for each would make the page slow,
@@ -243,6 +244,7 @@ export function createWordsPanel(data, history, getSettings, studyDeck, practice
     getCards: () => data.cardList(),
     isLearned: (word) => isStudied(word.id),
     getOpenDeck: openDeck,
+    openGrammarLevel: (by, level) => wordPage.grammar.openLevel(by, level),
     open: openDeckPage,
     study: studyDeck,
     afterChange: () => afterChange(),
@@ -343,23 +345,7 @@ export function createWordsPanel(data, history, getSettings, studyDeck, practice
       return { result, word };
     },
     setGrammarLevels,
-    // A grammar pattern's cards (grammarPage.js), added and removed together.
-    savePatternCards: async (records) => {
-      await putAll('words', records);
-      await afterChange();
-    },
-    removePatternCards: async (words) => {
-      const sure = await ask({
-        question: t('grammar.removeQuestion', { count: words.length }),
-        detail: t('grammar.removeDetail'),
-        yes: t('edit.remove'),
-      });
-      if (sure) {
-        await removeWords(words.map((word) => ({ wordId: word.id, cardIds: allCardIds(word) })));
-        await afterChange();
-      }
-      return sure;
-    },
+    getCards: () => data.cards(),
     addEntry: (entry, deckId) => addEntry(entry, deckId),
     learnNow: (id, deckId) => learnNow(id, deckId),
     isLearned: (word) => isStudied(word.id),
@@ -911,7 +897,7 @@ export function createWordsPanel(data, history, getSettings, studyDeck, practice
       // A sentence or a radical says so: a sentence beginning with a word in
       // the list read as that word added twice (tester 2, 2026-10-17; the
       // owner, 2026-10-18).
-      const kind = isSentence(word) ? t('words.sentence') : isRadical(word) ? t('words.radical') : '';
+      const kind = isPatternCard(word) ? t('words.grammar') : isSentence(word) ? t('words.sentence') : isRadical(word) ? t('words.radical') : '';
       if (kind || where || waiting) {
         button.append(span('entry-new', [kind, where, waiting].filter(Boolean).join(' · ')));
       }
@@ -1140,6 +1126,8 @@ export function createWordsPanel(data, history, getSettings, studyDeck, practice
     noteOf: (word) => wordPage.noteOf(word),
     // The list of grammar patterns (grammarPage.js), from the menu.
     openGrammar: () => wordPage.openGrammar(),
+    // A pattern's page, for its lesson and its card in Review (grammarPage.js).
+    grammarPage: () => wordPage.grammar,
     // Adds a sentence to a deck (addSentenceForm.js), for the setting
     // addExampleSentences (main.js).
     addSentence: (sentence, deckId) => sentenceForm.addSentence(sentence, deckId),

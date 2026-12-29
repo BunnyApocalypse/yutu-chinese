@@ -1,33 +1,43 @@
 # Grammar patterns
 
-A supplement (the owner, 2026-12-28): patterns are met through the words and sentences studied, not as a course with a queue of its own. Research behind it: `docs/learning-research.md`, "Grammar". **55 patterns** (17 of HSK 1, 28 of HSK 2, 10 of HSK 3, which has 18 to come), **shown only in the test copy** and while developing (`GRAMMAR_SHOWN` in `src/grammarPage.js`): the texts were drafted by Claude and no speaker of Chinese has read them. The owner tries it first, then Chinese teachers are asked.
+A supplement (the owner, 2026-12-28): patterns are met among the words studied, not as a course with a queue of its own. Research behind it: `docs/learning-research.md`, "Grammar". **55 patterns** (17 of HSK 1, 28 of HSK 2, 10 of HSK 3, which has 18 to come), **shown only in the test copy** and while developing (`GRAMMAR_SHOWN` in `src/grammarPage.js`): the texts were written by Claude and no speaker of Chinese has read them. Chinese teachers are to read them before `stable`.
 
-## What there is
+The texts, 341 practice sentences and what both are made of: `data/grammar/README.md`. Plain calculation: `src/grammar.js`. Fetched once by `src/grammarLoader.js`.
 
-- **The texts:** `data/grammar/patterns.json` (its README: fields, sources, license), in English like the learning notes, both scripts. Fetched once by `src/grammarLoader.js`; plain calculation in `src/grammar.js`.
-- **"Grammar" in the ☰ menu** (`grammar-button`) opens a pop-up (`grammar-dialog`, `src/grammarPage.js`): the list, then a pattern's page: formula in boxes, how it works (with the dashed AI box), examples, common mistakes, see also. Back and the phone's Back go up one screen first.
-- **The list** is by HSK level or by Taiwan's (TBCL, with about where that is in TOCFL), switched at the top (`section-switch`; the owner, 2026-12-28) and remembered (`grammarLevels`); until chosen, Taiwan's for someone learning traditional, HSK's for others (`levelsFor`). Levels fold (`grammar-level`), the first open; plain rows, "4 cards" on those that have some.
-- **Each use of a word is a pattern of its own, at its own level** (the owner, 2026-12-29): 了 "done" and 了 "changed", 會 "know how" and 會 "will", 還 "also", "still" and "even more". The levels are those of the two lists; `hui-will` alone was placed in HSK 2 by us. The order in the file is the order the uses are met in.
+## The pages and the list
+
+- **A pattern's page** (`src/grammarText.js`, `pageOf`) teaches: what it is for first, an example beside each thing said, what goes wrong (✕ and ✓), "In short" at the end, then whose sentences they are. The same page is the first step of the lesson. A dashed AI box beside the level; "AI" after each sentence no speaker of Chinese wrote.
+- **"Grammar" in the ☰ menu** (`grammar-button`) opens a pop-up (`grammar-dialog`, `src/grammarPage.js`) with the list, by HSK level or by Taiwan's (TBCL, with about where that is in TOCFL), switched at the top (the owner, 2026-12-28) and remembered (`grammarLevels`); until chosen, Taiwan's for someone learning traditional, HSK's for others (`levelsFor`). Back and the phone's Back go up one screen first.
+- **Each use of a word is a pattern of its own, at its own level** (the owner, 2026-12-29): 了 "done" and 了 "changed", 會 "know how" and 會 "will". `hui-will` alone was placed in HSK 2 by us. The order in the file is the order the uses are met in.
 - **On a word's page**, a word belonging to a pattern (`words` in the file, by ID, so 把 bǎ and not 把 bà) links to it (`sectionFor`); beyond three, the rest are folded under "More uses".
-- **"Practice this pattern"** (those with `practice`: 就 / 才, 的 / 得 / 地, 會 / 能 / 可以, 再 / 又, 不 / 沒): the pattern's cards once through, one missed coming back until right. Nothing is saved.
-- **"Add 4 cards"** (the same) puts the same cards in Review, in a deck the learner picks; **"Remove them"** takes them all out (not offered from Review or Learn). Their reviews stay, as every review does.
+- **On an HSK or TOCFL level's deck**: "Grammar for this level", which opens the list there (`src/grammarDeckLine.js`).
+- **"Practice this pattern"**: six of its sentences once through, one missed coming back until right. Nothing is saved. Not offered over a card or lesson.
 
-## The cards in Review
+## In Learn
 
-The owner wanted them in the daily review from the start, not only in the practice (2026-12-28).
+The owner chose all of this from pictures, 2026-12-29.
 
-- The card shows the English and the sentence with a gap; 就 or 才 is tapped in the grades' place (keys 1 and 2; 3 for "Next card"). Then the answer, pinyin, the rule and the opposite sentence. **Right is Good, wrong is Again**, saved at "Next card" with the word chosen (`chosen` in the review). Looking back at it gives the ordinary grades. `showChoiceCard` in `src/review.js`; drawn by `src/choiceCard.js`, shared with the practice.
-- The choices and "Next card" are in one row (`docs/pitfalls.md`), not two as in the first pictures.
-- **Kept as a sentence** (`kind: 'sentence'`) with one field more, `pattern` (the pattern's ID), and an ID ending in `|pattern`, so it never touches the same sentence studied as a plain one. Its only card is the `meaning` one (`cardCatalog.js`), whatever the settings for sentences. No database, backup or sync format changed.
-- **An app that does not know the field** (`stable`, if both copies share a sync code) asks it as a plain sentence, reading and writing cards, on the same schedule: `BATCH_FORMAT` was not raised for that reason.
-- **Texts corrected later:** the question is looked up in the file by the sentence (`questionFor`). If the sentence is gone, the card is asked as a plain sentence; remove and add the cards to get the new ones.
-- Not edited (no Edit on its page or card).
+- **When** (`nextPattern` in `src/grammar.js`): at most one new pattern a day, after two of the day's words (`patternAmong` in `src/learn.js`). It counts as one toward "New words per day". A pattern comes up when its own words are learned (two of them where it has more), at least four of its sentences can be read, and the uses of the same word met before it are remembered (their card has left the first, short steps).
+- **Which level:** in HSK or TOCFL decks, up to the level reached there (`levelReached`; a sentence may have two new characters). With other decks, any pattern that fits what the learner knows, the easiest first, a sentence having at most one new character (the owner's idea). Tried on the lists' own order, five words a day (2026-12-29): the first page on about day 12 (HSK) or 21 (TOCFL), 20 pages by day 80 or 56.
+- **The lesson** (`src/grammarLesson.js`): the page, read at one's own pace; then "Try it", three sentences, the page a tap away, a miss tried again. Nothing in it is graded. "I know this: skip it" at the end of the page is as "I know this word". Nothing is saved until the lesson ends.
+- **A pop-up, once**, over the first page (`grammar-intro-dialog`; `grammarIntroduced` in the settings store): what this is, and the way to turn it off.
+- **"Grammar in Learn"** (Settings › Daily study; `grammarInLearn`, on by default, also for those who have decks). Off: no new pages; those learned stay in Review unless "Remove them from Review" is tapped (`grammarCards` false, `src/grammarSetting.js`). Nothing is deleted: the cards stop coming up (`kindFits` in `cardCatalog.js`) and go on where they were when grammar is turned on again.
+
+## The card in Review
+
+- **One card for each pattern, another sentence each time** (`sentenceToAsk`): one not asked yet, the easiest to read first, else the one asked longest ago. The review keeps the sentence (`asked`) and the answer given (`chosen`).
+- **Two kinds** (`src/grammarCard.js`): build the sentence from its pieces, or choose the word for a gap. Any order the judges found right counts as right (`also`); sometimes one piece is not needed, and says so; where the order is the lesson and another would be right too, the first piece is in place (`firstGiven`).
+- **Right is Good, wrong is Again**, saved at "Next card". After the answer: the sentence, its pinyin, why, and a link to the page; missed three times in a row, the page is the main button (`missedLately`).
+- **Words harder than the page's level are explained** under the sentence until the learner has learned them (`glossesFor`; the owner: words the learner doesn't know are fine if they are glossed).
+- **Kept as a sentence** (`kind: 'sentence'`) with one field more, `pattern`, its ID ending in `|pattern`. Its only card is the `meaning` one, whatever the settings for sentences. No database, backup or sync format changed. Looking back at it gives the ordinary grades. Not edited.
+- **An app that does not know the field** (`stable`, if both copies share a sync code) asks it as a plain sentence, title and meaning, on the same schedule.
+- **Cards of the first trial** (2026-12-28, "Add 4 cards", one record for each sentence): they are asked as the pattern's card now, and can be removed like any sentence.
+- The buttons under a card stay in one row (`docs/pitfalls.md`). The card's place is as tall as what is in it (`.card-face.grammar`), and on a wide screen the page is one column.
 
 ## Open
 
-- What the readers say about the texts (the questions are in the git-ignored `local/drafts/grammar-patterns/`).
-- The other 18 patterns of HSK 3; cards for more patterns, only where one answer can be right.
-- Grammar offered with the level decks and coming up in Learn, on by default with a pop-up leading to its setting (the owner, 2026-12-28): to be drawn first.
+- What the teachers say about the texts (the questions are in the git-ignored `local/drafts/grammar-patterns/`).
+- The other 18 patterns of HSK 3, then the later levels.
 - Before a release to `stable`: `GRAMMAR_SHOWN`, the note at the top of the list (`grammar.trial`), "What's new".
 
 Tested in `tests/grammar.test.js`, `tests/browser/grammar.browser.js`, and `accessibility.browser.js`.

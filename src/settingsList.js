@@ -118,6 +118,10 @@ export const SETTINGS = {
   // ---- Daily study ----
 
   newWordsPerDay: { default: DEFAULT_NEW_WORDS_PER_DAY, control: { number: 'new-words-input', min: 0, max: 50 } },
+  // true for a page on a grammar pattern now and then among the new words in
+  // Learn (grammarLesson.js; the owner, 2026-12-29: on by default). Only in
+  // the test copy so far (GRAMMAR_SHOWN in grammarPage.js).
+  grammarInLearn: { default: true, control: { checkbox: 'grammar-checkbox' } },
   // 'four': Again, Hard, Good, Easy; 'two': Wrong and Right, Right recorded
   // as Good (gradeButtons in scheduler.js). The owner, 2026-10-20, after
   // tester 3.
@@ -199,6 +203,9 @@ export const SETTINGS = {
   // makes a leech (howCharDoes in leeches.js). A character as written, so 學
   // and 学 are apart.
   knownChars: { default: [] },
+  // false once the grammar cards were taken out of Review, which is offered
+  // with grammarInLearn off, and means something only then (grammarSetting.js).
+  grammarCards: { default: true },
   // The levels the Grammar list is sorted by: 'hsk' or 'tbcl' (Taiwan's), as
   // chosen on the list; '' until then (levelsFor in grammar.js).
   grammarLevels: { default: '' },

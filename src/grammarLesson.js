@@ -1,0 +1,192 @@
+// A grammar pattern's lesson, among the new words in Learn (docs/grammar.md):
+// its page to read at one's own pace, then "Try it", a few of its sentences
+// with the page a tap away and each answer explained. Nothing here is graded.
+// At the end the pattern's card comes up in Review. The owner chose this from
+// pictures, 2026-12-29.
+//
+// Learn (learn.js) says when a pattern's turn has come (`next`), and what
+// follows it.
+
+import { deckForPattern, glossesFor, knownFrom, newPatternWord, nextPattern, sentencesToTry } from './grammar.js';
+import { answerParts, askSentence, makeButton, mixedParagraph, paragraph } from './grammarCard.js';
+import { loadPatterns } from './grammarLoader.js';
+import { GRAMMAR_SHOWN } from './grammarPage.js';
+import { getSetting, setSetting } from './db.js';
+import { t } from './text.js';
+
+// Kept once the pop-up that explains grammar in Learn was closed.
+const INTRODUCED = 'grammarIntroduced';
+
+// elements: typeElement, lessonNote, skipLessonButton, cardFace, gradeRow
+// settings, data, log, history, stopwatch: as in review.js
+// pages:       { pageOf(pattern), open(pattern) }: a pattern's page as
+//              elements, and opened over the screen (grammarPage.js)
+// openSetting(): opens the setting that turns grammar in Learn off
+// putUp(word): makes the pattern the one on the card
+// clearFace(): the card's face emptied for a step
+// showStrip(): Learn's top line, drawn again
+// isLast():    whether it is the last of today's words
+// onDone(word): the pattern was learned; its record as saved
+export function createGrammarLesson(
+  { typeElement, lessonNote, skipLessonButton, cardFace, gradeRow },
+  { settings, data, log, history, stopwatch, pages, openSetting, putUp, clearFace, showStrip, isLast, onDone },
+) {
+  let patterns = [];
+  // The lesson on screen: { pattern, word, cards, index }, index -1 while the
+  // page is read, else the place of the sentence tried; null otherwise.
+  let lesson = null;
+  const dialog = document.getElementById('grammar-intro-dialog');
+
+  const wanted = () => GRAMMAR_SHOWN && settings.grammarInLearn;
+
+  function showButtons(...buttons) {
+    gradeRow.replaceChildren(...buttons);
+    gradeRow.classList.remove('two', 'choice', 'one');
+    gradeRow.classList.add(buttons.length > 1 ? 'choice' : 'one');
+    gradeRow.hidden = false;
+  }
+
+  // "Try it · 1 of 3", on the card: Learn's top line has the words' boxes in
+  // the place of the kind of card.
+  const stepLabel = () => paragraph('pattern-step', t('grammar.tryStep', { step: lesson.index + 1, steps: lesson.cards.length }));
+
+  const mainButton = (text, onClick) => makeButton('primary', text, onClick);
+
+  // "Look at the page", beside the main button; under the sentence where the
+  // words to choose from are in its place.
+  const pageButton = (className = '') => makeButton(className, t('grammar.lookAtPage'), () => pages.open(lesson.pattern));
+
+  function showStep() {
+    const { pattern, cards, index } = lesson;
+    clearFace();
+    const reading = index < 0;
+    typeElement.textContent = reading ? t('grammar.newPattern') : t('grammar.tryStep', { step: index + 1, steps: cards.length });
+    lessonNote.hidden = true;
+    skipLessonButton.hidden = true;
+    showStrip();
+    if (reading) {
+      cardFace.replaceChildren(
+        ...pages.pageOf(pattern),
+        // At the end of the page, where the learner knows what they skip.
+        makeButton('link-button pattern-skip', t('grammar.skip'), () => finish(true)),
+      );
+      showButtons(mainButton(t('grammar.tryIt'), () => goTo(0)));
+    } else {
+      askOne(cards[index]);
+    }
+    // From the end of a long page back to the top of the next step.
+    window.scrollTo(0, 0);
+  }
+
+  function askOne(card) {
+    const { script } = settings;
+    const known = knownFrom(data.words(), data.cards());
+    const glosses = glossesFor(card, known);
+    const asked = askSentence(card, script, glosses, (answer) => {
+      const last = lesson.index + 1 >= lesson.cards.length;
+      const next = answer.right
+        ? mainButton(last ? (isLast() ? t('review.done') : t('review.nextWord')) : t('grammar.nextSentence'), () => (last ? finish(false) : goTo(lesson.index + 1)))
+        : mainButton(t('grammar.tryAgain'), () => showStep());
+      cardFace.replaceChildren(stepLabel(), ...answerParts(card, script, glosses, answer, settings));
+      showButtons(pageButton(), next);
+      next.focus({ preventScroll: true });
+    });
+    const choosing = card.kind === 'choose';
+    cardFace.replaceChildren(stepLabel(), ...asked.face, ...(choosing ? [pageButton('link-button')] : []));
+    showButtons(...(choosing ? [] : [pageButton()]), ...asked.buttons);
+  }
+
+  function goTo(index) {
+    lesson.index = index;
+    showStep();
+  }
+
+  // The pattern is learned: its card starts in Review. known: "I know this",
+  // the card answered Easy (markedKnown), as for a word. One tap at a time.
+  let finishing = false;
+  async function finish(known) {
+    if (finishing || lesson === null) {
+      return;
+    }
+    finishing = true;
+    try {
+      const took = stopwatch.stop();
+      const { word } = lesson;
+      let saved;
+      if (known) {
+        const entry = await log.saveKnown(log.known(word, data.cardList()));
+        history.add(entry.reviews);
+        data.keep({ added: [entry.word], cards: entry.cards });
+        saved = entry.word;
+      } else {
+        saved = await log.learned(word, took);
+        data.keep({ added: [saved] });
+      }
+      end();
+      onDone(saved);
+    } finally {
+      finishing = false;
+    }
+  }
+
+  function end() {
+    if (lesson === null) {
+      return;
+    }
+    lesson = null;
+    cardFace.classList.remove('grammar');
+  }
+
+  // The first time: what this is, and the way to turn it off.
+  async function introduce() {
+    if (await getSetting(INTRODUCED, false)) {
+      return;
+    }
+    if (lesson !== null && !document.querySelector('dialog[open]')) {
+      dialog.showModal();
+    }
+  }
+  dialog.addEventListener('close', () => setSetting(INTRODUCED, true));
+  document.getElementById('grammar-intro-start').addEventListener('click', () => dialog.close());
+  document.getElementById('grammar-intro-setting').addEventListener('click', () => {
+    dialog.close();
+    openSetting();
+  });
+
+  return {
+    // The patterns' texts, needed before `next` can say anything. Without
+    // them (offline before they were ever saved) Learn has words only.
+    async load() {
+      if (wanted() && patterns.length === 0) {
+        patterns = await loadPatterns().catch(() => []);
+      }
+    },
+    // The pattern whose turn it is today, or null. words: those Learn works
+    // with, of the deck studied.
+    next(words) {
+      return wanted() && patterns.length > 0
+        ? nextPattern(patterns, { allWords: data.words(), words, cards: data.cards(), now: Date.now() })
+        : null;
+    },
+    isUp: () => lesson !== null,
+    // Where the lesson is, as lesson.place() says it for a word (lesson.js).
+    place: () => lesson && { steps: ['read', ...lesson.cards.map(() => 'try')], index: lesson.index + 1 },
+    openPage: () => pages.open(lesson.pattern),
+
+    // words: as for `next`, the deck the pattern goes into being theirs
+    start(pattern, words) {
+      const all = data.words();
+      const word = newPatternWord(pattern, all, deckForPattern(words, settings.studyDeck), Date.now());
+      lesson = { pattern, word, cards: sentencesToTry(pattern, knownFrom(all, data.cards())), index: -1 };
+      putUp(word);
+      stopwatch.start();
+      showStep();
+      introduce();
+    },
+    end,
+  };
+}
+
+// "Missed three times": a line on the answer, and the page as the main button
+// (Review; the owner, from pictures, 2026-12-29).
+export const anotherLook = (script) => mixedParagraph('pattern-another-look', t('grammar.anotherLook'), script);

@@ -51,6 +51,7 @@ import { createSyncControl } from './syncControl.js';
 import { createSyncPanel } from './syncPanel.js';
 import { createSyncInvite } from './syncInvite.js';
 import { createHskOffer } from './hskOffer.js';
+import { createGrammarSetting } from './grammarSetting.js';
 import { createSyncNote } from './syncNote.js';
 import { takeCodeFromLink } from './syncCodeView.js';
 import { startSyncTiming, syncIsLate } from './syncTiming.js';
@@ -113,6 +114,8 @@ let settings = null;
 let review = null;
 // "Basics of Chinese" (basics.js), set up with the settings.
 let basics = null;
+// "Grammar in Learn" in Settings (grammarSetting.js).
+let grammarSetting = null;
 // Syncing between devices (set up in startUp).
 let syncControl = null;
 let syncPanel = null;
@@ -1335,6 +1338,11 @@ async function startUp() {
     reviewHistory,
     otherScriptForms,
     (word, script) => wordsPanel.measureLineFor(word, script),
+    {
+      pageOf: (pattern) => wordsPanel.grammarPage().pageOf(pattern),
+      open: (pattern) => wordsPanel.grammarPage().openPattern(pattern),
+      openSetting: () => grammarSetting.open(),
+    },
   );
 
   // The words and cards, read once for every screen. (Review loads the
@@ -1472,6 +1480,7 @@ async function startUp() {
   basics = createBasics(settings);
   byId('basics-button').addEventListener('click', () => basics.open());
   // The grammar patterns, in the test copy only for now (grammarPage.js).
+  grammarSetting = createGrammarSetting(settings, studyData);
   byId('grammar-button').hidden = !GRAMMAR_SHOWN;
   byId('grammar-button').addEventListener('click', () => wordsPanel.openGrammar());
   byId('settings-basics-button').addEventListener('click', () => basics.open());

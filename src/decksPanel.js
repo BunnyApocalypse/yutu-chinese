@@ -10,6 +10,7 @@
 
 import { putAll, removeDecks, removeWords, randomId } from './db.js';
 import { deckButtonFor } from './deckChooser.js';
+import { createGrammarDeckLine } from './grammarDeckLine.js';
 import { fillMixed } from './lang.js';
 import { allCardIds } from './session.js';
 import {
@@ -82,9 +83,11 @@ export function fillDeckSelect(select, decks, first, { skip = () => false, keep 
 // getSettings: returns the current settings (see settings.js)
 // goBack():    called first by the top bar's way back; true if it went back
 //              itself (to the word's page a deck was opened from)
+// openGrammarLevel(by, level): the grammar patterns of a level (grammarPage.js)
 //
 // Returns { render() }.
-export function createDecksPanel({ getWords, getDecks, getCards, isLearned, getOpenDeck, open, study, afterChange, getSettings, goBack }) {
+export function createDecksPanel({ getWords, getDecks, getCards, isLearned, getOpenDeck, open, study, afterChange, getSettings, goBack, openGrammarLevel }) {
+  const showGrammarLine = createGrammarDeckLine({ getOpenDeck, getSettings, openLevel: openGrammarLevel });
   const listElement = byId('deck-list');
   const pathElement = byId('deck-path');
   const addForm = byId('add-deck-form');
@@ -225,6 +228,7 @@ export function createDecksPanel({ getWords, getDecks, getCards, isLearned, getO
       const counts = countsOf(current);
       byId('deck-counts').textContent = counts.text;
       fillBar(byId('deck-progress'), counts.percent);
+      showGrammarLine(); // not waited for
       // One main button: Learn while words wait, then Review, the other
       // small beside it (the owner, 2026-10-16); "+ Add to deck" (wordsPanel.js)
       // on a deck without words.

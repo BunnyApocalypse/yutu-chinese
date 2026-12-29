@@ -6392,13 +6392,6 @@ button.pattern-row {
   color: var(--muted);
 }
 
-/* "4 cards", at the right, of a pattern that has some for Review. */
-.pattern-row-cards {
-  margin-left: auto;
-  font-size: var(--size-tiny);
-  color: var(--muted);
-}
-
 /* The list's levels, and "More uses" on a word's page: folds with their
    patterns as plain rows, not boxes: 55 of them (the owner, 2026-12-29). */
 #grammar-body .section-switch {
@@ -6525,20 +6518,67 @@ button.pattern-row {
   color: var(--success-text);
 }
 
-/* A card asking for one of two similar words (choiceCard.js), in Review and
+.pattern-zh.no .pattern-key {
+  color: var(--danger);
+}
+
+/* A whole example, with what it shows said before it; a sentence shown
+   wrong and right has the two signs in its place. */
+.pattern-example.bar {
+  padding-left: var(--space-medium);
+  border-left: 3px solid var(--accent);
+}
+
+.pattern-when-word {
+  font-size: var(--size-large);
+  font-weight: 600;
+}
+
+/* "AI" after a sentence no speaker of Chinese wrote. */
+.sentence-ai {
+  padding: 0 var(--space-tiny);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  font-size: var(--size-tiny);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pattern-glosses {
+  margin: var(--space-tiny) 0 0;
+  font-size: var(--size-small);
+  color: var(--muted);
+}
+
+/* The page in one sentence, at its end. */
+.pattern-short {
+  margin: var(--space-medium) 0;
+  padding: var(--space-medium);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--selected);
+}
+
+.pattern-short p {
+  margin: 0;
+}
+
+.pattern-short-title {
+  font-weight: 600;
+}
+
+/* A sentence to build or complete (grammarCard.js): in Learn, in Review and
    in a pattern's own practice. There, as tall as with the answer, so the
    buttons under it stay where they are. */
 .pattern-card {
-  min-height: 15rem;
+  min-height: 18rem;
   text-align: center;
 }
 
 .pattern-card-english,
 .pattern-card-zh,
 .pattern-card-pinyin,
-.pattern-rule,
-.pattern-compare,
-.pattern-compare + .hint {
+.pattern-rule {
   margin: var(--space-small) 0 0;
 }
 
@@ -6556,25 +6596,77 @@ button.pattern-row {
 }
 
 .pattern-rule {
-  font-weight: 600;
+  max-width: 32rem;
 }
 
-.pattern-compare {
-  font-size: var(--size-large);
+.pattern-another-look {
+  margin: var(--space-small) 0 0;
+  padding: var(--space-small) var(--space-medium);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
-.pattern-compare + .hint {
-  margin-top: 0;
+/* The line the pieces are put on, as tall as two rows of them from the
+   start, so that the pieces under it stay where they are. */
+.sentence-line,
+.sentence-pool {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-small);
+  width: 100%;
 }
 
-/* The words to choose from and, once answered, "Next card" beside them: one
-   row, always (docs/pitfalls.md). */
+.sentence-line {
+  box-sizing: border-box;
+  align-content: end;
+  min-height: calc(2 * var(--tap) + 3 * var(--space-small));
+  margin-top: var(--space-small);
+  padding-bottom: var(--space-small);
+  border-bottom: 2px solid var(--border);
+}
+
+.sentence-pool {
+  justify-content: center;
+  margin-top: var(--space-medium);
+}
+
+.sentence-piece {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--tap);
+  padding: 0 var(--space-medium);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--size-big);
+}
+
+/* Already in its place: only the rest is to be put in order. */
+.sentence-piece.given {
+  border-color: var(--accent);
+  background: var(--selected);
+}
+
+/* Where a piece was, once it is on the line. */
+.sentence-place {
+  box-sizing: border-box;
+  min-height: var(--tap);
+}
+
+.sentence-place:empty {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* The words to choose from, or "Look at the page" and "Check": one row,
+   always (docs/pitfalls.md). */
 .grade-row.choice {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.grade-row.choice:has(> .primary) {
-  grid-template-columns: 1fr 1fr 1.4fr;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
 }
 
 .grade-row .pattern-choice {
@@ -6583,4 +6675,115 @@ button.pattern-row {
 
 #grammar-body .grade-row {
   margin-inline: auto;
+}
+
+/* The card's place while it is grammar (clearForGrammar in review.js): text
+   to read and pieces to tap, as tall as it needs to be. */
+.card-face.grammar {
+  display: block;
+  zoom: 1;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  min-height: 20rem;
+  padding: 0 var(--space-small) var(--space-medium);
+  background: none;
+  border: none;
+  cursor: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.card-face.grammar .page-section {
+  text-align: left;
+}
+
+.card-face.grammar > p {
+  margin-top: var(--space-medium);
+}
+
+.card-face.grammar .page-heading > p,
+.card-face.grammar > .pattern-step {
+  margin-top: 0;
+}
+
+.card-face.grammar .page-sources .link-button {
+  margin-inline: auto;
+}
+
+.pattern-step {
+  font-size: var(--size-small);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* The lines above the card for a word's meaning and reading keep no room. */
+main.focused:has(.card-face.grammar:not([hidden])) .type-row {
+  margin-bottom: var(--space-small);
+}
+
+:root main.focused:has(.card-face.grammar:not([hidden])) :is(#prompt-meaning, #prompt-pinyin, .lesson-row, .progress-row) {
+  display: none !important; /* against the pinyin line's own */
+}
+
+.card-face.grammar .pattern-short,
+.card-face.grammar .pattern-short + .hint {
+  text-align: left;
+}
+
+.card-face.grammar .pattern-rule {
+  margin-inline: auto;
+}
+
+.pattern-skip {
+  display: block;
+  margin: var(--space-medium) auto 0;
+}
+
+/* A level's grammar, on its deck's page. */
+.deck-grammar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-medium);
+  width: 100%;
+  margin-top: var(--space-medium);
+  padding: var(--space-small) var(--space-medium);
+  text-align: left;
+}
+
+.deck-grammar[hidden] {
+  display: none;
+}
+
+.deck-grammar-title {
+  display: block;
+  font-weight: 600;
+}
+
+/* On a wide screen a page is one column in the middle, not beside the
+   buttons as the writing area is: it is read from top to bottom. */
+:root[data-layout='wide'] main:has(> .study-area:not([hidden]) > .card-face.grammar:not([hidden])) {
+  --main-left: var(--space-large);
+  min-height: 0;
+  padding-inline: var(--space-large);
+}
+
+:root[data-layout='wide'] main:has(> .study-area:not([hidden])) #card-face.grammar {
+  position: static;
+}
+
+:root[data-layout='wide'] .card-face.grammar ~ .grade-row {
+  margin-top: 0;
+  max-width: 420px;
+}
+
+:root[data-layout='wide'] .card-face.grammar ~ .grade-row.choice {
+  grid-template-columns: none;
+}
+
+.card-face.grammar .page-section .page-note {
+  margin-bottom: var(--space-small);
 }
