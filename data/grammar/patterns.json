@@ -3043,7 +3043,7 @@
       "traditional": "學了三年 / 去過兩次",
       "simplified": "学了三年 / 去过两次"
     },
-    "meaning": "how long, how often",
+    "meaning": "how long, how many times",
     "hsk": 2,
     "tbcl": 2,
     "words": [
@@ -3080,8 +3080,8 @@
           "simplified": "了 / 过"
         },
         {
-          "traditional": "how often",
-          "simplified": "how often",
+          "traditional": "how many times",
+          "simplified": "how many times",
           "key": true
         },
         {
@@ -3111,8 +3111,8 @@
     ],
     "explanation": [
       {
-        "traditional": "How long and how often come after the verb, not before it like “when”.",
-        "simplified": "How long and how often come after the verb, not before it like “when”."
+        "traditional": "How long and how many times come after the verb, not before it like “when”.",
+        "simplified": "How long and how many times come after the verb, not before it like “when”."
       },
       {
         "traditional": "With an object, the time comes between: 學了三年中文. A person comes first: 等了他一個小時.",
@@ -4792,8 +4792,8 @@
       {
         "pattern": "how-long",
         "why": {
-          "traditional": "how long, how often",
-          "simplified": "how long, how often"
+          "traditional": "how long, how many times",
+          "simplified": "how long, how many times"
         }
       }
     ]
