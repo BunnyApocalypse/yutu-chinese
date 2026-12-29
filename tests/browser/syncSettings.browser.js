@@ -325,17 +325,18 @@ describe('sync in the introduction', { concurrency: false }, () => {
     // Sync is chosen at first (the owner, 2026-11-09), its code shown at once.
     assert.equal(await page.evaluate(`document.querySelector('input[name="welcome-sync"]:checked').value`), 'on');
     await waitUntil(page, `document.getElementById('welcome-code').textContent !== ''`, 'the code');
-    // "Just this device for now" finishes as before; back to sync.
+    // "Just this device for now" puts the code away; back to sync.
     await click(page, 'input[name="welcome-sync"][value=""]');
-    await waitUntil(page, `!document.getElementById('welcome-next').disabled`, 'the button to finish');
     await click(page, 'input[name="welcome-sync"][value="on"]');
     await waitUntil(page, shown('welcome-sync-code'), 'the code');
     code = await textOf(page, 'welcome-code');
     assert.match(code, CODE_SHOWN);
     assert.equal(await page.evaluate(`document.querySelectorAll('#welcome-qr svg path').length`), 1);
-    assert.equal(await page.evaluate(`document.getElementById('welcome-next').disabled`), true);
+    // Finishing waits for the code to be ticked as saved.
+    await tap(page, 'welcome-next');
+    assert.ok(await page.evaluate(shown('welcome-code-first')));
+    assert.equal(await page.evaluate(`document.getElementById('welcome').open`), true);
     await click(page, '#welcome-code-saved');
-    assert.equal(await page.evaluate(`document.getElementById('welcome-next').disabled`), false);
     await tap(page, 'welcome-next');
     await waitUntil(page, `!document.getElementById('welcome').open`, 'the introduction to close');
     await waitFor(() => page.evaluate(`import('/src/db.js').then((db) => db.getSyncValue('lastSyncedAt', null))`), 'the first sync');

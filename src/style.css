@@ -736,8 +736,25 @@ button.own-tip-edit::after {
 
 /* "Leech", right after the kind of card (review.js), which then leaves the
    room after it to the tag. */
-.type-row .card-type:has(+ .leech-tag:not([hidden])) {
+.type-row .card-type:has(~ .leech-tag:not([hidden])),
+.type-row .card-type:has(+ .cards-left:not([hidden])) {
   margin-right: 0;
+}
+
+/* "· 34 left" (showCardsLeft in review.js). One line high: where the row has
+   no room for all of it, "left" wraps onto a second line, out of sight, and
+   then the number too, so that nothing else on the row takes two lines. The
+   deck's name gives way before it (below). The numbers are this large so
+   that what is to stay whole isn't shortened by a hair, and wrapped, with it.
+   It takes the gap before it back, and has a space of its own instead: out
+   of sight, it takes no room at all. */
+.cards-left {
+  flex: 0 100000 auto;
+  min-width: 0;
+  height: 1lh;
+  margin-left: calc(-1 * var(--space-small));
+  overflow: hidden;
+  text-align: start;
 }
 
 /* The deck studied, after the kind of card in Review (review.js), quiet,
@@ -747,7 +764,7 @@ button.own-tip-edit::after {
    moves. In Learn it is beside the corner's button (below). Not without a card. */
 .deck-tag {
   display: none;
-  flex: 0 1000 auto;
+  flex: 0 100000 auto;
   align-items: center;
   gap: var(--space-tiny);
   min-width: 0;
@@ -830,6 +847,11 @@ main.focused:not(.learning) .type-row:has(> .deck-tag:not([hidden])) :is(.card-t
    took two lines), so the deck's name alone is cut. */
 main.focused:not(.learning) .type-row:has(> .deck-tag:not([hidden])) > :not(.deck-tag) {
   flex-shrink: 0;
+}
+
+/* But how many cards are left gives way too, once the name is cut short. */
+main.focused:not(.learning) .type-row:has(> .deck-tag:not([hidden])) > .cards-left:not(.deck-tag) {
+  flex-shrink: 1;
 }
 
 /* No taller than the row (36px), so the row keeps its height; 24px is the
@@ -2902,6 +2924,13 @@ button.slot {
   font-family: monospace;
 }
 
+/* "I've saved my sync code", once finishing was tapped without it. */
+.welcome-code-box.wanted {
+  padding: var(--space-small) var(--space-medium);
+  border: 2px solid var(--danger);
+  border-radius: var(--radius);
+}
+
 .sync-problem {
   color: var(--danger);
   inline-size: 100%;
@@ -3575,6 +3604,13 @@ button {
 button.danger {
   border-color: var(--danger);
   color: var(--danger);
+}
+
+/* The button that goes ahead with it, in the question before (confirm.js). */
+button:is(.danger-fill, .danger-fill:active) {
+  border-color: var(--danger-fill);
+  background: var(--danger-fill);
+  color: var(--on-accent);
 }
 
 /* A button that cannot be used now looks it. */

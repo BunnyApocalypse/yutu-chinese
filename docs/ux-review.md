@@ -16,3 +16,11 @@ The owner asked on 2026-10-16 for a picture of every screen at several sizes in 
 - **Held up well:** nothing scrolled sideways at any size; the writing area kept its size through every step; on study screens every button was on screen.
 - **Changed after it:** "About this word" kept visible on a card with a tip; the backup dot waiting until there is something to lose; Settings' Done at the top and one group at a time; a bigger writing area on a usual phone (arrows over its edges); one layout for the card's top line; a shorter introduction with Back and Next kept in view; "Add words" in an empty Review; only the grades once a card is answered; "Write the first stroke"; the characters shown faintly in the tracing steps; no text under 12.8px; 44px buttons; Learn back in the menu; a card's actions reachable from Review.
 - **Kept as they were** (the owner): a deck's long page (it builds at most 200 rows, and its buttons are at the top); the skip arrow in the lesson's teaching steps (the owner uses it).
+
+## The review of 2026-12-29
+
+Every screen again, with 17 findings (the git-ignored `local/ux-review-2026-12-29/report.html`). The owner chose from pictures of the first five:
+
+- **Built:** the red button and Enter canceling, asking before a changed word is lost, the introduction's button (`docs/interface.md`), and how many cards are left (`docs/cards.md`).
+- **Not decided:** the Words tab with no words yet, which shows filters with nothing to filter; pictures `local/drafts/ux-fixes/3-words-empty.png` (A keeps the dictionary's search box, B leaves it out).
+- **Not yet discussed:** the twelve others.

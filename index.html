@@ -140,6 +140,9 @@
           <!-- A heading for screen readers, so that moving by headings finds
                the card (run-through pass 7): "Writing", "New word · step 1 of 5". -->
           <p id="card-type" class="card-type" role="heading" aria-level="2"></p>
+          <!-- How many cards are left in Review, this one included (review.js;
+               the owner, 2026-12-29). Not part of the heading before it. -->
+          <span id="cards-left" class="card-type cards-left" hidden></span>
           <!-- In Learn: today's words, learned, the one being learned (with
                the lesson's steps under it) and those to come (review.js,
                "Today's words in Learn"). It takes the kind of card's place,
@@ -1167,7 +1170,7 @@
           <button id="confirm-yes" class="small primary" type="button"></button>
           <button id="confirm-no" class="small" type="button"></button>
         </div>
-        <button data-same-as="confirm-no" class="dialog-close" type="button" data-t-aria-label="common.close" data-t-title="common.close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18" /></svg></button>
+        <button id="confirm-close" class="dialog-close" type="button" data-t-aria-label="common.close" data-t-title="common.close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18" /></svg></button>
       </dialog>
 
       <!-- Syncing failing too long (syncLateMessage.js): since when and why. -->
@@ -1657,7 +1660,12 @@
                 <button id="welcome-print-button" class="small" type="button" data-t="sync.print"></button>
               </div>
               <p id="welcome-code-note" class="hint" role="status"></p>
-              <label><input id="welcome-code-saved" type="checkbox" /> <span data-t="welcome.codeSaved"></span></label>
+              <!-- Framed, with the line, once finishing was tapped without it
+                   (welcome.js). -->
+              <div id="welcome-code-box" class="welcome-code-box">
+                <p id="welcome-code-first" class="sync-problem" role="alert" hidden data-t="welcome.saveCodeFirst"></p>
+                <label><input id="welcome-code-saved" type="checkbox" /> <span data-t="welcome.codeSaved"></span></label>
+              </div>
               <div id="welcome-qr"></div>
               <p class="hint" data-t-html="sync.scanHint"></p>
             </div>
@@ -1915,6 +1923,11 @@
         <div class="setting">
           <label><input id="review-start-checkbox" type="checkbox" /> <span data-t="settings.reviewStart"></span></label>
           <p class="hint" data-t="settings.reviewStartHint"></p>
+        </div>
+
+        <div class="setting">
+          <label><input id="cards-left-checkbox" type="checkbox" /> <span data-t="settings.cardsLeft"></span></label>
+          <p class="hint" data-t="settings.cardsLeftHint"></p>
         </div>
 
         <div class="setting">

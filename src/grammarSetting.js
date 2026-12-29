@@ -39,6 +39,7 @@ export function createGrammarSetting(settings, data) {
       question: t('grammar.removeQuestion', { count: learned() }),
       detail: t('grammar.removeDetail'),
       yes: t('edit.remove'),
+      danger: true,
       no: t('grammar.keepThem'),
     });
     if (sure) {

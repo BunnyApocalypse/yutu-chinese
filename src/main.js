@@ -1116,6 +1116,7 @@ byId('import-replace-button').addEventListener('click', async () => {
     question: t('backup.replaceQuestion'),
     detail: t('backup.replaceDetail'),
     yes: t('backup.replaceYes'),
+    danger: true,
   });
   if (!confirmed) {
     return;
@@ -1294,6 +1295,7 @@ async function startUp() {
       deckTag: byId('deck-tag'),
       countsElement: byId('review-counts'),
       typeElement: byId('card-type'),
+      cardsLeftElement: byId('cards-left'),
       meaningElement: byId('prompt-meaning'),
       pinyinElement: byId('prompt-pinyin'),
       pinyinButton: byId('pinyin-button'),

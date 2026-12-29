@@ -48,11 +48,7 @@ describe('the introduction', { concurrency: false }, () => {
   // Sync is chosen at first on the last screen, and finishing waits for the
   // code to be ticked as saved (the owner, 2026-11-09); the tests not about
   // sync choose this device only (syncSettings.browser.js has sync).
-  // (The buttons follow the choice a moment later.)
-  const justThisDevice = async () => {
-    await click('input[name="welcome-sync"][value=""]');
-    await waitUntil(page, `!document.getElementById('welcome-next').disabled`, 'the button to finish');
-  };
+  const justThisDevice = () => click('input[name="welcome-sync"][value=""]');
 
   before(async () => {
     app = await startApp();
@@ -152,9 +148,26 @@ describe('the introduction', { concurrency: false }, () => {
     await waitUntil(page, `document.getElementById('welcome-code').textContent !== ''`, 'the sync code');
     assert.equal(await page.evaluate(`document.querySelector('input[name="welcome-sync"]:checked').value`), 'on');
     assert.equal(await heading(), 'Keep your words on this device');
-    assert.equal(await page.evaluate(`document.getElementById('welcome-next').disabled`), true);
+    // Finishing without it brings the box into view, focused, and says so
+    // (the owner, 2026-12-29: the button was gray, the box out of sight).
+    assert.equal(await isShown(page, 'welcome-code-first'), false);
+    await tap(page, 'welcome-next');
+    assert.equal(await page.evaluate(welcomeOpen), true);
+    assert.equal(await isShown(page, 'welcome-code-first'), true);
+    assert.equal(await page.evaluate(`document.activeElement.id`), 'welcome-code-saved');
+    assert.equal(
+      await page.evaluate(`(() => {
+        const box = document.getElementById('welcome-code-box').getBoundingClientRect();
+        const dialog = document.getElementById('welcome').getBoundingClientRect();
+        return box.top >= dialog.top && box.bottom <= dialog.bottom;
+      })()`),
+      true,
+      'the box in view',
+    );
+    await click('#welcome-code-saved');
+    assert.equal(await isShown(page, 'welcome-code-first'), false);
+    await click('#welcome-code-saved');
     await justThisDevice();
-    assert.equal(await page.evaluate(`document.getElementById('welcome-next').disabled`), false);
     await waitUntil(page, `document.getElementById('welcome-keep-heading').textContent === 'Keep your words safe'`, 'the heading without sync');
     // The test's browser is a Chromium, which keeps only an installed app's
     // data: the button installs where the browser offers it, with "Not now"
@@ -184,8 +197,6 @@ describe('the introduction', { concurrency: false }, () => {
     // for. It works with "Turn on sync" chosen and the code not ticked as
     // saved, choosing "Just this device for now" (the owner, 2026-11-22).
     await click('input[name="welcome-sync"][value="on"]');
-    await waitUntil(page, `document.getElementById('welcome-next').disabled`, 'the button waiting for the code');
-    assert.equal(await page.evaluate(`document.getElementById('welcome-skip').disabled`), false);
     await page.evaluate(watchSettingsSaved);
     await tap(page, 'welcome-skip');
     assert.equal(await page.evaluate(`document.querySelector('input[name="welcome-sync"]:checked').value`), '');

@@ -161,6 +161,7 @@ export function createCardsPanel({
       question: t(START_OVER_QUESTIONS[type]),
       detail: t('review.startOverDetail'),
       yes: t('cards.startOver'),
+      danger: true,
     });
     if (!confirmed) {
       return;
@@ -318,6 +319,7 @@ export function createCardsPanel({
       question: t('cards.startOverAllQuestion', { count: selected.size }),
       detail: t('cards.startOverAllDetail'),
       yes: t('cards.startOver'),
+      danger: true,
     });
     if (!confirmed) {
       return;
@@ -382,6 +384,7 @@ export function createCardsPanel({
       question: t('cards.removeQuestion', { count: selected.size }),
       detail: t('cards.removeDetail'),
       yes: t('edit.remove'),
+      danger: true,
     });
     if (!confirmed) {
       return;

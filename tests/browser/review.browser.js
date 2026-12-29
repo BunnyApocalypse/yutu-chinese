@@ -1076,6 +1076,7 @@ describe('grading in Review', { concurrency: false }, () => {
     await gradeOne(1);
     await waitUntil(page, `!document.getElementById('done-panel').hidden`, 'the end of the two');
     assert.match(await textOf(page, 'done-message'), /^2 cards done48 cards still to review\.$/);
+    assert.equal(await isShown(page, 'cards-left'), false);
     assert.equal(await textOf(page, 'review-more-button'), 'Keep going: 2 more');
     await tap(page, 'review-more-button');
     await gradeOne(0);
@@ -1084,6 +1085,30 @@ describe('grading in Review', { concurrency: false }, () => {
     await inDatabase(`stores.settings.put({ key: 'reviewStart', value: false });`);
     await reloadApp(page);
     await waitUntil(page, `!document.getElementById('card-face').hidden && document.getElementById('review-start').hidden`, 'a card at once');
+    // With no number chosen, how many are left (the owner, 2026-12-29), all
+    // of it in sight; one fewer after a card; gone with the setting off.
+    const left = `document.getElementById('cards-left').textContent.replace(/[^0-9a-z]+/g, ' ').trim()`;
+    const before = Number.parseInt(await page.evaluate(left), 10);
+    assert.equal(await page.evaluate(left), `${before} left`);
+    assert.ok(before > 40, `${before} left`);
+    assert.equal(await textOf(page, 'card-type'), 'Meaning');
+    await page.evaluate(`['pointerdown', 'pointerup'].forEach((type) => document.getElementById('card-face').dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true })))`);
+    await waitUntil(page, `!document.getElementById('grade-row').hidden`, 'the grades');
+    await chooseGrade('Good');
+    await waitUntil(page, `${left} === '${before - 1} left'`, 'one fewer');
+    // Not on the card looked back at; there again after it.
+    await tap(page, 'recall-back-button');
+    await waitUntil(page, `document.getElementById('card-type').textContent.endsWith('1 back')`, 'the card before');
+    assert.equal(await isShown(page, 'cards-left'), false);
+    await tap(page, 'past-forward-button');
+    await waitUntil(page, `document.getElementById('card-type').textContent === 'Meaning'`, 'the card left');
+    assert.equal(await page.evaluate(left), `${before - 1} left`);
+    assert.equal(await isShown(page, 'cards-left'), true);
+    await inDatabase(`stores.settings.put({ key: 'cardsLeft', value: false });`);
+    await reloadApp(page);
+    await waitUntil(page, `!document.getElementById('card-face').hidden`, 'a card');
+    assert.equal(await isShown(page, 'cards-left'), false);
+    await inDatabase(`stores.settings.put({ key: 'cardsLeft', value: true });`);
     await inDatabase(`
       ${JSON.stringify(chars)}.forEach((char, index) => {
         stores.words.delete(char + '|x' + (index + 1) + '1');

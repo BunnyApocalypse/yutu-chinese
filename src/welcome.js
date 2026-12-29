@@ -273,7 +273,20 @@ export function createWelcome({ settings, keepData, hasWords, onFinish, sync }) 
   for (const radio of dialog.querySelectorAll('input[name="welcome-sync"]')) {
     radio.addEventListener('change', showSyncChoice);
   }
-  savedBox.addEventListener('change', () => showStep());
+  // Finishing without the code ticked as saved: the box is brought into view
+  // and says so (the owner, 2026-12-29: until then the button was gray, with
+  // the box to tick out of sight below).
+  const codeFirst = byId('welcome-code-first');
+  const codeBox = byId('welcome-code-box');
+  function askToSaveCode(wanted) {
+    codeFirst.hidden = !wanted;
+    codeBox.classList.toggle('wanted', wanted);
+    if (wanted) {
+      codeBox.scrollIntoView({ block: 'center' });
+      savedBox.focus({ preventScroll: true });
+    }
+  }
+  savedBox.addEventListener('change', () => askToSaveCode(false));
   byId('welcome-copy-button').addEventListener('click', async () => {
     codeNote.textContent = await copyCode(newCode);
   });
@@ -376,10 +389,7 @@ export function createWelcome({ settings, keepData, hasWords, onFinish, sync }) 
     );
     skipButton.textContent = t(last ? 'welcome.notNow' : 'welcome.skip');
     skipButton.hidden = last && !willAsk;
-    // With sync chosen, finishing waits until the code is ticked as saved.
-    // "Not now" never waits: it also says no to sync (below).
-    const waiting = last && mode === 'steps' && syncChosen() && !savedBox.checked;
-    nextButton.disabled = waiting;
+    askToSaveCode(false);
     // Each screen starts at its top, whatever was scrolled before.
     dialog.scrollTop = 0;
     showCovering();
@@ -450,6 +460,12 @@ export function createWelcome({ settings, keepData, hasWords, onFinish, sync }) 
     if (step < steps.length - 1) {
       step += 1;
       showStep();
+      return;
+    }
+    // With sync chosen, finishing waits until the code is ticked as saved.
+    // "Not now" never waits: it also says no to sync (below).
+    if (mode === 'steps' && syncChosen() && !savedBox.checked) {
+      askToSaveCode(true);
       return;
     }
     finish(storagePlan.action);

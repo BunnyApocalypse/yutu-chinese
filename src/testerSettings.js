@@ -95,7 +95,7 @@ async function showTesterSettings() {
   });
   document.getElementById('raw-input-save').addEventListener('click', () => downloadRecording());
   document.getElementById('raw-input-clear').addEventListener('click', async () => {
-    if (await ask({ question: t('testing.clearRawInputQuestion'), yes: t('testing.clearRawInput') })) {
+    if (await ask({ question: t('testing.clearRawInputQuestion'), yes: t('testing.clearRawInput'), danger: true })) {
       clearRecording();
       showCount();
     }

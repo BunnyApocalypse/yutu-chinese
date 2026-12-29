@@ -8,6 +8,10 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 
 **Each session adds its handover just below this list** (what was built, tests, what is open); the next cleanup folds them back into the list.
 
+**Handover, 2026-12-29: four things from a new UX review** (the owner agreed to each from pictures): removing, replacing and starting over have a red button and Enter cancels; a word's form asks before a change is lost; the introduction's last button says what it waits for; Review shows how many cards are left, with a setting (`docs/ux-review.md`, "The review of 2026-12-29"). The Italian and German texts are Claude's.
+- **Open:** what the Words tab shows with no words yet, and the review's twelve other findings. A release needs a "What's new" entry.
+- **For the owner to try** in Firefox on the tablet, phone and computer: Back and Escape in a word's form with something changed; the card's top line with a deck chosen, whose name is now cut to a letter or two on a phone. Not checked in Firefox.
+
 **Handover, 2026-12-29: grammar can be asked for** (the owner, after trying the entry below: with the day's five words done, nothing showed that grammar was there). "Grammar" in Learn's deck chooser, "Learn this pattern" on a pattern's page, Learn in the menu when only a pattern can be learned, and the pop-up as Learn opens (`docs/grammar.md`, "Asked for by the learner"). Test copy only, as all of grammar. The Italian and German texts are Claude's.
 - **Tested:** `npm test`, the full `npm run test:browser`. Chromium only, **not checked in Firefox**. The owner has not yet judged the looks: pictures in `local/screenshots/grammar-asked-for/`.
 - **For the owner to try** on the tablet and phone: each of the four ways in, and the phone's Back on a pattern's page opened from a word's page.

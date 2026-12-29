@@ -187,6 +187,53 @@ describe('the word page', { concurrency: false }, () => {
     assert.equal(await page.evaluate(`document.getElementById('word-dialog').open`), true);
     assert.equal(await page.evaluate(`document.getElementById('edit-definition').value`), 'we; us');
     await tap(page, 'word-dialog-close');
+    // Nothing changed: closed without a question.
+    assert.equal(await page.evaluate(`document.getElementById('word-dialog').open`), false);
+    assert.equal(await page.evaluate(`document.getElementById('confirm-dialog').open`), false);
+  });
+
+  it('asks before closing the panel with a change not saved', async () => {
+    const edit = async () => {
+      await page.evaluate(`document.querySelector('#word-list li button').click()`);
+      await waitUntil(page, shown('我們|wo3men5'), "the word's page");
+      await tap(page, 'word-page-edit');
+      await waitUntil(page, `document.getElementById('word-dialog').open`, 'the panel');
+    };
+    const asked = `document.getElementById('confirm-dialog').open`;
+    const meaning = `document.getElementById('edit-definition').value`;
+    await edit();
+    await type(page, 'edit-definition', 'we; ourselves');
+    // The Back button and the Esc key: requestClose (src/backButton.js).
+    await page.evaluate(`document.getElementById('word-dialog').requestClose()`);
+    await waitUntil(page, asked, 'the question');
+    assert.equal(await textOf(page, 'confirm-question'), 'Save your changes to 我們?');
+    assert.equal(await textOf(page, 'confirm-no'), 'Discard');
+    // Its ✕ and Back go back to the form, as it was.
+    await tap(page, 'confirm-close');
+    await waitUntil(page, `!${asked}`, 'the question closed');
+    assert.equal(await page.evaluate(`document.getElementById('word-dialog').open`), true);
+    assert.equal(await page.evaluate(meaning), 'we; ourselves');
+    await tap(page, 'word-dialog-close');
+    await waitUntil(page, asked, 'the question again');
+    await page.evaluate(`document.getElementById('confirm-dialog').requestClose()`);
+    await waitUntil(page, `!${asked}`, 'the question closed again');
+    assert.equal(await page.evaluate(`document.getElementById('word-dialog').open`), true);
+    // Discard: the word as it was.
+    await tap(page, 'word-dialog-close');
+    await waitUntil(page, asked, 'the question a third time');
+    await tap(page, 'confirm-no');
+    await waitUntil(page, `!document.getElementById('word-dialog').open`, 'the panel closed');
+    await edit();
+    assert.equal(await page.evaluate(meaning), 'we; us');
+    // Save: the change kept.
+    await type(page, 'edit-definition', 'we; ourselves');
+    await tap(page, 'word-dialog-close');
+    await waitUntil(page, asked, 'the question to save');
+    await tap(page, 'confirm-yes');
+    await waitUntil(page, `!document.getElementById('word-dialog').open`, 'the word saved');
+    await edit();
+    assert.equal(await page.evaluate(meaning), 'we; ourselves');
+    await tap(page, 'word-dialog-close');
   });
 
   it('removes the word with Remove beside Edit, once asked', async () => {
@@ -196,6 +243,9 @@ describe('the word page', { concurrency: false }, () => {
     await tap(page, 'word-page-remove');
     await waitUntil(page, `document.getElementById('confirm-dialog').open`, 'the question');
     assert.equal(await textOf(page, 'confirm-question'), 'Remove 我們 · 我们 from your words?');
+    // Red, and Enter cancels (the owner, 2026-12-29).
+    assert.equal(await page.evaluate(`document.getElementById('confirm-yes').className`), 'small danger-fill');
+    assert.equal(await page.evaluate(`document.activeElement.id`), 'confirm-no');
     await page.evaluate(`document.querySelector('#confirm-dialog .dialog-close').click()`);
     await waitUntil(page, `!document.getElementById('confirm-dialog').open`, 'the question closed');
     assert.equal(await page.evaluate(`document.getElementById('word-page').open`), true);

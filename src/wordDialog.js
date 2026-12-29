@@ -60,6 +60,9 @@ export function createWordDialog(shared) {
   let openWord = null;
   // What became of it, for edit(): see there.
   let dialogResult = null;
+  // What the form held when it was opened, to tell whether anything in it was
+  // changed (formNow).
+  let formBefore = '';
   // The characters last warned about having no stroke data: saved as they
   // are if Save is pressed again without changing them.
   let warnedFor = null;
@@ -152,9 +155,60 @@ export function createWordDialog(shared) {
     showDeckCount();
     dialogNote.textContent = '';
     warnedFor = null;
+    formBefore = formNow();
     // showModal() opens a <dialog> on top of the page and dims the rest.
     dialog.showModal();
   }
+
+  // Everything typed, chosen and ticked in the form, as one text.
+  const formNow = () =>
+    JSON.stringify(
+      [...byId('word-dialog-form').querySelectorAll('input, select')].map((box) =>
+        box.type === 'checkbox' ? box.checked : box.value,
+      ),
+    );
+
+  // Closing with something changed asks first (the owner, 2026-12-29: the
+  // change was gone without a word). Closing the question goes back to the
+  // form. While a word is being saved, the panel just closes.
+  const unsaved = () => !saveButton.disabled && formNow() !== formBefore;
+  async function closeAsked() {
+    if (!unsaved()) {
+      dialog.close();
+      return;
+    }
+    const script = scriptFor(openWord, shared.getSettings());
+    const answer = await ask({
+      question: t('edit.unsavedQuestion', { characters: openWord[script] }),
+      yes: t('edit.save'),
+      no: t('edit.discard'),
+      script,
+      closed: null,
+    });
+    if (answer === true) {
+      // As a tap on Save: what can't be saved is said in the form.
+      byId('word-dialog-form').requestSubmit();
+    } else if (answer === false) {
+      dialog.close();
+    }
+  }
+  // The Esc key, taken before the browser acts on it: Chromium closes a panel
+  // on a second Esc in a row whatever `cancel` below answers. (Not while
+  // Chinese is being typed, where Esc is the input method's.)
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !event.isComposing && unsaved()) {
+      event.preventDefault();
+      closeAsked();
+    }
+  });
+  // The Back button (backButton.js) asks to close with this event, which can
+  // be refused.
+  dialog.addEventListener('cancel', (event) => {
+    if (event.target === dialog && unsaved()) {
+      event.preventDefault();
+      closeAsked();
+    }
+  });
 
   // The IDs of the decks with a box in the word's panel: the learner's own.
   let tickable = new Set();
@@ -345,6 +399,7 @@ export function createWordDialog(shared) {
       question: t('edit.removeQuestion', { characters: shared.charactersOf(word) }),
       detail: t('edit.removeDetail'),
       yes: t('edit.remove'),
+      danger: true,
     });
     if (!confirmed) {
       return false;
@@ -362,7 +417,7 @@ export function createWordDialog(shared) {
     dialog.close();
   });
 
-  byId('word-dialog-close').addEventListener('click', () => dialog.close());
+  byId('word-dialog-close').addEventListener('click', closeAsked);
 
   return {
     open: openDialog,

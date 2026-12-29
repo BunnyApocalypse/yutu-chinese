@@ -67,7 +67,7 @@ export function createLookBack(elements, { flows, settings, data, history, log, 
   const {
     typeElement, meaningElement, pinyinElement, cardFace, gradeRow, noticeElement, scriptFlag,
     pinyinButton, wordRow, statusRow, writingRow, writingButtons, toneButtonRow, practiceAgainButton,
-    verdictRow, strokeCountElement, editWordButton, leechTag, cardAboutButton, listenButton, studyArea,
+    verdictRow, strokeCountElement, editWordButton, leechTag, cardAboutButton, listenButton, cardsLeftElement, studyArea,
   } = elements;
 
   // A tap on the face goes on only with a touch begun after the card looked
@@ -107,7 +107,7 @@ export function createLookBack(elements, { flows, settings, data, history, log, 
   const refilledParts = [typeElement, meaningElement, pinyinElement, cardFace, gradeRow, noticeElement, scriptFlag];
   const hiddenParts = [
     pinyinButton, wordRow, statusRow, writingRow, writingButtons, toneButtonRow, practiceAgainButton,
-    verdictRow, strokeCountElement, editWordButton, leechTag, cardAboutButton, listenButton, studyArea,
+    verdictRow, strokeCountElement, editWordButton, leechTag, cardAboutButton, listenButton, cardsLeftElement, studyArea,
   ];
 
   // Sets the card on screen aside as it is, for bringBack: what it was
@@ -185,6 +185,7 @@ export function createLookBack(elements, { flows, settings, data, history, log, 
       pinyinElement.hidden = true;
     }
     pinyinButton.hidden = true;
+    cardsLeftElement.hidden = true;
     card.offerListen(true);
     showPast();
     pastTaps.mark();

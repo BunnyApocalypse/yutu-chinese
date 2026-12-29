@@ -92,6 +92,8 @@ export default {
   'settings.retentionHint': 'Quanto è probabile che ricordi ancora una carta quando torna. Più alto significa molti più ripassi: una carta che indovini sempre torna dopo 2, 11, 46 e 163 giorni al 90%, ma dopo 1, 3, 8 e 19 giorni al 95%. Una modifica vale dal prossimo ripasso di ogni carta.',
   'settings.reviewStart': 'Chiedi quante carte ripassare',
   'settings.reviewStartHint': 'Quando ci sono molte carte da fare, il Ripasso chiede prima se ripassarle tutte o un numero stabilito, come 50, e si ferma dopo quel numero. Disattivato, il Ripasso parte subito con tutte.',
+  'settings.cardsLeft': 'Mostra quante carte restano',
+  'settings.cardsLeftHint': 'Accanto al tipo di carta, nel Ripasso. Una carta sbagliata ritorna più tardi, quindi il numero può risalire.',
   'settings.addExampleSentences': "Aggiungi la frase d'esempio di una parola quando la imparo",
   'settings.addExampleSentencesHint':
     'Quando impari una parola in Impara, la sua frase d\'esempio viene aggiunta al mazzo della parola, come farebbe Aggiungi frase sulla pagina della parola, con la parola stessa da completare quando scrivi. Le sue carte arrivano subito nel Ripasso.',
@@ -801,6 +803,7 @@ export default {
   'review.otherStart': 'Inizia',
   'review.startHint': 'Questa schermata si può disattivare in Impostazioni › Studio quotidiano.',
   'review.labelOfLimit': '{label} · {number}/{limit}',
+  'review.cardsLeft': { one: '{count} rimasta', other: '{count} rimaste' },
   'review.limitDoneHeading': { one: '{count} carta fatta', other: '{count} carte fatte' },
   'review.stillToReview': { one: '{count} carta ancora da ripassare.', other: '{count} carte ancora da ripassare.' },
   'review.moreButton': 'Continua: ancora {count}',
@@ -1355,6 +1358,8 @@ export default {
   'edit.saving': 'Salvataggio…',
   'edit.noStrokeData': 'Nessun dato sui tratti per {chars}, quindi questa parola non si può scrivere. Una forma più comune potrebbe averli. Premi di nuovo Salva per tenerla così.',
   'edit.save': 'Salva',
+  'edit.discard': 'Non salvare',
+  'edit.unsavedQuestion': 'Salvare le modifiche a {characters}?',
   'edit.removeWordButton': 'Rimuovi',
   'error.details': 'Dettagli',
   'error.somethingWentWrong': 'Qualcosa è andato storto.',
@@ -1926,6 +1931,7 @@ export default {
   'welcome.openFromTheDockSynced': 'Apri <span lang="zh-Hant-TW">玉兔中文</span> dal Dock. Lì parte vuota: scegli “Usi già <span lang="zh-Hant-TW">玉兔中文</span> su un altro dispositivo?” e usa lo stesso codice di sincronizzazione.',
   'welcome.syncNotNow': 'Solo questo dispositivo per ora (puoi attivarla più tardi nelle Impostazioni)',
   'welcome.codeSaved': 'Ho salvato il mio codice di sincronizzazione',
+  'welcome.saveCodeFirst': 'Prima salva il codice, poi spunta questa casella.',
   'welcome.welcomeTo': 'Benvenuto in <span lang="zh-Hant-TW">玉兔中文</span>',
   'welcome.learnToReadAnd': 'Impara a leggere e scrivere il cinese. Tutto resta su questo dispositivo: nessun account, nulla viene inviato altrove.',
   // The same where sync is offered (welcome.js)

@@ -92,6 +92,8 @@ export default {
   'settings.retentionHint': 'Wie wahrscheinlich du eine Karte noch weißt, wenn sie wiederkommt. Höher heißt viel mehr Wiederholungen: Eine Karte, die du immer richtig hast, kommt bei 90 % nach 2, 11, 46 und 163 Tagen wieder, bei 95 % aber nach 1, 3, 8 und 19 Tagen. Eine Änderung gilt ab der nächsten Wiederholung jeder Karte.',
   'settings.reviewStart': 'Fragen, wie viele Karten wiederholt werden',
   'settings.reviewStartHint': 'Sind viele Karten fällig, fragt Wiederholen zuerst, ob alle oder eine bestimmte Anzahl, etwa 50, wiederholt werden sollen, und hört danach auf. Ist das ausgeschaltet, beginnt Wiederholen sofort mit allen.',
+  'settings.cardsLeft': 'Zeigen, wie viele Karten übrig sind',
+  'settings.cardsLeftHint': 'Neben der Kartenart beim Wiederholen. Eine falsch beantwortete Karte kommt später wieder, die Zahl kann also auch steigen.',
   'settings.addExampleSentences': 'Beispielsatz eines Worts hinzufügen, wenn ich es lerne',
   'settings.addExampleSentencesHint':
     'Lernst du ein Wort unter „Lernen“, kommt sein Beispielsatz in den Stapel des Worts, so wie „Satz hinzufügen“ auf der Seite des Worts ihn hinzufügen würde, mit dem Wort als Lücke zum Schreiben. Seine Karten kommen sofort unter „Wiederholen“ dran.',
@@ -804,6 +806,7 @@ export default {
   'review.otherStart': 'Start',
   'review.startHint': 'Dieser Bildschirm lässt sich unter Einstellungen › Tägliches Lernen ausschalten.',
   'review.labelOfLimit': '{label} · {number}/{limit}',
+  'review.cardsLeft': { one: '{count} übrig', other: '{count} übrig' },
   'review.limitDoneHeading': { one: '{count} Karte erledigt', other: '{count} Karten erledigt' },
   'review.stillToReview': { one: 'Noch {count} Karte zu wiederholen.', other: 'Noch {count} Karten zu wiederholen.' },
   'review.moreButton': 'Weiter: noch {count}',
@@ -1357,6 +1360,8 @@ export default {
   'edit.saving': 'Wird gespeichert…',
   'edit.noStrokeData': 'Keine Strichdaten für {chars}, daher kann dieses Wort nicht geschrieben werden. Eine gebräuchlichere Form hat sie vielleicht. Tippe noch einmal auf „Speichern“, um es so zu behalten.',
   'edit.save': 'Speichern',
+  'edit.discard': 'Verwerfen',
+  'edit.unsavedQuestion': 'Änderungen an {characters} speichern?',
   'edit.removeWordButton': 'Entfernen',
   'error.details': 'Details',
   'error.somethingWentWrong': 'Etwas ist schiefgegangen.',
@@ -1925,6 +1930,7 @@ export default {
   'welcome.openFromTheDockSynced': 'Öffne <span lang="zh-Hant-TW">玉兔中文</span> aus dem Dock. Dort ist es zuerst leer: Wähle „Nutzt du <span lang="zh-Hant-TW">玉兔中文</span> schon auf einem anderen Gerät?“ und nimm denselben Synchronisierungscode.',
   'welcome.syncNotNow': 'Vorerst nur dieses Gerät (du kannst sie später in den Einstellungen einschalten)',
   'welcome.codeSaved': 'Ich habe meinen Synchronisierungscode gespeichert',
+  'welcome.saveCodeFirst': 'Speichere zuerst deinen Code und setze dann hier das Häkchen.',
   'welcome.welcomeTo': 'Willkommen bei <span lang="zh-Hant-TW">玉兔中文</span>',
   'welcome.learnToReadAnd': 'Lerne, Chinesisch zu lesen und zu schreiben. Alles bleibt auf diesem Gerät: kein Konto, nichts wird irgendwohin gesendet.',
   // The same where sync is offered (welcome.js)

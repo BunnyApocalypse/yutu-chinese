@@ -223,6 +223,7 @@ export async function createSyncPanel(control) {
       question: t('sync.deleteQuestion'),
       detail: t('sync.deleteDetail'),
       yes: t('sync.deleteYes'),
+      danger: true,
     });
     if (!confirmed) {
       return;

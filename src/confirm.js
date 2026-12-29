@@ -18,12 +18,19 @@ const byId = (id) => document.getElementById(id);
 // script:   'traditional' or 'simplified' when the text has Chinese in it,
 //           to mark that as Chinese for screen readers and fonts
 //
+// danger:   true when going ahead removes, replaces or resets something: its
+//           button is red, and Enter cancels (the owner, 2026-12-29: Remove
+//           had the focus, so Enter twice removed every word selected)
+// closed:   the answer when it is closed with its ✕, the Esc key or Back.
+//           Usually the same as `no`; apart where both buttons do something
+//           ("Save", "Discard") and closing means neither
+//
 // Returns a promise for true if the first button was tapped, false for the
-// other one or the Esc key.
+// other one, `closed` otherwise.
 // The question being asked: { answer, resolve }, until the panel closes.
 let asking = null;
 
-export function ask({ question, detail = '', yes, no = t('common.cancel'), script = null }) {
+export function ask({ question, detail = '', yes, no = t('common.cancel'), script = null, danger = false, closed = false }) {
   const dialog = byId('confirm-dialog');
   listenOnce(dialog);
   if (script) {
@@ -34,7 +41,10 @@ export function ask({ question, detail = '', yes, no = t('common.cancel'), scrip
     byId('confirm-question').textContent = question;
     byId('confirm-detail').textContent = detail;
   }
-  byId('confirm-yes').textContent = yes;
+  const yesButton = byId('confirm-yes');
+  yesButton.textContent = yes;
+  yesButton.classList.toggle('primary', !danger);
+  yesButton.classList.toggle('danger-fill', danger);
   const noButton = byId('confirm-no');
   noButton.textContent = no || '';
   noButton.hidden = !no;
@@ -45,9 +55,13 @@ export function ask({ question, detail = '', yes, no = t('common.cancel'), scrip
     asking.resolve(asking.answer);
   }
   return new Promise((resolve) => {
-    asking = { answer: false, resolve };
+    asking = { answer: closed, resolve };
     // showModal() puts it on top of whatever panel is already open.
     dialog.showModal();
+    // Otherwise the first button has the focus.
+    if (danger && no) {
+      noButton.focus();
+    }
   });
 }
 
@@ -67,7 +81,21 @@ function listenOnce(dialog) {
     }
     dialog.close();
   });
-  byId('confirm-no').addEventListener('click', () => dialog.close());
+  byId('confirm-no').addEventListener('click', () => {
+    if (asking) {
+      asking.answer = false;
+    }
+    dialog.close();
+  });
+  byId('confirm-close').addEventListener('click', () => dialog.close());
+  // Closed by the app on Escape: left to Chromium, the panel the question is
+  // about can close with it.
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dialog.close();
+    }
+  });
   // "close" comes however the panel was closed, the Esc key and its ✕
   // included. Open again by then, it belongs to a question already answered.
   dialog.addEventListener('close', () => {

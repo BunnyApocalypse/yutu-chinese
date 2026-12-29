@@ -132,6 +132,9 @@ export const SETTINGS = {
   // true to ask, on opening Review with many cards to do, whether to review
   // all or a set number (review.js; the owner, 2026-10-22).
   reviewStart: { default: true, control: { checkbox: 'review-start-checkbox' } },
+  // true to show how many cards are left beside the kind of card in Review
+  // (review.js; the owner, 2026-12-29).
+  cardsLeft: { default: true, control: { checkbox: 'cards-left-checkbox' } },
   // true to teach a word before it is first written from memory (tones,
   // tracing; lesson.js).
   lessons: { default: true, control: { checkbox: 'lessons-checkbox' } },

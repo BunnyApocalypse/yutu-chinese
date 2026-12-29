@@ -93,6 +93,8 @@ export default {
   'settings.retentionHint': 'How likely you are to still remember a card when it comes back. Higher means many more reviews: a card you keep getting right comes back after 2, 11, 46 and 163 days at 90%, but after 1, 3, 8 and 19 days at 95%. A change applies from each card\'s next review.',
   'settings.reviewStart': 'Ask how many cards to review',
   'settings.reviewStartHint': 'With many cards to do, Review first asks whether to review all of them or a set number, such as 50, and stops after that many. Turned off, Review starts on all of them at once.',
+  'settings.cardsLeft': 'Show how many cards are left',
+  'settings.cardsLeftHint': 'Beside the kind of card, in Review. A card you miss comes back later, so the number can go up again.',
   'settings.addExampleSentences': "Add a word's example sentence when I learn it",
   'settings.addExampleSentencesHint': "When you learn a word in Learn, its example sentence is added to the word's deck, as Add sentence on the word's page would add it, with the word as the gap to write. Its cards come up in Review at once.",
   // The first example sentence added by itself (main.js, explainExampleSentence).
@@ -836,6 +838,7 @@ export default {
   'review.otherStart': 'Start',
   'review.startHint': 'This screen can be switched off in Settings › Daily study.',
   'review.labelOfLimit': '{label} · {number}/{limit}',
+  'review.cardsLeft': { one: '{count} left', other: '{count} left' },
   'review.limitDoneHeading': { one: '{count} card done', other: '{count} cards done' },
   'review.stillToReview': { one: '{count} card still to review.', other: '{count} cards still to review.' },
   'review.moreButton': 'Keep going: {count} more',
@@ -1405,6 +1408,8 @@ export default {
   'edit.saving': 'Saving…',
   'edit.noStrokeData': 'No stroke data for {chars}, so this word can’t be written. A more common form may have it. Press Save again to keep it as it is.',
   'edit.save': 'Save',
+  'edit.discard': 'Discard',
+  'edit.unsavedQuestion': 'Save your changes to {characters}?',
   'edit.removeWordButton': 'Remove',
   'error.details': 'Details',
   'error.somethingWentWrong': 'Something went wrong.',
@@ -1983,6 +1988,7 @@ export default {
   'welcome.openFromTheDockSynced': 'Open <span lang="zh-Hant-TW">玉兔中文</span> from the Dock. It starts empty there: choose “Already using <span lang="zh-Hant-TW">玉兔中文</span> on another device?” and use the same sync code.',
   'welcome.syncNotNow': 'Just this device for now (you can turn it on later in Settings)',
   'welcome.codeSaved': 'I’ve saved my sync code',
+  'welcome.saveCodeFirst': 'Save your code first, then tick this.',
   'welcome.welcomeTo': 'Welcome to <span lang="zh-Hant-TW">玉兔中文</span>',
   'welcome.learnToReadAnd': 'Learn to read and write Chinese. Everything stays on this device: no account, nothing sent anywhere.',
   // The same where sync is offered (welcome.js)

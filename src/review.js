@@ -146,6 +146,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     deckTag,
     countsElement,
     typeElement,
+    cardsLeftElement,
     meaningElement,
     pinyinElement,
     pinyinButton,
@@ -792,6 +793,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
               question: t('review.startOverQuestion', { kind: kindName(type) }),
               detail: t('review.startOverDetail'),
               yes: t('review.startOverYes'),
+              danger: true,
             });
             if (!confirmed || !manageable()) {
               return false;
@@ -2218,6 +2220,15 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     editWordButton.hidden = editHidden;
   }
 
+  // "· 34 left" after the kind of card, this card included; 0 for none. Where
+  // the line is short, the style sheet (.cards-left) leaves out "left", then
+  // all of it, by letting it wrap out of sight: hence a place to wrap before
+  // it (\u200b, of no width) and none between the dot and the number.
+  function showCardsLeft(count) {
+    cardsLeftElement.hidden = count === 0;
+    cardsLeftElement.textContent = count === 0 ? '' : `\u200b\u00a0·\u00a0${t('review.cardsLeft', { count })}`;
+  }
+
   // Works out what is next and puts it on screen.
   // Each call of showNext and of activate, counted, so that one which waited
   // can tell whether another came since.
@@ -2240,6 +2251,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     meaningElement.textContent = '';
     pinyinElement.hidden = true;
     pinyinButton.hidden = true;
+    showCardsLeft(0);
     if (round.isOn() && mode === 'review') {
       round.show();
       return;
@@ -2350,6 +2362,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       typeElement.textContent = sitting.limit
         ? t('review.labelOfLimit', { label: kind, number: sitting.done + 1, limit: sitting.limit })
         : kind;
+      // (Not beside a lesson's steps, which have the line.)
+      showCardsLeft(settings.cardsLeft && !sitting.limit && !withLesson ? total : 0);
     };
     // A writing card that is new starts with its lesson, unless the word was
     // just taught in the Learn tab. (Not a sentence: tracing its characters
