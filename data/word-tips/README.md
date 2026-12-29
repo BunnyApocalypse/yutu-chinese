@@ -20,3 +20,5 @@ Written on 2026-12-04 by an AI model (Anthropic's Claude Sonnet) to a short brie
 ## License
 
 Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), <https://creativecommons.org/licenses/by-sa/4.0/>. Credit: the 玉兔中文 (Yutu Chinese) contributors. The meanings they draw on are from CC-CEDICT (CC BY-SA 4.0) and Make Me a Hanzi's dictionary (LGPL). They are not covered by the GPL that applies to the app's code, and are kept as separate data files.
+
+On 2026-12-28, 605 more words, those new on the HSK 3.0 list of November 2025 (written with their notes, batches 147 to 158; judged once, then settled): 11,701 in all.
