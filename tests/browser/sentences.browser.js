@@ -227,6 +227,10 @@ describe('sentences', { concurrency: false }, () => {
     await page.evaluate(`document.getElementById('word-dialog-form').requestSubmit()`);
     await waitUntil(page, `document.getElementById('word-dialog-note').textContent === '"老師" is not in the sentence.'`, 'the refusal');
     await tap(page, 'word-dialog-close');
+    // Changed and not saved: asked about, and discarded.
+    await waitUntil(page, `document.getElementById('confirm-dialog').open`, 'the question');
+    await tap(page, 'confirm-no');
+    await waitUntil(page, `!document.getElementById('word-dialog').open`, 'the panel closed');
     // A word's panel has all its boxes again.
     await type(page, 'word-search', 'wo3men');
     await waitUntil(page, `document.querySelectorAll('#word-list li').length === 1`, 'the word in the list');

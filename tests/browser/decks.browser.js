@@ -194,6 +194,10 @@ describe('decks', { concurrency: false }, () => {
     await waitUntil(page, `document.getElementById('word-dialog-note').textContent.includes('at least one deck')`, 'the refusal');
     assert.equal(await page.evaluate(`document.getElementById('word-dialog').open`), true);
     await tap(page, 'word-dialog-close');
+    // Changed and not saved: asked about, and discarded.
+    await waitUntil(page, `document.getElementById('confirm-dialog').open`, 'the question');
+    await tap(page, 'confirm-no');
+    await waitUntil(page, `!document.getElementById('word-dialog').open`, 'the panel closed');
     await type(page, 'word-search', '');
   });
 
