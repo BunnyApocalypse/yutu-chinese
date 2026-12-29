@@ -334,6 +334,8 @@ const wordsPanel = createWordsPanel(
   // A word's forms in the other script, for its page (formsForPage below).
   (word) => formsForPage(word),
   (characters) => practiceCharacters(characters),
+  // Quiet: nothing on the screen behind the list changes with it.
+  (levels) => settings.change('grammarLevels', levels, { quiet: true }),
 );
 
 // Free practice: any kind of card for what is in the text box. Nothing is

@@ -296,9 +296,12 @@ describe('accessibility', { concurrency: false }, () => {
     const shows = (what) => waitUntil(page, `document.getElementById('grammar-dialog').dataset.shown === '${what}'`, what);
     await shows('list');
     await check('the grammar patterns');
-    for (const [index, id] of ['ba', 'suiran', 'jiu-cai'].entries()) {
-      const at = [0, 2, 1][index];
-      await page.evaluate(`document.querySelectorAll('#grammar-body .pattern-row')[${at}].click()`);
+    await page.evaluate(`document.querySelector('#grammar-body .section-switch button:last-child').click()`);
+    await waitUntil(page, `document.querySelector('#grammar-body .grammar-level-near')`, "Taiwan's levels");
+    await page.evaluate(`document.querySelectorAll('#grammar-body .grammar-level').forEach((fold) => (fold.open = true))`);
+    await check("the grammar patterns by Taiwan's levels, unfolded");
+    for (const [title, id] of [['把', 'ba'], ['雖然…但是', 'suiran'], ['就 / 才', 'jiu-cai']]) {
+      await page.evaluate(`[...document.querySelectorAll('#grammar-body .pattern-row')].find((row) => row.firstChild.textContent.startsWith('${title}')).click()`);
       await shows(id);
       await check(`the grammar pattern ${id}`);
       if (id !== 'jiu-cai') {

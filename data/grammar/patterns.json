@@ -1,12 +1,5449 @@
 [
   {
+    "id": "shi-hen",
+    "title": {
+      "traditional": "是 / 很",
+      "simplified": "是 / 很"
+    },
+    "meaning": "is a …, is …",
+    "hsk": 1,
+    "tbcl": 1,
+    "words": [
+      "是|shi4",
+      "很|hen3"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who or what",
+          "simplified": "who or what"
+        },
+        {
+          "traditional": "是",
+          "simplified": "是",
+          "key": true
+        },
+        {
+          "traditional": "noun",
+          "simplified": "noun"
+        }
+      ],
+      [
+        {
+          "traditional": "who or what",
+          "simplified": "who or what"
+        },
+        {
+          "traditional": "很",
+          "simplified": "很",
+          "key": true
+        },
+        {
+          "traditional": "quality",
+          "simplified": "quality"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "是 joins two nouns: 我是學生. It never changes: am, is, are and was are all 是.",
+        "simplified": "是 joins two nouns: 我是学生. It never changes: am, is, are and was are all 是."
+      },
+      {
+        "traditional": "A quality needs no 是. It usually has 很 in front, which often says no more than “is”: 他很高 is “he is tall”.",
+        "simplified": "A quality needs no 是. It usually has 很 in front, which often says no more than “is”: 他很高 is “he is tall”."
+      },
+      {
+        "traditional": "With 不, or in a question with 嗎, 很 can go: 他不高, 你累嗎.",
+        "simplified": "With 不, or in a question with 吗, 很 can go: 他不高, 你累吗."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "我*是*學生。",
+        "simplified": "我*是*学生。",
+        "pinyin": "Wǒ shì xuéshēng.",
+        "english": "I am a student.",
+        "source": "TBCL 1"
+      },
+      {
+        "traditional": "他*很*高。",
+        "simplified": "他*很*高。",
+        "pinyin": "Tā hěn gāo.",
+        "english": "He is tall.",
+        "source": "new"
+      },
+      {
+        "traditional": "她不*是*老師。",
+        "simplified": "她不*是*老师。",
+        "pinyin": "Tā bú shì lǎoshī.",
+        "english": "She isn’t a teacher.",
+        "source": "new"
+      },
+      {
+        "traditional": "今天*很*冷。",
+        "simplified": "今天*很*冷。",
+        "pinyin": "Jīntiān hěn lěng.",
+        "english": "It’s cold today.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "他是高。",
+          "simplified": "他是高。"
+        },
+        "right": {
+          "traditional": "他很高。",
+          "simplified": "他很高。"
+        },
+        "why": {
+          "traditional": "No 是 before a quality.",
+          "simplified": "No 是 before a quality."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "bi",
+        "why": {
+          "traditional": "in a comparison there is no 很",
+          "simplified": "in a comparison there is no 很"
+        }
+      }
+    ]
+  },
+  {
+    "id": "de-whose",
+    "title": {
+      "traditional": "我的書",
+      "simplified": "我的书"
+    },
+    "meaning": "whose, what kind",
+    "hsk": 1,
+    "tbcl": 1,
+    "words": [
+      "的|de5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "的",
+          "simplified": "的",
+          "key": true
+        },
+        {
+          "traditional": "thing",
+          "simplified": "thing"
+        }
+      ],
+      [
+        {
+          "traditional": "what kind",
+          "simplified": "what kind"
+        },
+        {
+          "traditional": "的",
+          "simplified": "的",
+          "key": true
+        },
+        {
+          "traditional": "thing",
+          "simplified": "thing"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "的 joins a thing to whose it is: 我的書. The thing comes last.",
+        "simplified": "的 joins a thing to whose it is: 我的书. The thing comes last."
+      },
+      {
+        "traditional": "What kind works the same way: 很好看的電影.",
+        "simplified": "What kind works the same way: 很好看的电影."
+      },
+      {
+        "traditional": "With family and close people it is often left out: 我媽媽.",
+        "simplified": "With family and close people it is often left out: 我妈妈."
+      },
+      {
+        "traditional": "When it is clear what is meant, the thing can go: 這是我的, “this is mine”.",
+        "simplified": "When it is clear what is meant, the thing can go: 这是我的, “this is mine”."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "這是爸爸*的*鞋子。",
+        "simplified": "这是爸爸*的*鞋子。",
+        "pinyin": "Zhè shì bàba de xiézi.",
+        "english": "These are Dad’s shoes.",
+        "source": "TBCL 2"
+      },
+      {
+        "traditional": "這是一部很好看*的*電影。",
+        "simplified": "这是一部很好看*的*电影。",
+        "pinyin": "Zhè shì yí bù hěn hǎokàn de diànyǐng.",
+        "english": "This is a very good movie.",
+        "source": "TBCL 16"
+      },
+      {
+        "traditional": "那個杯子是我*的*。",
+        "simplified": "那个杯子是我*的*。",
+        "pinyin": "Nàge bēizi shì wǒ de.",
+        "english": "That cup is mine.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "這是我書。",
+          "simplified": "这是我书。"
+        },
+        "right": {
+          "traditional": "這是我的書。",
+          "simplified": "这是我的书。"
+        },
+        "why": {
+          "traditional": "A thing needs 的.",
+          "simplified": "A thing needs 的."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "de",
+        "why": {
+          "traditional": "which de to write",
+          "simplified": "which de to write"
+        }
+      }
+    ]
+  },
+  {
+    "id": "measure-words",
+    "title": {
+      "traditional": "一本書",
+      "simplified": "一本书"
+    },
+    "meaning": "counting, and this and that",
+    "hsk": 1,
+    "tbcl": 1,
+    "words": [
+      "個|ge4",
+      "這|zhe4",
+      "那|na4"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "number",
+          "simplified": "number"
+        },
+        {
+          "traditional": "measure word",
+          "simplified": "measure word",
+          "key": true
+        },
+        {
+          "traditional": "thing",
+          "simplified": "thing"
+        }
+      ],
+      [
+        {
+          "traditional": "這 or 那",
+          "simplified": "这 or 那"
+        },
+        {
+          "traditional": "measure word",
+          "simplified": "measure word",
+          "key": true
+        },
+        {
+          "traditional": "thing",
+          "simplified": "thing"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "Between a number and a thing there is a measure word, which depends on the thing: 一本書, 一杯水.",
+        "simplified": "Between a number and a thing there is a measure word, which depends on the thing: 一本书, 一杯水."
+      },
+      {
+        "traditional": "So too after 這, 那 and 哪: 這本書, 哪個人.",
+        "simplified": "So too after 这, 那 and 哪: 这本书, 哪个人."
+      },
+      {
+        "traditional": "個 goes with people and many things. Learn a word’s own measure word together with it.",
+        "simplified": "个 goes with people and many things. Learn a word’s own measure word together with it."
+      },
+      {
+        "traditional": "“Two” before a measure word is 兩: 兩個人. 天 and 年 need no measure word: 三天, 兩年.",
+        "simplified": "“Two” before a measure word is 两: 两个人. 天 and 年 need no measure word: 三天, 两年."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "我買了三*本*書。",
+        "simplified": "我买了三*本*书。",
+        "pinyin": "Wǒ mǎi le sān běn shū.",
+        "english": "I bought three books.",
+        "source": "new"
+      },
+      {
+        "traditional": "這*個*字很難寫。",
+        "simplified": "这*个*字很难写。",
+        "pinyin": "Zhège zì hěn nán xiě.",
+        "english": "This character is hard to write.",
+        "source": "TBCL 98"
+      },
+      {
+        "traditional": "他有兩*個*妹妹。",
+        "simplified": "他有两*个*妹妹。",
+        "pinyin": "Tā yǒu liǎng ge mèimei.",
+        "english": "He has two younger sisters.",
+        "source": "new"
+      },
+      {
+        "traditional": "你要哪*杯*？",
+        "simplified": "你要哪*杯*？",
+        "pinyin": "Nǐ yào nǎ bēi?",
+        "english": "Which cup do you want?",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我有三書。",
+          "simplified": "我有三书。"
+        },
+        "right": {
+          "traditional": "我有三本書。",
+          "simplified": "我有三本书。"
+        },
+        "why": {
+          "traditional": "A number needs a measure word.",
+          "simplified": "A number needs a measure word."
+        }
+      },
+      {
+        "wrong": {
+          "traditional": "二個人",
+          "simplified": "二个人"
+        },
+        "right": {
+          "traditional": "兩個人",
+          "simplified": "两个人"
+        },
+        "why": {
+          "traditional": "Before a measure word, two is 兩.",
+          "simplified": "Before a measure word, two is 两."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "rough-numbers",
+        "why": {
+          "traditional": "rough numbers",
+          "simplified": "rough numbers"
+        }
+      }
+    ]
+  },
+  {
+    "id": "questions",
+    "title": {
+      "traditional": "嗎 / 是不是 / 什麼",
+      "simplified": "吗 / 是不是 / 什么"
+    },
+    "meaning": "asking questions",
+    "hsk": 1,
+    "tbcl": 1,
+    "words": [
+      "嗎|ma5",
+      "什麼|shen2me5",
+      "誰|shei2",
+      "哪|na3",
+      "怎麼|zen3me5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "sentence",
+          "simplified": "sentence"
+        },
+        {
+          "traditional": "嗎",
+          "simplified": "吗",
+          "key": true
+        }
+      ],
+      [
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "不",
+          "simplified": "不",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ],
+      [
+        {
+          "traditional": "question word where the answer goes",
+          "simplified": "question word where the answer goes"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "Three ways to ask. For yes or no, put 嗎 at the end, or say the verb with and without 不: 你是不是學生.",
+        "simplified": "Three ways to ask. For yes or no, put 吗 at the end, or say the verb with and without 不: 你是不是学生."
+      },
+      {
+        "traditional": "With 有, and for what has happened, it is 沒: 有沒有.",
+        "simplified": "With 有, and for what has happened, it is 没: 有没有."
+      },
+      {
+        "traditional": "A question word stays where the answer will be. The order does not change: 你喜歡誰, 我喜歡他.",
+        "simplified": "A question word stays where the answer will be. The order does not change: 你喜欢谁, 我喜欢他."
+      },
+      {
+        "traditional": "Use only one of the three in a question.",
+        "simplified": "Use only one of the three in a question."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "你喜歡喝咖啡*嗎*？",
+        "simplified": "你喜欢喝咖啡*吗*？",
+        "pinyin": "Nǐ xǐhuān hē kāfēi ma?",
+        "english": "Do you like drinking coffee?",
+        "source": "TBCL 7"
+      },
+      {
+        "traditional": "你*是不是*學生？",
+        "simplified": "你*是不是*学生？",
+        "pinyin": "Nǐ shì bú shì xuéshēng?",
+        "english": "Are you a student?",
+        "source": "new"
+      },
+      {
+        "traditional": "這是*什麼*？",
+        "simplified": "这是*什么*？",
+        "pinyin": "Zhè shì shénme?",
+        "english": "What is this?",
+        "source": "TBCL 6"
+      },
+      {
+        "traditional": "*誰*在教室？",
+        "simplified": "*谁*在教室？",
+        "pinyin": "Shéi zài jiàoshì?",
+        "english": "Who is in the classroom?",
+        "source": "TBCL 13"
+      },
+      {
+        "traditional": "從這裡到車站*怎麼*走？",
+        "simplified": "从这里到车站*怎么*走？",
+        "pinyin": "Cóng zhèlǐ dào chēzhàn zěnme zǒu?",
+        "english": "How do I get to the station from here?",
+        "source": "TBCL 48"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "你是誰嗎？",
+          "simplified": "你是谁吗？"
+        },
+        "right": {
+          "traditional": "你是誰？",
+          "simplified": "你是谁？"
+        },
+        "why": {
+          "traditional": "With a question word there is no 嗎.",
+          "simplified": "With a question word there is no 吗."
+        }
+      },
+      {
+        "wrong": {
+          "traditional": "你是不是學生嗎？",
+          "simplified": "你是不是学生吗？"
+        },
+        "right": {
+          "traditional": "你是不是學生？",
+          "simplified": "你是不是学生？"
+        },
+        "why": {
+          "traditional": "是不是 already asks: no 嗎.",
+          "simplified": "是不是 already asks: no 吗."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "ba-ne",
+        "why": {
+          "traditional": "你呢: and you?",
+          "simplified": "你呢: and you?"
+        }
+      },
+      {
+        "pattern": "haishi-question",
+        "why": {
+          "traditional": "“or” in a question",
+          "simplified": "“or” in a question"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bu-mei",
+    "title": {
+      "traditional": "不 / 沒",
+      "simplified": "不 / 没"
+    },
+    "meaning": "don’t or didn’t",
+    "hsk": 1,
+    "tbcl": 1,
+    "words": [
+      "不|bu4",
+      "沒|mei2"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "不",
+          "simplified": "不",
+          "key": true
+        },
+        {
+          "traditional": "verb or quality",
+          "simplified": "verb or quality"
+        }
+      ],
+      [
+        {
+          "traditional": "沒",
+          "simplified": "没",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ],
+      [
+        {
+          "traditional": "沒",
+          "simplified": "没",
+          "key": true
+        },
+        {
+          "traditional": "有",
+          "simplified": "有"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "不: what someone doesn’t do, won’t do or doesn’t want, and what something isn’t.",
+        "simplified": "不: what someone doesn’t do, won’t do or doesn’t want, and what something isn’t."
+      },
+      {
+        "traditional": "沒: what didn’t happen or hasn’t happened. There is usually no 了 with it, except for how long: 我們很久沒見面了.",
+        "simplified": "没: what didn’t happen or hasn’t happened. There is usually no 了 with it, except for how long: 我们很久没见面了."
+      },
+      {
+        "traditional": "不 can be about the past too, when someone didn’t want to: 我昨天不吃早餐 is “I wouldn’t eat breakfast”, 我昨天沒吃早餐 only that it didn’t happen.",
+        "simplified": "不 can be about the past too, when someone didn’t want to: 我昨天不吃早餐 is “I wouldn’t eat breakfast”, 我昨天没吃早餐 only that it didn’t happen."
+      },
+      {
+        "traditional": "有 always takes 沒: 沒有, or just 沒.",
+        "simplified": "有 always takes 没: 没有, or just 没."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "我*不*喝咖啡。",
+        "simplified": "我*不*喝咖啡。",
+        "pinyin": "Wǒ bù hē kāfēi.",
+        "english": "I don’t drink coffee.",
+        "source": "new"
+      },
+      {
+        "traditional": "他今天*不*想出門。",
+        "simplified": "他今天*不*想出门。",
+        "pinyin": "Tā jīntiān bù xiǎng chūmén.",
+        "english": "He doesn’t want to go out today.",
+        "source": "new"
+      },
+      {
+        "traditional": "我今早*沒*吃早餐。",
+        "simplified": "我今早*没*吃早餐。",
+        "pinyin": "Wǒ jīnzǎo méi chī zǎocān.",
+        "english": "I didn’t have breakfast this morning.",
+        "source": "note 今早"
+      },
+      {
+        "traditional": "圖書館附近*沒*有公園。",
+        "simplified": "图书馆附近*没*有公园。",
+        "pinyin": "Túshūguǎn fùjìn méi yǒu gōngyuán.",
+        "english": "There is no park near the library.",
+        "source": "TBCL 19"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我不有錢。",
+          "simplified": "我不有钱。"
+        },
+        "right": {
+          "traditional": "我沒有錢。",
+          "simplified": "我没有钱。"
+        },
+        "why": {
+          "traditional": "有 always takes 沒.",
+          "simplified": "有 always takes 没."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "hai-still",
+        "why": {
+          "traditional": "not yet",
+          "simplified": "not yet"
+        }
+      }
+    ],
+    "practice": {
+      "choices": [
+        "不",
+        "沒"
+      ],
+      "cards": [
+        {
+          "example": 0,
+          "answer": "不",
+          "rule": "不: doesn’t."
+        },
+        {
+          "example": 1,
+          "answer": "不",
+          "rule": "不: doesn’t want to."
+        },
+        {
+          "example": 2,
+          "answer": "沒",
+          "rule": "沒: didn’t happen."
+        },
+        {
+          "example": 3,
+          "answer": "沒",
+          "rule": "沒: always with 有."
+        }
+      ]
+    }
+  },
+  {
+    "id": "zai-you-shi",
+    "title": {
+      "traditional": "在 / 有",
+      "simplified": "在 / 有"
+    },
+    "meaning": "where things are",
+    "hsk": 1,
+    "tbcl": 1,
+    "words": [
+      "在|zai4",
+      "有|you3"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "thing",
+          "simplified": "thing"
+        },
+        {
+          "traditional": "在",
+          "simplified": "在",
+          "key": true
+        },
+        {
+          "traditional": "place",
+          "simplified": "place"
+        }
+      ],
+      [
+        {
+          "traditional": "place",
+          "simplified": "place"
+        },
+        {
+          "traditional": "有",
+          "simplified": "有",
+          "key": true
+        },
+        {
+          "traditional": "thing",
+          "simplified": "thing"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "在 says where something is that you both know of: 書在桌子上.",
+        "simplified": "在 says where something is that you both know of: 书在桌子上."
+      },
+      {
+        "traditional": "有 says what there is in a place: 桌子上有一本書.",
+        "simplified": "有 says what there is in a place: 桌子上有一本书."
+      },
+      {
+        "traditional": "On, in and under come after the thing: 桌子上, 房間裡. The name of a country or city needs none: 在臺灣.",
+        "simplified": "On, in and under come after the thing: 桌子上, 房间里. The name of a country or city needs none: 在台湾."
+      },
+      {
+        "traditional": "Not in a place is 不在. Nothing there is 沒有.",
+        "simplified": "Not in a place is 不在. Nothing there is 没有."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "他*在*學校。",
+        "simplified": "他*在*学校。",
+        "pinyin": "Tā zài xuéxiào.",
+        "english": "He is at school.",
+        "source": "TBCL 8"
+      },
+      {
+        "traditional": "郵局*在*哪裡？",
+        "simplified": "邮局*在*哪里？",
+        "pinyin": "Yóujú zài nǎlǐ?",
+        "english": "Where is the post office?",
+        "source": "TBCL 14"
+      },
+      {
+        "traditional": "桌子上*有*一本書。",
+        "simplified": "桌子上*有*一本书。",
+        "pinyin": "Zhuōzi shàng yǒu yì běn shū.",
+        "english": "There is a book on the table.",
+        "source": "new"
+      },
+      {
+        "traditional": "我媽媽不*在*家。",
+        "simplified": "我妈妈不*在*家。",
+        "pinyin": "Wǒ māma bú zài jiā.",
+        "english": "My mom isn’t home.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "在桌子有一本書。",
+          "simplified": "在桌子有一本书。"
+        },
+        "right": {
+          "traditional": "桌子上有一本書。",
+          "simplified": "桌子上有一本书。"
+        },
+        "why": {
+          "traditional": "Say where on the table: 上.",
+          "simplified": "Say where on the table: 上."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "time-place",
+        "why": {
+          "traditional": "where something is done",
+          "simplified": "where something is done"
+        }
+      },
+      {
+        "pattern": "zhe",
+        "why": {
+          "traditional": "桌子上放著一本書",
+          "simplified": "桌子上放着一本书"
+        }
+      }
+    ]
+  },
+  {
+    "id": "time-place",
+    "title": {
+      "traditional": "我明天在家吃飯",
+      "simplified": "我明天在家吃饭"
+    },
+    "meaning": "where time and place go",
+    "hsk": 1,
+    "tbcl": 1,
+    "words": [],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "when",
+          "simplified": "when",
+          "key": true
+        },
+        {
+          "traditional": "在 where",
+          "simplified": "在 where",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ],
+      [
+        {
+          "traditional": "when",
+          "simplified": "when",
+          "key": true
+        },
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "在 where",
+          "simplified": "在 where",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "English says when and where at the end. Chinese says them before the verb.",
+        "simplified": "English says when and where at the end. Chinese says them before the verb."
+      },
+      {
+        "traditional": "When comes before or right after the person: 明天我… or 我明天….",
+        "simplified": "When comes before or right after the person: 明天我… or 我明天…."
+      },
+      {
+        "traditional": "Where something is done comes after when, with 在, and before the verb.",
+        "simplified": "Where something is done comes after when, with 在, and before the verb."
+      },
+      {
+        "traditional": "With 住, 坐 and 放 the place can follow: 我住在臺北.",
+        "simplified": "With 住, 坐 and 放 the place can follow: 我住在台北."
+      },
+      {
+        "traditional": "How long something lasts is different: it comes after the verb.",
+        "simplified": "How long something lasts is different: it comes after the verb."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "我*明天在家*吃飯。",
+        "simplified": "我*明天在家*吃饭。",
+        "pinyin": "Wǒ míngtiān zài jiā chīfàn.",
+        "english": "I’m eating at home tomorrow.",
+        "source": "new"
+      },
+      {
+        "traditional": "*昨天*我去了圖書館。",
+        "simplified": "*昨天*我去了图书馆。",
+        "pinyin": "Zuótiān wǒ qù le túshūguǎn.",
+        "english": "I went to the library yesterday.",
+        "source": "new"
+      },
+      {
+        "traditional": "他*在聖誕節的時候*去美國。",
+        "simplified": "他*在圣诞节的时候*去美国。",
+        "pinyin": "Tā zài Shèngdànjié de shíhòu qù Měiguó.",
+        "english": "He is going to the United States at Christmas.",
+        "source": "TBCL 63"
+      },
+      {
+        "traditional": "我以前*在醫院*工作過。",
+        "simplified": "我以前*在医院*工作过。",
+        "pinyin": "Wǒ yǐqián zài yīyuàn gōngzuò guo.",
+        "english": "I used to work in a hospital.",
+        "source": "TBCL 59"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我吃飯在家。",
+          "simplified": "我吃饭在家。"
+        },
+        "right": {
+          "traditional": "我在家吃飯。",
+          "simplified": "我在家吃饭。"
+        },
+        "why": {
+          "traditional": "The place comes before the verb.",
+          "simplified": "The place comes before the verb."
+        }
+      },
+      {
+        "wrong": {
+          "traditional": "我去圖書館明天。",
+          "simplified": "我去图书馆明天。"
+        },
+        "right": {
+          "traditional": "我明天去圖書館。",
+          "simplified": "我明天去图书馆。"
+        },
+        "why": {
+          "traditional": "So does the time.",
+          "simplified": "So does the time."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "how-long",
+        "why": {
+          "traditional": "after the verb: 睡了八個小時",
+          "simplified": "after the verb: 睡了八个小时"
+        }
+      }
+    ]
+  },
+  {
+    "id": "dou-ye-hai",
+    "title": {
+      "traditional": "都 / 也 / 還",
+      "simplified": "都 / 也 / 还"
+    },
+    "meaning": "all, also, and more",
+    "hsk": 1,
+    "tbcl": 2,
+    "words": [
+      "都|dou1",
+      "也|ye3",
+      "還|hai2"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "都 / 也 / 還",
+          "simplified": "都 / 也 / 还",
+          "key": true
+        },
+        {
+          "traditional": "the rest",
+          "simplified": "the rest"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "All three come after the person and before the rest: 不, 很, a place, the verb.",
+        "simplified": "All three come after the person and before the rest: 不, 很, a place, the verb."
+      },
+      {
+        "traditional": "都: all, or both. It comes after the people or things it counts: 我們都喜歡.",
+        "simplified": "都: all, or both. It comes after the people or things it counts: 我们都喜欢."
+      },
+      {
+        "traditional": "也: also. 不 comes after it: 我也不去, “I’m not going either”.",
+        "simplified": "也: also. 不 comes after it: 我也不去, “I’m not going either”."
+      },
+      {
+        "traditional": "還: also something more: 我想喝茶，還想吃麵包.",
+        "simplified": "还: also something more: 我想喝茶，还想吃面包."
+      },
+      {
+        "traditional": "Together: 也都. 不都 is “not all”, 都不 is “none”.",
+        "simplified": "Together: 也都. 不都 is “not all”, 都不 is “none”."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "我們*都*喜歡慢跑。",
+        "simplified": "我们*都*喜欢慢跑。",
+        "pinyin": "Wǒmen dōu xǐhuān mànpǎo.",
+        "english": "We all like jogging.",
+        "source": "TBCL 75"
+      },
+      {
+        "traditional": "他會說中文，*也*會說日文。",
+        "simplified": "他会说中文，*也*会说日文。",
+        "pinyin": "Tā huì shuō Zhōngwén, yě huì shuō Rìwén.",
+        "english": "He speaks Chinese, and Japanese too.",
+        "source": "TBCL 62"
+      },
+      {
+        "traditional": "我想喝茶，*還*想吃麵包。",
+        "simplified": "我想喝茶，*还*想吃面包。",
+        "pinyin": "Wǒ xiǎng hē chá, hái xiǎng chī miànbāo.",
+        "english": "I’d like some tea, and some bread too.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "都我們喜歡。",
+          "simplified": "都我们喜欢。"
+        },
+        "right": {
+          "traditional": "我們都喜歡。",
+          "simplified": "我们都喜欢。"
+        },
+        "why": {
+          "traditional": "都 comes after the people it counts.",
+          "simplified": "都 comes after the people it counts."
+        }
+      },
+      {
+        "wrong": {
+          "traditional": "我喜歡也。",
+          "simplified": "我喜欢也。"
+        },
+        "right": {
+          "traditional": "我也喜歡。",
+          "simplified": "我也喜欢。"
+        },
+        "why": {
+          "traditional": "也 comes before the verb.",
+          "simplified": "也 comes before the verb."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "hai-still",
+        "why": {
+          "traditional": "the other 還: still, not yet",
+          "simplified": "the other 还: still, not yet"
+        }
+      }
+    ]
+  },
+  {
+    "id": "le-done",
+    "title": {
+      "traditional": "買了三本書",
+      "simplified": "买了三本书"
+    },
+    "meaning": "done",
+    "hsk": 1,
+    "tbcl": 2,
+    "words": [
+      "了|le5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "了",
+          "simplified": "了",
+          "key": true
+        },
+        {
+          "traditional": "how much",
+          "simplified": "how much"
+        },
+        {
+          "traditional": "thing",
+          "simplified": "thing"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "了 right after the verb says that the action is done.",
+        "simplified": "了 right after the verb says that the action is done."
+      },
+      {
+        "traditional": "What was done usually has a number or a detail: 買了三本書, 喝了很多水.",
+        "simplified": "What was done usually has a number or a detail: 买了三本书, 喝了很多水."
+      },
+      {
+        "traditional": "With 就 after it, one thing is done and the next begins: 吃了早飯就去.",
+        "simplified": "With 就 after it, one thing is done and the next begins: 吃了早饭就去."
+      },
+      {
+        "traditional": "了 is not a past tense. What you used to do has no 了, and neither does something that did not happen: 我沒買.",
+        "simplified": "了 is not a past tense. What you used to do has no 了, and neither does something that did not happen: 我没买."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "我昨天買*了*很多書。",
+        "simplified": "我昨天买*了*很多书。",
+        "pinyin": "Wǒ zuótiān mǎi le hěn duō shū.",
+        "english": "I bought a lot of books yesterday.",
+        "source": "TBCL 17"
+      },
+      {
+        "traditional": "他喝*了*三杯咖啡。",
+        "simplified": "他喝*了*三杯咖啡。",
+        "pinyin": "Tā hē le sān bēi kāfēi.",
+        "english": "He drank three cups of coffee.",
+        "source": "new"
+      },
+      {
+        "traditional": "我吃*了*早飯就去上課。",
+        "simplified": "我吃*了*早饭就去上课。",
+        "pinyin": "Wǒ chī le zǎofàn jiù qù shàngkè.",
+        "english": "I go to class as soon as I have had breakfast.",
+        "source": "TBCL 99"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我昨天沒買了書。",
+          "simplified": "我昨天没买了书。"
+        },
+        "right": {
+          "traditional": "我昨天沒買書。",
+          "simplified": "我昨天没买书。"
+        },
+        "why": {
+          "traditional": "It did not happen, so there is no 了.",
+          "simplified": "It did not happen, so there is no 了."
+        }
+      },
+      {
+        "wrong": {
+          "traditional": "我以前每天喝了咖啡。",
+          "simplified": "我以前每天喝了咖啡。"
+        },
+        "right": {
+          "traditional": "我以前每天喝咖啡。",
+          "simplified": "我以前每天喝咖啡。"
+        },
+        "why": {
+          "traditional": "A habit has no 了, even in the past.",
+          "simplified": "A habit has no 了, even in the past."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "le-change",
+        "why": {
+          "traditional": "the other 了: something has changed",
+          "simplified": "the other 了: something has changed"
+        }
+      },
+      {
+        "pattern": "bu-mei",
+        "why": {
+          "traditional": "don’t or didn’t",
+          "simplified": "don’t or didn’t"
+        }
+      }
+    ]
+  },
+  {
+    "id": "le-change",
+    "title": {
+      "traditional": "天氣冷了",
+      "simplified": "天气冷了"
+    },
+    "meaning": "something has changed",
+    "hsk": 1,
+    "tbcl": 2,
+    "words": [
+      "了|le5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "sentence",
+          "simplified": "sentence"
+        },
+        {
+          "traditional": "了",
+          "simplified": "了",
+          "key": true
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "了 at the end of a sentence says that something is new, or no longer as it was: 天氣冷了.",
+        "simplified": "了 at the end of a sentence says that something is new, or no longer as it was: 天气冷了."
+      },
+      {
+        "traditional": "It need not be past: 我餓了 is “I’m hungry”, which I was not before.",
+        "simplified": "It need not be past: 我饿了 is “I’m hungry”, which I was not before."
+      },
+      {
+        "traditional": "With 不 it is “not any more”: 我不喝咖啡了.",
+        "simplified": "With 不 it is “not any more”: 我不喝咖啡了."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "天氣冷*了*。",
+        "simplified": "天气冷*了*。",
+        "pinyin": "Tiānqì lěng le.",
+        "english": "It has gotten cold.",
+        "source": "TBCL 53"
+      },
+      {
+        "traditional": "下雨*了*。",
+        "simplified": "下雨*了*。",
+        "pinyin": "Xiàyǔ le.",
+        "english": "It’s raining. (It wasn’t before.)",
+        "source": "new"
+      },
+      {
+        "traditional": "我不喝咖啡*了*。",
+        "simplified": "我不喝咖啡*了*。",
+        "pinyin": "Wǒ bù hē kāfēi le.",
+        "english": "I don’t drink coffee any more.",
+        "source": "new"
+      },
+      {
+        "traditional": "他是大學生*了*。",
+        "simplified": "他是大学生*了*。",
+        "pinyin": "Tā shì dàxuéshēng le.",
+        "english": "He is a college student now.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [],
+    "seeAlso": [
+      {
+        "pattern": "le-done",
+        "why": {
+          "traditional": "the other 了: done",
+          "simplified": "the other 了: done"
+        }
+      },
+      {
+        "pattern": "kuaiyao",
+        "why": {
+          "traditional": "about to happen",
+          "simplified": "about to happen"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tai-le",
+    "title": {
+      "traditional": "太…了",
+      "simplified": "太…了"
+    },
+    "meaning": "too, so",
+    "hsk": 1,
+    "tbcl": 2,
+    "words": [
+      "太|tai4",
+      "真|zhen1",
+      "了|le5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "太",
+          "simplified": "太",
+          "key": true
+        },
+        {
+          "traditional": "quality",
+          "simplified": "quality"
+        },
+        {
+          "traditional": "了",
+          "simplified": "了",
+          "key": true
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "太…了 is “too”, or simply “so”: 太貴了, 太好了.",
+        "simplified": "太…了 is “too”, or simply “so”: 太贵了, 太好了."
+      },
+      {
+        "traditional": "不太 is “not very”, with no 了: 不太好. A 了 there means “not … any more”: 今天不太冷了, “it’s not so cold any more”.",
+        "simplified": "不太 is “not very”, with no 了: 不太好. A 了 there means “not … any more”: 今天不太冷了, “it’s not so cold any more”."
+      },
+      {
+        "traditional": "真 is “really”: 真不錯.",
+        "simplified": "真 is “really”: 真不错."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "這家飯店*太*貴*了*，我不要住。",
+        "simplified": "这家饭店*太*贵*了*，我不要住。",
+        "pinyin": "Zhè jiā fàndiàn tài guì le, wǒ búyào zhù.",
+        "english": "This hotel is too expensive. I don’t want to stay here.",
+        "source": "TBCL 80"
+      },
+      {
+        "traditional": "*太*好*了*！",
+        "simplified": "*太*好*了*！",
+        "pinyin": "Tài hǎo le!",
+        "english": "Great!",
+        "source": "new"
+      },
+      {
+        "traditional": "你的房間*真*大。",
+        "simplified": "你的房间*真*大。",
+        "pinyin": "Nǐ de fángjiān zhēn dà.",
+        "english": "Your room is really big.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [],
+    "seeAlso": [
+      {
+        "pattern": "ji-si",
+        "why": {
+          "traditional": "stronger still",
+          "simplified": "stronger still"
+        }
+      },
+      {
+        "pattern": "shi-hen",
+        "why": {
+          "traditional": "the plain sentence",
+          "simplified": "the plain sentence"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ba-ne",
+    "title": {
+      "traditional": "吧 / 呢",
+      "simplified": "吧 / 呢"
+    },
+    "meaning": "small words that end a sentence",
+    "hsk": 1,
+    "tbcl": 3,
+    "words": [
+      "吧|ba5",
+      "呢|ne5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "what to do",
+          "simplified": "what to do"
+        },
+        {
+          "traditional": "吧",
+          "simplified": "吧",
+          "key": true
+        }
+      ],
+      [
+        {
+          "traditional": "who or what",
+          "simplified": "who or what"
+        },
+        {
+          "traditional": "呢",
+          "simplified": "呢",
+          "key": true
+        }
+      ],
+      [
+        {
+          "traditional": "question",
+          "simplified": "question"
+        },
+        {
+          "traditional": "呢",
+          "simplified": "呢",
+          "key": true
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "吧 makes a request or an idea softer: 我們走吧, “let’s go”.",
+        "simplified": "吧 makes a request or an idea softer: 我们走吧, “let’s go”."
+      },
+      {
+        "traditional": "呢 after a word asks “and what about …?”, or where someone or something is: 你呢.",
+        "simplified": "呢 after a word asks “and what about …?”, or where someone or something is: 你呢."
+      },
+      {
+        "traditional": "呢 can also end a question that has a question word or 不: it sounds more curious. It does not go with 嗎.",
+        "simplified": "呢 can also end a question that has a question word or 不: it sounds more curious. It does not go with 吗."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "我們走*吧*。",
+        "simplified": "我们走*吧*。",
+        "pinyin": "Wǒmen zǒu ba.",
+        "english": "Let’s go.",
+        "source": "new"
+      },
+      {
+        "traditional": "他是德國人，你*呢*？",
+        "simplified": "他是德国人，你*呢*？",
+        "pinyin": "Tā shì Déguó rén, nǐ ne?",
+        "english": "He is German. And you?",
+        "source": "TBCL 44"
+      },
+      {
+        "traditional": "你什麼時候可以開始工作*呢*？",
+        "simplified": "你什么时候可以开始工作*呢*？",
+        "pinyin": "Nǐ shénme shíhòu kěyǐ kāishǐ gōngzuò ne?",
+        "english": "When could you start work?",
+        "source": "TBCL 117"
+      },
+      {
+        "traditional": "請進*吧*。",
+        "simplified": "请进*吧*。",
+        "pinyin": "Qǐng jìn ba.",
+        "english": "Do come in.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "你喜歡嗎呢？",
+          "simplified": "你喜欢吗呢？"
+        },
+        "right": {
+          "traditional": "你喜歡嗎？",
+          "simplified": "你喜欢吗？"
+        },
+        "why": {
+          "traditional": "嗎 and 呢 do not go together.",
+          "simplified": "吗 and 呢 do not go together."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "questions",
+        "why": {
+          "traditional": "asking questions",
+          "simplified": "asking questions"
+        }
+      },
+      {
+        "pattern": "haishi-ba",
+        "why": {
+          "traditional": "“we had better …”",
+          "simplified": "“we had better …”"
+        }
+      }
+    ]
+  },
+  {
+    "id": "xiang-yao",
+    "title": {
+      "traditional": "想 / 要",
+      "simplified": "想 / 要"
+    },
+    "meaning": "want to, going to",
+    "hsk": 1,
+    "tbcl": 2,
+    "words": [
+      "想|xiang3",
+      "要|yao4"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "想",
+          "simplified": "想",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ],
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "要",
+          "simplified": "要",
+          "key": true
+        },
+        {
+          "traditional": "verb or thing",
+          "simplified": "verb or thing"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "想: you would like to. 要: you want it and mean to do it, so it also says what is going to happen: 我要走了.",
+        "simplified": "想: you would like to. 要: you want it and mean to do it, so it also says what is going to happen: 我要走了."
+      },
+      {
+        "traditional": "Before a thing it is 要, or 想要, which is more polite: 我想要一杯水. 想 alone before a person or place is “miss”: 我想你.",
+        "simplified": "Before a thing it is 要, or 想要, which is more polite: 我想要一杯水. 想 alone before a person or place is “miss”: 我想你."
+      },
+      {
+        "traditional": "For “don’t want to”, 不想 is the usual one. 不要 is stronger, and to someone else it means “don’t!”.",
+        "simplified": "For “don’t want to”, 不想 is the usual one. 不要 is stronger, and to someone else it means “don’t!”."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "妹妹*想*吃冰淇淋。",
+        "simplified": "妹妹*想*吃冰淇淋。",
+        "pinyin": "Mèimei xiǎng chī bīngqílín.",
+        "english": "My little sister would like some ice cream.",
+        "source": "TBCL 39"
+      },
+      {
+        "traditional": "我*要*一杯咖啡。",
+        "simplified": "我*要*一杯咖啡。",
+        "pinyin": "Wǒ yào yì bēi kāfēi.",
+        "english": "I’d like a coffee.",
+        "source": "new"
+      },
+      {
+        "traditional": "你今天*要*一起吃飯嗎？",
+        "simplified": "你今天*要*一起吃饭吗？",
+        "pinyin": "Nǐ jīntiān yào yìqǐ chīfàn ma?",
+        "english": "Do you want to eat together today?",
+        "source": "TBCL 26"
+      },
+      {
+        "traditional": "我不*想*去。",
+        "simplified": "我不*想*去。",
+        "pinyin": "Wǒ bù xiǎng qù.",
+        "english": "I don’t want to go.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我想一杯咖啡。",
+          "simplified": "我想一杯咖啡。"
+        },
+        "right": {
+          "traditional": "我想要一杯咖啡。",
+          "simplified": "我想要一杯咖啡。"
+        },
+        "why": {
+          "traditional": "Before a thing, 想要 or 要. Or add a verb: 我想喝….",
+          "simplified": "Before a thing, 想要 or 要. Or add a verb: 我想喝…."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "kuaiyao",
+        "why": {
+          "traditional": "about to happen",
+          "simplified": "about to happen"
+        }
+      },
+      {
+        "pattern": "bie",
+        "why": {
+          "traditional": "telling someone not to",
+          "simplified": "telling someone not to"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hui-neng",
+    "title": {
+      "traditional": "會 / 能 / 可以",
+      "simplified": "会 / 能 / 可以"
+    },
+    "meaning": "three ways to say “can”",
+    "hsk": 1,
+    "tbcl": 2,
+    "words": [
+      "會|hui4",
+      "能|neng2",
+      "可以|ke3yi3"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "會",
+          "simplified": "会",
+          "key": true
+        },
+        {
+          "traditional": "something learned",
+          "simplified": "something learned"
+        }
+      ],
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "能",
+          "simplified": "能",
+          "key": true
+        },
+        {
+          "traditional": "something possible",
+          "simplified": "something possible"
+        }
+      ],
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "可以",
+          "simplified": "可以",
+          "key": true
+        },
+        {
+          "traditional": "something allowed",
+          "simplified": "something allowed"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "會: you have learned how.",
+        "simplified": "会: you have learned how."
+      },
+      {
+        "traditional": "能: you are able to, because nothing stands in the way, such as an illness, or because there is room or time.",
+        "simplified": "能: you are able to, because nothing stands in the way, such as an illness, or because there is room or time."
+      },
+      {
+        "traditional": "可以: you are allowed to, or it is possible. Here 能 is often right too; “not allowed” is 不可以 or 不能.",
+        "simplified": "可以: you are allowed to, or it is possible. Here 能 is often right too; “not allowed” is 不可以 or 不能."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "她*會*說法文。",
+        "simplified": "她*会*说法文。",
+        "pinyin": "Tā huì shuō Fǎwén.",
+        "english": "She can speak French.",
+        "source": "note 法文"
+      },
+      {
+        "traditional": "他的車*能*坐七個人。",
+        "simplified": "他的车*能*坐七个人。",
+        "pinyin": "Tā de chē néng zuò qī ge rén.",
+        "english": "His car seats seven people.",
+        "source": "TBCL 29"
+      },
+      {
+        "traditional": "他感冒了，今天不*能*運動。",
+        "simplified": "他感冒了，今天不*能*运动。",
+        "pinyin": "Tā gǎnmào le, jīntiān bù néng yùndòng.",
+        "english": "He has a cold and can’t exercise today.",
+        "source": "TBCL 34"
+      },
+      {
+        "traditional": "上課不*可以*吃東西。",
+        "simplified": "上课不*可以*吃东西。",
+        "pinyin": "Shàngkè bù kěyǐ chī dōngxi.",
+        "english": "You may not eat in class.",
+        "source": "TBCL 24"
+      },
+      {
+        "traditional": "我不*會*游泳，沒學過。",
+        "simplified": "我不*会*游泳，没学过。",
+        "pinyin": "Wǒ bú huì yóuyǒng, méi xué guo.",
+        "english": "I can’t swim. I never learned.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "他感冒了，今天不會運動。",
+          "simplified": "他感冒了，今天不会运动。"
+        },
+        "right": {
+          "traditional": "他感冒了，今天不能運動。",
+          "simplified": "他感冒了，今天不能运动。"
+        },
+        "why": {
+          "traditional": "He knows how, but his cold stops him.",
+          "simplified": "He knows how, but his cold stops him."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "hui-will",
+        "why": {
+          "traditional": "the other 會: will",
+          "simplified": "the other 会: will"
+        }
+      }
+    ],
+    "practice": {
+      "choices": [
+        "會",
+        "能"
+      ],
+      "cards": [
+        {
+          "example": 4,
+          "answer": "會",
+          "rule": "會: has learned how."
+        },
+        {
+          "example": 1,
+          "answer": "能",
+          "rule": "能: there is room."
+        },
+        {
+          "example": 2,
+          "answer": "能",
+          "rule": "能: something stands in the way."
+        }
+      ]
+    }
+  },
+  {
+    "id": "zhengzai",
+    "title": {
+      "traditional": "在 / 正在",
+      "simplified": "在 / 正在"
+    },
+    "meaning": "in the middle of doing",
+    "hsk": 1,
+    "tbcl": 2,
+    "words": [
+      "正在|zheng4zai4",
+      "在|zai4"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "在",
+          "simplified": "在",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ],
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "正在",
+          "simplified": "正在",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "呢",
+          "simplified": "呢"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "在 before a verb says that someone is doing it now: 他在吃飯.",
+        "simplified": "在 before a verb says that someone is doing it now: 他在吃饭."
+      },
+      {
+        "traditional": "正在 says the same with more weight on “right now”. 呢 can follow at the end.",
+        "simplified": "正在 says the same with more weight on “right now”. 呢 can follow at the end."
+      },
+      {
+        "traditional": "It can be about the past too: 我昨天看見他的時候, 他在吃飯.",
+        "simplified": "It can be about the past too: 我昨天看见他的时候, 他在吃饭."
+      },
+      {
+        "traditional": "“Not doing it” is 沒在 or 沒有在: 我沒在看電視.",
+        "simplified": "“Not doing it” is 没在 or 没有在: 我没在看电视."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "學生*在*踢足球。",
+        "simplified": "学生*在*踢足球。",
+        "pinyin": "Xuéshēng zài tī zúqiú.",
+        "english": "The students are playing soccer.",
+        "source": "TBCL 43"
+      },
+      {
+        "traditional": "媽媽*正在*包餃子。",
+        "simplified": "妈妈*正在*包饺子。",
+        "pinyin": "Māma zhèngzài bāo jiǎozi.",
+        "english": "Mom is making dumplings.",
+        "source": "TBCL 43"
+      },
+      {
+        "traditional": "誰*在*唱歌？",
+        "simplified": "谁*在*唱歌？",
+        "pinyin": "Shéi zài chànggē?",
+        "english": "Who is singing?",
+        "source": "new"
+      },
+      {
+        "traditional": "我沒*在*看電視。",
+        "simplified": "我没*在*看电视。",
+        "pinyin": "Wǒ méi zài kàn diànshì.",
+        "english": "I’m not watching TV.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "他正在喜歡她。",
+          "simplified": "他正在喜欢她。"
+        },
+        "right": {
+          "traditional": "他喜歡她。",
+          "simplified": "他喜欢她。"
+        },
+        "why": {
+          "traditional": "Liking, knowing and being are not under way: no 在.",
+          "simplified": "Liking, knowing and being are not under way: no 在."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "zhe",
+        "why": {
+          "traditional": "a state that goes on: 門開著",
+          "simplified": "a state that goes on: 门开着"
+        }
+      }
+    ]
+  },
+  {
+    "id": "one-after-another",
+    "title": {
+      "traditional": "去買東西",
+      "simplified": "去买东西"
+    },
+    "meaning": "one thing, and then what for",
+    "hsk": 1,
+    "tbcl": 2,
+    "words": [
+      "去|qu4",
+      "來|lai2",
+      "用|yong4"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "去 / 來",
+          "simplified": "去 / 来",
+          "key": true
+        },
+        {
+          "traditional": "place",
+          "simplified": "place"
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ],
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "用 / 坐",
+          "simplified": "用 / 坐",
+          "key": true
+        },
+        {
+          "traditional": "thing",
+          "simplified": "thing"
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "Two actions of the same person follow each other with no “and” or “to” between them.",
+        "simplified": "Two actions of the same person follow each other with no “and” or “to” between them."
+      },
+      {
+        "traditional": "The second can be what the first is for: 去超市買東西.",
+        "simplified": "The second can be what the first is for: 去超市买东西."
+      },
+      {
+        "traditional": "The first can be how the second is done: 坐車去, 用筷子吃.",
+        "simplified": "The first can be how the second is done: 坐车去, 用筷子吃."
+      },
+      {
+        "traditional": "The order is the order in which they happen.",
+        "simplified": "The order is the order in which they happen."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "我要*回家*吃飯了。",
+        "simplified": "我要*回家*吃饭了。",
+        "pinyin": "Wǒ yào huíjiā chīfàn le.",
+        "english": "I’m going home to eat.",
+        "source": "TBCL 204"
+      },
+      {
+        "traditional": "他們*到臺灣*學中文。",
+        "simplified": "他们*到台湾*学中文。",
+        "pinyin": "Tāmen dào Táiwān xué Zhōngwén.",
+        "english": "They came to Taiwan to learn Chinese.",
+        "source": "TBCL 79"
+      },
+      {
+        "traditional": "他會*用筷子*吃飯。",
+        "simplified": "他会*用筷子*吃饭。",
+        "pinyin": "Tā huì yòng kuàizi chīfàn.",
+        "english": "He can eat with chopsticks.",
+        "source": "TBCL 42"
+      },
+      {
+        "traditional": "我*坐公車*去學校。",
+        "simplified": "我*坐公车*去学校。",
+        "pinyin": "Wǒ zuò gōngchē qù xuéxiào.",
+        "english": "I go to school by bus.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我去學校坐公車。",
+          "simplified": "我去学校坐公车。"
+        },
+        "right": {
+          "traditional": "我坐公車去學校。",
+          "simplified": "我坐公车去学校。"
+        },
+        "why": {
+          "traditional": "As it stands, it says you go to the school to take a bus there. How you get there comes first.",
+          "simplified": "As it stands, it says you go to the school to take a bus there. How you get there comes first."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "time-place",
+        "why": {
+          "traditional": "when and where also come before the verb",
+          "simplified": "when and where also come before the verb"
+        }
+      }
+    ]
+  },
+  {
+    "id": "zai-again",
+    "title": {
+      "traditional": "再說一次",
+      "simplified": "再说一次"
+    },
+    "meaning": "once more",
+    "hsk": 1,
+    "words": [
+      "再|zai4"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "再",
+          "simplified": "再",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "how much",
+          "simplified": "how much"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "再 before the verb: do it again, or have some more.",
+        "simplified": "再 before the verb: do it again, or have some more."
+      },
+      {
+        "traditional": "It is usually for what has not happened yet: a request, a plan, a wish. If it has happened again, it is 又.",
+        "simplified": "It is usually for what has not happened yet: a request, a plan, a wish. If it has happened again, it is 又."
+      },
+      {
+        "traditional": "It is also in 再見, “see you again”.",
+        "simplified": "It is also in 再见, “see you again”."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "請你*再*說一次。",
+        "simplified": "请你*再*说一次。",
+        "pinyin": "Qǐng nǐ zài shuō yí cì.",
+        "english": "Please say it again.",
+        "source": "new"
+      },
+      {
+        "traditional": "我想*再*喝一杯茶。",
+        "simplified": "我想*再*喝一杯茶。",
+        "pinyin": "Wǒ xiǎng zài hē yì bēi chá.",
+        "english": "I’d like another cup of tea.",
+        "source": "new"
+      },
+      {
+        "traditional": "我明天*再*來。",
+        "simplified": "我明天*再*来。",
+        "pinyin": "Wǒ míngtiān zài lái.",
+        "english": "I’ll come again tomorrow.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "請你說一次再。",
+          "simplified": "请你说一次再。"
+        },
+        "right": {
+          "traditional": "請你再說一次。",
+          "simplified": "请你再说一次。"
+        },
+        "why": {
+          "traditional": "再 comes before the verb.",
+          "simplified": "再 comes before the verb."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "zai-you",
+        "why": {
+          "traditional": "又: it has happened again",
+          "simplified": "又: it has happened again"
+        }
+      }
+    ]
+  },
+  {
+    "id": "haishi-question",
+    "title": {
+      "traditional": "A 還是 B？",
+      "simplified": "A 还是 B？"
+    },
+    "meaning": "this or that?",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "還是|hai2shi5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "A",
+          "simplified": "A"
+        },
+        {
+          "traditional": "還是",
+          "simplified": "还是",
+          "key": true
+        },
+        {
+          "traditional": "B？",
+          "simplified": "B？"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "還是 between two things asks someone to choose one.",
+        "simplified": "还是 between two things asks someone to choose one."
+      },
+      {
+        "traditional": "It is a question already, so there is no 嗎.",
+        "simplified": "It is a question already, so there is no 吗."
+      },
+      {
+        "traditional": "After “I don’t know” and the like, a question is hidden inside: 我不知道他是老師還是學生.",
+        "simplified": "After “I don’t know” and the like, a question is hidden inside: 我不知道他是老师还是学生."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "爸爸今天晚上想吃飯*還是*吃麵？",
+        "simplified": "爸爸今天晚上想吃饭*还是*吃面？",
+        "pinyin": "Bàba jīntiān wǎnshàng xiǎng chī fàn háishì chī miàn?",
+        "english": "Does Dad want rice or noodles tonight?",
+        "source": "TBCL 81"
+      },
+      {
+        "traditional": "你要喝茶*還是*喝咖啡？",
+        "simplified": "你要喝茶*还是*喝咖啡？",
+        "pinyin": "Nǐ yào hē chá háishì hē kāfēi?",
+        "english": "Would you like tea or coffee?",
+        "source": "new"
+      },
+      {
+        "traditional": "我不知道他是老師*還是*學生。",
+        "simplified": "我不知道他是老师*还是*学生。",
+        "pinyin": "Wǒ bù zhīdào tā shì lǎoshī háishì xuéshēng.",
+        "english": "I don’t know if he is a teacher or a student.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "你要喝茶還是喝咖啡嗎？",
+          "simplified": "你要喝茶还是喝咖啡吗？"
+        },
+        "right": {
+          "traditional": "你要喝茶還是喝咖啡？",
+          "simplified": "你要喝茶还是喝咖啡？"
+        },
+        "why": {
+          "traditional": "還是 already asks: no 嗎.",
+          "simplified": "还是 already asks: no 吗."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "haishi-huozhe",
+        "why": {
+          "traditional": "“or” when nobody has to choose",
+          "simplified": "“or” when nobody has to choose"
+        }
+      },
+      {
+        "pattern": "haishi-ba",
+        "why": {
+          "traditional": "the other 還是: “had better”",
+          "simplified": "the other 还是: “had better”"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hai-still",
+    "title": {
+      "traditional": "還在 / 還沒",
+      "simplified": "还在 / 还没"
+    },
+    "meaning": "still, not yet",
+    "hsk": 2,
+    "tbcl": 3,
+    "words": [
+      "還|hai2"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "還",
+          "simplified": "还",
+          "key": true
+        },
+        {
+          "traditional": "verb or quality",
+          "simplified": "verb or quality"
+        }
+      ],
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "還沒",
+          "simplified": "还没",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "還 says that something goes on as before: 他還在睡覺, “he is still asleep”.",
+        "simplified": "还 says that something goes on as before: 他还在睡觉, “he is still asleep”."
+      },
+      {
+        "traditional": "還沒 is “not yet”. There is no 了 with it: 我還沒吃飯.",
+        "simplified": "还没 is “not yet”. There is no 了 with it: 我还没吃饭."
+      },
+      {
+        "traditional": "還 comes before 不 and 沒: 還不知道, “don’t know yet”.",
+        "simplified": "还 comes before 不 and 没: 还不知道, “don’t know yet”."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "他*還*在睡覺。",
+        "simplified": "他*还*在睡觉。",
+        "pinyin": "Tā hái zài shuìjiào.",
+        "english": "He is still sleeping.",
+        "source": "new"
+      },
+      {
+        "traditional": "我*還沒*吃飯。",
+        "simplified": "我*还没*吃饭。",
+        "pinyin": "Wǒ hái méi chīfàn.",
+        "english": "I haven’t eaten yet.",
+        "source": "new"
+      },
+      {
+        "traditional": "我*還沒*給你剛剛買火車票的錢。",
+        "simplified": "我*还没*给你刚刚买火车票的钱。",
+        "pinyin": "Wǒ hái méi gěi nǐ gānggāng mǎi huǒchēpiào de qián.",
+        "english": "I haven’t given you the money for the train ticket yet.",
+        "source": "TBCL 153"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我沒還吃飯。",
+          "simplified": "我没还吃饭。"
+        },
+        "right": {
+          "traditional": "我還沒吃飯。",
+          "simplified": "我还没吃饭。"
+        },
+        "why": {
+          "traditional": "還 comes before 沒.",
+          "simplified": "还 comes before 没."
+        }
+      },
+      {
+        "wrong": {
+          "traditional": "我還沒吃飯了。",
+          "simplified": "我还没吃饭了。"
+        },
+        "right": {
+          "traditional": "我還沒吃飯。",
+          "simplified": "我还没吃饭。"
+        },
+        "why": {
+          "traditional": "Not yet: no 了.",
+          "simplified": "Not yet: no 了."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "dou-ye-hai",
+        "why": {
+          "traditional": "the other 還: also, more",
+          "simplified": "the other 还: also, more"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bie",
+    "title": {
+      "traditional": "別 / 不要 / 不用",
+      "simplified": "别 / 不要 / 不用"
+    },
+    "meaning": "don’t, needn’t",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "別|bie2",
+      "不要|bu4yao4",
+      "不用|bu4yong4"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "別 / 不要",
+          "simplified": "别 / 不要",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ],
+      [
+        {
+          "traditional": "不用",
+          "simplified": "不用",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "別 and 不要 tell someone not to do something. With 請 it is more polite.",
+        "simplified": "别 and 不要 tell someone not to do something. With 请 it is more polite."
+      },
+      {
+        "traditional": "不用 says that there is no need to. 不必 is the same, a little more formal.",
+        "simplified": "不用 says that there is no need to. 不必 is the same, a little more formal."
+      },
+      {
+        "traditional": "To stop something already going on, add 了: 別說了.",
+        "simplified": "To stop something already going on, add 了: 别说了."
+      },
+      {
+        "traditional": "不要 with 我 is something else: 我不要 is “I don’t want it”.",
+        "simplified": "不要 with 我 is something else: 我不要 is “I don’t want it”."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "請*不要*說話！",
+        "simplified": "请*不要*说话！",
+        "pinyin": "Qǐng búyào shuōhuà!",
+        "english": "Please don’t talk!",
+        "source": "TBCL 54"
+      },
+      {
+        "traditional": "下了飛機以後，*別*忘了打個電話。",
+        "simplified": "下了飞机以后，*别*忘了打个电话。",
+        "pinyin": "Xià le fēijī yǐhòu, bié wàng le dǎ ge diànhuà.",
+        "english": "Don’t forget to call after you get off the plane.",
+        "source": "TBCL 163"
+      },
+      {
+        "traditional": "明天*不用*上班。",
+        "simplified": "明天*不用*上班。",
+        "pinyin": "Míngtiān búyòng shàngbān.",
+        "english": "There’s no work tomorrow.",
+        "source": "new"
+      },
+      {
+        "traditional": "*別*說了。",
+        "simplified": "*别*说了。",
+        "pinyin": "Bié shuō le.",
+        "english": "Stop talking about it.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "不說話！",
+          "simplified": "不说话！"
+        },
+        "right": {
+          "traditional": "別說話！",
+          "simplified": "别说话！"
+        },
+        "why": {
+          "traditional": "Telling someone not to: 別 or 不要, not 不 alone.",
+          "simplified": "Telling someone not to: 别 or 不要, not 不 alone."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "xiang-yao",
+        "why": {
+          "traditional": "wanting to",
+          "simplified": "wanting to"
+        }
+      },
+      {
+        "pattern": "bu-mei",
+        "why": {
+          "traditional": "don’t or didn’t",
+          "simplified": "don’t or didn’t"
+        }
+      }
+    ]
+  },
+  {
+    "id": "youdian-yidian",
+    "title": {
+      "traditional": "有點 / 一點",
+      "simplified": "有点 / 一点"
+    },
+    "meaning": "a little",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "有點|you3dian3",
+      "一點|yi1dian3"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "有點",
+          "simplified": "有点",
+          "key": true
+        },
+        {
+          "traditional": "quality",
+          "simplified": "quality"
+        }
+      ],
+      [
+        {
+          "traditional": "quality",
+          "simplified": "quality"
+        },
+        {
+          "traditional": "一點",
+          "simplified": "一点",
+          "key": true
+        }
+      ],
+      [
+        {
+          "traditional": "一點",
+          "simplified": "一点",
+          "key": true
+        },
+        {
+          "traditional": "thing",
+          "simplified": "thing"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "有點 comes before a quality, mostly one you would rather not have: 有點累, 有點貴.",
+        "simplified": "有点 comes before a quality, mostly one you would rather not have: 有点累, 有点贵."
+      },
+      {
+        "traditional": "一點 comes after it, when comparing or asking for a change: 便宜一點.",
+        "simplified": "一点 comes after it, when comparing or asking for a change: 便宜一点."
+      },
+      {
+        "traditional": "一點 before a thing is “a little of it”: 喝一點水.",
+        "simplified": "一点 before a thing is “a little of it”: 喝一点水."
+      },
+      {
+        "traditional": "有一點 is the same as 有點. In the north 兒 is often added: 有點兒.",
+        "simplified": "有一点 is the same as 有点. In the north 儿 is often added: 有点儿."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "我*有一點*累。",
+        "simplified": "我*有一点*累。",
+        "pinyin": "Wǒ yǒu yìdiǎn lèi.",
+        "english": "I’m a little tired.",
+        "source": "TBCL 83"
+      },
+      {
+        "traditional": "搬家的時候要小心*一點*。",
+        "simplified": "搬家的时候要小心*一点*。",
+        "pinyin": "Bānjiā de shíhòu yào xiǎoxīn yìdiǎn.",
+        "english": "Be careful when you move.",
+        "source": "TBCL 87"
+      },
+      {
+        "traditional": "可以便宜*一點*嗎？",
+        "simplified": "可以便宜*一点*吗？",
+        "pinyin": "Kěyǐ piányí yìdiǎn ma?",
+        "english": "Could it be a little cheaper?",
+        "source": "new"
+      },
+      {
+        "traditional": "這件衣服*有點*貴。",
+        "simplified": "这件衣服*有点*贵。",
+        "pinyin": "Zhè jiàn yīfú yǒudiǎn guì.",
+        "english": "This piece of clothing is a bit expensive.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我一點累。",
+          "simplified": "我一点累。"
+        },
+        "right": {
+          "traditional": "我有一點累。",
+          "simplified": "我有一点累。"
+        },
+        "why": {
+          "traditional": "Before a quality, 有點 or 有一點.",
+          "simplified": "Before a quality, 有点 or 有一点."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "bi",
+        "why": {
+          "traditional": "比昨天冷一點",
+          "simplified": "比昨天冷一点"
+        }
+      },
+      {
+        "pattern": "tai-le",
+        "why": {
+          "traditional": "too, so",
+          "simplified": "too, so"
+        }
+      }
+    ]
+  },
+  {
+    "id": "yinwei",
+    "title": {
+      "traditional": "因為…所以",
+      "simplified": "因为…所以"
+    },
+    "meaning": "because, so",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "因為|yin1wei4",
+      "所以|suo3yi3"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "因為",
+          "simplified": "因为",
+          "key": true
+        },
+        {
+          "traditional": "reason",
+          "simplified": "reason"
+        },
+        {
+          "traditional": "所以",
+          "simplified": "所以",
+          "key": true
+        },
+        {
+          "traditional": "result",
+          "simplified": "result"
+        }
+      ],
+      [
+        {
+          "traditional": "result",
+          "simplified": "result"
+        },
+        {
+          "traditional": "因為",
+          "simplified": "因为",
+          "key": true
+        },
+        {
+          "traditional": "reason",
+          "simplified": "reason"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "English says “because” or “so”. Chinese often says both, the reason first.",
+        "simplified": "English says “because” or “so”. Chinese often says both, the reason first."
+      },
+      {
+        "traditional": "Either one can also stand alone: 我累了，所以先回家了.",
+        "simplified": "Either one can also stand alone: 我累了，所以先回家了."
+      },
+      {
+        "traditional": "When the reason comes second, there is only 因為.",
+        "simplified": "When the reason comes second, there is only 因为."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "*因為*他們沒有錢，*所以*不能出國旅行。",
+        "simplified": "*因为*他们没有钱，*所以*不能出国旅行。",
+        "pinyin": "Yīnwèi tāmen méiyǒu qián, suǒyǐ bù néng chūguó lǚxíng.",
+        "english": "They have no money, so they can’t travel abroad.",
+        "source": "TBCL 77"
+      },
+      {
+        "traditional": "我很累，*所以*先回家了。",
+        "simplified": "我很累，*所以*先回家了。",
+        "pinyin": "Wǒ hěn lèi, suǒyǐ xiān huíjiā le.",
+        "english": "I was tired, so I went home first.",
+        "source": "new"
+      },
+      {
+        "traditional": "他沒來，*因為*他生病了。",
+        "simplified": "他没来，*因为*他生病了。",
+        "pinyin": "Tā méi lái, yīnwèi tā shēngbìng le.",
+        "english": "He didn’t come because he was sick.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "所以他沒來，因為他生病了。",
+          "simplified": "所以他没来，因为他生病了。"
+        },
+        "right": {
+          "traditional": "他沒來，因為他生病了。",
+          "simplified": "他没来，因为他生病了。"
+        },
+        "why": {
+          "traditional": "With the result first, no 所以.",
+          "simplified": "With the result first, no 所以."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "suiran",
+        "why": {
+          "traditional": "although: also often two words",
+          "simplified": "although: also often two words"
+        }
+      }
+    ]
+  },
+  {
+    "id": "suiran",
+    "title": {
+      "traditional": "雖然…但是",
+      "simplified": "虽然…但是"
+    },
+    "meaning": "although …",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "雖然|sui1ran2",
+      "但是|dan4shi4",
+      "可是|ke3shi4",
+      "但|dan4"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "雖然",
+          "simplified": "虽然",
+          "key": true
+        },
+        {
+          "traditional": "A",
+          "simplified": "A"
+        },
+        {
+          "traditional": "，",
+          "simplified": "，"
+        },
+        {
+          "traditional": "但是",
+          "simplified": "但是",
+          "key": true
+        },
+        {
+          "traditional": "B",
+          "simplified": "B"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "English says “although” or “but”. Chinese usually says both: 雖然 in the first half, 但是 or 可是 in the second.",
+        "simplified": "English says “although” or “but”. Chinese usually says both: 虽然 in the first half, 但是 or 可是 in the second."
+      },
+      {
+        "traditional": "When both halves are about the same person, 雖然 can also come after that person: 她雖然年紀小…",
+        "simplified": "When both halves are about the same person, 虽然 can also come after that person: 她虽然年纪小…"
+      },
+      {
+        "traditional": "You can leave out 雖然 and keep 但是. The other way round, the second half needs a word such as 還是 or 仍.",
+        "simplified": "You can leave out 虽然 and keep 但是. The other way round, the second half needs a word such as 还是 or 仍."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "*雖然*很累，*但是*我很開心。",
+        "simplified": "*虽然*很累，*但是*我很开心。",
+        "pinyin": "Suīrán hěn lèi, dànshì wǒ hěn kāixīn.",
+        "english": "Although I’m tired, I’m very happy.",
+        "source": "note 虽然"
+      },
+      {
+        "traditional": "*雖然*他不是很有錢，*可是*他很快樂。",
+        "simplified": "*虽然*他不是很有钱，*可是*他很快乐。",
+        "pinyin": "Suīrán tā bù shì hěn yǒu qián, kěshì tā hěn kuàilè.",
+        "english": "Although he isn’t very rich, he is happy.",
+        "source": "TBCL 45"
+      },
+      {
+        "traditional": "她*雖然*年紀小，*但*很懂事。",
+        "simplified": "她*虽然*年纪小，*但*很懂事。",
+        "pinyin": "Tā suīrán niánjì xiǎo, dàn hěn dǒngshì.",
+        "english": "Although she is young, she is very sensible.",
+        "source": "note 懂事"
+      },
+      {
+        "traditional": "這個箱子很大，*但是*裡面的東西很輕。",
+        "simplified": "这个箱子很大，*但是*里面的东西很轻。",
+        "pinyin": "Zhège xiāngzi hěn dà, dànshì lǐmiàn de dōngxi hěn qīng.",
+        "english": "This box is big, but what is in it is light.",
+        "source": "TBCL 28"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "雖然很累，我很開心。",
+          "simplified": "虽然很累，我很开心。"
+        },
+        "right": {
+          "traditional": "雖然很累，但是我很開心。",
+          "simplified": "虽然很累，但是我很开心。"
+        },
+        "why": {
+          "traditional": "English stops at “although”. Chinese usually goes on with 但是.",
+          "simplified": "English stops at “although”. Chinese usually goes on with 但是."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "yinwei",
+        "why": {
+          "traditional": "the same idea of a pair: “because … so”",
+          "simplified": "the same idea of a pair: “because … so”"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bi",
+    "title": {
+      "traditional": "比",
+      "simplified": "比"
+    },
+    "meaning": "more than",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "比|bi3"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "A",
+          "simplified": "A"
+        },
+        {
+          "traditional": "比",
+          "simplified": "比",
+          "key": true
+        },
+        {
+          "traditional": "B",
+          "simplified": "B"
+        },
+        {
+          "traditional": "quality",
+          "simplified": "quality"
+        },
+        {
+          "traditional": "how much more",
+          "simplified": "how much more"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "A 比 B and then the quality: A has more of it.",
+        "simplified": "A 比 B and then the quality: A has more of it."
+      },
+      {
+        "traditional": "How much more goes at the end: 一點, 得多, 三歲. There is no 很.",
+        "simplified": "How much more goes at the end: 一点, 得多, 三岁. There is no 很."
+      },
+      {
+        "traditional": "For “not as … as”, use 沒有: 哥哥沒有弟弟高.",
+        "simplified": "For “not as … as”, use 没有: 哥哥没有弟弟高."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "弟弟*比*哥哥高。",
+        "simplified": "弟弟*比*哥哥高。",
+        "pinyin": "Dìdi bǐ gēge gāo.",
+        "english": "The younger brother is taller than the older one.",
+        "source": "TBCL 94"
+      },
+      {
+        "traditional": "今天*比*昨天冷一點。",
+        "simplified": "今天*比*昨天冷一点。",
+        "pinyin": "Jīntiān bǐ zuótiān lěng yìdiǎn.",
+        "english": "It is a little colder today than yesterday.",
+        "source": "new"
+      },
+      {
+        "traditional": "他哥哥的年紀*比*他大得多。",
+        "simplified": "他哥哥的年纪*比*他大得多。",
+        "pinyin": "Tā gēge de niánjì bǐ tā dà de duō.",
+        "english": "His older brother is much older than he is.",
+        "source": "TBCL 182"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "弟弟比哥哥很高。",
+          "simplified": "弟弟比哥哥很高。"
+        },
+        "right": {
+          "traditional": "弟弟比哥哥高。",
+          "simplified": "弟弟比哥哥高。"
+        },
+        "why": {
+          "traditional": "No 很 with 比. For “much taller”: 高得多.",
+          "simplified": "No 很 with 比. For “much taller”: 高得多."
+        }
+      },
+      {
+        "wrong": {
+          "traditional": "今天比昨天一點冷。",
+          "simplified": "今天比昨天一点冷。"
+        },
+        "right": {
+          "traditional": "今天比昨天冷一點。",
+          "simplified": "今天比昨天冷一点。"
+        },
+        "why": {
+          "traditional": "How much comes last.",
+          "simplified": "How much comes last."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "bi-more",
+        "why": {
+          "traditional": "even more, not more",
+          "simplified": "even more, not more"
+        }
+      }
+    ]
+  },
+  {
+    "id": "guo",
+    "title": {
+      "traditional": "過",
+      "simplified": "过"
+    },
+    "meaning": "has happened before",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "過|guo5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "過",
+          "simplified": "过",
+          "key": true
+        },
+        {
+          "traditional": "thing",
+          "simplified": "thing"
+        }
+      ],
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "沒",
+          "simplified": "没",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "過",
+          "simplified": "过",
+          "key": true
+        },
+        {
+          "traditional": "thing",
+          "simplified": "thing"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "過 after the verb says that someone has done something at least once. When it happened does not matter.",
+        "simplified": "过 after the verb says that someone has done something at least once. When it happened does not matter."
+      },
+      {
+        "traditional": "For “never”, put 沒 before the verb and keep 過.",
+        "simplified": "For “never”, put 没 before the verb and keep 过."
+      },
+      {
+        "traditional": "過 can also say that something is finished: 我吃過飯了. The opposite of that is 我還沒吃, without 過.",
+        "simplified": "过 can also say that something is finished: 我吃过饭了. The opposite of that is 我还没吃, without 过."
+      },
+      {
+        "traditional": "Compare: 他去過日本 says he has been there, and is back. 他去了日本 says he went, and may still be there.",
+        "simplified": "Compare: 他去过日本 says he has been there, and is back. 他去了日本 says he went, and may still be there."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "我看*過*這部電影。",
+        "simplified": "我看*过*这部电影。",
+        "pinyin": "Wǒ kàn guo zhè bù diànyǐng.",
+        "english": "I have seen this movie.",
+        "source": "TBCL 30"
+      },
+      {
+        "traditional": "這首曲子我聽*過*很多遍了。",
+        "simplified": "这首曲子我听*过*很多遍了。",
+        "pinyin": "Zhè shǒu qǔzi wǒ tīng guo hěn duō biàn le.",
+        "english": "I have heard this tune many times.",
+        "source": "note 曲子"
+      },
+      {
+        "traditional": "你們參觀*過*校園沒有？",
+        "simplified": "你们参观*过*校园没有？",
+        "pinyin": "Nǐmen cānguān guo xiàoyuán méiyǒu?",
+        "english": "Have you visited the campus?",
+        "source": "TBCL 118"
+      },
+      {
+        "traditional": "李明華從來*沒*搭*過*飛機。",
+        "simplified": "李明华从来*没*搭*过*飞机。",
+        "pinyin": "Lǐ Mínghuá cónglái méi dā guo fēijī.",
+        "english": "Li Minghua has never been on a plane.",
+        "source": "TBCL 225"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我不去過日本。",
+          "simplified": "我不去过日本。"
+        },
+        "right": {
+          "traditional": "我沒去過日本。",
+          "simplified": "我没去过日本。"
+        },
+        "why": {
+          "traditional": "“Never” is 沒…過, not 不…過.",
+          "simplified": "“Never” is 没…过, not 不…过."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "le-done",
+        "why": {
+          "traditional": "done",
+          "simplified": "done"
+        }
+      }
+    ]
+  },
+  {
+    "id": "how-long",
+    "title": {
+      "traditional": "學了三年 / 去過兩次",
+      "simplified": "学了三年 / 去过两次"
+    },
+    "meaning": "how long, how often",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "次|ci4",
+      "了|le5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "了",
+          "simplified": "了"
+        },
+        {
+          "traditional": "how long",
+          "simplified": "how long",
+          "key": true
+        },
+        {
+          "traditional": "object",
+          "simplified": "object"
+        }
+      ],
+      [
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "了 / 過",
+          "simplified": "了 / 过"
+        },
+        {
+          "traditional": "how often",
+          "simplified": "how often",
+          "key": true
+        },
+        {
+          "traditional": "object",
+          "simplified": "object"
+        }
+      ],
+      [
+        {
+          "traditional": "how long",
+          "simplified": "how long",
+          "key": true
+        },
+        {
+          "traditional": "沒",
+          "simplified": "没"
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "了",
+          "simplified": "了"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "How long and how often come after the verb, not before it like “when”.",
+        "simplified": "How long and how often come after the verb, not before it like “when”."
+      },
+      {
+        "traditional": "With an object, the time comes between: 學了三年中文. A person comes first: 等了他一個小時.",
+        "simplified": "With an object, the time comes between: 学了三年中文. A person comes first: 等了他一个小时."
+      },
+      {
+        "traditional": "A 了 at the end too means that it is still going on: 學了三年中文了.",
+        "simplified": "A 了 at the end too means that it is still going on: 学了三年中文了."
+      },
+      {
+        "traditional": "How long something has not happened comes before 沒: 兩天沒睡.",
+        "simplified": "How long something has not happened comes before 没: 两天没睡."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "他已經來臺灣*一個月*了。",
+        "simplified": "他已经来台湾*一个月*了。",
+        "pinyin": "Tā yǐjīng lái Táiwān yí ge yuè le.",
+        "english": "He has been in Taiwan for a month.",
+        "source": "TBCL 27"
+      },
+      {
+        "traditional": "我學了*三年*中文。",
+        "simplified": "我学了*三年*中文。",
+        "pinyin": "Wǒ xué le sān nián Zhōngwén.",
+        "english": "I studied Chinese for three years.",
+        "source": "new"
+      },
+      {
+        "traditional": "我去過*兩次*日本。",
+        "simplified": "我去过*两次*日本。",
+        "pinyin": "Wǒ qù guo liǎng cì Rìběn.",
+        "english": "I’ve been to Japan twice.",
+        "source": "new"
+      },
+      {
+        "traditional": "他*兩天*沒睡覺了，讓他多睡一點。",
+        "simplified": "他*两天*没睡觉了，让他多睡一点。",
+        "pinyin": "Tā liǎng tiān méi shuìjiào le, ràng tā duō shuì yìdiǎn.",
+        "english": "He hasn’t slept for two days. Let him sleep a little longer.",
+        "source": "TBCL 206"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我三年學了中文。",
+          "simplified": "我三年学了中文。"
+        },
+        "right": {
+          "traditional": "我學了三年中文。",
+          "simplified": "我学了三年中文。"
+        },
+        "why": {
+          "traditional": "How long comes after the verb.",
+          "simplified": "How long comes after the verb."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "time-place",
+        "why": {
+          "traditional": "when and where come before the verb",
+          "simplified": "when and where come before the verb"
+        }
+      },
+      {
+        "pattern": "splitting-verbs",
+        "why": {
+          "traditional": "睡了八個小時覺",
+          "simplified": "睡了八个小时觉"
+        }
+      }
+    ]
+  },
+  {
+    "id": "shi-de",
+    "title": {
+      "traditional": "是…的",
+      "simplified": "是…的"
+    },
+    "meaning": "when, where or how it happened",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "是|shi4",
+      "的|de5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "是",
+          "simplified": "是",
+          "key": true
+        },
+        {
+          "traditional": "when, where, how",
+          "simplified": "when, where, how"
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "的",
+          "simplified": "的",
+          "key": true
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "You both know that something happened. 是…的 tells or asks when, where, how or with whom.",
+        "simplified": "You both know that something happened. 是…的 tells or asks when, where, how or with whom."
+      },
+      {
+        "traditional": "是 goes right before that detail, 的 at the end. 是 is often left out, but not in 不是…的.",
+        "simplified": "是 goes right before that detail, 的 at the end. 是 is often left out, but not in 不是…的."
+      },
+      {
+        "traditional": "A thing often comes after 的: 我是昨天買的書. A place goes before it: 我是去年來臺灣的.",
+        "simplified": "A thing often comes after 的: 我是昨天买的书. A place goes before it: 我是去年来台湾的."
+      },
+      {
+        "traditional": "Compare: 他來了 is the news that he came. 他是昨天來的 says when.",
+        "simplified": "Compare: 他来了 is the news that he came. 他是昨天来的 says when."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "我*是*從美國來*的*。",
+        "simplified": "我*是*从美国来*的*。",
+        "pinyin": "Wǒ shì cóng Měiguó lái de.",
+        "english": "I come from the United States.",
+        "source": "TBCL 97"
+      },
+      {
+        "traditional": "他*是*昨天來*的*。",
+        "simplified": "他*是*昨天来*的*。",
+        "pinyin": "Tā shì zuótiān lái de.",
+        "english": "It was yesterday that he came.",
+        "source": "new"
+      },
+      {
+        "traditional": "你*是*怎麼來*的*？",
+        "simplified": "你*是*怎么来*的*？",
+        "pinyin": "Nǐ shì zěnme lái de?",
+        "english": "How did you get here?",
+        "source": "new"
+      },
+      {
+        "traditional": "我不*是*一個人去*的*。",
+        "simplified": "我不*是*一个人去*的*。",
+        "pinyin": "Wǒ bú shì yí ge rén qù de.",
+        "english": "I didn’t go alone.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "他是昨天來了。",
+          "simplified": "他是昨天来了。"
+        },
+        "right": {
+          "traditional": "他是昨天來的。",
+          "simplified": "他是昨天来的。"
+        },
+        "why": {
+          "traditional": "After 是 and the time, end with 的, not 了.",
+          "simplified": "After 是 and the time, end with 的, not 了."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "le-done",
+        "why": {
+          "traditional": "done",
+          "simplified": "done"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hui-will",
+    "title": {
+      "traditional": "明天會下雨",
+      "simplified": "明天会下雨"
+    },
+    "meaning": "will, is likely to",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "會|hui4"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who or what",
+          "simplified": "who or what"
+        },
+        {
+          "traditional": "會",
+          "simplified": "会",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "會 before a verb also says what is likely to happen: 明天會下雨.",
+        "simplified": "会 before a verb also says what is likely to happen: 明天会下雨."
+      },
+      {
+        "traditional": "不會 is “won’t”: 他不會來.",
+        "simplified": "不会 is “won’t”: 他不会来."
+      },
+      {
+        "traditional": "A plan you have already made is more often 要: 我明天要去臺北.",
+        "simplified": "A plan you have already made is more often 要: 我明天要去台北."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "你今年*會*出國嗎？",
+        "simplified": "你今年*会*出国吗？",
+        "pinyin": "Nǐ jīnnián huì chūguó ma?",
+        "english": "Will you go abroad this year?",
+        "source": "TBCL 20"
+      },
+      {
+        "traditional": "明天*會*下雨。",
+        "simplified": "明天*会*下雨。",
+        "pinyin": "Míngtiān huì xiàyǔ.",
+        "english": "It will rain tomorrow.",
+        "source": "new"
+      },
+      {
+        "traditional": "他今天不*會*來。",
+        "simplified": "他今天不*会*来。",
+        "pinyin": "Tā jīntiān bú huì lái.",
+        "english": "He won’t come today.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [],
+    "seeAlso": [
+      {
+        "pattern": "hui-neng",
+        "why": {
+          "traditional": "the other 會: having learned how",
+          "simplified": "the other 会: having learned how"
+        }
+      },
+      {
+        "pattern": "xiang-yao",
+        "why": {
+          "traditional": "要 for plans",
+          "simplified": "要 for plans"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kuaiyao",
+    "title": {
+      "traditional": "快要…了",
+      "simplified": "快要…了"
+    },
+    "meaning": "about to",
+    "hsk": 2,
+    "tbcl": 3,
+    "words": [
+      "快要|kuai4yao4",
+      "要|yao4",
+      "快|kuai4",
+      "了|le5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "快要 / 快 / 要",
+          "simplified": "快要 / 快 / 要",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "了",
+          "simplified": "了",
+          "key": true
+        }
+      ],
+      [
+        {
+          "traditional": "time",
+          "simplified": "time"
+        },
+        {
+          "traditional": "就要",
+          "simplified": "就要",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "了",
+          "simplified": "了",
+          "key": true
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "Something is going to happen soon. The 了 at the end goes with it.",
+        "simplified": "Something is going to happen soon. The 了 at the end goes with it."
+      },
+      {
+        "traditional": "快要, 快 and 要 are all used: 快下雨了, 要下雨了.",
+        "simplified": "快要, 快 and 要 are all used: 快下雨了, 要下雨了."
+      },
+      {
+        "traditional": "With a time in front, use 就要, not 快要: 下個星期就要…. But 快八點了, “it’s almost eight”, is fine.",
+        "simplified": "With a time in front, use 就要, not 快要: 下个星期就要…. But 快八点了, “it’s almost eight”, is fine."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "暑假*快要*結束*了*。",
+        "simplified": "暑假*快要*结束*了*。",
+        "pinyin": "Shǔjià kuàiyào jiéshù le.",
+        "english": "Summer vacation is almost over.",
+        "source": "TBCL 135"
+      },
+      {
+        "traditional": "下個星期*就要*開學*了*。",
+        "simplified": "下个星期*就要*开学*了*。",
+        "pinyin": "Xià ge xīngqí jiù yào kāixué le.",
+        "english": "School starts next week.",
+        "source": "TBCL 134"
+      },
+      {
+        "traditional": "*快*下雨*了*。",
+        "simplified": "*快*下雨*了*。",
+        "pinyin": "Kuài xiàyǔ le.",
+        "english": "It’s about to rain.",
+        "source": "new"
+      },
+      {
+        "traditional": "我們*快*到*了*。",
+        "simplified": "我们*快*到*了*。",
+        "pinyin": "Wǒmen kuài dào le.",
+        "english": "We’re almost there.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "下個星期快要開學了。",
+          "simplified": "下个星期快要开学了。"
+        },
+        "right": {
+          "traditional": "下個星期就要開學了。",
+          "simplified": "下个星期就要开学了。"
+        },
+        "why": {
+          "traditional": "With a time in front, 就要.",
+          "simplified": "With a time in front, 就要."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "le-change",
+        "why": {
+          "traditional": "了 for what has changed",
+          "simplified": "了 for what has changed"
+        }
+      },
+      {
+        "pattern": "jiu-cai",
+        "why": {
+          "traditional": "sooner than expected",
+          "simplified": "sooner than expected"
+        }
+      }
+    ]
+  },
+  {
+    "id": "yi-jiu",
+    "title": {
+      "traditional": "一…就",
+      "simplified": "一…就"
+    },
+    "meaning": "as soon as",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "一|yi1",
+      "就|jiu4"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "一",
+          "simplified": "一",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "就",
+          "simplified": "就",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "The second thing happens right after the first.",
+        "simplified": "The second thing happens right after the first."
+      },
+      {
+        "traditional": "It can also mean every time: 我一喝咖啡就睡不著.",
+        "simplified": "It can also mean every time: 我一喝咖啡就睡不着."
+      },
+      {
+        "traditional": "一 and 就 both stand before their verb, after the person: 他一到，我就走.",
+        "simplified": "一 and 就 both stand before their verb, after the person: 他一到，我就走."
+      },
+      {
+        "traditional": "For one thing after another without the hurry, 了…就: 吃了飯就去.",
+        "simplified": "For one thing after another without the hurry, 了…就: 吃了饭就去."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "他們*一*下課*就*回家。",
+        "simplified": "他们*一*下课*就*回家。",
+        "pinyin": "Tāmen yí xiàkè jiù huíjiā.",
+        "english": "They go home as soon as class is over.",
+        "source": "TBCL 96"
+      },
+      {
+        "traditional": "我*一*喝咖啡*就*睡不著。",
+        "simplified": "我*一*喝咖啡*就*睡不着。",
+        "pinyin": "Wǒ yì hē kāfēi jiù shuì bù zháo.",
+        "english": "Whenever I drink coffee, I can’t sleep.",
+        "source": "new"
+      },
+      {
+        "traditional": "他*一*到，我們*就*走。",
+        "simplified": "他*一*到，我们*就*走。",
+        "pinyin": "Tā yí dào, wǒmen jiù zǒu.",
+        "english": "We’ll leave as soon as he gets here.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "他一到，就我們走。",
+          "simplified": "他一到，就我们走。"
+        },
+        "right": {
+          "traditional": "他一到，我們就走。",
+          "simplified": "他一到，我们就走。"
+        },
+        "why": {
+          "traditional": "就 comes after the person.",
+          "simplified": "就 comes after the person."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "jiu-cai",
+        "why": {
+          "traditional": "sooner or later than expected",
+          "simplified": "sooner or later than expected"
+        }
+      },
+      {
+        "pattern": "yiqian-yihou",
+        "why": {
+          "traditional": "before, after, when",
+          "simplified": "before, after, when"
+        }
+      }
+    ]
+  },
+  {
+    "id": "de",
+    "title": {
+      "traditional": "的 / 得 / 地",
+      "simplified": "的 / 得 / 地"
+    },
+    "meaning": "three words, all read de",
+    "hsk": 2,
+    "tbcl": 1,
+    "words": [
+      "的|de5",
+      "得|de5",
+      "地|de5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "whose, what kind",
+          "simplified": "whose, what kind"
+        },
+        {
+          "traditional": "的",
+          "simplified": "的",
+          "key": true
+        },
+        {
+          "traditional": "noun",
+          "simplified": "noun"
+        }
+      ],
+      [
+        {
+          "traditional": "how",
+          "simplified": "how"
+        },
+        {
+          "traditional": "地",
+          "simplified": "地",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ],
+      [
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "得",
+          "simplified": "得",
+          "key": true
+        },
+        {
+          "traditional": "how well",
+          "simplified": "how well"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "The word after it tells you which one to write. Before a thing or person: 的. Before a verb, for how it is done: 地.",
+        "simplified": "The word after it tells you which one to write. Before a thing or person: 的. Before a verb, for how it is done: 地."
+      },
+      {
+        "traditional": "得 comes after a verb, and says how well it is done or how it turned out.",
+        "simplified": "得 comes after a verb, and says how well it is done or how it turned out."
+      },
+      {
+        "traditional": "Nothing can stand between the verb and 得. With an object, say the verb twice, 他說中文說得很好, or put the object first: 他中文說得很好.",
+        "simplified": "Nothing can stand between the verb and 得. With an object, say the verb twice, 他说中文说得很好, or put the object first: 他中文说得很好."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "這是爸爸*的*鞋子。",
+        "simplified": "这是爸爸*的*鞋子。",
+        "pinyin": "Zhè shì bàba de xiézi.",
+        "english": "These are Dad’s shoes.",
+        "source": "TBCL 2"
+      },
+      {
+        "traditional": "他慢慢*地*走。",
+        "simplified": "他慢慢*地*走。",
+        "pinyin": "Tā mànmàn de zǒu.",
+        "english": "He walks slowly.",
+        "source": "TBCL 159"
+      },
+      {
+        "traditional": "王小姐高興*地*笑了笑。",
+        "simplified": "王小姐高兴*地*笑了笑。",
+        "pinyin": "Wáng xiǎojiě gāoxìng de xiào le xiào.",
+        "english": "Miss Wang smiled happily.",
+        "source": "TBCL 221"
+      },
+      {
+        "traditional": "衣服洗*得*很乾淨。",
+        "simplified": "衣服洗*得*很干净。",
+        "pinyin": "Yīfu xǐ de hěn gānjìng.",
+        "english": "The clothes have been washed nice and clean.",
+        "source": "TBCL 57"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "他跑的很快。",
+          "simplified": "他跑的很快。"
+        },
+        "right": {
+          "traditional": "他跑得很快。",
+          "simplified": "他跑得很快。"
+        },
+        "why": {
+          "traditional": "After the verb, for how well: 得.",
+          "simplified": "After the verb, for how well: 得."
+        }
+      },
+      {
+        "wrong": {
+          "traditional": "他說中文得很好。",
+          "simplified": "他说中文得很好。"
+        },
+        "right": {
+          "traditional": "他說中文說得很好。",
+          "simplified": "他说中文说得很好。"
+        },
+        "why": {
+          "traditional": "Say the verb again before 得, or: 他中文說得很好.",
+          "simplified": "Say the verb again before 得, or: 他中文说得很好."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "de-whose",
+        "why": {
+          "traditional": "的 by itself",
+          "simplified": "的 by itself"
+        }
+      }
+    ],
+    "practice": {
+      "choices": [
+        "的",
+        "得",
+        "地"
+      ],
+      "cards": [
+        {
+          "example": 0,
+          "answer": "的",
+          "rule": "的: before a thing."
+        },
+        {
+          "example": 1,
+          "answer": "地",
+          "rule": "地: before a verb, how it is done."
+        },
+        {
+          "example": 2,
+          "answer": "地",
+          "rule": "地: before a verb, how it is done."
+        },
+        {
+          "example": 3,
+          "answer": "得",
+          "rule": "得: after a verb, how it turned out."
+        }
+      ]
+    }
+  },
+  {
+    "id": "results",
+    "title": {
+      "traditional": "看完 / 聽懂 / 找到",
+      "simplified": "看完 / 听懂 / 找到"
+    },
+    "meaning": "how an action turned out",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "完|wan2",
+      "到|dao4",
+      "好|hao3",
+      "懂|dong3",
+      "見|jian4"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "result",
+          "simplified": "result",
+          "key": true
+        },
+        {
+          "traditional": "了",
+          "simplified": "了"
+        }
+      ],
+      [
+        {
+          "traditional": "沒",
+          "simplified": "没"
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "result",
+          "simplified": "result",
+          "key": true
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "The verb says what was tried, the word after it what came of it: 找 is to look for, 找到 to find.",
+        "simplified": "The verb says what was tried, the word after it what came of it: 找 is to look for, 找到 to find."
+      },
+      {
+        "traditional": "Common ones: 完 finished, 到 managed to, 好 done and ready, 懂 understood, 見 with 看 and 聽, 錯 wrong.",
+        "simplified": "Common ones: 完 finished, 到 managed to, 好 done and ready, 懂 understood, 见 with 看 and 听, 错 wrong."
+      },
+      {
+        "traditional": "了 and the object do not come between the two: 看完書了, not 看書完了.",
+        "simplified": "了 and the object do not come between the two: 看完书了, not 看书完了."
+      },
+      {
+        "traditional": "Not reached is 沒: 沒找到. Can and can’t put 得 or 不 between them: 找得到, 找不到.",
+        "simplified": "Not reached is 没: 没找到. Can and can’t put 得 or 不 between them: 找得到, 找不到."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "你吃*飽*了嗎？",
+        "simplified": "你吃*饱*了吗？",
+        "pinyin": "Nǐ chī bǎo le ma?",
+        "english": "Are you full?",
+        "source": "TBCL 37"
+      },
+      {
+        "traditional": "他找*到*那家超市了。",
+        "simplified": "他找*到*那家超市了。",
+        "pinyin": "Tā zhǎo dào nà jiā chāoshì le.",
+        "english": "He found that supermarket.",
+        "source": "TBCL 110"
+      },
+      {
+        "traditional": "我看*完*這本書了。",
+        "simplified": "我看*完*这本书了。",
+        "pinyin": "Wǒ kàn wán zhè běn shū le.",
+        "english": "I’ve finished this book.",
+        "source": "new"
+      },
+      {
+        "traditional": "對不起，我沒聽*懂*。",
+        "simplified": "对不起，我没听*懂*。",
+        "pinyin": "Duìbuqǐ, wǒ méi tīng dǒng.",
+        "english": "Sorry, I didn’t understand.",
+        "source": "new"
+      },
+      {
+        "traditional": "你寫*錯*了。",
+        "simplified": "你写*错*了。",
+        "pinyin": "Nǐ xiě cuò le.",
+        "english": "You wrote it wrong.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我看書完了。",
+          "simplified": "我看书完了。"
+        },
+        "right": {
+          "traditional": "我看完書了。",
+          "simplified": "我看完书了。"
+        },
+        "why": {
+          "traditional": "The result comes right after the verb.",
+          "simplified": "The result comes right after the verb."
+        }
+      },
+      {
+        "wrong": {
+          "traditional": "我不找到我的手機。",
+          "simplified": "我不找到我的手机。"
+        },
+        "right": {
+          "traditional": "我沒找到我的手機。",
+          "simplified": "我没找到我的手机。"
+        },
+        "why": {
+          "traditional": "It didn’t happen: 沒. For “I can’t find it”, 找不到.",
+          "simplified": "It didn’t happen: 没. For “I can’t find it”, 找不到."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "directions",
+        "why": {
+          "traditional": "which way: 拿出來",
+          "simplified": "which way: 拿出来"
+        }
+      },
+      {
+        "pattern": "ba",
+        "why": {
+          "traditional": "把 needs a result like these",
+          "simplified": "把 needs a result like these"
+        }
+      }
+    ]
+  },
+  {
+    "id": "directions",
+    "title": {
+      "traditional": "進來 / 拿出去",
+      "simplified": "进来 / 拿出去"
+    },
+    "meaning": "which way",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "來|lai2",
+      "去|qu4",
+      "進|jin4",
+      "出|chu1"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "來 / 去",
+          "simplified": "来 / 去",
+          "key": true
+        }
+      ],
+      [
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "上 / 下 / 進 / 出 / 回 / 過",
+          "simplified": "上 / 下 / 进 / 出 / 回 / 过",
+          "key": true
+        },
+        {
+          "traditional": "來 / 去",
+          "simplified": "来 / 去",
+          "key": true
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "來 is toward the person speaking, 去 away from them: 進來, 進去.",
+        "simplified": "来 is toward the person speaking, 去 away from them: 进来, 进去."
+      },
+      {
+        "traditional": "After a verb such as 走, 跑 or 拿, two can come together: 走上來, 拿出去.",
+        "simplified": "After a verb such as 走, 跑 or 拿, two can come together: 走上来, 拿出去."
+      },
+      {
+        "traditional": "A place goes before 來 or 去: 回家去, 走進教室來.",
+        "simplified": "A place goes before 来 or 去: 回家去, 走进教室来."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "你的東西我拿*來*了。",
+        "simplified": "你的东西我拿*来*了。",
+        "pinyin": "Nǐ de dōngxi wǒ ná lái le.",
+        "english": "I’ve brought your things.",
+        "source": "TBCL 76"
+      },
+      {
+        "traditional": "照片洗好了，你可以拿*回去*了。",
+        "simplified": "照片洗好了，你可以拿*回去*了。",
+        "pinyin": "Zhàopiàn xǐ hǎo le, nǐ kěyǐ ná huíqù le.",
+        "english": "The photos are ready. You can take them home now.",
+        "source": "TBCL 104"
+      },
+      {
+        "traditional": "請*進來*。",
+        "simplified": "请*进来*。",
+        "pinyin": "Qǐng jìnlái.",
+        "english": "Please come in.",
+        "source": "new"
+      },
+      {
+        "traditional": "他*回*家*去*了。",
+        "simplified": "他*回*家*去*了。",
+        "pinyin": "Tā huí jiā qù le.",
+        "english": "He has gone home.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "他回去家了。",
+          "simplified": "他回去家了。"
+        },
+        "right": {
+          "traditional": "他回家去了。",
+          "simplified": "他回家去了。"
+        },
+        "why": {
+          "traditional": "The place goes before 去.",
+          "simplified": "The place goes before 去."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "results",
+        "why": {
+          "traditional": "how it turned out",
+          "simplified": "how it turned out"
+        }
+      }
+    ]
+  },
+  {
+    "id": "zhe",
+    "title": {
+      "traditional": "著",
+      "simplified": "着"
+    },
+    "meaning": "a state that goes on",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "著|zhe5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "著",
+          "simplified": "着",
+          "key": true
+        }
+      ],
+      [
+        {
+          "traditional": "place",
+          "simplified": "place"
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "著",
+          "simplified": "着",
+          "key": true
+        },
+        {
+          "traditional": "thing",
+          "simplified": "thing"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "著 after a verb says that a state goes on: the door is open, a hat is on.",
+        "simplified": "着 after a verb says that a state goes on: the door is open, a hat is on."
+      },
+      {
+        "traditional": "With a place first, it says how something is there: 牆上掛著一張畫.",
+        "simplified": "With a place first, it says how something is there: 墙上挂着一张画."
+      },
+      {
+        "traditional": "For an action under way, use 在 before the verb: 他在吃飯.",
+        "simplified": "For an action under way, use 在 before the verb: 他在吃饭."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "他戴*著*帽子。",
+        "simplified": "他戴*着*帽子。",
+        "pinyin": "Tā dài zhe màozi.",
+        "english": "He is wearing a hat.",
+        "source": "TBCL 21"
+      },
+      {
+        "traditional": "餐桌上放*著*很多新鮮的水果。",
+        "simplified": "餐桌上放*着*很多新鲜的水果。",
+        "pinyin": "Cānzhuō shàng fàng zhe hěn duō xīnxiān de shuǐguǒ.",
+        "english": "There is a lot of fresh fruit on the dining table.",
+        "source": "TBCL 217"
+      },
+      {
+        "traditional": "門開*著*。",
+        "simplified": "门开*着*。",
+        "pinyin": "Mén kāi zhe.",
+        "english": "The door is open.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "他等著我一個小時。",
+          "simplified": "他等着我一个小时。"
+        },
+        "right": {
+          "traditional": "他等了我一個小時。",
+          "simplified": "他等了我一个小时。"
+        },
+        "why": {
+          "traditional": "With how long, use 了, not 著.",
+          "simplified": "With how long, use 了, not 着."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "zhe-while",
+        "why": {
+          "traditional": "著 with a second verb",
+          "simplified": "着 with a second verb"
+        }
+      },
+      {
+        "pattern": "zhengzai",
+        "why": {
+          "traditional": "an action under way",
+          "simplified": "an action under way"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gei",
+    "title": {
+      "traditional": "給",
+      "simplified": "给"
+    },
+    "meaning": "give, for, to",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "給|gei3"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "給",
+          "simplified": "给",
+          "key": true
+        },
+        {
+          "traditional": "someone",
+          "simplified": "someone"
+        },
+        {
+          "traditional": "thing",
+          "simplified": "thing"
+        }
+      ],
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "給",
+          "simplified": "给",
+          "key": true
+        },
+        {
+          "traditional": "someone",
+          "simplified": "someone"
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "As a verb, 給 is “give”: first the person, then the thing.",
+        "simplified": "As a verb, 给 is “give”: first the person, then the thing."
+      },
+      {
+        "traditional": "Before another verb it says who it is for, or who it goes to: 給他打電話, 給我買一杯咖啡.",
+        "simplified": "Before another verb it says who it is for, or who it goes to: 给他打电话, 给我买一杯咖啡."
+      },
+      {
+        "traditional": "After verbs such as 送, 寄 and 借 it says to whom: 寄給他. “Call you” can be 打電話給你, usual in Taiwan, or 給你打電話.",
+        "simplified": "After verbs such as 送, 寄 and 借 it says to whom: 寄给他. “Call you” can be 打电话给你, usual in Taiwan, or 给你打电话."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "他*給*我一本書。",
+        "simplified": "他*给*我一本书。",
+        "pinyin": "Tā gěi wǒ yì běn shū.",
+        "english": "He gives me a book.",
+        "source": "TBCL 51"
+      },
+      {
+        "traditional": "我晚上*給*你打電話。",
+        "simplified": "我晚上*给*你打电话。",
+        "pinyin": "Wǒ wǎnshàng gěi nǐ dǎ diànhuà.",
+        "english": "I’ll call you tonight.",
+        "source": "new"
+      },
+      {
+        "traditional": "這本書是送*給*你的。",
+        "simplified": "这本书是送*给*你的。",
+        "pinyin": "Zhè běn shū shì sòng gěi nǐ de.",
+        "english": "This book is a present for you.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我打電話你。",
+          "simplified": "我打电话你。"
+        },
+        "right": {
+          "traditional": "我打電話給你。",
+          "simplified": "我打电话给你。"
+        },
+        "why": {
+          "traditional": "The person needs 給.",
+          "simplified": "The person needs 给."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "gen-dui",
+        "why": {
+          "traditional": "with, to, for someone",
+          "simplified": "with, to, for someone"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gen-dui",
+    "title": {
+      "traditional": "跟 / 對 / 幫",
+      "simplified": "跟 / 对 / 帮"
+    },
+    "meaning": "with, to, for someone",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "跟|gen1",
+      "和|he2",
+      "對|dui4",
+      "幫|bang1"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "跟 / 對 / 幫",
+          "simplified": "跟 / 对 / 帮",
+          "key": true
+        },
+        {
+          "traditional": "someone",
+          "simplified": "someone"
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "The person comes before the verb, with one of these words.",
+        "simplified": "The person comes before the verb, with one of these words."
+      },
+      {
+        "traditional": "跟 or 和: with. 跟 is also used for speaking: 跟他說.",
+        "simplified": "跟 or 和: with. 跟 is also used for speaking: 跟他说."
+      },
+      {
+        "traditional": "對: to or toward someone, one way: 對我笑, 對我很好.",
+        "simplified": "对: to or toward someone, one way: 对我笑, 对我很好."
+      },
+      {
+        "traditional": "幫: for someone, to help them.",
+        "simplified": "帮: for someone, to help them."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "我*跟*姐姐一起到圖書館借書。",
+        "simplified": "我*跟*姐姐一起到图书馆借书。",
+        "pinyin": "Wǒ gēn jiějie yìqǐ dào túshūguǎn jiè shū.",
+        "english": "I went to the library with my older sister to borrow books.",
+        "source": "TBCL 68"
+      },
+      {
+        "traditional": "老師*對*我很好。",
+        "simplified": "老师*对*我很好。",
+        "pinyin": "Lǎoshī duì wǒ hěn hǎo.",
+        "english": "The teacher is very good to me.",
+        "source": "new"
+      },
+      {
+        "traditional": "你可以*幫*我去郵局寄信嗎？",
+        "simplified": "你可以*帮*我去邮局寄信吗？",
+        "pinyin": "Nǐ kěyǐ bāng wǒ qù yóujú jì xìn ma?",
+        "english": "Could you go to the post office and mail a letter for me?",
+        "source": "TBCL 58"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我去圖書館跟姐姐。",
+          "simplified": "我去图书馆跟姐姐。"
+        },
+        "right": {
+          "traditional": "我跟姐姐去圖書館。",
+          "simplified": "我跟姐姐去图书馆。"
+        },
+        "why": {
+          "traditional": "With whom comes before the verb.",
+          "simplified": "With whom comes before the verb."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "gei",
+        "why": {
+          "traditional": "for and to with 給",
+          "simplified": "for and to with 给"
+        }
+      },
+      {
+        "pattern": "splitting-verbs",
+        "why": {
+          "traditional": "跟他見面",
+          "simplified": "跟他见面"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong-dao",
+    "title": {
+      "traditional": "從 / 到 / 往 / 離",
+      "simplified": "从 / 到 / 往 / 离"
+    },
+    "meaning": "from, to, toward, away from",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "從|cong2",
+      "到|dao4",
+      "往|wang3",
+      "離|li2"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "從",
+          "simplified": "从",
+          "key": true
+        },
+        {
+          "traditional": "start",
+          "simplified": "start"
+        },
+        {
+          "traditional": "到",
+          "simplified": "到",
+          "key": true
+        },
+        {
+          "traditional": "end",
+          "simplified": "end"
+        }
+      ],
+      [
+        {
+          "traditional": "往",
+          "simplified": "往",
+          "key": true
+        },
+        {
+          "traditional": "direction",
+          "simplified": "direction"
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ],
+      [
+        {
+          "traditional": "A",
+          "simplified": "A"
+        },
+        {
+          "traditional": "離",
+          "simplified": "离",
+          "key": true
+        },
+        {
+          "traditional": "B",
+          "simplified": "B"
+        },
+        {
+          "traditional": "遠 / 近",
+          "simplified": "远 / 近"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "從 is where or when something starts, 到 where or when it ends.",
+        "simplified": "从 is where or when something starts, 到 where or when it ends."
+      },
+      {
+        "traditional": "往 is the direction you move in: 往前走.",
+        "simplified": "往 is the direction you move in: 往前走."
+      },
+      {
+        "traditional": "離 is how far apart two things are. Nothing moves: 我家離學校很近.",
+        "simplified": "离 is how far apart two things are. Nothing moves: 我家离学校很近."
+      },
+      {
+        "traditional": "They come before the verb with their place. 到 can also follow it: 走到車站.",
+        "simplified": "They come before the verb with their place. 到 can also follow it: 走到车站."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "我*從*法國來。",
+        "simplified": "我*从*法国来。",
+        "pinyin": "Wǒ cóng Fǎguó lái.",
+        "english": "I come from France.",
+        "source": "TBCL 41"
+      },
+      {
+        "traditional": "*從*臺北*到*南投開車要三個半小時。",
+        "simplified": "*从*台北*到*南投开车要三个半小时。",
+        "pinyin": "Cóng Táiběi dào Nántóu kāichē yào sān ge bàn xiǎoshí.",
+        "english": "It takes three and a half hours to drive from Taipei to Nantou.",
+        "source": "TBCL 74"
+      },
+      {
+        "traditional": "我家*離*學校走路只要十分鐘。",
+        "simplified": "我家*离*学校走路只要十分钟。",
+        "pinyin": "Wǒ jiā lí xuéxiào zǒulù zhǐ yào shí fēnzhōng.",
+        "english": "My home is only ten minutes’ walk from school.",
+        "source": "TBCL 101"
+      },
+      {
+        "traditional": "請*往*前走。",
+        "simplified": "请*往*前走。",
+        "pinyin": "Qǐng wǎng qián zǒu.",
+        "english": "Please walk straight ahead.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我家從學校很近。",
+          "simplified": "我家从学校很近。"
+        },
+        "right": {
+          "traditional": "我家離學校很近。",
+          "simplified": "我家离学校很近。"
+        },
+        "why": {
+          "traditional": "How far apart: 離.",
+          "simplified": "How far apart: 离."
+        }
+      },
+      {
+        "wrong": {
+          "traditional": "我來從法國。",
+          "simplified": "我来从法国。"
+        },
+        "right": {
+          "traditional": "我從法國來。",
+          "simplified": "我从法国来。"
+        },
+        "why": {
+          "traditional": "Where from comes before the verb.",
+          "simplified": "Where from comes before the verb."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "time-place",
+        "why": {
+          "traditional": "where time and place go",
+          "simplified": "where time and place go"
+        }
+      }
+    ]
+  },
+  {
+    "id": "qing-jiao-rang",
+    "title": {
+      "traditional": "請 / 叫 / 讓",
+      "simplified": "请 / 叫 / 让"
+    },
+    "meaning": "have someone do something",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "請|qing3",
+      "叫|jiao4",
+      "讓|rang4"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "請 / 叫 / 讓",
+          "simplified": "请 / 叫 / 让",
+          "key": true
+        },
+        {
+          "traditional": "someone",
+          "simplified": "someone"
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "請 asks politely, or invites: 我請你吃飯, “dinner is on me”.",
+        "simplified": "请 asks politely, or invites: 我请你吃饭, “dinner is on me”."
+      },
+      {
+        "traditional": "叫 tells someone to: a parent, a boss.",
+        "simplified": "叫 tells someone to: a parent, a boss."
+      },
+      {
+        "traditional": "讓 lets someone: 讓我看看, “let me see”.",
+        "simplified": "让 lets someone: 让我看看, “let me see”."
+      },
+      {
+        "traditional": "For “won’t let”, 不 comes first: 他不讓我去. For “tell someone not to”, 不要 or 別 comes before the second verb: 他叫我不要去.",
+        "simplified": "For “won’t let”, 不 comes first: 他不让我去. For “tell someone not to”, 不要 or 别 comes before the second verb: 他叫我不要去."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "老闆*叫*我下午跟他一起去開會。",
+        "simplified": "老板*叫*我下午跟他一起去开会。",
+        "pinyin": "Lǎobǎn jiào wǒ xiàwǔ gēn tā yìqǐ qù kāihuì.",
+        "english": "The boss told me to go to a meeting with him this afternoon.",
+        "source": "TBCL 115"
+      },
+      {
+        "traditional": "能不能*讓*我在這兒坐著休息一下？",
+        "simplified": "能不能*让*我在这儿坐着休息一下？",
+        "pinyin": "Néng bù néng ràng wǒ zài zhèr zuò zhe xiūxí yíxià?",
+        "english": "Could you let me sit here and rest for a moment?",
+        "source": "TBCL 114"
+      },
+      {
+        "traditional": "*請*你走過來。",
+        "simplified": "*请*你走过来。",
+        "pinyin": "Qǐng nǐ zǒu guòlái.",
+        "english": "Please come over here.",
+        "source": "TBCL 56"
+      },
+      {
+        "traditional": "媽媽不*讓*我去。",
+        "simplified": "妈妈不*让*我去。",
+        "pinyin": "Māma bú ràng wǒ qù.",
+        "english": "Mom won’t let me go.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "媽媽讓我不去。",
+          "simplified": "妈妈让我不去。"
+        },
+        "right": {
+          "traditional": "媽媽不讓我去。",
+          "simplified": "妈妈不让我去。"
+        },
+        "why": {
+          "traditional": "For “won’t let”, 不 comes before 讓.",
+          "simplified": "For “won’t let”, 不 comes before 让."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "bei",
+        "why": {
+          "traditional": "讓 and 叫 can also mean “by”",
+          "simplified": "让 and 叫 can also mean “by”"
+        }
+      }
+    ]
+  },
+  {
+    "id": "splitting-verbs",
+    "title": {
+      "traditional": "見面 / 睡覺 / 幫忙",
+      "simplified": "见面 / 睡觉 / 帮忙"
+    },
+    "meaning": "verbs that split",
+    "hsk": 2,
+    "words": [
+      "見面|jian4mian4",
+      "睡覺|shui4jiao4",
+      "幫忙|bang1mang2"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "verb",
+          "simplified": "verb",
+          "key": true
+        },
+        {
+          "traditional": "了 / 過 / how long",
+          "simplified": "了 / 过 / how long"
+        },
+        {
+          "traditional": "noun",
+          "simplified": "noun",
+          "key": true
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "Some verbs are a verb and a noun: 睡 sleep + 覺 a sleep, 見 see + 面 face.",
+        "simplified": "Some verbs are a verb and a noun: 睡 sleep + 觉 a sleep, 见 see + 面 face."
+      },
+      {
+        "traditional": "了, 過 and how long go between the two: 睡了八個小時的覺, 見過面. So can the person someone is angry with: 生他的氣.",
+        "simplified": "了, 过 and how long go between the two: 睡了八个小时的觉, 见过面. So can the person someone is angry with: 生他的气."
+      },
+      {
+        "traditional": "The noun inside is already the object, so another cannot follow: 跟他見面, not 見面他.",
+        "simplified": "The noun inside is already the object, so another cannot follow: 跟他见面, not 见面他."
+      },
+      {
+        "traditional": "Others: 吃飯, 上課, 生氣, 唱歌, 結婚, 幫忙.",
+        "simplified": "Others: 吃饭, 上课, 生气, 唱歌, 结婚, 帮忙."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "我昨天*睡*了八個小時的*覺*。",
+        "simplified": "我昨天*睡*了八个小时的*觉*。",
+        "pinyin": "Wǒ zuótiān shuì le bā ge xiǎoshí de jiào.",
+        "english": "I slept for eight hours yesterday.",
+        "source": "new"
+      },
+      {
+        "traditional": "我們*見*過兩次*面*。",
+        "simplified": "我们*见*过两次*面*。",
+        "pinyin": "Wǒmen jiàn guo liǎng cì miàn.",
+        "english": "We’ve met twice.",
+        "source": "new"
+      },
+      {
+        "traditional": "我想跟你*見面*。",
+        "simplified": "我想跟你*见面*。",
+        "pinyin": "Wǒ xiǎng gēn nǐ jiànmiàn.",
+        "english": "I’d like to meet you.",
+        "source": "new"
+      },
+      {
+        "traditional": "他*幫*了我很多*忙*。",
+        "simplified": "他*帮*了我很多*忙*。",
+        "pinyin": "Tā bāng le wǒ hěn duō máng.",
+        "english": "He helped me a lot.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我想見面你。",
+          "simplified": "我想见面你。"
+        },
+        "right": {
+          "traditional": "我想跟你見面。",
+          "simplified": "我想跟你见面。"
+        },
+        "why": {
+          "traditional": "Nothing follows 見面: 跟 brings in the person.",
+          "simplified": "Nothing follows 见面: 跟 brings in the person."
+        }
+      },
+      {
+        "wrong": {
+          "traditional": "我睡覺了八個小時。",
+          "simplified": "我睡觉了八个小时。"
+        },
+        "right": {
+          "traditional": "我睡了八個小時。",
+          "simplified": "我睡了八个小时。"
+        },
+        "why": {
+          "traditional": "了 comes after 睡, not after 覺.",
+          "simplified": "了 comes after 睡, not after 觉."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "how-long",
+        "why": {
+          "traditional": "how long, how often",
+          "simplified": "how long, how often"
+        }
+      }
+    ]
+  },
+  {
+    "id": "doubled-verbs",
+    "title": {
+      "traditional": "看看 / 看一下",
+      "simplified": "看看 / 看一下"
+    },
+    "meaning": "do it a little",
+    "hsk": 2,
+    "tbcl": 3,
+    "words": [
+      "一下|yi1xia4"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "verb verb",
+          "simplified": "verb verb",
+          "key": true
+        }
+      ],
+      [
+        {
+          "traditional": "verb 一 verb",
+          "simplified": "verb 一 verb",
+          "key": true
+        }
+      ],
+      [
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "一下",
+          "simplified": "一下",
+          "key": true
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "Saying the verb twice makes it short or casual: have a look, give it a try. 一下 does the same.",
+        "simplified": "Saying the verb twice makes it short or casual: have a look, give it a try. 一下 does the same."
+      },
+      {
+        "traditional": "One syllable: 看看 or 看一看. Two: the whole word twice, 休息休息. Verbs that split double only the verb: 聊聊天.",
+        "simplified": "One syllable: 看看 or 看一看. Two: the whole word twice, 休息休息. Verbs that split double only the verb: 聊聊天."
+      },
+      {
+        "traditional": "With 看 after it, it means trying something out: 吃吃看.",
+        "simplified": "With 看 after it, it means trying something out: 吃吃看."
+      },
+      {
+        "traditional": "It is for things you do on purpose, not 知道, 是 or 有, and it does not go with 在.",
+        "simplified": "It is for things you do on purpose, not 知道, 是 or 有, and it does not go with 在."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "我帶你去附近的圖書館*參觀一下*。",
+        "simplified": "我带你去附近的图书馆*参观一下*。",
+        "pinyin": "Wǒ dài nǐ qù fùjìn de túshūguǎn cānguān yíxià.",
+        "english": "I’ll show you around the library nearby.",
+        "source": "TBCL 136"
+      },
+      {
+        "traditional": "這個麵包很好吃，你*吃吃看*。",
+        "simplified": "这个面包很好吃，你*吃吃看*。",
+        "pinyin": "Zhège miànbāo hěn hǎochī, nǐ chīchī kàn.",
+        "english": "This bread is delicious. Try some.",
+        "source": "TBCL 152"
+      },
+      {
+        "traditional": "寒假要去哪裡玩，我們可以一起*討論討論*。",
+        "simplified": "寒假要去哪里玩，我们可以一起*讨论讨论*。",
+        "pinyin": "Hánjià yào qù nǎlǐ wán, wǒmen kěyǐ yìqǐ tǎolùn tǎolùn.",
+        "english": "We can talk over where to go for winter vacation.",
+        "source": "TBCL 148"
+      },
+      {
+        "traditional": "你*等一下*。",
+        "simplified": "你*等一下*。",
+        "pinyin": "Nǐ děng yíxià.",
+        "english": "Wait a moment.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我在看看書。",
+          "simplified": "我在看看书。"
+        },
+        "right": {
+          "traditional": "我在看書。",
+          "simplified": "我在看书。"
+        },
+        "why": {
+          "traditional": "Under way now: the verb once.",
+          "simplified": "Under way now: the verb once."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "doubled-adjectives",
+        "why": {
+          "traditional": "doubled qualities",
+          "simplified": "doubled qualities"
+        }
+      }
+    ]
+  },
+  {
+    "id": "doubled-adjectives",
+    "title": {
+      "traditional": "高高的 / 慢慢地",
+      "simplified": "高高的 / 慢慢地"
+    },
+    "meaning": "more vivid",
+    "hsk": 2,
+    "tbcl": 3,
+    "words": [],
+    "formulas": [
+      [
+        {
+          "traditional": "doubled",
+          "simplified": "doubled",
+          "key": true
+        },
+        {
+          "traditional": "的",
+          "simplified": "的"
+        },
+        {
+          "traditional": "thing",
+          "simplified": "thing"
+        }
+      ],
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "doubled",
+          "simplified": "doubled",
+          "key": true
+        },
+        {
+          "traditional": "的",
+          "simplified": "的"
+        }
+      ],
+      [
+        {
+          "traditional": "doubled",
+          "simplified": "doubled",
+          "key": true
+        },
+        {
+          "traditional": "地",
+          "simplified": "地"
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "Saying a quality twice paints a picture: 長長的頭髮. Many can be doubled, not all.",
+        "simplified": "Saying a quality twice paints a picture: 长长的头发. Many can be doubled, not all."
+      },
+      {
+        "traditional": "One syllable: 長長. Two: each one twice, 漂漂亮亮, 高高興興.",
+        "simplified": "One syllable: 长长. Two: each one twice, 漂漂亮亮, 高高兴兴."
+      },
+      {
+        "traditional": "It is strong enough already: no 很, and no 不.",
+        "simplified": "It is strong enough already: no 很, and no 不."
+      },
+      {
+        "traditional": "At the end of a sentence it takes 的: 眼睛大大的.",
+        "simplified": "At the end of a sentence it takes 的: 眼睛大大的."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "我的室友眼睛*大大的*，頭髮*長長的*。",
+        "simplified": "我的室友眼睛*大大的*，头发*长长的*。",
+        "pinyin": "Wǒ de shìyǒu yǎnjīng dàdà de, tóufǎ chángcháng de.",
+        "english": "My roommate has big eyes and long hair.",
+        "source": "TBCL 149"
+      },
+      {
+        "traditional": "他每天都穿得*漂漂亮亮的*。",
+        "simplified": "他每天都穿得*漂漂亮亮的*。",
+        "pinyin": "Tā měi tiān dōu chuān de piàopiàoliàngliàng de.",
+        "english": "He is beautifully dressed every day.",
+        "source": "TBCL 149"
+      },
+      {
+        "traditional": "他*慢慢地*走。",
+        "simplified": "他*慢慢地*走。",
+        "pinyin": "Tā mànmàn de zǒu.",
+        "english": "He walks slowly.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "她的頭髮很長長的。",
+          "simplified": "她的头发很长长的。"
+        },
+        "right": {
+          "traditional": "她的頭髮長長的。",
+          "simplified": "她的头发长长的。"
+        },
+        "why": {
+          "traditional": "No 很 with a doubled quality.",
+          "simplified": "No 很 with a doubled quality."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "doubled-verbs",
+        "why": {
+          "traditional": "doubled verbs",
+          "simplified": "doubled verbs"
+        }
+      },
+      {
+        "pattern": "de",
+        "why": {
+          "traditional": "which de",
+          "simplified": "which de"
+        }
+      }
+    ]
+  },
+  {
+    "id": "rough-numbers",
+    "title": {
+      "traditional": "幾 / 多",
+      "simplified": "几 / 多"
+    },
+    "meaning": "a few, over",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [
+      "幾|ji3",
+      "多|duo1"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "十 / 二十",
+          "simplified": "十 / 二十"
+        },
+        {
+          "traditional": "幾",
+          "simplified": "几",
+          "key": true
+        },
+        {
+          "traditional": "measure word",
+          "simplified": "measure word"
+        },
+        {
+          "traditional": "thing",
+          "simplified": "thing"
+        }
+      ],
+      [
+        {
+          "traditional": "number",
+          "simplified": "number"
+        },
+        {
+          "traditional": "多",
+          "simplified": "多",
+          "key": true
+        },
+        {
+          "traditional": "measure word",
+          "simplified": "measure word"
+        },
+        {
+          "traditional": "thing",
+          "simplified": "thing"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "幾 is a few: 幾個人. 十幾 is 11 to 19, 幾十 is some tens.",
+        "simplified": "几 is a few: 几个人. 十几 is 11 to 19, 几十 is some tens."
+      },
+      {
+        "traditional": "多 is a bit more than. After a round number it comes before the measure word: 二十多個人.",
+        "simplified": "多 is a bit more than. After a round number it comes before the measure word: 二十多个人."
+      },
+      {
+        "traditional": "After a small number it follows the measure word, for time, money and other amounts: 三個多小時. For people or books it does not: use 多 only from ten up.",
+        "simplified": "After a small number it follows the measure word, for time, money and other amounts: 三个多小时. For people or books it does not: use 多 only from ten up."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "這條路上有十*幾*間餐廳。",
+        "simplified": "这条路上有十*几*间餐厅。",
+        "pinyin": "Zhè tiáo lù shàng yǒu shíjǐ jiān cāntīng.",
+        "english": "There are more than ten restaurants on this street.",
+        "source": "TBCL 55"
+      },
+      {
+        "traditional": "他們聊天聊了一個*多*小時。",
+        "simplified": "他们聊天聊了一个*多*小时。",
+        "pinyin": "Tāmen liáotiān liáo le yí ge duō xiǎoshí.",
+        "english": "They chatted for over an hour.",
+        "source": "TBCL 88"
+      },
+      {
+        "traditional": "教室裡有二十*多*個學生。",
+        "simplified": "教室里有二十*多*个学生。",
+        "pinyin": "Jiàoshì lǐ yǒu èrshí duō ge xuéshēng.",
+        "english": "There are over twenty students in the classroom.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我等了一多個小時。",
+          "simplified": "我等了一多个小时。"
+        },
+        "right": {
+          "traditional": "我等了一個多小時。",
+          "simplified": "我等了一个多小时。"
+        },
+        "why": {
+          "traditional": "After a small number, 多 follows the measure word.",
+          "simplified": "After a small number, 多 follows the measure word."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "about",
+        "why": {
+          "traditional": "about",
+          "simplified": "about"
+        }
+      },
+      {
+        "pattern": "measure-words",
+        "why": {
+          "traditional": "numbers and measure words",
+          "simplified": "numbers and measure words"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ba-guess",
+    "title": {
+      "traditional": "你是學生吧？",
+      "simplified": "你是学生吧？"
+    },
+    "meaning": "a guess: right?",
+    "hsk": 2,
+    "words": [
+      "吧|ba5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "what you think",
+          "simplified": "what you think"
+        },
+        {
+          "traditional": "吧",
+          "simplified": "吧",
+          "key": true
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "吧 at the end of a statement: you think it is so, and want to hear yes.",
+        "simplified": "吧 at the end of a statement: you think it is so, and want to hear yes."
+      },
+      {
+        "traditional": "With 嗎 you do not know. With 吧 you are fairly sure.",
+        "simplified": "With 吗 you do not know. With 吧 you are fairly sure."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "你是學生*吧*？",
+        "simplified": "你是学生*吧*？",
+        "pinyin": "Nǐ shì xuéshēng ba?",
+        "english": "You’re a student, aren’t you?",
+        "source": "new"
+      },
+      {
+        "traditional": "這個很貴*吧*？",
+        "simplified": "这个很贵*吧*？",
+        "pinyin": "Zhège hěn guì ba?",
+        "english": "This is expensive, isn’t it?",
+        "source": "new"
+      },
+      {
+        "traditional": "他今天不來了*吧*。",
+        "simplified": "他今天不来了*吧*。",
+        "pinyin": "Tā jīntiān bù lái le ba.",
+        "english": "I suppose he isn’t coming today.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "你是學生嗎吧？",
+          "simplified": "你是学生吗吧？"
+        },
+        "right": {
+          "traditional": "你是學生吧？",
+          "simplified": "你是学生吧？"
+        },
+        "why": {
+          "traditional": "Either 嗎 or 吧, not both.",
+          "simplified": "Either 吗 or 吧, not both."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "ba-ne",
+        "why": {
+          "traditional": "the other 吧: let’s",
+          "simplified": "the other 吧: let’s"
+        }
+      }
+    ]
+  },
+  {
+    "id": "haishi-ba",
+    "title": {
+      "traditional": "還是…吧",
+      "simplified": "还是…吧"
+    },
+    "meaning": "had better",
+    "hsk": 2,
+    "tbcl": 3,
+    "words": [
+      "還是|hai2shi5",
+      "吧|ba5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "還是",
+          "simplified": "还是",
+          "key": true
+        },
+        {
+          "traditional": "what to do",
+          "simplified": "what to do"
+        },
+        {
+          "traditional": "吧",
+          "simplified": "吧",
+          "key": true
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "After thinking it over, this is the better choice: “we had better …”.",
+        "simplified": "After thinking it over, this is the better choice: “we had better …”."
+      },
+      {
+        "traditional": "還是 can come before or after the person: 還是你去吧, 你還是去吧.",
+        "simplified": "还是 can come before or after the person: 还是你去吧, 你还是去吧."
+      },
+      {
+        "traditional": "吧 at the end keeps it a suggestion. Before 別 or 不要 it is often left out.",
+        "simplified": "吧 at the end keeps it a suggestion. Before 别 or 不要 it is often left out."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "現在排隊的人太多了，我們*還是*等一下再來*吧*！",
+        "simplified": "现在排队的人太多了，我们*还是*等一下再来*吧*！",
+        "pinyin": "Xiànzài páiduì de rén tài duō le, wǒmen háishì děng yíxià zài lái ba!",
+        "english": "There are too many people in line now. We had better come back in a while!",
+        "source": "TBCL 165"
+      },
+      {
+        "traditional": "太晚了，*還是*明天去*吧*。",
+        "simplified": "太晚了，*还是*明天去*吧*。",
+        "pinyin": "Tài wǎn le, háishì míngtiān qù ba.",
+        "english": "It’s too late. Let’s go tomorrow instead.",
+        "source": "new"
+      },
+      {
+        "traditional": "你*還是*問老師*吧*。",
+        "simplified": "你*还是*问老师*吧*。",
+        "pinyin": "Nǐ háishì wèn lǎoshī ba.",
+        "english": "You had better ask the teacher.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [],
+    "seeAlso": [
+      {
+        "pattern": "haishi-question",
+        "why": {
+          "traditional": "the other 還是: “or”",
+          "simplified": "the other 还是: “or”"
+        }
+      },
+      {
+        "pattern": "ba-ne",
+        "why": {
+          "traditional": "吧 for suggestions",
+          "simplified": "吧 for suggestions"
+        }
+      }
+    ]
+  },
+  {
+    "id": "topic",
+    "title": {
+      "traditional": "這本書我看過",
+      "simplified": "这本书我看过"
+    },
+    "meaning": "topic first, words left out",
+    "hsk": 2,
+    "tbcl": 2,
+    "words": [],
+    "formulas": [
+      [
+        {
+          "traditional": "what it is about",
+          "simplified": "what it is about",
+          "key": true
+        },
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "What the sentence is about can come first, even when it is the object: 這本書我看過.",
+        "simplified": "What the sentence is about can come first, even when it is the object: 这本书我看过."
+      },
+      {
+        "traditional": "What was just said, or is clear, is left out: 看過嗎？看過. Chinese has no need for an “it” there.",
+        "simplified": "What was just said, or is clear, is left out: 看过吗？看过. Chinese has no need for an “it” there."
+      },
+      {
+        "traditional": "When the topic is a person, the rest can be about something of theirs: 他眼睛很大.",
+        "simplified": "When the topic is a person, the rest can be about something of theirs: 他眼睛很大."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "*這本書*我看過。",
+        "simplified": "*这本书*我看过。",
+        "pinyin": "Zhè běn shū wǒ kàn guo.",
+        "english": "I’ve read this book.",
+        "source": "new"
+      },
+      {
+        "traditional": "*你的東西*我拿來了。",
+        "simplified": "*你的东西*我拿来了。",
+        "pinyin": "Nǐ de dōngxi wǒ ná lái le.",
+        "english": "I’ve brought your things.",
+        "source": "TBCL 76"
+      },
+      {
+        "traditional": "他看了菜單後，*決定*點一份三明治。",
+        "simplified": "他看了菜单后，*决定*点一份三明治。",
+        "pinyin": "Tā kàn le càidān hòu, juédìng diǎn yí fèn sānmíngzhì.",
+        "english": "After looking at the menu, he decided to order a sandwich.",
+        "source": "TBCL 105"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "這本書我看過它。",
+          "simplified": "这本书我看过它。"
+        },
+        "right": {
+          "traditional": "這本書我看過。",
+          "simplified": "这本书我看过。"
+        },
+        "why": {
+          "traditional": "The book has been said already: no 它.",
+          "simplified": "The book has been said already: no 它."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "ba",
+        "why": {
+          "traditional": "doing something to a thing",
+          "simplified": "doing something to a thing"
+        }
+      },
+      {
+        "pattern": "bei",
+        "why": {
+          "traditional": "what happened to it",
+          "simplified": "what happened to it"
+        }
+      }
+    ]
+  },
+  {
     "id": "ba",
     "title": {
       "traditional": "把",
       "simplified": "把"
     },
     "meaning": "what you do to something",
-    "level": "TBCL level 3",
+    "hsk": 3,
+    "tbcl": 3,
     "words": [
       "把|ba3"
     ],
@@ -111,11 +5548,121 @@
     ],
     "seeAlso": [
       {
-        "traditional": "被",
-        "simplified": "被",
+        "pattern": "bei",
         "why": {
           "traditional": "what happens to someone or something",
           "simplified": "what happens to someone or something"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bei",
+    "title": {
+      "traditional": "被",
+      "simplified": "被"
+    },
+    "meaning": "what happens to someone or something",
+    "hsk": 3,
+    "tbcl": 2,
+    "words": [
+      "被|bei4"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "person or thing",
+          "simplified": "person or thing"
+        },
+        {
+          "traditional": "被",
+          "simplified": "被",
+          "key": true
+        },
+        {
+          "traditional": "who did it",
+          "simplified": "who did it"
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "result",
+          "simplified": "result"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "被 turns the sentence around: it starts with the person or thing that something happens to. Who did it comes after 被, or is left out.",
+        "simplified": "被 turns the sentence around: it starts with the person or thing that something happens to. Who did it comes after 被, or is left out."
+      },
+      {
+        "traditional": "As with 把, a short verb needs something after it, usually the result: 走, 開, 了. A verb of two syllables can stand alone: 可以被原諒.",
+        "simplified": "As with 把, a short verb needs something after it, usually the result: 走, 开, 了. A verb of two syllables can stand alone: 可以被原谅."
+      },
+      {
+        "traditional": "With the person who did it, it is often about something unwelcome. Without, it can be neutral, above all in writing. Many sentences with “was” in English need no 被: 衣服洗好了, “the clothes have been washed”.",
+        "simplified": "With the person who did it, it is often about something unwelcome. Without, it can be neutral, above all in writing. Many sentences with “was” in English need no 被: 衣服洗好了, “the clothes have been washed”."
+      },
+      {
+        "traditional": "沒 goes before 被.",
+        "simplified": "没 goes before 被."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "盒子*被*打開了。",
+        "simplified": "盒子*被*打开了。",
+        "pinyin": "Hézi bèi dǎkāi le.",
+        "english": "The box has been opened.",
+        "source": "TBCL 36"
+      },
+      {
+        "traditional": "我的手機*被*弟弟拿走了。",
+        "simplified": "我的手机*被*弟弟拿走了。",
+        "pinyin": "Wǒ de shǒujī bèi dìdi ná zǒu le.",
+        "english": "My little brother took my phone.",
+        "source": "new"
+      },
+      {
+        "traditional": "他*被*鄰居當作小偷。",
+        "simplified": "他*被*邻居当作小偷。",
+        "pinyin": "Tā bèi línjū dàngzuò xiǎotōu.",
+        "english": "The neighbors took him for a thief.",
+        "source": "TBCL 301"
+      },
+      {
+        "traditional": "我沒*被*選上。",
+        "simplified": "我没*被*选上。",
+        "pinyin": "Wǒ méi bèi xuǎn shàng.",
+        "english": "I wasn’t chosen.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我的手機被弟弟拿。",
+          "simplified": "我的手机被弟弟拿。"
+        },
+        "right": {
+          "traditional": "我的手機被弟弟拿走了。",
+          "simplified": "我的手机被弟弟拿走了。"
+        },
+        "why": {
+          "traditional": "Say what became of the phone.",
+          "simplified": "Say what became of the phone."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "ba",
+        "why": {
+          "traditional": "what you do to something",
+          "simplified": "what you do to something"
         }
       }
     ]
@@ -127,7 +5674,8 @@
       "simplified": "就 / 才"
     },
     "meaning": "sooner or later than expected",
-    "level": "TBCL levels 2 and 3",
+    "hsk": 3,
+    "tbcl": 2,
     "words": [
       "就|jiu4",
       "才|cai2"
@@ -270,37 +5818,300 @@
     }
   },
   {
-    "id": "suiran",
+    "id": "zai-you",
     "title": {
-      "traditional": "雖然…但是",
-      "simplified": "虽然…但是"
+      "traditional": "再 / 又",
+      "simplified": "再 / 又"
     },
-    "meaning": "although …",
-    "level": "TBCL level 2",
+    "meaning": "again, still to come or already",
+    "hsk": 3,
+    "tbcl": 2,
     "words": [
-      "雖然|sui1ran2",
-      "但是|dan4shi4",
-      "可是|ke3shi4",
-      "但|dan4"
+      "再|zai4",
+      "又|you4"
     ],
     "formulas": [
       [
         {
-          "traditional": "雖然",
-          "simplified": "虽然",
+          "traditional": "又",
+          "simplified": "又",
           "key": true
         },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "了",
+          "simplified": "了"
+        }
+      ],
+      [
+        {
+          "traditional": "再",
+          "simplified": "再",
+          "key": true
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "Both mean “again”. 又: it has happened again. 再: it has not happened yet, as in a request or a plan.",
+        "simplified": "Both mean “again”. 又: it has happened again. 再: it has not happened yet, as in a request or a plan."
+      },
+      {
+        "traditional": "又 usually has 了 with it.",
+        "simplified": "又 usually has 了 with it."
+      },
+      {
+        "traditional": "又 is also right for something sure to come round again: 明天又要上班了.",
+        "simplified": "又 is also right for something sure to come round again: 明天又要上班了."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "他*又*忘了寫功課。",
+        "simplified": "他*又*忘了写功课。",
+        "pinyin": "Tā yòu wàng le xiě gōngkè.",
+        "english": "He forgot to do his homework again.",
+        "source": "TBCL 90"
+      },
+      {
+        "traditional": "那個傢伙*又*遲到了。",
+        "simplified": "那个家伙*又*迟到了。",
+        "pinyin": "Nàge jiāhuo yòu chídào le.",
+        "english": "That guy was late again.",
+        "source": "note 家伙"
+      },
+      {
+        "traditional": "請你*再*說一次。",
+        "simplified": "请你*再*说一次。",
+        "pinyin": "Qǐng nǐ zài shuō yí cì.",
+        "english": "Please say it again.",
+        "source": "new"
+      },
+      {
+        "traditional": "我明天*再*來。",
+        "simplified": "我明天*再*来。",
+        "pinyin": "Wǒ míngtiān zài lái.",
+        "english": "I’ll come again tomorrow.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "他昨天再遲到了。",
+          "simplified": "他昨天再迟到了。"
+        },
+        "right": {
+          "traditional": "他昨天又遲到了。",
+          "simplified": "他昨天又迟到了。"
+        },
+        "why": {
+          "traditional": "It has already happened: 又.",
+          "simplified": "It has already happened: 又."
+        }
+      },
+      {
+        "wrong": {
+          "traditional": "請你又說一次。",
+          "simplified": "请你又说一次。"
+        },
+        "right": {
+          "traditional": "請你再說一次。",
+          "simplified": "请你再说一次。"
+        },
+        "why": {
+          "traditional": "It is still to come: 再.",
+          "simplified": "It is still to come: 再."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "zai-again",
+        "why": {
+          "traditional": "再 by itself",
+          "simplified": "再 by itself"
+        }
+      }
+    ],
+    "practice": {
+      "choices": [
+        "再",
+        "又"
+      ],
+      "cards": [
+        {
+          "example": 0,
+          "answer": "又",
+          "rule": "又: it has happened again."
+        },
+        {
+          "example": 1,
+          "answer": "又",
+          "rule": "又: it has happened again."
+        },
+        {
+          "example": 2,
+          "answer": "再",
+          "rule": "再: still to come."
+        },
+        {
+          "example": 3,
+          "answer": "再",
+          "rule": "再: still to come."
+        }
+      ]
+    }
+  },
+  {
+    "id": "yiqian-yihou",
+    "title": {
+      "traditional": "以前 / 以後 / 的時候",
+      "simplified": "以前 / 以后 / 的时候"
+    },
+    "meaning": "before, after, when",
+    "hsk": 3,
+    "tbcl": 2,
+    "words": [
+      "以前|yi3qian2",
+      "以後|yi3hou4",
+      "時候|shi2hou5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "what happens",
+          "simplified": "what happens"
+        },
+        {
+          "traditional": "以前 / 以後 / 的時候",
+          "simplified": "以前 / 以后 / 的时候",
+          "key": true
+        },
+        {
+          "traditional": "rest of the sentence",
+          "simplified": "rest of the sentence"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "English puts “before”, “after” and “when” first. In Chinese they come last: 吃飯以前, “before eating”.",
+        "simplified": "English puts “before”, “after” and “when” first. In Chinese they come last: 吃饭以前, “before eating”."
+      },
+      {
+        "traditional": "That whole part comes before the main one.",
+        "simplified": "That whole part comes before the main one."
+      },
+      {
+        "traditional": "Alone, 以前 is “in the past” and 以後 “from now on, later”. After an action, 之前 and 之後 are also common: 吃飯之前.",
+        "simplified": "Alone, 以前 is “in the past” and 以后 “from now on, later”. After an action, 之前 and 之后 are also common: 吃饭之前."
+      },
+      {
+        "traditional": "以後 is after it is done, 的時候 while it lasts: 下課以後, 上課的時候.",
+        "simplified": "以后 is after it is done, 的时候 while it lasts: 下课以后, 上课的时候."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "吃完早餐*以後*，他就去上學了。",
+        "simplified": "吃完早餐*以后*，他就去上学了。",
+        "pinyin": "Chī wán zǎocān yǐhòu, tā jiù qù shàngxué le.",
+        "english": "After breakfast he went to school.",
+        "source": "TBCL 64"
+      },
+      {
+        "traditional": "他生氣*的時候*，最好不要跟他開玩笑。",
+        "simplified": "他生气*的时候*，最好不要跟他开玩笑。",
+        "pinyin": "Tā shēngqì de shíhòu, zuì hǎo búyào gēn tā kāi wánxiào.",
+        "english": "When he is angry, it’s best not to joke with him.",
+        "source": "TBCL 137"
+      },
+      {
+        "traditional": "睡覺*以前*要刷牙。",
+        "simplified": "睡觉*以前*要刷牙。",
+        "pinyin": "Shuìjiào yǐqián yào shuāyá.",
+        "english": "Brush your teeth before you go to bed.",
+        "source": "new"
+      },
+      {
+        "traditional": "我*以前*在醫院工作過。",
+        "simplified": "我*以前*在医院工作过。",
+        "pinyin": "Wǒ yǐqián zài yīyuàn gōngzuò guo.",
+        "english": "I used to work in a hospital.",
+        "source": "TBCL 59"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "以後吃飯，我去散步。",
+          "simplified": "以后吃饭，我去散步。"
+        },
+        "right": {
+          "traditional": "吃飯以後，我去散步。",
+          "simplified": "吃饭以后，我去散步。"
+        },
+        "why": {
+          "traditional": "以後 comes after what is done first.",
+          "simplified": "以后 comes after what is done first."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "yi-jiu",
+        "why": {
+          "traditional": "as soon as",
+          "simplified": "as soon as"
+        }
+      }
+    ]
+  },
+  {
+    "id": "haishi-huozhe",
+    "title": {
+      "traditional": "還是 / 或者",
+      "simplified": "还是 / 或者"
+    },
+    "meaning": "two words for “or”",
+    "hsk": 3,
+    "tbcl": 2,
+    "words": [
+      "還是|hai2shi5",
+      "或者|huo4zhe3"
+    ],
+    "formulas": [
+      [
         {
           "traditional": "A",
           "simplified": "A"
         },
         {
-          "traditional": "，",
-          "simplified": "，"
+          "traditional": "還是",
+          "simplified": "还是",
+          "key": true
         },
         {
-          "traditional": "但是",
-          "simplified": "但是",
+          "traditional": "B？",
+          "simplified": "B？"
+        }
+      ],
+      [
+        {
+          "traditional": "A",
+          "simplified": "A"
+        },
+        {
+          "traditional": "或者",
+          "simplified": "或者",
           "key": true
         },
         {
@@ -311,71 +6122,478 @@
     ],
     "explanation": [
       {
-        "traditional": "English says “although” or “but”. Chinese usually says both: 雖然 in the first half, 但是 or 可是 in the second.",
-        "simplified": "English says “although” or “but”. Chinese usually says both: 虽然 in the first half, 但是 or 可是 in the second."
+        "traditional": "還是 asks: this one or that one? Pick one.",
+        "simplified": "还是 asks: this one or that one? Pick one."
       },
       {
-        "traditional": "When both halves are about the same person, 雖然 can also come after that person: 她雖然年紀小…",
-        "simplified": "When both halves are about the same person, 虽然 can also come after that person: 她虽然年纪小…"
-      },
-      {
-        "traditional": "You can leave out 雖然 and keep 但是. The other way round, the second half needs a word such as 還是 or 仍.",
-        "simplified": "You can leave out 虽然 and keep 但是. The other way round, the second half needs a word such as 还是 or 仍."
+        "traditional": "或者 is “or” in a statement: either will do. 或是 is the same.",
+        "simplified": "或者 is “or” in a statement: either will do. 或是 is the same."
       }
     ],
     "examples": [
       {
-        "traditional": "*雖然*很累，*但是*我很開心。",
-        "simplified": "*虽然*很累，*但是*我很开心。",
-        "pinyin": "Suīrán hěn lèi, dànshì wǒ hěn kāixīn.",
-        "english": "Although I’m tired, I’m very happy.",
-        "source": "note 虽然"
+        "traditional": "我們可以坐公車*或者*走路去。",
+        "simplified": "我们可以坐公车*或者*走路去。",
+        "pinyin": "Wǒmen kěyǐ zuò gōngchē huòzhě zǒulù qù.",
+        "english": "We can go by bus or walk.",
+        "source": "new"
       },
       {
-        "traditional": "*雖然*他不是很有錢，*可是*他很快樂。",
-        "simplified": "*虽然*他不是很有钱，*可是*他很快乐。",
-        "pinyin": "Suīrán tā bù shì hěn yǒu qián, kěshì tā hěn kuàilè.",
-        "english": "Although he isn’t very rich, he is happy.",
-        "source": "TBCL 45"
+        "traditional": "我每天喝茶*或者*喝咖啡。",
+        "simplified": "我每天喝茶*或者*喝咖啡。",
+        "pinyin": "Wǒ měi tiān hē chá huòzhě hē kāfēi.",
+        "english": "I drink tea or coffee every day.",
+        "source": "new"
       },
       {
-        "traditional": "她*雖然*年紀小，*但*很懂事。",
-        "simplified": "她*虽然*年纪小，*但*很懂事。",
-        "pinyin": "Tā suīrán niánjì xiǎo, dàn hěn dǒngshì.",
-        "english": "Although she is young, she is very sensible.",
-        "source": "note 懂事"
-      },
-      {
-        "traditional": "這個箱子很大，*但是*裡面的東西很輕。",
-        "simplified": "这个箱子很大，*但是*里面的东西很轻。",
-        "pinyin": "Zhège xiāngzi hěn dà, dànshì lǐmiàn de dōngxi hěn qīng.",
-        "english": "This box is big, but what is in it is light.",
-        "source": "TBCL 28"
+        "traditional": "你想今天去*還是*明天去？",
+        "simplified": "你想今天去*还是*明天去？",
+        "pinyin": "Nǐ xiǎng jīntiān qù háishì míngtiān qù?",
+        "english": "Do you want to go today or tomorrow?",
+        "source": "new"
       }
     ],
     "mistakes": [
       {
         "wrong": {
-          "traditional": "雖然很累，我很開心。",
-          "simplified": "虽然很累，我很开心。"
+          "traditional": "你要喝茶或者喝咖啡？",
+          "simplified": "你要喝茶或者喝咖啡？"
         },
         "right": {
-          "traditional": "雖然很累，但是我很開心。",
-          "simplified": "虽然很累，但是我很开心。"
+          "traditional": "你要喝茶還是喝咖啡？",
+          "simplified": "你要喝茶还是喝咖啡？"
         },
         "why": {
-          "traditional": "English stops at “although”. Chinese usually goes on with 但是.",
-          "simplified": "English stops at “although”. Chinese usually goes on with 但是."
+          "traditional": "Asking someone to choose: 還是.",
+          "simplified": "Asking someone to choose: 还是."
+        }
+      },
+      {
+        "wrong": {
+          "traditional": "我每天喝茶還是喝咖啡。",
+          "simplified": "我每天喝茶还是喝咖啡。"
+        },
+        "right": {
+          "traditional": "我每天喝茶或者喝咖啡。",
+          "simplified": "我每天喝茶或者喝咖啡。"
+        },
+        "why": {
+          "traditional": "A statement: 或者.",
+          "simplified": "A statement: 或者."
         }
       }
     ],
     "seeAlso": [
       {
-        "traditional": "因為…所以",
-        "simplified": "因为…所以",
+        "pattern": "haishi-question",
         "why": {
-          "traditional": "the same idea of a pair: “because … so”",
-          "simplified": "the same idea of a pair: “because … so”"
+          "traditional": "還是 in a question",
+          "simplified": "还是 in a question"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bi-more",
+    "title": {
+      "traditional": "比…更 / 不比",
+      "simplified": "比…更 / 不比"
+    },
+    "meaning": "even more, not more",
+    "hsk": 3,
+    "tbcl": 3,
+    "words": [
+      "比|bi3",
+      "更|geng4",
+      "還|hai2"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "A",
+          "simplified": "A"
+        },
+        {
+          "traditional": "比",
+          "simplified": "比"
+        },
+        {
+          "traditional": "B",
+          "simplified": "B"
+        },
+        {
+          "traditional": "更 / 還",
+          "simplified": "更 / 还",
+          "key": true
+        },
+        {
+          "traditional": "quality",
+          "simplified": "quality"
+        }
+      ],
+      [
+        {
+          "traditional": "A",
+          "simplified": "A"
+        },
+        {
+          "traditional": "不比",
+          "simplified": "不比",
+          "key": true
+        },
+        {
+          "traditional": "B",
+          "simplified": "B"
+        },
+        {
+          "traditional": "quality",
+          "simplified": "quality"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "更 or 還 before the quality: even more. B has a lot of it, and A has more: 比昨天更冷.",
+        "simplified": "更 or 还 before the quality: even more. B has a lot of it, and A has more: 比昨天更冷."
+      },
+      {
+        "traditional": "不比 says “no more than”: the two are about the same, or A has less. It often answers someone who thought otherwise.",
+        "simplified": "不比 says “no more than”: the two are about the same, or A has less. It often answers someone who thought otherwise."
+      },
+      {
+        "traditional": "For a plain “not as … as”, use 沒有.",
+        "simplified": "For a plain “not as … as”, use 没有."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "今天比昨天*更*冷。",
+        "simplified": "今天比昨天*更*冷。",
+        "pinyin": "Jīntiān bǐ zuótiān gèng lěng.",
+        "english": "Today is even colder than yesterday.",
+        "source": "new"
+      },
+      {
+        "traditional": "這家餐廳的水比飲料*還*貴。",
+        "simplified": "这家餐厅的水比饮料*还*贵。",
+        "pinyin": "Zhè jiā cāntīng de shuǐ bǐ yǐnliào hái guì.",
+        "english": "At this restaurant, water costs even more than soft drinks.",
+        "source": "TBCL 175"
+      },
+      {
+        "traditional": "哥哥*不比*弟弟高。",
+        "simplified": "哥哥*不比*弟弟高。",
+        "pinyin": "Gēge bù bǐ dìdi gāo.",
+        "english": "The older brother is no taller than the younger one.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "他比我不高。",
+          "simplified": "他比我不高。"
+        },
+        "right": {
+          "traditional": "他沒有我高。",
+          "simplified": "他没有我高。"
+        },
+        "why": {
+          "traditional": "Not as tall as me: 沒有. 他不比我高 is “no taller than me”.",
+          "simplified": "Not as tall as me: 没有. 他不比我高 is “no taller than me”."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "bi",
+        "why": {
+          "traditional": "more than",
+          "simplified": "more than"
+        }
+      }
+    ]
+  },
+  {
+    "id": "zhe-while",
+    "title": {
+      "traditional": "站著吃",
+      "simplified": "站着吃"
+    },
+    "meaning": "while doing something else",
+    "hsk": 3,
+    "tbcl": 3,
+    "words": [
+      "著|zhe5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "who",
+          "simplified": "who"
+        },
+        {
+          "traditional": "verb",
+          "simplified": "verb"
+        },
+        {
+          "traditional": "著",
+          "simplified": "着",
+          "key": true
+        },
+        {
+          "traditional": "second verb",
+          "simplified": "second verb"
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "The first verb with 著 says how the second is done: 站著吃, “eat standing up”.",
+        "simplified": "The first verb with 着 says how the second is done: 站着吃, “eat standing up”."
+      },
+      {
+        "traditional": "The second verb is the main one. Only the first has 著.",
+        "simplified": "The second verb is the main one. Only the first has 着."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "他們吃*著*餅乾看電視。",
+        "simplified": "他们吃*着*饼干看电视。",
+        "pinyin": "Tāmen chī zhe bǐnggān kàn diànshì.",
+        "english": "They are watching TV while eating cookies.",
+        "source": "TBCL 109"
+      },
+      {
+        "traditional": "他喜歡站*著*吃飯。",
+        "simplified": "他喜欢站*着*吃饭。",
+        "pinyin": "Tā xǐhuān zhàn zhe chīfàn.",
+        "english": "He likes to eat standing up.",
+        "source": "new"
+      },
+      {
+        "traditional": "別躺*著*看書。",
+        "simplified": "别躺*着*看书。",
+        "pinyin": "Bié tǎng zhe kàn shū.",
+        "english": "Don’t read lying down.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "他站吃飯。",
+          "simplified": "他站吃饭。"
+        },
+        "right": {
+          "traditional": "他站著吃飯。",
+          "simplified": "他站着吃饭。"
+        },
+        "why": {
+          "traditional": "The first verb needs 著.",
+          "simplified": "The first verb needs 着."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "zhe",
+        "why": {
+          "traditional": "a state that goes on",
+          "simplified": "a state that goes on"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ji-si",
+    "title": {
+      "traditional": "極了 / 死了",
+      "simplified": "极了 / 死了"
+    },
+    "meaning": "extremely",
+    "hsk": 3,
+    "tbcl": 3,
+    "words": [
+      "極了|ji2le5"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "quality",
+          "simplified": "quality"
+        },
+        {
+          "traditional": "極了 / 死了",
+          "simplified": "极了 / 死了",
+          "key": true
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "Both come after the quality, and make it as strong as can be.",
+        "simplified": "Both come after the quality, and make it as strong as can be."
+      },
+      {
+        "traditional": "極了 is extremely, for good things and bad. 死了 is “to death”, mostly for bad ones, and only in speech.",
+        "simplified": "极了 is extremely, for good things and bad. 死了 is “to death”, mostly for bad ones, and only in speech."
+      },
+      {
+        "traditional": "There is no 很 with them.",
+        "simplified": "There is no 很 with them."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "他終於買到演唱會的門票，心裡高興*極了*。",
+        "simplified": "他终于买到演唱会的门票，心里高兴*极了*。",
+        "pinyin": "Tā zhōngyú mǎi dào yǎnchànghuì de ménpiào, xīnlǐ gāoxìng jíle.",
+        "english": "He finally got tickets for the concert and is overjoyed.",
+        "source": "TBCL 189"
+      },
+      {
+        "traditional": "我餓*死了*。",
+        "simplified": "我饿*死了*。",
+        "pinyin": "Wǒ è sǐ le.",
+        "english": "I’m starving.",
+        "source": "new"
+      },
+      {
+        "traditional": "今天累*死了*。",
+        "simplified": "今天累*死了*。",
+        "pinyin": "Jīntiān lèi sǐ le.",
+        "english": "I’m dead tired today.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我很餓死了。",
+          "simplified": "我很饿死了。"
+        },
+        "right": {
+          "traditional": "我餓死了。",
+          "simplified": "我饿死了。"
+        },
+        "why": {
+          "traditional": "No 很 with 死了 or 極了.",
+          "simplified": "No 很 with 死了 or 极了."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "tai-le",
+        "why": {
+          "traditional": "too, so",
+          "simplified": "too, so"
+        }
+      }
+    ]
+  },
+  {
+    "id": "about",
+    "title": {
+      "traditional": "大概 / 左右",
+      "simplified": "大概 / 左右"
+    },
+    "meaning": "about",
+    "hsk": 3,
+    "tbcl": 3,
+    "words": [
+      "大概|da4gai4",
+      "左右|zuo3you4"
+    ],
+    "formulas": [
+      [
+        {
+          "traditional": "大概",
+          "simplified": "大概",
+          "key": true
+        },
+        {
+          "traditional": "number",
+          "simplified": "number"
+        },
+        {
+          "traditional": "measure word",
+          "simplified": "measure word"
+        }
+      ],
+      [
+        {
+          "traditional": "number",
+          "simplified": "number"
+        },
+        {
+          "traditional": "measure word",
+          "simplified": "measure word"
+        },
+        {
+          "traditional": "左右",
+          "simplified": "左右",
+          "key": true
+        }
+      ]
+    ],
+    "explanation": [
+      {
+        "traditional": "大概 comes before the number, 左右 after the number and its measure word.",
+        "simplified": "大概 comes before the number, 左右 after the number and its measure word."
+      },
+      {
+        "traditional": "Two numbers in a row also mean “about”: 三四天, “three or four days”.",
+        "simplified": "Two numbers in a row also mean “about”: 三四天, “three or four days”."
+      }
+    ],
+    "examples": [
+      {
+        "traditional": "他每天搭車上班需要一個小時*左右*。",
+        "simplified": "他每天搭车上班需要一个小时*左右*。",
+        "pinyin": "Tā měi tiān dā chē shàngbān xūyào yí ge xiǎoshí zuǒyòu.",
+        "english": "It takes him about an hour to get to work every day.",
+        "source": "TBCL 234, shortened"
+      },
+      {
+        "traditional": "從這裡走過去*大概*十分鐘。",
+        "simplified": "从这里走过去*大概*十分钟。",
+        "pinyin": "Cóng zhèlǐ zǒu guòqù dàgài shí fēnzhōng.",
+        "english": "It’s about ten minutes’ walk from here.",
+        "source": "new"
+      },
+      {
+        "traditional": "我要去*三四*天。",
+        "simplified": "我要去*三四*天。",
+        "pinyin": "Wǒ yào qù sān sì tiān.",
+        "english": "I’m going for three or four days.",
+        "source": "new"
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": {
+          "traditional": "我等了左右一個小時。",
+          "simplified": "我等了左右一个小时。"
+        },
+        "right": {
+          "traditional": "我等了一個小時左右。",
+          "simplified": "我等了一个小时左右。"
+        },
+        "why": {
+          "traditional": "左右 comes after the amount.",
+          "simplified": "左右 comes after the amount."
+        }
+      }
+    ],
+    "seeAlso": [
+      {
+        "pattern": "rough-numbers",
+        "why": {
+          "traditional": "a few, over",
+          "simplified": "a few, over"
         }
       }
     ]

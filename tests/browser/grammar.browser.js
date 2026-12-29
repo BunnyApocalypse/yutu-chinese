@@ -65,14 +65,29 @@ describe('grammar patterns', { concurrency: false }, () => {
   it('lists the patterns from the menu, and Back goes from a page to the list', async () => {
     await tap(page, 'grammar-button');
     await waitUntil(page, `${SHOWN} === 'list'`, 'the list');
-    assert.equal(await page.evaluate(`document.querySelectorAll('#grammar-body .pattern-row').length`), 3);
-    await click('#grammar-body .pattern-row');
+    assert.equal(await page.evaluate(`document.querySelectorAll('#grammar-body .pattern-row').length`), 55);
+    // Learning traditional, so by Taiwan's levels, the first unfolded.
+    const levels = `[...document.querySelectorAll('#grammar-body .grammar-level')].map((fold) => [fold.querySelector('.grammar-level-name').textContent, fold.open])`;
+    assert.deepEqual(await page.evaluate(levels), [['TBCL 1', true], ['TBCL 2', false], ['TBCL 3', false], ['Not in Taiwan’s list', false]]);
+    await click('#grammar-body .section-switch button');
+    await waitUntil(page, `document.querySelector('#grammar-body .grammar-level-name').textContent === 'HSK 1'`, 'the HSK levels');
+    assert.deepEqual(await page.evaluate(levels), [['HSK 1', true], ['HSK 2', false], ['HSK 3', false]]);
+    assert.equal((await stored(page, 'settings')).find((setting) => setting.key === 'grammarLevels').value, 'hsk');
+    await click('#grammar-body .grammar-level:last-child summary');
+    await click('#grammar-body .grammar-level:last-child .pattern-row');
     await waitUntil(page, `${SHOWN} === 'ba'`, "把's page");
     assert.equal(await isShown(page, 'grammar-practice'), false);
     assert.equal(await page.evaluate(`document.querySelectorAll('#grammar-body .pattern-example .pattern-key').length`), 4);
     await tap(page, 'grammar-back');
     assert.equal(await page.evaluate(SHOWN), 'list');
+    assert.equal((await page.evaluate(levels)).at(-1)[1], true, 'its level is still unfolded');
     assert.equal(await isShown(page, 'grammar-back'), false);
+    // From a page to another it names, and back again.
+    await click('#grammar-body .grammar-level:last-child .pattern-row');
+    await click('#grammar-body .page-note .note-word');
+    await waitUntil(page, `${SHOWN} === 'bei'`, 'the page it points to');
+    await tap(page, 'grammar-back');
+    assert.equal(await page.evaluate(SHOWN), 'ba');
     await tap(page, 'grammar-close');
   });
 

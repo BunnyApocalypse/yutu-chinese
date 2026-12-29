@@ -1,14 +1,16 @@
 # Grammar patterns
 
-A supplement (the owner, 2026-12-28): patterns are met through the words and sentences studied, not as a course with a queue of its own. Research behind it: `docs/learning-research.md`, "Grammar". **A trial with three patterns** (把, 就 / 才, 雖然…但是), **shown only in the test copy** and while developing (`GRAMMAR_SHOWN` in `src/grammarPage.js`): the texts were drafted by Claude and no speaker of Chinese has read them. The owner tries it first, then Chinese teachers are asked.
+A supplement (the owner, 2026-12-28): patterns are met through the words and sentences studied, not as a course with a queue of its own. Research behind it: `docs/learning-research.md`, "Grammar". **55 patterns** (17 of HSK 1, 28 of HSK 2, 10 of HSK 3, which has 18 to come), **shown only in the test copy** and while developing (`GRAMMAR_SHOWN` in `src/grammarPage.js`): the texts were drafted by Claude and no speaker of Chinese has read them. The owner tries it first, then Chinese teachers are asked.
 
 ## What there is
 
 - **The texts:** `data/grammar/patterns.json` (its README: fields, sources, license), in English like the learning notes, both scripts. Fetched once by `src/grammarLoader.js`; plain calculation in `src/grammar.js`.
 - **"Grammar" in the ☰ menu** (`grammar-button`) opens a pop-up (`grammar-dialog`, `src/grammarPage.js`): the list, then a pattern's page: formula in boxes, how it works (with the dashed AI box), examples, common mistakes, see also. Back and the phone's Back go up one screen first.
-- **On a word's page**, a word belonging to a pattern (`words` in the file, by ID, so 把 bǎ and not 把 bà) links to it (`sectionFor`).
-- **"Practice this pattern"** (就 / 才 only): the pattern's cards once through, one missed coming back until right. Nothing is saved.
-- **"Add 4 cards"** (就 / 才 only) puts the same cards in Review, in a deck the learner picks; **"Remove them"** takes them all out (not offered from Review or Learn). Their reviews stay, as every review does.
+- **The list** is by HSK level or by Taiwan's (TBCL, with about where that is in TOCFL), switched at the top (`section-switch`; the owner, 2026-12-28) and remembered (`grammarLevels`); until chosen, Taiwan's for someone learning traditional, HSK's for others (`levelsFor`). Levels fold (`grammar-level`), the first open; plain rows, "4 cards" on those that have some.
+- **Each use of a word is a pattern of its own, at its own level** (the owner, 2026-12-29): 了 "done" and 了 "changed", 會 "know how" and 會 "will", 還 "also", "still" and "even more". The levels are those of the two lists; `hui-will` alone was placed in HSK 2 by us. The order in the file is the order the uses are met in.
+- **On a word's page**, a word belonging to a pattern (`words` in the file, by ID, so 把 bǎ and not 把 bà) links to it (`sectionFor`); beyond three, the rest are folded under "More uses".
+- **"Practice this pattern"** (those with `practice`: 就 / 才, 的 / 得 / 地, 會 / 能 / 可以, 再 / 又, 不 / 沒): the pattern's cards once through, one missed coming back until right. Nothing is saved.
+- **"Add 4 cards"** (the same) puts the same cards in Review, in a deck the learner picks; **"Remove them"** takes them all out (not offered from Review or Learn). Their reviews stay, as every review does.
 
 ## The cards in Review
 
@@ -24,7 +26,8 @@ The owner wanted them in the daily review from the start, not only in the practi
 ## Open
 
 - What the readers say about the texts (the questions are in the git-ignored `local/drafts/grammar-patterns/`).
-- Cards for 把 (nothing to choose between) and two-part patterns (two gaps); more patterns (a pilot of about 12).
-- Before a release to `stable`: `GRAMMAR_SHOWN`, the words "a trial" (`grammar.trial`), "What's new".
+- The other 18 patterns of HSK 3; cards for more patterns, only where one answer can be right.
+- Grammar offered with the level decks and coming up in Learn, on by default with a pop-up leading to its setting (the owner, 2026-12-28): to be drawn first.
+- Before a release to `stable`: `GRAMMAR_SHOWN`, the note at the top of the list (`grammar.trial`), "What's new".
 
 Tested in `tests/grammar.test.js`, `tests/browser/grammar.browser.js`, and `accessibility.browser.js`.

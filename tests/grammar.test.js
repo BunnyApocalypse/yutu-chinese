@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-import { patternsForWords, markedPieces, withGap, isPatternCard, questionOf, questionFor, newPatternCards, createPatternRound } from '../src/grammar.js';
+import { patternsForWords, levelsFor, patternsByLevel, markedPieces, withGap, isPatternCard, questionOf, questionFor, newPatternCards, createPatternRound } from '../src/grammar.js';
 import { createCardCatalog } from '../src/cardCatalog.js';
 import { cardsOfWord } from '../src/cardManager.js';
 import { CARD_TYPES } from '../src/session.js';
@@ -23,11 +23,14 @@ test('the patterns are complete, in both scripts', () => {
   );
   assert.equal(new Set(patterns.map((pattern) => pattern.id)).size, patterns.length);
   for (const pattern of patterns) {
-    assert.ok(pattern.meaning && pattern.level, pattern.id);
+    assert.ok(pattern.meaning && pattern.hsk, pattern.id);
     for (const id of pattern.words) {
       assert.ok(dictionary.has(id), `${id} is not in the dictionary`);
     }
-    const texts = [pattern.title, ...pattern.formulas.flat(), ...pattern.explanation, ...pattern.examples, ...pattern.mistakes.flatMap((mistake) => [mistake.wrong, mistake.right, mistake.why]), ...pattern.seeAlso, ...pattern.seeAlso.map((other) => other.why)];
+    const texts = [pattern.title, ...pattern.formulas.flat(), ...pattern.explanation, ...pattern.examples, ...pattern.mistakes.flatMap((mistake) => [mistake.wrong, mistake.right, mistake.why]), ...pattern.seeAlso.filter((other) => !other.pattern), ...pattern.seeAlso.map((other) => other.why)];
+    for (const other of pattern.seeAlso.filter((each) => each.pattern)) {
+      assert.ok(patterns.some((each) => each.id === other.pattern) && other.pattern !== pattern.id, `${pattern.id} points to ${other.pattern}`);
+    }
     for (const text of texts) {
       assert.ok(text.traditional && text.simplified, pattern.id);
       assert.equal(Array.from(text.traditional).length, Array.from(text.simplified).length, text.traditional);
@@ -69,6 +72,24 @@ test("a word's page links to its patterns, a pattern's card to its own", () => {
   assert.deepEqual(ids(['把|ba4']), [], '把 bà, a handle');
   assert.deepEqual(ids([], { pattern: 'jiu-cai' }), ['jiu-cai']);
   assert.deepEqual(ids(['書|shu1'], { id: '書|shu1' }), []);
+});
+
+test('the list goes by HSK level or by Taiwan’s, lowest first, those not in it last', () => {
+  assert.equal(levelsFor({ script: 'traditional', grammarLevels: '' }), 'tbcl');
+  assert.equal(levelsFor({ script: 'simplified', grammarLevels: '' }), 'hsk');
+  assert.equal(levelsFor({ script: 'traditional', grammarLevels: 'hsk' }), 'hsk');
+  for (const by of ['hsk', 'tbcl']) {
+    const groups = patternsByLevel(patterns, by);
+    assert.equal(groups.flatMap((group) => group.patterns).length, patterns.length);
+    assert.deepEqual(groups.map((group) => group.level), by === 'hsk' ? [1, 2, 3] : [1, 2, 3, null]);
+  }
+});
+
+test('the uses of a word come at their own levels, the first use first', () => {
+  const uses = (id) => patternsForWords(patterns, [id]).map((pattern) => [pattern.id, pattern.hsk]);
+  assert.deepEqual(uses('了|le5').slice(0, 2), [['le-done', 1], ['le-change', 1]]);
+  assert.deepEqual(uses('會|hui4'), [['hui-neng', 1], ['hui-will', 2]]);
+  assert.deepEqual(uses('還|hai2'), [['dou-ye-hai', 1], ['hai-still', 2], ['bi-more', 3]]);
 });
 
 test("a pattern's cards become sentences with IDs of their own, added once", () => {

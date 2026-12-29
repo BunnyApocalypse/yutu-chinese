@@ -100,6 +100,7 @@ const byId = (id) => document.getElementById(id);
 // formsOnPage(word): a word's forms in the other script, for its page
 // practiceCharacters(characters): Review, practicing these weak characters
 //           first, nothing saved (main.js; above the leeches)
+// setGrammarLevels(levels): saves which levels the Grammar list is sorted by
 //
 // The panel serves two tabs. The Decks tab shows the decks: choosing one,
 // adding to it, studying it. The Words tab shows the words: finding them,
@@ -108,7 +109,7 @@ const byId = (id) => document.getElementById(id);
 // Returns { show(view), edit(word), showWord(word) }; call show() whenever
 // one of the two tabs is opened ('decks' or 'words') or a setting has
 // changed (without a view: the one that was showing).
-export function createWordsPanel(data, history, getSettings, studyDeck, practiceWord, canPractice, setMode, getMode, repeatLesson, formsOnPage, practiceCharacters) {
+export function createWordsPanel(data, history, getSettings, studyDeck, practiceWord, canPractice, setMode, getMode, repeatLesson, formsOnPage, practiceCharacters, setGrammarLevels) {
 
 
   const countElement = byId('word-count');
@@ -341,6 +342,7 @@ export function createWordsPanel(data, history, getSettings, studyDeck, practice
       const { result, word } = await sentenceForm.saveSentence(sentence, deckId);
       return { result, word };
     },
+    setGrammarLevels,
     // A grammar pattern's cards (grammarPage.js), added and removed together.
     savePatternCards: async (records) => {
       await putAll('words', records);

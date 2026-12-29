@@ -6392,6 +6392,68 @@ button.pattern-row {
   color: var(--muted);
 }
 
+/* "4 cards", at the right, of a pattern that has some for Review. */
+.pattern-row-cards {
+  margin-left: auto;
+  font-size: var(--size-tiny);
+  color: var(--muted);
+}
+
+/* The list's levels, and "More uses" on a word's page: folds with their
+   patterns as plain rows, not boxes: 55 of them (the owner, 2026-12-29). */
+#grammar-body .section-switch {
+  justify-content: center;
+  margin: var(--space-medium) 0;
+}
+
+.grammar-level {
+  border-top: 1px solid var(--border-soft);
+}
+
+.grammar-level > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-small);
+  min-height: var(--tap-small);
+  cursor: pointer;
+}
+
+.grammar-level > summary::-webkit-details-marker {
+  display: none;
+}
+
+.grammar-level > summary::before {
+  content: '▸';
+  width: 1em;
+  color: var(--muted);
+}
+
+.grammar-level[open] > summary::before {
+  content: '▾';
+}
+
+.grammar-level-name {
+  font-weight: 600;
+}
+
+.grammar-level-near {
+  font-size: var(--size-tiny);
+  color: var(--muted);
+}
+
+.grammar-level-count {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.grammar-level > button.pattern-row {
+  min-height: var(--tap-small);
+  margin: 0;
+  padding: var(--space-tiny) 0 var(--space-tiny) calc(1em + var(--space-small));
+  border: none;
+  background: none;
+}
+
 .pattern-label {
   margin: 0 0 var(--space-tiny);
   padding-inline: var(--space-huge); /* clear of the ✕ */

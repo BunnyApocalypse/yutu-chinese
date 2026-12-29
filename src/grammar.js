@@ -9,6 +9,19 @@ export function patternsForWords(patterns, ids, word = null) {
   return patterns.filter((pattern) => pattern.id === word?.pattern || pattern.words.some((id) => ids.includes(id)));
 }
 
+// Which levels the list is sorted by: as chosen there, else Taiwan's for
+// someone learning traditional characters, and HSK's for others.
+export function levelsFor(settings) {
+  return settings.grammarLevels || (settings.script === 'traditional' ? 'tbcl' : 'hsk');
+}
+
+// The patterns by level: [{ level, patterns }], the lowest first, those that
+// the TBCL list doesn't have (level null) last. by: 'hsk' or 'tbcl'
+export function patternsByLevel(patterns, by) {
+  const levels = [...new Set(patterns.map((pattern) => pattern[by] ?? null))].sort((a, b) => (a ?? Infinity) - (b ?? Infinity));
+  return levels.map((level) => ({ level, patterns: patterns.filter((pattern) => (pattern[by] ?? null) === level) }));
+}
+
 // An example sentence cut at its asterisks, which stand around the pattern's
 // own words: "他八點*才*起床。" → a list of { text, key }, key true for those.
 export function markedPieces(sentence) {

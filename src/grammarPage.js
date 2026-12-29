@@ -1,8 +1,9 @@
-// "Grammar": a pop-up with a few grammar patterns (把, 就 / 才, 雖然…但是),
-// each with a page (how it works, examples, common mistakes) and, where two
+// "Grammar": a pop-up with grammar patterns (把, 就 / 才, 雖然…但是), listed by
+// HSK level or by Taiwan's (TBCL), each with a page (how it works, examples, common mistakes) and, where two
 // words are easily mixed up, cards that ask to choose between them: added to
-// Review, or gone through once here without being saved. See docs/grammar.md. Opened from the menu, and from the page of a word that
-// belongs to a pattern (wordPage.js).
+// Review, or gone through once here without being saved. See docs/grammar.md.
+// Opened from the menu, and from the page of a word that belongs to a pattern
+// (wordPage.js).
 //
 // **Only in the test copy** and while developing (GRAMMAR_SHOWN) until
 // speakers of Chinese have read the texts (the owner, 2026-12-28).
@@ -10,15 +11,24 @@
 // The texts are content, in English like the learning notes, from
 // data/grammar/patterns.json, a file of its own fetched the first time.
 
-import { patternsForWords, questionOf, newPatternCards, createPatternRound } from './grammar.js';
+import { patternsForWords, levelsFor, patternsByLevel, questionOf, newPatternCards, createPatternRound } from './grammar.js';
 import { loadPatterns } from './grammarLoader.js';
 import { markedSentence, questionParts, answerParts, choiceButtons } from './choiceCard.js';
 import { closeOnTapBeside } from './dialogs.js';
 import { langFor, fillMixed } from './lang.js';
 import { TESTER_SETTINGS_SHOWN } from './testerSettings.js';
-import { t } from './text.js';
+import { t, formatNumber } from './text.js';
 
 export const GRAMMAR_SHOWN = TESTER_SETTINGS_SHOWN;
+
+// A word with many uses (了) links to this many patterns at once; the rest,
+// of higher levels, are folded under "More uses".
+const LINKED_AT_ONCE = 3;
+
+// About where Taiwan's levels are on its test, TOCFL, from the chart of its
+// committee (https://tocfl.edu.tw/assets/files/announcement/TOCFLandTBCL01.pdf,
+// read 2026-12-29).
+const TOCFL_NEAR = { 1: 'grammar.tocfl1', 2: 'grammar.tocfl2', 3: 'grammar.tocfl3' };
 
 const byId = (id) => document.getElementById(id);
 
@@ -56,9 +66,10 @@ function shuffled(list) {
 // getWords, isStudying: the learner's words; whether Review or Learn is open
 // saveCards:   (records) → saves them as words; removeCards: (words) → asks,
 //              removes them, and resolves to whether it did
+// setLevels:   ('hsk' or 'tbcl') → saves which levels the list is sorted by
 //
 // Returns { open(), sectionFor(ids) }.
-export function createGrammarPage({ getSettings, openText, trustBadge, deckChooser, getWords, isStudying, saveCards, removeCards }) {
+export function createGrammarPage({ getSettings, openText, trustBadge, deckChooser, getWords, isStudying, saveCards, removeCards, setLevels }) {
   const dialog = byId('grammar-dialog');
   const body = byId('grammar-body');
   const backButton = byId('grammar-back');
@@ -67,6 +78,10 @@ export function createGrammarPage({ getSettings, openText, trustBadge, deckChoos
   // { screen: 'pattern', pattern } or { screen: 'practice', pattern }.
   let trail = [];
   let patterns = [];
+  // The levels unfolded in the list, as "hsk 1"; the lowest of each to begin
+  // with. Kept until the app is closed, as is how far down the list was.
+  const unfolded = new Set(['hsk 1', 'tbcl 1']);
+  let listScroll = 0;
 
   // English with Chinese in it, or a whole Chinese sentence whose pattern
   // words are marked with asterisks.
@@ -106,14 +121,58 @@ export function createGrammarPage({ getSettings, openText, trustBadge, deckChoos
     const title = element('span', 'pattern-row-title', pattern.title[script]);
     title.lang = langFor(script);
     made.append(title, element('span', 'pattern-row-meaning', pattern.meaning));
+    if (pattern.practice) {
+      made.append(element('span', 'pattern-row-cards', t('grammar.cardCount', { count: pattern.practice.cards.length })));
+    }
     return made;
   }
 
+  const openPattern = (pattern) => go({ screen: 'pattern', pattern });
+
+  // "HSK 1", or "TBCL 1" with about where that is in TOCFL.
+  function levelName(by, level) {
+    if (level === null) {
+      return t('grammar.noTbcl');
+    }
+    return t(by === 'hsk' ? 'grammar.hskLevel' : 'grammar.tbclLevel', { level });
+  }
+
+  function levelFold(by, { level, patterns: inLevel }) {
+    const key = `${by} ${level}`;
+    const fold = element('details', 'grammar-level');
+    fold.open = unfolded.has(key);
+    fold.addEventListener('toggle', () => (fold.open ? unfolded.add(key) : unfolded.delete(key)));
+    const summary = element('summary');
+    summary.append(element('span', 'grammar-level-name', levelName(by, level)));
+    if (by === 'tbcl' && level in TOCFL_NEAR) {
+      summary.append(element('span', 'grammar-level-near', t(TOCFL_NEAR[level])));
+    }
+    summary.append(element('span', 'grammar-level-count', formatNumber(inLevel.length)));
+    fold.append(summary, ...inLevel.map((pattern) => patternButton(pattern, () => openPattern(pattern))));
+    return fold;
+  }
+
   function listParts() {
+    const by = levelsFor(getSettings());
+    const choice = element('div', 'section-switch');
+    choice.setAttribute('role', 'group');
+    choice.setAttribute('aria-label', t('grammar.sortedBy'));
+    choice.append(
+      ...['hsk', 'tbcl'].map((levels) => {
+        const made = button(levels === by ? 'selected' : '', t(levels === 'hsk' ? 'grammar.byHsk' : 'grammar.byTbcl'), async () => {
+          await setLevels(levels);
+          show();
+          body.querySelector('.section-switch .selected').focus();
+        });
+        made.setAttribute('aria-pressed', String(levels === by));
+        return made;
+      }),
+    );
     return [
       element('h2', '', t('grammar.title')),
       element('p', 'hint', t('grammar.trial')),
-      ...patterns.map((pattern) => patternButton(pattern, () => go({ screen: 'pattern', pattern }))),
+      choice,
+      ...patternsByLevel(patterns, by).map((group) => levelFold(by, group)),
     ];
   }
 
@@ -122,7 +181,7 @@ export function createGrammarPage({ getSettings, openText, trustBadge, deckChoos
     const heading = element('div', 'page-heading');
     const title = element('h2', 'page-word pattern-title', pattern.title[script]);
     title.lang = langFor(script);
-    heading.append(element('p', 'pattern-label', t('grammar.label', { level: pattern.level })), title);
+    heading.append(element('p', 'pattern-label', t('grammar.label', { level: [levelName('hsk', pattern.hsk), ...(pattern.tbcl ? [levelName('tbcl', pattern.tbcl)] : [])].join(' · ') })), title);
 
     const [badge, badgeText] = trustBadge(t('page.noteBadgeAi'), t('page.noteUncheckedLabel'), t('grammar.unchecked'), 'unchecked');
     const how = section(
@@ -145,7 +204,7 @@ export function createGrammarPage({ getSettings, openText, trustBadge, deckChoos
       }),
     );
 
-    const mistakes = section(
+    const mistakes = pattern.mistakes.length === 0 ? null : section(
       t('grammar.mistakes'),
       ...pattern.mistakes.map((mistake) => {
         const block = element('div', 'pattern-example');
@@ -173,14 +232,14 @@ export function createGrammarPage({ getSettings, openText, trustBadge, deckChoos
       t('grammar.seeAlso'),
       ...pattern.seeAlso.map((other) => {
         const line = element('p', 'page-note');
-        // A word has a page of its own; a pair such as 因為…所以 has none.
-        const isWord = /^\p{Script=Han}+$/u.test(other[script]);
-        const name = isWord
-          ? button('note-word', other[script], () => {
+        // Another pattern, or a word with a page of its own.
+        const pattern = other.pattern && patterns.find((each) => each.id === other.pattern);
+        const name = pattern
+          ? button('note-word', pattern.title[script], () => openPattern(pattern))
+          : button('note-word', other[script], () => {
               dialog.close();
               openText(other[script]);
-            })
-          : element('span', '', other[script]);
+            });
         name.lang = langFor(script);
         line.append(name, ': ', mixed('span', '', other.why[script]));
         return line;
@@ -191,11 +250,11 @@ export function createGrammarPage({ getSettings, openText, trustBadge, deckChoos
 
     const sources = element('div', 'page-sources');
     sources.append(
-      element('p', 'hint', t('grammar.sources')),
+      element('p', 'hint', t(pattern.tbcl ? 'grammar.sources' : 'grammar.sourcesHsk')),
       button('link-button', t('page.allCredits'), () => byId('credits-dialog').showModal()),
     );
     const meaning = element('p', 'page-meaning own', pattern.meaning);
-    return [heading, meaning, ...pattern.formulas.map(formulaRow), how, examples, ...inReview, mistakes, seeAlso, sources];
+    return [heading, meaning, ...pattern.formulas.map(formulaRow), how, examples, ...inReview, ...(mistakes ? [mistakes] : []), seeAlso, sources];
   }
 
   // The pattern's cards in Review: a way to add them, or how many there are,
@@ -306,9 +365,12 @@ export function createGrammarPage({ getSettings, openText, trustBadge, deckChoos
     }
     backButton.hidden = trail.length < 2;
     practiceButton.hidden = screen !== 'pattern' || !pattern.practice;
-    body.scrollTop = 0;
+    body.scrollTop = screen === 'list' ? listScroll : 0;
   }
   function go(place) {
+    if (trail.at(-1).screen === 'list') {
+      listScroll = body.scrollTop;
+    }
     trail.push(place);
     show();
   }
@@ -332,7 +394,7 @@ export function createGrammarPage({ getSettings, openText, trustBadge, deckChoos
     trail = [place];
     show();
     dialog.showModal();
-    body.scrollTop = 0;
+    body.scrollTop = place.screen === 'list' ? listScroll : 0;
   }
 
   return {
@@ -349,14 +411,24 @@ export function createGrammarPage({ getSettings, openText, trustBadge, deckChoos
         return null;
       }
       // Without the file (offline before it was ever saved), no link.
-      const found = patternsForWords(await loadPatterns().catch(() => []), ids, word);
+      patterns = await loadPatterns().catch(() => []);
+      const found = patternsForWords(patterns, ids, word);
       if (found.length === 0) {
         return null;
       }
-      return section(
-        t('grammar.title'),
-        ...found.map((pattern) => patternButton(pattern, () => start({ screen: 'pattern', pattern }))),
-      );
+      const links = found.map((pattern) => patternButton(pattern, () => start({ screen: 'pattern', pattern })));
+      const made = section(t('grammar.title'), ...links.slice(0, LINKED_AT_ONCE));
+      if (links.length > LINKED_AT_ONCE) {
+        const more = element('details', 'grammar-level');
+        const summary = element('summary');
+        summary.append(
+          element('span', 'grammar-level-name', t('grammar.moreUses')),
+          element('span', 'grammar-level-count', formatNumber(links.length - LINKED_AT_ONCE)),
+        );
+        more.append(summary, ...links.slice(LINKED_AT_ONCE));
+        made.append(more);
+      }
+      return made;
     },
   };
 }

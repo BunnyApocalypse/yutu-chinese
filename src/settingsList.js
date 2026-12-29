@@ -199,6 +199,9 @@ export const SETTINGS = {
   // makes a leech (howCharDoes in leeches.js). A character as written, so 學
   // and 学 are apart.
   knownChars: { default: [] },
+  // The levels the Grammar list is sorted by: 'hsk' or 'tbcl' (Taiwan's), as
+  // chosen on the list; '' until then (levelsFor in grammar.js).
+  grammarLevels: { default: '' },
   // The ID of the deck studied in Learn, or '' for all words. Chosen at the
   // top of Learn.
   studyDeck: { default: '' },

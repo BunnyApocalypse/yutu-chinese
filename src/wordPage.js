@@ -113,6 +113,7 @@ export function createWordPage({
   addSentence,
   savePatternCards,
   removePatternCards,
+  setGrammarLevels,
   addEntry,
   learnNow,
   isLearned,
@@ -1693,6 +1694,7 @@ export function createWordPage({
     isStudying: () => !canPractice(),
     saveCards: savePatternCards,
     removeCards: removePatternCards,
+    setLevels: setGrammarLevels,
   });
 
   return {
