@@ -207,7 +207,7 @@ export function deckForPattern(words, studyDeck) {
 
 // ---- Which sentence is asked ----
 
-// Three or four sentences for "Try it", those easiest to read first, but
+// The sentences for "Try it", those easiest to read first, but
 // both kinds of exercise where the pattern has both.
 export function sentencesToTry(pattern, known, count = 3) {
   const easiest = [...pattern.cards].sort((a, b) => newCharacters(a, known) - newCharacters(b, known));

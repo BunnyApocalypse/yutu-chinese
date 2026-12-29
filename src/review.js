@@ -1719,6 +1719,11 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // In Learn, "Learn 5 more" at the end of today's words starts another
   // sitting of that many.
   learnNextButton.addEventListener('click', () => {
+    // The same tap opened Learn from the end of Review (main.js): its first
+    // words come by themselves (activate).
+    if (opening > 0) {
+      return;
+    }
     if (mode === 'learn' && formsLesson.isChosen()) {
       formsLesson.more();
     } else if (mode === 'learn') {

@@ -143,7 +143,7 @@ describe('grammar patterns', { concurrency: false }, () => {
   });
 
   // The words of HSK 1 learned but the last three, in its deck, and a goal
-  // of three a day.
+  // of one a day. Review is on the other deck, which has nothing learned.
   async function learnHsk1() {
     const rows = fs.readFileSync('data/wordlists/hsk/hsk-2025.tsv', 'utf8').split('\n').map((line) => line.split('\t')).filter((row) => row[0] === '1');
     const words = rows.map(([, simplified, traditional, pinyin], index) => ({
@@ -157,7 +157,7 @@ describe('grammar patterns', { concurrency: false }, () => {
         for (const word of ${JSON.stringify(words)}) saving.objectStore('words').put(word);
         saving.objectStore('decks').put({ id: 'hsk-2025/1', name: 'HSK 1', order: 5 });
         saving.objectStore('settings').put({ key: 'studyDeck', value: 'hsk-2025/1' });
-        saving.objectStore('settings').put({ key: 'reviewDecks', value: [] });
+        saving.objectStore('settings').put({ key: 'reviewDecks', value: ['chinese'] });
         saving.objectStore('settings').put({ key: 'newWordsPerDay', value: 1 });
         saving.oncomplete = () => { request.result.close(); resolve(); };
         saving.onabort = saving.onerror = () => reject(saving.error);
@@ -168,7 +168,11 @@ describe('grammar patterns', { concurrency: false }, () => {
 
   it('is taught in Learn: explained once, read, tried, and counted as a word', async () => {
     await learnHsk1();
-    await tap(page, 'learn-tab');
+    // From the end of Review, by the button that is "Learn 5 more" in Learn:
+    // the tap must not count as that too, which left the pattern out.
+    await tap(page, 'review-tab');
+    await waitUntil(page, `/waiting in Learn/.test(document.getElementById('done-message').textContent)`, 'the end of Review');
+    await tap(page, 'learn-next-button');
     await waitUntil(page, `document.getElementById('grammar-intro-dialog').open`, 'the pop-up');
     await tap(page, 'grammar-intro-start');
     assert.match(await textOf(page, 'card-face'), /New grammar · HSK 1/);
@@ -202,8 +206,9 @@ describe('grammar patterns', { concurrency: false }, () => {
     await page.evaluate(`new Promise((resolve) => {
       const request = indexedDB.open('hanzi-trainer');
       request.onsuccess = () => {
-        const saving = request.result.transaction(['words'], 'readwrite');
+        const saving = request.result.transaction(['words', 'settings'], 'readwrite');
         const store = saving.objectStore('words');
+        saving.objectStore('settings').put({ key: 'reviewDecks', value: [] });
         store.getAll().onsuccess = (event) => event.target.result.filter((word) => !word.pattern).forEach((word) => store.delete(word.id));
         saving.oncomplete = () => { request.result.close(); resolve(); };
       };

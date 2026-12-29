@@ -8,6 +8,12 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 
 **Each session adds its handover just below this list** (what was built, tests, what is open); the next cleanup folds them back into the list.
 
+**Handover, 2026-12-29: grammar is taught in Learn** (the owner agreed to the lesson, the pop-up, the setting and the deck line from pictures; for the test copy, `GRAMMAR_SHOWN`; `stable` shows none of it). 55 patterns, listed by HSK level or Taiwan's, each with a page that teaches and at least six practice sentences; one a day at most comes up among the new words, then one card a pattern in Review (`docs/grammar.md`). The first trial's "Add 4 cards" is gone. The texts are Claude's, **read by no speaker of Chinese yet**; two AI judges tested them blind.
+- **Fixed with it:** "Learn new words" at the end of Review also counted as "Learn 5 more" (`learnNextButton` in `src/review.js`), which nobody could see before.
+- **Tested:** `npm test`, the full `npm run test:browser`; pictures on a phone, a wide screen and in the dark look. Chromium only, **not checked in Firefox**.
+- **For the owner to try** on the tablet and phone: a pattern in Learn (words of an HSK or TOCFL level must be learned first), its card in Review, the phone's Back on a page opened over a card, long pages scrolling, turning it off in Settings.
+- **Next:** the 18 other patterns of HSK 3; the Chinese teachers' reading, before anything goes to `stable`.
+
 **Handover, 2026-12-28: notes and tips for the 623 words new on the HSK 3.0 list of 2025** (the owner: "run all of the enrichment tasks for all missing cards up to b2", then "just do the 518 too"; content only, so no "What's new"; released to `stable` the same day, the content only, without what else waits on `main`). Every word of that list now has a learning note (106 in levels 1 to 6, 517 in 7-9, none example only), both scripts, and 605 more words a word-tip entry; 77 character tips.
 - **How:** batches 147 to 158, twelve writers and six judges (`local/study-aids/README.md`, "Batches 147 to 158"). The judges' points were settled by script and by hand. **What changed after the judging was not judged again**, unlike in earlier runs, and no native speaker has read any of it.
 - **查荣's recording guide** has the 623 new example sentences (the owner: "update 查榮's document as well"); nothing else in it changed, so batch codes and order are the same. Only 欸 has none. The list is `local/recording/list.json`.
