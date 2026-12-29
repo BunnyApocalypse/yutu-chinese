@@ -243,3 +243,10 @@ test('a round of practice brings a sentence missed back until it is right', () =
   assert.equal(round.card(), null);
   assert.equal(round.rightFirst(), 1);
 });
+
+test('one pattern a day, unless the learner asks for more', () => {
+  const words = [...wordsFor('ba'), learnedPattern('jiu-cai', NOW - 1000)];
+  assert.equal(next(words), null);
+  const more = nextPattern(patterns, { allWords: words, words, cards: new Map(), now: NOW, oneADay: false });
+  assert.ok(more && more.id !== 'jiu-cai');
+});

@@ -4,10 +4,11 @@
 // At the end the pattern's card comes up in Review. The owner chose this from
 // pictures, 2026-12-29.
 //
-// Learn (learn.js) says when a pattern's turn has come (`next`), and what
-// follows it.
+// Learn says when a pattern's turn has come and what follows it: among the
+// new words in learn.js (`next`), or one after another in grammarChoice.js
+// (`ready`), for a learner who asks for them.
 
-import { deckForPattern, glossesFor, knownFrom, newPatternWord, nextPattern, sentencesToTry } from './grammar.js';
+import { deckForPattern, glossesFor, isPatternCard, knownFrom, newPatternWord, nextPattern, sentencesToTry } from './grammar.js';
 import { answerParts, askSentence, makeButton, mixedParagraph, paragraph } from './grammarCard.js';
 import { loadPatterns } from './grammarLoader.js';
 import { GRAMMAR_SHOWN } from './grammarPage.js';
@@ -27,9 +28,11 @@ const INTRODUCED = 'grammarIntroduced';
 // showStrip(): Learn's top line, drawn again
 // isLast():    whether it is the last of today's words
 // onDone(word): the pattern was learned; its record as saved
+// isLearning(): whether Learn is on screen, on new words
+// showFirst(): "Show me the first page" with no page up yet
 export function createGrammarLesson(
   { typeElement, lessonNote, skipLessonButton, cardFace, gradeRow },
-  { settings, data, log, history, stopwatch, pages, openSetting, putUp, clearFace, showStrip, isLast, onDone },
+  { settings, data, log, history, stopwatch, pages, openSetting, putUp, clearFace, showStrip, isLast, onDone, isLearning, showFirst },
 ) {
   let patterns = [];
   // The lesson on screen: { pattern, word, cards, index }, index -1 while the
@@ -137,21 +140,33 @@ export function createGrammarLesson(
     cardFace.classList.remove('grammar');
   }
 
-  // The first time: what this is, and the way to turn it off.
+  // The first time: what this is, and the way to turn it off. Over the first
+  // page, or as Learn opens once a pattern fits, whether or not the day's
+  // words are done: with the goal reached, no page came up to say so (the
+  // owner, 2026-12-29).
   async function introduce() {
     if (await getSetting(INTRODUCED, false)) {
       return;
     }
-    if (lesson !== null && !document.querySelector('dialog[open]')) {
+    if ((lesson !== null || isLearning()) && !document.querySelector('dialog[open]')) {
       dialog.showModal();
     }
   }
   dialog.addEventListener('close', () => setSetting(INTRODUCED, true));
-  document.getElementById('grammar-intro-start').addEventListener('click', () => dialog.close());
+  document.getElementById('grammar-intro-start').addEventListener('click', () => {
+    dialog.close();
+    if (lesson === null) {
+      showFirst();
+    }
+  });
   document.getElementById('grammar-intro-setting').addEventListener('click', () => {
     dialog.close();
     openSetting();
   });
+
+  // The next pattern (nextPattern in grammar.js), or null.
+  const following = (words, more) =>
+    wanted() && patterns.length > 0 ? nextPattern(patterns, { allWords: data.words(), words, cards: data.cards(), now: Date.now(), ...more }) : null;
 
   return {
     // The patterns' texts, needed before `next` can say anything. Without
@@ -163,10 +178,18 @@ export function createGrammarLesson(
     },
     // The pattern whose turn it is today, or null. words: those Learn works
     // with, of the deck studied.
-    next(words) {
-      return wanted() && patterns.length > 0
-        ? nextPattern(patterns, { allWords: data.words(), words, cards: data.cards(), now: Date.now() })
-        : null;
+    next: (words) => following(words),
+    // The pattern that fits next, also with one learned today already.
+    ready: (words) => following(words, { oneADay: false }),
+    // Whether grammar in Learn is on.
+    isOffered: wanted,
+    // How many patterns there are (0 without their texts), and learned.
+    counts: () => ({ total: patterns.length, learned: new Set(data.words().filter(isPatternCard).map((word) => word.pattern)).size }),
+    // As Learn opens on new words: the pop-up, if a pattern fits.
+    introduceIfReady(words) {
+      if (following(words, { oneADay: false })) {
+        introduce();
+      }
     },
     isUp: () => lesson !== null,
     // Where the lesson is, as lesson.place() says it for a word (lesson.js).

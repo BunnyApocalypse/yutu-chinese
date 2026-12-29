@@ -8,6 +8,10 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 
 **Each session adds its handover just below this list** (what was built, tests, what is open); the next cleanup folds them back into the list.
 
+**Handover, 2026-12-29: grammar can be asked for** (the owner, after trying the entry below: with the day's five words done, nothing showed that grammar was there). "Grammar" in Learn's deck chooser, "Learn this pattern" on a pattern's page, Learn in the menu when only a pattern can be learned, and the pop-up as Learn opens (`docs/grammar.md`, "Asked for by the learner"). Test copy only, as all of grammar. The Italian and German texts are Claude's.
+- **Tested:** `npm test`, the full `npm run test:browser`. Chromium only, **not checked in Firefox**. The owner has not yet judged the looks: pictures in `local/screenshots/grammar-asked-for/`.
+- **For the owner to try** on the tablet and phone: each of the four ways in, and the phone's Back on a pattern's page opened from a word's page.
+
 **Handover, 2026-12-29: grammar is taught in Learn** (the owner agreed to the lesson, the pop-up, the setting and the deck line from pictures; for the test copy, `GRAMMAR_SHOWN`; `stable` shows none of it). 55 patterns, listed by HSK level or Taiwan's, each with a page that teaches and at least six practice sentences; one a day at most comes up among the new words, then one card a pattern in Review (`docs/grammar.md`). The first trial's "Add 4 cards" is gone. The texts are Claude's, **read by no speaker of Chinese yet**; two AI judges tested them blind.
 - **Fixed with it:** "Learn new words" at the end of Review also counted as "Learn 5 more" (`learnNextButton` in `src/review.js`), which nobody could see before.
 - **Tested:** `npm test`, the full `npm run test:browser`; pictures on a phone, a wide screen and in the dark look. Chromium only, **not checked in Firefox**.

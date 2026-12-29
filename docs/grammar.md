@@ -15,13 +15,21 @@ The texts, 341 practice sentences and what both are made of: `data/grammar/READM
 
 ## In Learn
 
-The owner chose all of this from pictures, 2026-12-29.
+The owner chose this from pictures, 2026-12-29; what a learner can ask for (next section) the same day, after trying it: with the day's words done, nothing showed that grammar was there.
 
 - **When** (`nextPattern` in `src/grammar.js`): at most one new pattern a day, after two of the day's words (`patternAmong` in `src/learn.js`). It counts as one toward "New words per day". A pattern comes up when its own words are learned (two of them where it has more), at least four of its sentences can be read, and the uses of the same word met before it are remembered (their card has left the first, short steps).
 - **Which level:** in HSK or TOCFL decks, up to the level reached there (`levelReached`; a sentence may have two new characters). With other decks, any pattern that fits what the learner knows, the easiest first, a sentence having at most one new character (the owner's idea). Tried on the lists' own order, five words a day (2026-12-29): the first page on about day 12 (HSK) or 21 (TOCFL), 20 pages by day 80 or 56.
 - **The lesson** (`src/grammarLesson.js`): the page, read at one's own pace; then "Try it", three sentences, the page a tap away, a miss tried again. Nothing in it is graded. "I know this: skip it" at the end of the page is as "I know this word". Nothing is saved until the lesson ends.
-- **A pop-up, once**, over the first page (`grammar-intro-dialog`; `grammarIntroduced` in the settings store): what this is, and the way to turn it off.
+- **A pop-up, once** (`grammar-intro-dialog`; `grammarIntroduced` in the settings store): what this is, and the way to turn it off. As Learn opens on words while a pattern fits, also with the day's goal reached (`introduceIfReady`), or over the first page. "Show me the first page" brings the page up at once, before the words left (`patternNow` in `src/learn.js`).
 - **"Grammar in Learn"** (Settings › Daily study; `grammarInLearn`, on by default, also for those who have decks). Off: no new pages; those learned stay in Review unless "Remove them from Review" is tapped (`grammarCards` false, `src/grammarSetting.js`). Nothing is deleted: the cards stop coming up (`kindFits` in `cardCatalog.js`) and go on where they were when grammar is turned on again.
+
+## Asked for by the learner
+
+The one a day is only for what Learn brings up by itself; mixing patterns in between words stays the way in, and this is beside it (the owner, 2026-12-29). One learned this way counts as the day's one, and toward "New words per day".
+
+- **"Grammar" in Learn's deck chooser** (`src/grammarChoice.js`, `GRAMMAR_CHOICE`; after the other script's forms, if there are some), with "new page ready" or "none ready yet" after it. Always there while grammar in Learn is on (with a single deck, the chooser itself shows only once a pattern fits). Chosen, Learn has one pattern after another, by the same rules but for the one a day (`nextPattern` with `oneADay: false`), following the level of the deck chosen before; after each, "Review it now" and "Learn another pattern". 文 is in the corner in the place of the deck's picture. With none that fits, it says so and has "See all patterns". Until a deck is chosen or Learn is left.
+- **"Learn this pattern"** on a pattern's page (`grammar-learn`, `canLearn` in `src/grammarPage.js`): its lesson, whatever the level and whether it fits. Not once it is learned, not over a pattern's own lesson or card, and not with the cards taken out of Review. It is there from the menu also while Review or Learn is open (the card up is left unanswered), where "Practice this pattern" is not.
+- **Learn is in the menu** with no word waiting when a pattern fits, with "new grammar" beside it, and opens on grammar (`grammarReady`, `grammarIfNoWords`).
 
 ## The card in Review
 

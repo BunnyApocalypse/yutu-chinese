@@ -113,6 +113,7 @@ export function createWordPage({
   addSentence,
   getCards,
   setGrammarLevels,
+  learnPattern,
   addEntry,
   learnNow,
   isLearned,
@@ -1692,6 +1693,11 @@ export function createWordPage({
     getCards,
     isStudying: () => !canPractice(),
     setLevels: setGrammarLevels,
+    // (Opened from a word's page, that one is under it.)
+    learnPattern: (pattern) => {
+      dialog.close();
+      learnPattern(pattern);
+    },
   });
 
   return {

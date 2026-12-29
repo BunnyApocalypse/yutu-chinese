@@ -59,18 +59,22 @@ function button(className, text, onClick) {
 // trustBadge:  the box saying how far to trust a text (wordPage.js)
 // getWords, getCards: the learner's words, and a Map of their cards
 // isStudying:  whether Review or Learn is open
+// learnPattern(pattern): opens Learn on that pattern (main.js)
 // setLevels:   ('hsk' or 'tbcl') → saves which levels the list is sorted by
 //
 // Returns { open(), openLevel(by, level), openPattern(pattern),
 // pageOf(pattern), sectionFor(ids, word) }.
-export function createGrammarPage({ getSettings, openText, trustBadge, getWords, getCards, isStudying, setLevels }) {
+export function createGrammarPage({ getSettings, openText, trustBadge, getWords, getCards, isStudying, setLevels, learnPattern }) {
   const dialog = byId('grammar-dialog');
   const body = byId('grammar-body');
   const backButton = byId('grammar-back');
   const practiceButton = byId('grammar-practice');
+  const learnButton = byId('grammar-learn');
   // The screens gone through, the one showing last: { screen: 'list' },
   // { screen: 'pattern', pattern } or { screen: 'practice', pattern }.
   let trail = [];
+  // Whether it was opened from a pattern's own lesson or card.
+  let overLesson = false;
   let patterns = [];
   // The levels unfolded in the list, as "hsk 1"; the lowest of each to begin
   // with. Kept until the app is closed, as is how far down the list was.
@@ -232,7 +236,18 @@ export function createGrammarPage({ getSettings, openText, trustBadge, getWords,
     backButton.hidden = trail.length < 2;
     // Not over a card or lesson, which may be of the same pattern.
     practiceButton.hidden = screen !== 'pattern' || isStudying();
+    learnButton.hidden = screen !== 'pattern' || !canLearn(pattern);
+    // One main button at a time.
+    practiceButton.classList.toggle('primary', learnButton.hidden);
     body.scrollTop = screen === 'list' ? listScroll : 0;
+  }
+  // "Learn this pattern": its lesson, whatever the level and the day's one
+  // pattern (the owner, 2026-12-29). Not once it is learned, nor over a
+  // pattern's lesson or card, nor with the cards taken out of Review, where
+  // its card would not come up (kindFits in cardCatalog.js).
+  function canLearn(pattern) {
+    const { grammarInLearn, grammarCards } = getSettings();
+    return !overLesson && (grammarInLearn || grammarCards) && !getWords().some((word) => word.pattern === pattern.id);
   }
   function go(place) {
     if (trail.at(-1).screen === 'list') {
@@ -247,6 +262,11 @@ export function createGrammarPage({ getSettings, openText, trustBadge, getWords,
   }
   backButton.addEventListener('click', stepBack);
   practiceButton.addEventListener('click', () => go({ screen: 'practice', pattern: trail.at(-1).pattern }));
+  learnButton.addEventListener('click', () => {
+    const { pattern } = trail.at(-1);
+    dialog.close();
+    learnPattern(pattern);
+  });
   // The phone's Back and Esc go back a screen first, as on a word's page.
   dialog.addEventListener('cancel', (event) => {
     if (trail.length > 1) {
@@ -257,8 +277,9 @@ export function createGrammarPage({ getSettings, openText, trustBadge, getWords,
   byId('grammar-close').addEventListener('click', () => dialog.close());
   closeOnTapBeside(dialog);
 
-  function start(place) {
+  function start(place, { over = false } = {}) {
     trail = [place];
+    overLesson = over;
     show();
     dialog.showModal();
     body.scrollTop = place.screen === 'list' ? listScroll : 0;
@@ -285,7 +306,7 @@ export function createGrammarPage({ getSettings, openText, trustBadge, getWords,
     // A pattern's page, over its card in Review or its lesson in Learn.
     async openPattern(pattern) {
       patterns = await loadPatterns();
-      start({ screen: 'pattern', pattern });
+      start({ screen: 'pattern', pattern }, { over: true });
     },
     // The same page as elements, for the lesson.
     pageOf: (pattern) => pageOf(pattern, { settings: getSettings(), known: known(), trustBadge, inLesson: true }),

@@ -110,7 +110,7 @@ const byId = (id) => document.getElementById(id);
 // Returns { show(view), edit(word), showWord(word) }; call show() whenever
 // one of the two tabs is opened ('decks' or 'words') or a setting has
 // changed (without a view: the one that was showing).
-export function createWordsPanel(data, history, getSettings, studyDeck, practiceWord, canPractice, setMode, getMode, repeatLesson, formsOnPage, practiceCharacters, setGrammarLevels) {
+export function createWordsPanel(data, history, getSettings, studyDeck, practiceWord, canPractice, setMode, getMode, repeatLesson, formsOnPage, practiceCharacters, setGrammarLevels, learnPattern) {
 
 
   const countElement = byId('word-count');
@@ -345,6 +345,7 @@ export function createWordsPanel(data, history, getSettings, studyDeck, practice
       return { result, word };
     },
     setGrammarLevels,
+    learnPattern,
     getCards: () => data.cards(),
     addEntry: (entry, deckId) => addEntry(entry, deckId),
     learnNow: (id, deckId) => learnNow(id, deckId),

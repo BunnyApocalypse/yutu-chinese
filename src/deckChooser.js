@@ -236,11 +236,12 @@ function render() {
 // choose(deckId): called when a deck is chosen, '' for all words; with
 //           tickboxes, choose(ids) with the IDs ticked, [] for all words
 //
-// show(decks, chosenId, script, first): `first`, if given, is an entry before
-// the decks, { id, label, note, script, title, heading } (in Learn, the forms
-// in the other script, otherScript.js; in Review, the cards there): the
-// panel then has its `title`, and the decks a heading of their own
-// (`heading`, or "New words from"). `chosenId` a list of IDs (Review) has
+// show(decks, chosenId, script, entries): `entries`, if any, come before the
+// decks, each { id, label, note, script, title, heading } (in Learn, the forms
+// in the other script, formsLesson.js, and grammar, grammarChoice.js; in
+// Review, the cards in the other script): the panel then has the first one's
+// `title`, and the decks a heading of their own (its `heading`, or "New words
+// from"). `chosenId` a list of IDs (Review) has
 // the panel show tickboxes; the buttons then say "3 decks" where more than
 // one is ticked, or "简体字 cards + 2 decks".
 // notes(), if given: a Map of a note for each row by its ID ("12 due",
@@ -256,27 +257,28 @@ export function createDeckChooser({ buttons, choose, notes = () => null }) {
   let script = 'traditional';
   let title = '';
 
-  function show(decks, chosenId, scriptNow, first = null) {
+  function show(decks, chosenId, scriptNow, entries = []) {
+    const first = entries[0];
     chosen = chosenId;
     script = scriptNow;
     title = first?.title ?? t(Array.isArray(chosenId) ? 'review.reviewDecksTitle' : 'review.chooseDeckTitle');
-    const entry = first && {
-      id: first.id,
-      label: first.label,
+    const entryRows = entries.map((entry) => ({
+      id: entry.id,
+      label: entry.label,
       depth: 0,
       parentId: null,
-      path: first.label,
-      note: first.note,
-      script: first.script,
-    };
+      path: entry.label,
+      note: entry.note,
+      script: entry.script,
+    }));
     const allWords = { id: '', label: t('review.allWords'), depth: 0, parentId: null, path: t('review.allWords') };
     const heading = first && (first.heading ?? t('learnForms.newWordsFrom'));
     // With tickboxes "All words" is first, as ticking it unticks the rest
     // (the owner, 2026-11-10), and the heading goes on the first deck.
-    // Otherwise the entry is first, and the heading on "All words".
+    // Otherwise the entries are first, and the heading on "All words".
     rows = Array.isArray(chosenId)
-      ? [allWords, ...(entry ? [entry] : [])]
-      : [...(entry ? [entry] : []), { ...allWords, ...(heading && { heading }) }];
+      ? [allWords, ...entryRows]
+      : [...entryRows, { ...allWords, ...(heading && { heading }) }];
     let headingLeft = Array.isArray(chosenId) ? heading : null;
     // The deck each row is inside is the last row one level up, since the
     // tree lists every deck straight after the one it is inside.

@@ -144,11 +144,13 @@ describe('grammar patterns', { concurrency: false }, () => {
 
   // The words of HSK 1 learned but the last three, in its deck, and a goal
   // of one a day. Review is on the other deck, which has nothing learned.
-  async function learnHsk1() {
+  // waiting: how many are left; today: one of those learned was learned today,
+  // the goal reached, and the pop-up about grammar not seen yet.
+  async function learnHsk1({ waiting = 3, today = false } = {}) {
     const rows = fs.readFileSync('data/wordlists/hsk/hsk-2025.tsv', 'utf8').split('\n').map((line) => line.split('\t')).filter((row) => row[0] === '1');
     const words = rows.map(([, simplified, traditional, pinyin], index) => ({
       id: `${traditional}|${pinyin}`, traditional, simplified, pinyin, definition: 'meaning', order: index, addedAt: 1, decks: ['hsk-2025/1'],
-      ...(index < rows.length - 3 && { learnedAt: Date.now() - 5 * DAY }),
+      ...(index < rows.length - waiting && { learnedAt: Date.now() - (today && index === 0 ? 0 : 5 * DAY) }),
     }));
     await page.evaluate(`new Promise((resolve, reject) => {
       const request = indexedDB.open('hanzi-trainer');
@@ -159,6 +161,7 @@ describe('grammar patterns', { concurrency: false }, () => {
         saving.objectStore('settings').put({ key: 'studyDeck', value: 'hsk-2025/1' });
         saving.objectStore('settings').put({ key: 'reviewDecks', value: ['chinese'] });
         saving.objectStore('settings').put({ key: 'newWordsPerDay', value: 1 });
+        if (${today}) saving.objectStore('settings').delete('grammarIntroduced');
         saving.oncomplete = () => { request.result.close(); resolve(); };
         saving.onabort = saving.onerror = () => reject(saving.error);
       };
@@ -296,5 +299,102 @@ describe('grammar patterns', { concurrency: false }, () => {
     await waitUntil(page, `document.getElementById('grammar-dialog').open`, 'the list');
     assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('#grammar-body .grammar-level')].map((fold) => fold.open)`), [true, false, false]);
     await tap(page, 'grammar-close');
+  });
+
+  const patternWords = async () => (await stored(page, 'words')).filter((word) => word.pattern);
+  const pageUp = `document.querySelector('#card-face.grammar .pattern-skip')`;
+  // Opens Learn's deck chooser and takes "Grammar". Returns its note.
+  async function chooseGrammar() {
+    await tap(page, 'deck-choice-button');
+    const note = await page.evaluate(`document.querySelector('#deck-choice-list input[value="#grammar"]').closest('label').querySelector('.deck-choice-note').textContent`);
+    await click('#deck-choice-list input[value="#grammar"]');
+    return note;
+  }
+
+  it('can be learned from its page, whatever the level and the one a day', async () => {
+    await tap(page, 'review-tab');
+    await tap(page, 'grammar-button');
+    await waitUntil(page, `${SHOWN} === 'list'`, 'the list');
+    await click('#grammar-body .grammar-level:last-child summary');
+    await click('#grammar-body .grammar-level:last-child .pattern-row');
+    await waitUntil(page, `${SHOWN} === 'ba'`, "把's page");
+    await tap(page, 'grammar-learn');
+    await waitUntil(page, pageUp, 'its lesson');
+    assert.equal(await page.evaluate(`document.getElementById('grammar-dialog').open`), false);
+    await press('#grade-row', 'Try it');
+    for (const next of ['Next', 'Next', 'Done']) {
+      await answer(true);
+      await press('#grade-row', next);
+    }
+    await waitUntil(page, `/learned/.test(document.querySelector('#done-message .done-heading')?.textContent)`, 'the end');
+    assert.ok((await patternWords()).some((word) => word.pattern === 'ba' && word.learnedAt));
+    assert.ok(await isShown(page, 'review-now-button'));
+    // Nothing else fits: said, and learned patterns are not offered again.
+    assert.equal(await isShown(page, 'learn-next-button'), false);
+    assert.match(await textOf(page, 'done-message'), /No new pattern fits/);
+    await tap(page, 'grammar-button');
+    await waitUntil(page, `${SHOWN} === 'list'`, 'the list');
+    await click('#grammar-body .grammar-level:last-child .pattern-row');
+    await waitUntil(page, `${SHOWN} === 'ba'`, "把's page");
+    assert.equal(await isShown(page, 'grammar-learn'), false);
+    await tap(page, 'grammar-close');
+  });
+
+  it('is in the deck chooser of Learn also when no pattern fits', async () => {
+    await page.evaluate(`document.getElementById('learn-tab').click()`);
+    await waitUntil(page, `document.querySelector('main').classList.contains('learn-summary')`, "today's patterns");
+    assert.equal(await chooseGrammar(), 'none ready yet');
+    await waitUntil(page, `!document.getElementById('grammar-list-button').hidden`, 'nothing fits');
+    await tap(page, 'grammar-list-button');
+    await waitUntil(page, `${SHOWN} === 'list' && document.getElementById('grammar-dialog').open`, 'the list');
+    await tap(page, 'grammar-close');
+  });
+
+  it("explains itself as Learn opens, also with the day's goal reached", async () => {
+    await learnHsk1({ today: true });
+    await page.evaluate(`document.getElementById('learn-tab').click()`);
+    await waitUntil(page, `document.getElementById('grammar-intro-dialog').open`, 'the pop-up');
+    assert.match(await textOf(page, 'done-message'), /goal reached/);
+    await tap(page, 'grammar-intro-start');
+    await waitUntil(page, pageUp, 'the first page');
+    await click('#card-face .pattern-skip');
+    await waitUntil(page, `document.querySelector('main').classList.contains('learn-summary')`, 'the summary again');
+    assert.equal((await patternWords()).length, 3);
+  });
+
+  it('is learned one pattern after another when chosen, and a deck brings the words back', async () => {
+    assert.equal(await chooseGrammar(), 'new page ready');
+    for (const count of [4, 5]) {
+      await waitUntil(page, pageUp, 'a page');
+      await click('#card-face .pattern-skip');
+      await waitUntil(page, `!document.getElementById('done-panel').hidden`, 'the end');
+      assert.equal((await patternWords()).length, count);
+      assert.equal(await textOf(page, 'learn-next-button'), 'Learn another pattern');
+      await tap(page, 'learn-next-button');
+    }
+    await waitUntil(page, pageUp, 'a third page');
+    await tap(page, 'deck-tag');
+    await click('#deck-choice-list input[value="hsk-2025/1"]');
+    await waitUntil(page, `document.querySelector('main').classList.contains('learn-summary')`, "the day's words");
+    assert.equal((await patternWords()).length, 5, 'the page left was not saved');
+  });
+
+  it('brings Learn into the menu with no word waiting', async () => {
+    await learnHsk1({ waiting: 0, today: true });
+    await tap(page, 'review-tab');
+    // (The texts are fetched just after the start.)
+    for (let tries = 0; tries < 50; tries += 1) {
+      await tap(page, 'menu-button');
+      if (await isShown(page, 'learn-tab')) {
+        break;
+      }
+      await page.evaluate(`document.getElementById('side-menu').close()`);
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    assert.equal(await textOf(page, 'learn-waiting'), 'new grammar');
+    await tap(page, 'learn-tab');
+    await waitUntil(page, pageUp, 'a page');
+    await waitUntil(page, `document.getElementById('grammar-intro-dialog').open`, 'the pop-up over it');
+    await tap(page, 'grammar-intro-start');
   });
 });

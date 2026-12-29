@@ -339,6 +339,11 @@ const wordsPanel = createWordsPanel(
   (characters) => practiceCharacters(characters),
   // Quiet: nothing on the screen behind the list changes with it.
   (levels) => settings.change('grammarLevels', levels, { quiet: true }),
+  // "Learn this pattern" on a grammar pattern's page.
+  (pattern) => {
+    grammarNext = { pattern };
+    setMode('learn');
+  },
 );
 
 // Free practice: any kind of card for what is in the text box. Nothing is
@@ -393,6 +398,10 @@ let learnFormsNext = false;
 // Weak characters for Review to practice first, while Review is being
 // opened for them (practiceCharacters), for setMode to pass on.
 let charactersNext = null;
+
+// What Learn is opened on in grammar (activate in review.js: { pattern } or
+// { grammarIfNoWords }), for setMode to pass on.
+let grammarNext = null;
 
 function setMode(newMode, { keepPlace = false } = {}) {
   mode = newMode;
@@ -449,7 +458,9 @@ function setMode(newMode, { keepPlace = false } = {}) {
     learnFormsNext = false;
     const characters = charactersNext;
     charactersNext = null;
-    return review.activate(mode, { word: repeatedWord, forms, characters });
+    const onGrammar = grammarNext;
+    grammarNext = null;
+    return review.activate(mode, { word: repeatedWord, forms, characters, ...onGrammar });
   }
   // Stops any card being shown and brings the study area back for writing.
   review.deactivate();
@@ -478,15 +489,19 @@ function setMode(newMode, { keepPlace = false } = {}) {
 // deck chosen in Review (the owner, 2026-10-16: on a day with cards due,
 // Learn was three taps away through Decks; learning still goes with a deck).
 const sideMenu = byId('side-menu');
+let grammarInMenu = false;
 function openMenu() {
   const waiting = review ? review.waitingToLearn() : 0;
   // Words waiting to have their forms in the other script learned are
   // learned in Learn too (docs/cards.md, "Reading the other script").
   const forms = otherScriptForms.waiting().length;
-  byId('learn-tab').hidden = waiting === 0 && forms === 0 && mode !== 'learn';
+  // With neither, Learn is there for a grammar pattern that fits.
+  grammarInMenu = Boolean(review) && waiting === 0 && forms === 0 && review.grammarReady();
+  byId('learn-tab').hidden = waiting === 0 && forms === 0 && !grammarInMenu && mode !== 'learn';
   byId('learn-waiting').textContent = [
     ...(waiting > 0 ? [t('menu.waiting', { count: waiting })] : []),
     ...(forms > 0 ? [t('menu.formsWaiting', { count: forms })] : []),
+    ...(grammarInMenu ? [t('menu.grammarReady')] : []),
   ].join(' · ');
   sideMenu.showModal();
 }
@@ -497,7 +512,10 @@ byId('menu-button').addEventListener('click', () => {
     openMenu();
   }
 });
-byId('learn-tab').addEventListener('click', () => setMode('learn'));
+byId('learn-tab').addEventListener('click', () => {
+  grammarNext = grammarInMenu ? { grammarIfNoWords: true } : null;
+  setMode('learn');
+});
 // A tap on the dimmed page beside the panel lands on the dialog itself.
 sideMenu.addEventListener('click', (event) => {
   if (event.target === sideMenu || event.target.closest('button')) {
@@ -1341,6 +1359,7 @@ async function startUp() {
     {
       pageOf: (pattern) => wordsPanel.grammarPage().pageOf(pattern),
       open: (pattern) => wordsPanel.grammarPage().openPattern(pattern),
+      openList: () => wordsPanel.openGrammar(),
       openSetting: () => grammarSetting.open(),
     },
   );
@@ -1616,6 +1635,9 @@ async function startUp() {
 
   // Review, unless another tab was tapped in the meantime.
   await setMode(mode);
+
+  // Not waited for: the menu says when a grammar pattern can be learned.
+  review.loadGrammar();
 
   // Last, and not waited for: saving the app for offline use in the background.
   setUpOffline({

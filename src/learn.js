@@ -337,7 +337,7 @@ export function createLearn(
       message: parts,
       summary: true,
       buttons: {
-        reviewNow: true,
+        reviewNow: t('review.reviewNow'),
         learnNext: waiting > 0 && { text: t('review.learnMore', { count: moreToLearn(waiting) }), main: false },
         // "Add words" when none is left, beside the main button.
         ...(waiting === 0 && addingButtons(false)),
@@ -552,6 +552,20 @@ export function createLearn(
       startNextWord();
     },
     repeat: startRepeat,
+
+    // A grammar pattern now, before the words left (the pop-up about grammar,
+    // grammarLesson.js): the word on screen waits for its turn again.
+    patternNow(pattern) {
+      if (!batch) {
+        return;
+      }
+      stopwatch.stop();
+      card.stopFlows();
+      lesson.end();
+      setAtEnd(false);
+      batch = { ...batch, size: Math.max(batch.size, batch.ids.length + 1), pattern, patternAt: 0 };
+      startNextWord();
+    },
 
     // The sitting's grammar pattern is learned (grammarLesson.js).
     patternDone(word) {

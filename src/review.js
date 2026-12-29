@@ -64,6 +64,7 @@ import { createLearn } from './learn.js';
 import { t, formatDateTime } from './text.js';
 import { answerTip, formsContext } from './formsFlow.js';
 import { createFormsLesson, FORMS_CHOICE } from './formsLesson.js';
+import { createGrammarChoice, GRAMMAR_CHOICE } from './grammarChoice.js';
 import { createPracticeRound } from './practiceRound.js';
 import { nextInReview } from './nextScreen.js';
 import { createStudyScreen, endHeading, endLine } from './studyScreen.js';
@@ -135,7 +136,7 @@ const RECHECK_MS = 15 * 1000;
 // measureLineFor(word, script): a promise for the line of the word's
 //   measure words, or null (wordPage.js), under the meaning of a meaning
 //   card's answer and a new word's first look
-// grammar: { pageOf(pattern), open(pattern), openSetting() }: a grammar
+// grammar: { pageOf(pattern), open(pattern), openList(), openSetting() }: a grammar
 //   pattern's page (grammarPage.js), and the setting for them in Learn
 //
 // Returns { activate, deactivate, practice, refresh, ... }.
@@ -591,6 +592,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       reviewNow: reviewNowButton,
       learnNext: learnNextButton,
       learnForms: learnFormsButton,
+      grammarList: document.getElementById('grammar-list-button'),
       practiceRound: document.getElementById('practice-round-button'),
       practiceAll: document.getElementById('practice-all-button'),
       startLevel: startLevelButton,
@@ -851,7 +853,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     round.keepOnly(present);
     const goneLearned = learn.keepOnly(present);
     // Learn's summary of today's words (no card up).
-    if (active && !current && mode === 'learn' && !formsLesson.isChosen() && goneLearned > 0 && screen.isSummary()) {
+    if (active && !current && mode === 'learn' && !formsLesson.isChosen() && !grammarChoice.isChosen() && goneLearned > 0 && screen.isSummary()) {
       learn.showWithout(goneLearned);
       return;
     }
@@ -1650,8 +1652,30 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     clearFace: clearForGrammar,
     showStrip: () => learn.showStrip(),
     isLast: () => learn.isLastWord(),
-    onDone: (word) => learn.patternDone(word),
+    onDone: (word) => (grammarChoice.isChosen() ? grammarChoice.done(word) : learn.patternDone(word)),
+    isLearning: () => active && mode === 'learn' && !formsLesson.isChosen(),
+    showFirst() {
+      const pattern = grammarLesson.ready(learnDeckWords());
+      if (pattern && active && mode === 'learn') {
+        learn.patternNow(pattern);
+      }
+    },
   });
+
+  // "Grammar" in Learn's deck chooser (grammarChoice.js).
+  const grammarChoice = createGrammarChoice(elements, {
+    settings,
+    lesson: grammarLesson,
+    words: learnDeckWords,
+    isOpen: () => active && mode === 'learn',
+    showEnd: (what) => learn.showEnd(what),
+    setAtEnd(on) {
+      atEnd = on;
+    },
+    goOn: showNext,
+    noteStreak,
+  });
+  document.getElementById('grammar-list-button').addEventListener('click', () => grammar.openList());
 
   // The card's place for grammar: as tall as what is in it, the lines above
   // it for a word's meaning and reading put away (style.css).
@@ -1726,6 +1750,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     }
     if (mode === 'learn' && formsLesson.isChosen()) {
       formsLesson.more();
+    } else if (mode === 'learn' && grammarChoice.isChosen()) {
+      grammarChoice.more();
     } else if (mode === 'learn') {
       learn.more();
     } else if (mode === 'lesson') {
@@ -1781,6 +1807,13 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     return ids ? data.words().filter((word) => isInDecks(word, ids)) : data.words();
   }
 
+  // The words of the deck chosen in Learn, whatever is on screen: grammar
+  // follows its level.
+  function learnDeckWords() {
+    const ids = studyDeck() && deckWithInside(data.decks(), studyDeck().id);
+    return ids ? data.words().filter((word) => isInDecks(word, ids)) : data.words();
+  }
+
   // The goal for new words a day: the deck's own, or the one in Settings
   // (also with several decks ticked in Review).
   function goalForToday() {
@@ -1792,31 +1825,41 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // In Learn, the forms in the other script come first while there are some
   // (formsEntry); while they are learned the deck's picture in the corner is
   // the other script's first character, 简 or 繁 (the owner, 2026-11-09).
+  // Then grammar (grammarChoice.js), with 文 (as in 文法) in the corner.
   // In Review, the cards in the other script come first in the same way
   // (otherCardsEntry), and the decks are ticked, as many as wanted: the
   // chooser is handed a list.
   function showDeckChoice() {
-    const entry = (mode === 'learn' ? formsLesson.chooserEntry() : null) ?? otherCardsEntry();
-    otherOffered = entry?.id === OTHER_CARDS_CHOICE;
+    const otherCards = otherCardsEntry();
+    const formsEntry = mode === 'learn' ? formsLesson.chooserEntry() : null;
+    const grammarEntry = mode === 'learn' ? grammarChoice.chooserEntry() : null;
+    const entries = [formsEntry, grammarEntry, otherCards].filter(Boolean);
+    otherOffered = otherCards !== null;
     const chosen =
       mode === 'review'
         ? settings.reviewDecks.filter((id) =>
             id === OTHER_CARDS_CHOICE ? otherOffered : data.decks().some((deck) => deck.id === id),
           )
-        : formsLesson.isChosen() && entry
+        : formsLesson.isChosen() && formsEntry
           ? FORMS_CHOICE
-          : studyDeck()
-            ? settings.studyDeck
-            : '';
-    deckChooser.show(data.decks(), chosen, settings.script, entry);
-    deckButton.hidden = data.decks().length < 2 && !entry;
-    deckTag.hidden = data.decks().length < 2 && !entry;
+          : grammarChoice.isChosen() && grammarEntry
+            ? GRAMMAR_CHOICE
+            : studyDeck()
+              ? settings.studyDeck
+              : '';
+    deckChooser.show(data.decks(), chosen, settings.script, entries);
+    // With one deck, grammar alone brings the chooser only once a pattern can
+    // be learned: someone new has nothing to choose yet.
+    const choice = data.decks().length >= 2 || entries.some((entry) => entry !== grammarEntry) || (grammarEntry !== null && grammarChoice.isWaiting());
+    deckButton.hidden = !choice;
+    deckTag.hidden = !choice;
     // (Empty otherwise, or it would be read as part of the deck's name.)
     const han = deckTag.querySelector('.deck-tag-han');
     const onForms = chosen === FORMS_CHOICE;
-    han.textContent = !onForms ? '' : otherScriptName() === 'simplified' ? '简' : '繁';
-    han.lang = langFor(otherScriptName());
-    deckTag.classList.toggle('forms', onForms);
+    const onGrammar = chosen === GRAMMAR_CHOICE;
+    han.textContent = onGrammar ? '文' : !onForms ? '' : otherScriptName() === 'simplified' ? '简' : '繁';
+    han.lang = langFor(onGrammar ? settings.script : otherScriptName());
+    deckTag.classList.toggle('forms', onForms || onGrammar);
   }
 
   // Saving the setting has the next card worked out afresh (see refresh).
@@ -1835,17 +1878,19 @@ export function createReview(elements, flows, settings, editWord, showWord, note
         settings.change('reviewDecks', deckId);
         return;
       }
-      // The forms are no deck: chosen, Learn shows them; the deck studied
-      // stays as it was.
-      if (deckId === FORMS_CHOICE) {
-        formsLesson.choose(true);
+      // The forms and grammar are no deck: chosen, Learn shows them; the
+      // deck studied stays as it was.
+      if (deckId === FORMS_CHOICE || deckId === GRAMMAR_CHOICE) {
+        formsLesson.choose(deckId === FORMS_CHOICE);
+        grammarChoice.choose(deckId === GRAMMAR_CHOICE);
         lesson.end();
         showDeckChoice();
         showNext();
         return;
       }
-      if (formsLesson.isChosen()) {
+      if (formsLesson.isChosen() || grammarChoice.isChosen()) {
         formsLesson.choose(false);
+        grammarChoice.choose(false);
         if (deckId === settings.studyDeck) {
           showDeckChoice();
           showNext();
@@ -1862,7 +1907,11 @@ export function createReview(elements, flows, settings, editWord, showWord, note
   // cards due now, new ones included, as for that entry, of the words of
   // each deck and the decks inside it, or of all words. Worked out as the
   // panel opens, not at every card.
+  // In Learn, whether a grammar pattern is ready.
   function dueNotes() {
+    if (mode === 'learn') {
+      return new Map([[GRAMMAR_CHOICE, grammarChoice.note()]]);
+    }
     if (mode !== 'review') {
       return null;
     }
@@ -2198,6 +2247,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     if (mode === 'learn') {
       if (formsLesson.isChosen()) {
         formsLesson.show();
+      } else if (grammarChoice.isChosen()) {
+        grammarChoice.show();
       } else {
         learn.show();
       }
@@ -2412,11 +2463,15 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     // [{ word, type: 'writing', card: null, cue }] (the Words tab's
     // "Characters you miss in several words", weakChars.js; the owner,
     // 2026-12-10): a practice round of their own, nothing saved, then Review
-    async activate(newMode = 'review', { word = null, forms: onForms = false, characters = null } = {}) {
+    //
+    // pattern: in Learn, the grammar pattern to learn ("Learn this pattern" on
+    // its page); grammarIfNoWords: grammar if no word is waiting (the menu)
+    async activate(newMode = 'review', { word = null, forms: onForms = false, characters = null, pattern = null, grammarIfNoWords = false } = {}) {
       activations += 1;
       active = true;
       mode = newMode;
       formsLesson.choose(mode === 'learn' && onForms);
+      grammarChoice.choose(mode === 'learn' && pattern !== null, pattern);
       // The style sheet centers the kind of card in Learn (main.learning),
       // and in a lesson repeated, which looks the same.
       page.classList.toggle('learning', mode === 'learn' || mode === 'lesson');
@@ -2439,6 +2494,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
         await data.settled();
         if (mode === 'learn') {
           await grammarLesson.load();
+          if (grammarIfNoWords && learn.waiting() === 0) {
+            grammarChoice.choose(true);
+          }
         }
       } finally {
         opening -= 1;
@@ -2461,6 +2519,9 @@ export function createReview(elements, flows, settings, editWord, showWord, note
           });
         }
       }
+      if (mode === 'learn' && !formsLesson.isChosen() && !grammarChoice.isChosen()) {
+        grammarLesson.introduceIfReady(learnDeckWords());
+      }
       return shown;
     },
 
@@ -2473,6 +2534,11 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     waitingToLearn() {
       return learn.waiting();
     },
+
+    // Whether a grammar pattern can be learned now (the menu has Learn for it
+    // with no word waiting). False until the texts are there (loadGrammar).
+    grammarReady: () => grammarLesson.ready(learnDeckWords()) !== null,
+    loadGrammar: () => grammarLesson.load(),
 
     // Leaves the page ready for Free practice, which uses the writing parts.
     deactivate() {
@@ -2490,6 +2556,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       clearTimeout(recheckTimer);
       stopFlows();
       formsLesson.choose(false);
+      grammarChoice.choose(false);
       learn.hidePill();
       lesson.end();
       grammarLesson.end();
@@ -2508,6 +2575,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       if (settings.otherScript === 'off' && formsLesson.isChosen()) {
         formsLesson.choose(false);
       }
+      grammarChoice.leaveIfOff();
+      grammarLesson.load(); // not waited for (grammar may just be on)
       ensureForms();
       showDeckChoice(); // the deck studied may have been chosen elsewhere
       return showNext();

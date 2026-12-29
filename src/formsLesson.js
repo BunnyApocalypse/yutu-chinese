@@ -171,7 +171,7 @@ export function createFormsLesson(
       message: [heading, list, endLine(t('review.summaryCards'), 'done-next')],
       summary: true,
       buttons: {
-        reviewNow: true,
+        reviewNow: t('review.reviewNow'),
         learnNext: waiting > 0 && { text: t('learnForms.learnMore', { count: Math.min(FORMS_PER_SITTING, waiting) }), main: false },
       },
     });

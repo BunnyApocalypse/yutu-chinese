@@ -260,6 +260,9 @@
              in the other script learned: "Learn 简体字 forms · 12" (review.js,
              offerForms; main.js opens Learn on them). -->
         <button id="learn-forms-button" type="button" hidden></button>
+        <!-- In Learn on grammar, with no pattern that fits yet: the list of
+             them all (grammarChoice.js). -->
+        <button id="grammar-list-button" type="button" hidden data-t="grammar.seeAll"></button>
         <!-- At the end of Review: today's cards again, as practice; at the
              end of that, all cards; and back to Review (review.js, "Practice
              at the end of Review"). -->
@@ -1035,7 +1038,8 @@
            app on this device (syncInvite.js; the owner, 2026-11-09). One
            part shown at a time: the invitation, the new code, a code from
            another device, sync on. -->
-      <!-- Once, over the first grammar page in Learn (grammarLesson.js). -->
+      <!-- Once, as Learn opens when a grammar pattern fits, or over the first
+           page (grammarLesson.js). -->
       <dialog id="grammar-intro-dialog" class="settings-panel grammar-intro" aria-labelledby="grammar-intro-title">
         <h2 id="grammar-intro-title" data-t="grammar.introTitle"></h2>
         <p data-t="grammar.introWhat"></p>
@@ -1231,6 +1235,7 @@
         <div class="buttons">
           <button id="grammar-back" class="small with-arrow" type="button" hidden><svg class="back-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19" /></svg><span data-t="page.back"></span></button>
           <button id="grammar-practice" class="small primary" type="button" hidden data-t="grammar.practice"></button>
+          <button id="grammar-learn" class="small primary" type="button" hidden data-t="grammar.learnThis"></button>
         </div>
         <button id="grammar-close" class="dialog-close" type="button" data-t-aria-label="common.close" data-t-title="common.close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18" /></svg></button>
       </dialog>

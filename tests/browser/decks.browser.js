@@ -231,7 +231,8 @@ describe('decks', { concurrency: false }, () => {
     // The button names the deck by its own name; while a card is up it is put
     // away, and in Learn on a phone a picture of a deck beside the corner's
     // button opens the same panel. The panel lists the decks as a tree that
-    // folds, opened along the branch of the deck chosen.
+    // folds, opened along the branch of the deck chosen; before them, grammar
+    // (docs/grammar.md).
     assert.equal(await textOf(page, 'deck-choice-button'), 'Chapter 1');
     const displayed = (selector) => page.evaluate(`document.querySelector('${selector}').getBoundingClientRect().width > 0`);
     assert.equal(await displayed('#deck-choice-button'), false);
@@ -240,11 +241,11 @@ describe('decks', { concurrency: false }, () => {
     await tap(page, 'deck-tag');
     const listed = `[...document.querySelectorAll('#deck-choice-list .deck-choice')].map((row) => row.textContent)`;
     const textbookFold = `document.querySelector('#deck-choice-list .deck-fold')`;
-    assert.deepEqual(await page.evaluate(listed), ['All words', 'Chinese 中文', 'Textbook', 'Chapter 1', 'Animals']);
+    assert.deepEqual(await page.evaluate(listed), ['Grammarnone ready yet', 'All words', 'Chinese 中文', 'Textbook', 'Chapter 1', 'Animals']);
     assert.equal(await page.evaluate(`document.querySelector('#deck-choice-list input:checked').parentElement.textContent`), 'Chapter 1');
     assert.equal(await page.evaluate(`${textbookFold}.getAttribute('aria-expanded')`), 'true');
     await page.evaluate(`${textbookFold}.click()`);
-    assert.deepEqual(await page.evaluate(listed), ['All words', 'Chinese 中文', 'Textbook', 'Animals']);
+    assert.deepEqual(await page.evaluate(listed), ['Grammarnone ready yet', 'All words', 'Chinese 中文', 'Textbook', 'Animals']);
     await tap(page, 'deck-choice-close');
     // All words: the first one added comes first, toward the goal in Settings.
     await studyDeck(page, '');

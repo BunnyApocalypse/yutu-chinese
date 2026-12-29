@@ -157,10 +157,11 @@ const NEW_CHARACTERS = { level: 2, own: 1 };
 // remembered (its card has left the first, short steps).
 //
 // allWords: every word there is; words: those of the deck studied
-export function nextPattern(patterns, { allWords, words, cards, now }) {
+// oneADay: false for the learner who asks for more (grammarChoice.js)
+export function nextPattern(patterns, { allWords, words, cards, now, oneADay = true }) {
   const dayStart = startOfStudyDay(now);
   const met = new Map(allWords.filter(isPatternCard).map((word) => [word.pattern, word]));
-  if ([...met.values()].some((word) => word.learnedAt >= dayStart)) {
+  if (oneADay && [...met.values()].some((word) => word.learnedAt >= dayStart)) {
     return null;
   }
   const known = knownFrom(allWords, cards);
