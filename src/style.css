@@ -1358,6 +1358,12 @@ main.focused #prompt-meaning:not(.with-sentence) {
   margin: var(--space-medium) auto 0;
 }
 
+/* The Words tab with no words: only the search and the ways to start
+   (showNoWords in wordsPanel.js). */
+.words-panel.no-words > :is(.list-tools, .list-heading) {
+  display: none;
+}
+
 #done-message {
   margin-bottom: var(--space-large);
 }

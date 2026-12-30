@@ -1136,6 +1136,7 @@ export default {
   'words.noneReadTraditional': 'None yet. In Learn, the first choice above the decks teaches their traditional forms.',
   'words.noneOfYoursMatch': 'None of your words match.',
   'words.noneMatch': 'No words match.',
+  'words.searchDictionary': 'Search the dictionary',
   'words.inDeck': 'in {deck}',
   'words.waiting': 'waiting',
   'words.sentence': 'sentence',

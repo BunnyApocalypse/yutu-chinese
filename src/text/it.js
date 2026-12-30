@@ -1087,6 +1087,7 @@ export default {
   'words.noneReadTraditional': 'Ancora nessuna. In Impara, la prima scelta sopra i mazzi insegna le loro forme tradizionali.',
   'words.noneOfYoursMatch': 'Nessuna delle tue parole corrisponde.',
   'words.noneMatch': 'Nessuna parola corrisponde.',
+  'words.searchDictionary': 'Cerca nel dizionario',
   'words.inDeck': 'in {deck}',
   'words.waiting': 'in attesa',
   'words.sentence': 'frase',

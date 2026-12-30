@@ -577,11 +577,13 @@ byId('learn-forms-button').addEventListener('click', () => {
 // At the end of today's words in Learn: on to Review, where their cards now are.
 byId('review-now-button').addEventListener('click', () => setMode('review'));
 // Review or Learn with no words (or none left to learn): words are added in Decks.
-byId('add-words-button').addEventListener('click', () => setMode('decks'));
+// (The same three buttons are on the Words tab with no words, wordsPanel.js.)
+const onEither = (ids, act) => ids.forEach((id) => byId(id).addEventListener('click', act));
+onEither(['add-words-button', 'words-add-button'], () => setMode('decks'));
 // With no words at all, Review and Learn offer a ready-made level to start
 // with (addingButtons in review.js; roadmap item 2, the owner, 2026-10-19): it
 // is added as the introduction adds one, and Learn opens on its first word.
-byId('start-level-button').addEventListener('click', async (event) => {
+onEither(['start-level-button', 'words-start-level-button'], async (event) => {
   const button = event.currentTarget;
   const { listId, level } = startingLevel(settings);
   button.disabled = true;
@@ -599,7 +601,7 @@ byId('start-level-button').addEventListener('click', async (event) => {
   }
 });
 // "Choose another level": the Decks tab's ready-made levels.
-byId('other-level-button').addEventListener('click', async () => {
+onEither(['other-level-button', 'words-other-level-button'], async () => {
   await setMode('decks');
   byId('ready-decks-button').click();
 });

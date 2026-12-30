@@ -615,6 +615,15 @@
           <p id="leech-tamed-line" class="note" hidden></p>
           <p id="word-list-note" class="note"></p>
           <ul id="word-list" class="word-list"></ul>
+          <!-- On the Words tab with no words at all, in place of the rows
+               above but the search: the same three ways to start as in
+               Review (showNoWords in wordsPanel.js, main.js). -->
+          <div id="words-empty" class="done-panel" hidden>
+            <p data-t="review.noWordsYet"></p>
+            <button id="words-start-level-button" class="primary" type="button"></button>
+            <button id="words-add-button" type="button" data-t="review.addMyOwnWords"></button>
+            <button id="words-other-level-button" class="link-button" type="button" data-t="review.otherLevelButton"></button>
+          </div>
           <!-- On the Words tab, while searching: the dictionary's words that
                are not among yours, by characters, pinyin or English; a tap
                opens the word's page, where it can be added (wordsPanel.js). -->

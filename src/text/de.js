@@ -1090,6 +1090,7 @@ export default {
     'Noch keine. Unter „Lernen“ bringt dir die erste Option über den Stapeln ihre traditionellen Zeichen bei.',
   'words.noneOfYoursMatch': 'Keines deiner Wörter passt.',
   'words.noneMatch': 'Keine Wörter passen.',
+  'words.searchDictionary': 'Im Wörterbuch suchen',
   'words.inDeck': 'in {deck}',
   'words.waiting': 'wartet',
   'words.sentence': 'Satz',

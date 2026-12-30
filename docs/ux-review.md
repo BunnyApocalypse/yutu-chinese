@@ -22,5 +22,5 @@ The owner asked on 2026-10-16 for a picture of every screen at several sizes in 
 Every screen again, with 17 findings (the git-ignored `local/ux-review-2026-12-29/report.html`). The owner chose from pictures of the first five:
 
 - **Built:** the red button and Enter canceling, asking before a changed word is lost, the introduction's button (`docs/interface.md`), and how many cards are left (`docs/cards.md`).
-- **Not decided:** the Words tab with no words yet, which shows filters with nothing to filter; pictures `local/drafts/ux-fixes/3-words-empty.png` (A keeps the dictionary's search box, B leaves it out).
+- **Built after them:** the Words tab with no words yet, A of the two drafts (`docs/words.md`).
 - **Not yet discussed:** the twelve others.

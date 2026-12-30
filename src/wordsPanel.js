@@ -14,6 +14,7 @@ import {
   isInDecks,
   withDeck,
   DEFAULT_DECK,
+  startingLevel,
 } from './decks.js';
 import { createDecksPanel, fillDeckSelect } from './decksPanel.js';
 import { deckButtonFor } from './deckChooser.js';
@@ -765,7 +766,30 @@ export function createWordsPanel(data, history, getSettings, studyDeck, practice
 
   // ---- The list of words ----
 
+  // The Words tab with no words at all: nothing to filter, so only the
+  // search, which finds words in the dictionary, and three ways to start
+  // (the owner, 2026-12-30). While something is searched, the dictionary's
+  // words take the buttons' place. Returns whether there are none.
+  function showNoWords() {
+    const none = view === 'words' && data.words().length === 0;
+    if (none) {
+      // The last word may have been removed with these in use, and their
+      // controls are now out of sight.
+      filterSelect.value = '';
+      cardsPanel.stopSelecting();
+    }
+    byId('words-part').classList.toggle('no-words', none);
+    searchInput.placeholder = t(none ? 'words.searchDictionary' : 'decks.searchCharactersPinyinOr');
+    searchInput.setAttribute('aria-label', t(none ? 'words.searchDictionary' : 'decks.searchWords'));
+    byId('words-empty').hidden = !none || searchInput.value.trim() !== '';
+    if (none) {
+      byId('words-start-level-button').textContent = t('review.startWith', { name: startingLevel(getSettings()).name });
+    }
+    return none;
+  }
+
   function renderList() {
+    const noWords = showNoWords();
     // On a deck's page: its words and those of the decks inside it. On the
     // front page: all words.
     const deck = listDeck();
@@ -841,7 +865,9 @@ export function createWordsPanel(data, history, getSettings, studyDeck, practice
         t('words.tamedMeans', { days: TAMED_AFTER_DAYS });
     }
     showWeakChars(onlyLeeches && !leechesWaiting && searchInput.value.trim() === '');
-    listNote.textContent = leechesWaiting
+    listNote.textContent = noWords
+      ? ''
+      : leechesWaiting
       ? t('main.loading')
       : matching.length > MAX_ROWS
         ? t('words.showingFirst', { shown: MAX_ROWS, count: matching.length })
@@ -1019,7 +1045,8 @@ export function createWordsPanel(data, history, getSettings, studyDeck, practice
   }
 
   function showDictionaryRows() {
-    dictionaryNote.textContent = dictionaryFound.length === 0 ? t('words.noOtherWords') : '';
+    dictionaryNote.textContent =
+      dictionaryFound.length > 0 ? '' : t(data.words().length === 0 ? 'words.noneMatch' : 'words.noOtherWords');
     dictionaryList.replaceChildren(
       ...dictionaryFound.slice(0, dictionaryShown).map((entry) => {
         const row = document.createElement('li');
