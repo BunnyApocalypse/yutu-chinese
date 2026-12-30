@@ -46,6 +46,7 @@ The one a day is only for what Learn brings up by itself; mixing patterns in bet
 
 - What the teachers say about the texts (the questions are in the git-ignored `local/drafts/grammar-patterns/`).
 - The other 18 patterns of HSK 3, then the later levels.
+- **A learner past the basics is taken through them all** (the owner, 2026-12-30): `nextPattern` takes the easiest pattern first, whatever the learner knows. On the owner's data all 55 fit, the first of HSK 3 as the 45th. Proposed, not decided: a level where grammar begins, suggested from the words known, asked in the pop-up and changed in Settings.
 - Before a release to `stable`: `GRAMMAR_SHOWN`, the note at the top of the list (`grammar.trial`), "What's new".
 
 Tested in `tests/grammar.test.js`, `tests/browser/grammar.browser.js`, and `accessibility.browser.js`.

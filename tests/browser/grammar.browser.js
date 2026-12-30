@@ -357,6 +357,10 @@ describe('grammar patterns', { concurrency: false }, () => {
     assert.match(await textOf(page, 'done-message'), /goal reached/);
     await tap(page, 'grammar-intro-start');
     await waitUntil(page, pageUp, 'the first page');
+    // One tap is enough: the pop-up came up again over the page, as that it
+    // was seen is saved a moment after it closes (2026-12-30).
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    assert.equal(await page.evaluate(`document.getElementById('grammar-intro-dialog').open`), false, 'the pop-up is gone');
     await click('#card-face .pattern-skip');
     await waitUntil(page, `document.querySelector('main').classList.contains('learn-summary')`, 'the summary again');
     assert.equal((await patternWords()).length, 3);

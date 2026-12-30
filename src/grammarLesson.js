@@ -144,11 +144,17 @@ export function createGrammarLesson(
   // page, or as Learn opens once a pattern fits, whether or not the day's
   // words are done: with the goal reached, no page came up to say so (the
   // owner, 2026-12-29).
+  //
+  // introduced: it was up since the app started. That it was seen is saved
+  // only as it closes, a moment after its button has brought up the first
+  // page, which asks here again: without this it opened a second time.
+  let introduced = false;
   async function introduce() {
-    if (await getSetting(INTRODUCED, false)) {
+    if (introduced || (await getSetting(INTRODUCED, false)) || introduced) {
       return;
     }
     if ((lesson !== null || isLearning()) && !document.querySelector('dialog[open]')) {
+      introduced = true;
       dialog.showModal();
     }
   }
