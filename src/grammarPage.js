@@ -29,7 +29,7 @@ const LINKED_AT_ONCE = 3;
 // About where Taiwan's levels are on its test, TOCFL, from the chart of its
 // committee (https://tocfl.edu.tw/assets/files/announcement/TOCFLandTBCL01.pdf,
 // read 2026-12-29).
-const TOCFL_NEAR = { 1: 'grammar.tocfl1', 2: 'grammar.tocfl2', 3: 'grammar.tocfl3' };
+export const TOCFL_NEAR = { 1: 'grammar.tocfl1', 2: 'grammar.tocfl2', 3: 'grammar.tocfl3' };
 
 // How many sentences "Practice this pattern" goes through.
 const SENTENCES_IN_PRACTICE = 6;

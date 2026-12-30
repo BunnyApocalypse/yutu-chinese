@@ -401,4 +401,103 @@ describe('grammar patterns', { concurrency: false }, () => {
     await waitUntil(page, `document.getElementById('grammar-intro-dialog').open`, 'the pop-up over it');
     await tap(page, 'grammar-intro-start');
   });
+
+  // The words of TOCFL up to level 2 learned, the day's goal reached.
+  async function learnTocfl() {
+    const rows = fs.readFileSync('data/wordlists/tocfl/tocfl.tsv', 'utf8').split('\n').map((line) => line.split('\t')).filter((row) => ['Novice 1', 'Novice 2', '1', '2'].includes(row[0]));
+    const words = rows.map(([level, simplified, traditional, pinyin], index) => ({
+      id: `${traditional}|${pinyin}`, traditional, simplified, pinyin, definition: 'meaning', order: index, addedAt: 1, decks: [`tocfl/${level}`],
+      ...(index < rows.length - 3 && { learnedAt: Date.now() - (index === 0 ? 0 : 5 * DAY) }),
+    }));
+    await page.evaluate(`new Promise((resolve, reject) => {
+      const request = indexedDB.open('hanzi-trainer');
+      request.onsuccess = () => {
+        const saving = request.result.transaction(['words', 'decks', 'settings'], 'readwrite');
+        saving.objectStore('words').clear();
+        for (const word of ${JSON.stringify(words)}) saving.objectStore('words').put(word);
+        saving.objectStore('decks').put({ id: 'tocfl/2', name: 'TOCFL 2', order: 5 });
+        for (const [key, value] of [['studyDeck', 'tocfl/2'], ['newWordsPerDay', 1], ['grammarLevels', '']]) saving.objectStore('settings').put({ key, value });
+        saving.objectStore('settings').delete('grammarIntroduced');
+        saving.oncomplete = () => { request.result.close(); resolve(); };
+        saving.onabort = saving.onerror = () => reject(saving.error);
+      };
+    })`);
+    await reloadApp(page);
+  }
+  const level = (name) => `/New grammar · .*${name}/.test(document.getElementById('card-face').textContent)`;
+  const savedStart = async () => (await stored(page, 'settings')).find((setting) => setting.key === 'grammarFrom')?.value;
+
+  it('begins at the level suggested in the pop-up, and at another chosen later', async () => {
+    await learnTocfl();
+    await page.evaluate(`document.getElementById('learn-tab').click()`);
+    await waitUntil(page, `document.getElementById('grammar-intro-dialog').open`, 'the pop-up');
+    assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('#grammar-intro-levels input')].map((radio) => [radio.value, radio.checked])`), [['start', false], ['tbcl 2', false], ['tbcl 3', true]]);
+    await tap(page, 'grammar-intro-start');
+    await waitUntil(page, level('TBCL 3'), 'a page of TBCL 3');
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    assert.equal(await page.evaluate(`document.getElementById('grammar-intro-dialog').open`), false, 'the pop-up is gone');
+    assert.equal(await savedStart(), 'tbcl 3');
+    assert.equal(await page.evaluate(`document.querySelector('#card-face .pattern-start')`), null, 'no higher level to choose');
+    // From the beginning after all: the page up gives way to the first there
+    // is, which has the way back.
+    await openSettings(page, 'settings-studying');
+    assert.deepEqual(await page.evaluate(`[...document.getElementById('grammar-from-select').options].map((option) => option.textContent)`), ['From the beginning', 'TBCL 2', 'TBCL 3']);
+    const pick = (value) => page.evaluate(`(() => { const select = document.getElementById('grammar-from-select'); select.value = '${value}'; select.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    await pick('start');
+    await waitUntil(page, level('TBCL 1'), 'a page of TBCL 1');
+    await page.evaluate(`document.getElementById('settings-panel').close()`);
+    await click('#card-face .pattern-start');
+    await waitUntil(page, `document.activeElement.id === 'grammar-from-select'`, 'the setting');
+    await pick('tbcl 2');
+    await waitUntil(page, level('TBCL 2'), 'a page of TBCL 2');
+    await page.evaluate(`document.getElementById('settings-panel').close()`);
+    assert.equal(await savedStart(), 'tbcl 2');
+    assert.equal((await patternWords()).length, 0, 'the pages left were not saved');
+    // Grammar off: nothing to begin.
+    await openSettings(page, 'settings-studying');
+    await tap(page, 'grammar-checkbox');
+    await waitUntil(page, `document.getElementById('grammar-from').hidden`, 'the level put away');
+    await tap(page, 'grammar-checkbox');
+    await page.evaluate(`document.getElementById('settings-panel').close()`);
+  });
+
+  it('begins at the level chosen however the pop-up is closed, also when grammar is asked for', async () => {
+    await learnTocfl();
+    await page.evaluate(`new Promise((resolve) => {
+      const request = indexedDB.open('hanzi-trainer');
+      request.onsuccess = () => {
+        const saving = request.result.transaction(['settings'], 'readwrite');
+        saving.objectStore('settings').put({ key: 'grammarFrom', value: 'start' });
+        saving.objectStore('settings').put({ key: 'newWordsPerDay', value: 3 });
+        saving.oncomplete = () => { request.result.close(); resolve(); };
+      };
+    })`);
+    await reloadApp(page);
+    await page.evaluate(`document.getElementById('learn-tab').click()`);
+    await waitUntil(page, `document.getElementById('grammar-intro-dialog').open`, 'the pop-up');
+    await page.evaluate(`document.querySelector('#grammar-intro-levels input[value="start"]').click()`);
+    await page.evaluate(`document.getElementById('grammar-intro-dialog').close()`);
+    assert.equal(await savedStart(), 'start');
+    // Closed without its button, the level chosen counts too.
+    await page.evaluate(`new Promise((resolve) => {
+      const request = indexedDB.open('hanzi-trainer');
+      request.onsuccess = () => {
+        const saving = request.result.transaction(['settings'], 'readwrite');
+        saving.objectStore('settings').delete('grammarIntroduced');
+        saving.oncomplete = () => { request.result.close(); resolve(); };
+      };
+    })`);
+    await reloadApp(page);
+    await page.evaluate(`document.getElementById('learn-tab').click()`);
+    await waitUntil(page, `document.getElementById('grammar-intro-dialog').open`, 'the pop-up again');
+    await page.evaluate(`document.getElementById('grammar-intro-dialog').close()`);
+    for (let tries = 0; tries < 50 && (await savedStart()) !== 'tbcl 3'; tries += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    assert.equal(await savedStart(), 'tbcl 3');
+    // Chosen in the deck chooser, grammar goes by it as well.
+    await tap(page, 'deck-tag');
+    await click('#deck-choice-list input[value="#grammar"]');
+    await waitUntil(page, level('TBCL 3'), 'a page of TBCL 3');
+  });
 });

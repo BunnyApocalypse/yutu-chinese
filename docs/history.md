@@ -9,7 +9,11 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 **Each session adds its handover just below this list** (what was built, tests, what is open); the next cleanup folds them back into the list.
 
 **Handover, 2026-12-30: the pop-up about grammar opened twice** (the owner's report): "Show me the first page" had to be tapped twice, as the page asked for the pop-up before it was saved as seen (`introduced` in `src/grammarLesson.js`). Tested: `npm test`, `grammar.browser.js` (its new check failed before the fix); not the full browser suite, not in Firefox.
-- **Open, the owner to choose from pictures** (`local/drafts/grammar-start/`): where grammar begins, for a learner past the basics (`docs/grammar.md`, "Open").
+
+**Handover, 2026-12-30: where grammar begins** (the owner, past the basics, was shown 在 and 有; "build all three as drawn"). A level chosen in the pop-up, from a page that is too easy, or in Settings (`docs/grammar.md`, "Where grammar begins"). Test copy only, as all of grammar. The Italian and German texts are Claude's.
+- **Tested:** `npm test`, `grammar.browser.js`; **not the full browser suite** (the owner: another agent runs it before the push), not in Firefox. Pictures: `local/drafts/grammar-start/built/`.
+- **For the owner to try:** the pop-up does not come back for one who has closed it, so Settings › Daily study › "Grammar begins at", or the link at the end of a page.
+- **Next:** the 18 other patterns of HSK 3: from TBCL 3 on there are only 11 pages.
 
 **Handover, 2026-12-30: five things from a new UX review** (the owner agreed to each from pictures): removing, replacing and starting over have a red button and Enter cancels; a word's form asks before a change is lost; the introduction's last button says what it waits for; Review shows how many cards are left, with a setting; the Words tab with no words shows the dictionary's search and three ways to start (`docs/ux-review.md`, "The review of 2026-12-29"). The Italian and German texts are Claude's.
 - **Still to test, before a push** (the owner, 2026-12-30: together with other features): the Words tab was built last and **nothing has been run on it**, neither its new test (`startLevel.browser.js`) nor `npm test`, the full browser suite or a look at it on the screen.

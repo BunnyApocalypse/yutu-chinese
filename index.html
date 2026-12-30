@@ -1052,10 +1052,15 @@
            another device, sync on. -->
       <!-- Once, as Learn opens when a grammar pattern fits, or over the first
            page (grammarLesson.js). -->
-      <dialog id="grammar-intro-dialog" class="settings-panel grammar-intro" aria-labelledby="grammar-intro-title">
+      <dialog id="grammar-intro-dialog" class="settings-panel anki-dialog grammar-intro" aria-labelledby="grammar-intro-title">
         <h2 id="grammar-intro-title" data-t="grammar.introTitle"></h2>
         <p data-t="grammar.introWhat"></p>
-        <p data-t="grammar.introWhich"></p>
+        <fieldset class="setting">
+          <legend data-t="grammar.startQuestion"></legend>
+          <!-- The levels, one radio button each (grammarLesson.js). -->
+          <div id="grammar-intro-levels" class="anki-choices"></div>
+          <p class="hint" data-t="grammar.startSuggested"></p>
+        </fieldset>
         <p data-t="grammar.introHowMany"></p>
         <div class="buttons">
           <button id="grammar-intro-start" class="primary" type="button" data-t="grammar.introStart"></button>
@@ -1912,6 +1917,20 @@
             <p id="grammar-off-line" class="hint"></p>
             <button id="grammar-remove" class="small" type="button" data-t="grammar.removeFromReview"></button>
           </div>
+        </div>
+        <div id="grammar-from-setting">
+          <label id="grammar-from" class="setting">
+            <span data-t="settings.grammarFrom"></span>
+            <!-- Named, and those of one list of levels kept, in grammarSetting.js. -->
+            <select id="grammar-from-select">
+              <option value="start"></option>
+              <option value="hsk 2"></option>
+              <option value="hsk 3"></option>
+              <option value="tbcl 2"></option>
+              <option value="tbcl 3"></option>
+            </select>
+            <span class="hint" data-t="settings.grammarFromHint"></span>
+          </label>
         </div>
 
         <label class="setting">

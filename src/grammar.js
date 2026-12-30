@@ -2,6 +2,8 @@
 // content is data/grammar/patterns.json; grammarText.js draws it.
 
 import { isLearned, allCardIds, startOfStudyDay } from './session.js';
+import { isSentence } from './sentences.js';
+import { isRadical } from './radicals.js';
 
 // The patterns that a word's page links to.
 // ids:  the IDs of the word shown, or of the dictionary's entries for it
@@ -150,6 +152,53 @@ export function levelReached(words, cards) {
 const READABLE_SENTENCES = 4;
 const NEW_CHARACTERS = { level: 2, own: 1 };
 
+// ---- Where grammar begins ----
+//
+// For a learner past the basics: a level below which Learn brings up no page
+// (the setting grammarFrom: 'start', the beginning, or a level such as
+// 'tbcl 3'). The owner, from pictures, 2026-12-30.
+
+// The levels it can begin at, above the first, in both lists of levels, and
+// the pages named as examples of each.
+export const START_LEVELS = [2, 3];
+export const START_EXAMPLES = {
+  hsk: { 1: ['shi-hen', 'zai-you-shi', 'de-whose'], 2: ['guo', 'bi', 'yinwei'], 3: ['ba', 'bei', 'jiu-cai'] },
+  tbcl: { 1: ['shi-hen', 'zai-you-shi', 'de-whose'], 2: ['tai-le', 'bi', 'yinwei'], 3: ['ba', 'kuaiyao', 'bi-more'] },
+};
+
+// How many words a learner knows who has gone through that level: about the
+// words of the HSK 3.0 list and, for Taiwan's levels, of the TOCFL list.
+const WORDS_THROUGH = { hsk: { 2: 500, 3: 1000 }, tbcl: { 2: 450, 3: 850 } };
+
+// 'tbcl 3' → { by: 'tbcl', level: 3 }; null for the beginning.
+export function startFrom(value) {
+  const [by, level] = value.split(' ');
+  return level ? { by, level: Number(level) } : null;
+}
+
+// A pattern's level in one of the lists. Those that Taiwan's doesn't have go
+// by their HSK level.
+export const levelIn = (pattern, by) => pattern[by] ?? pattern.hsk;
+
+// Whether a pattern is of a level below where grammar begins.
+export function isBelowStart(pattern, value) {
+  const from = startFrom(value);
+  return from !== null && levelIn(pattern, from.by) < from.level;
+}
+
+// Where to suggest that grammar begins: the highest level whose words the
+// learner has about all learned already, and that has a page for them now.
+// by: 'hsk' or 'tbcl'; what: as for nextPattern
+export function suggestedStart(patterns, by, what) {
+  const { allWords, cards } = what;
+  const count = allWords.filter(
+    (word) => !isSentence(word) && !isRadical(word) && isLearned(word, allCardIds(word).map((id) => cards.get(id)).filter(Boolean)),
+  ).length;
+  const fits = (level) => count >= WORDS_THROUGH[by][level] && nextPattern(patterns, { ...what, from: `${by} ${level}`, oneADay: false }) !== null;
+  const level = START_LEVELS.findLast(fits);
+  return level ? `${by} ${level}` : 'start';
+}
+
 // The pattern to teach next in Learn, or null: at most one a day; only one
 // whose own words are learned, whose sentences can mostly be read, and, in
 // an HSK or TOCFL deck, of a level reached. A word's uses come one after the
@@ -158,7 +207,9 @@ const NEW_CHARACTERS = { level: 2, own: 1 };
 //
 // allWords: every word there is; words: those of the deck studied
 // oneADay: false for the learner who asks for more (grammarChoice.js)
-export function nextPattern(patterns, { allWords, words, cards, now, oneADay = true }) {
+// from: where grammar begins (the setting grammarFrom). That level itself
+//       comes up whatever the level of the deck: the learner chose it.
+export function nextPattern(patterns, { allWords, words, cards, now, oneADay = true, from = 'start' }) {
   const dayStart = startOfStudyDay(now);
   const met = new Map(allWords.filter(isPatternCard).map((word) => [word.pattern, word]));
   if (oneADay && [...met.values()].some((word) => word.learnedAt >= dayStart)) {
@@ -171,8 +222,11 @@ export function nextPattern(patterns, { allWords, words, cards, now, oneADay = t
     // (2 is ts-fsrs's "Review", as in scheduler.js.)
     return Boolean(word) && cards.get(`${word.id}#meaning`)?.fsrsState.state === 2;
   };
+  const start = startFrom(from);
+  const tooHard = (pattern) =>
+    reached !== null && levelIn(pattern, reached.by) > reached.level && !(start && levelIn(pattern, start.by) <= start.level);
   const fits = (pattern, index) => {
-    if (met.has(pattern.id) || (reached && (pattern[reached.by] ?? pattern.hsk) > reached.level)) {
+    if (met.has(pattern.id) || isBelowStart(pattern, from) || tooHard(pattern)) {
       return false;
     }
     const own = pattern.words.map((id) => id.split('|')[0]);
@@ -192,7 +246,7 @@ export function nextPattern(patterns, { allWords, words, cards, now, oneADay = t
       .filter((earlier) => met.has(earlier.id) && earlier.words.some((id) => pattern.words.includes(id)))
       .every(remembered);
   };
-  const level = (pattern) => (reached ? (pattern[reached.by] ?? pattern.hsk) : pattern.hsk);
+  const level = (pattern) => levelIn(pattern, reached?.by ?? 'hsk');
   return patterns.filter(fits).sort((a, b) => level(a) - level(b))[0] ?? null;
 }
 

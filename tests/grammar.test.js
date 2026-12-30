@@ -8,8 +8,31 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import {
-  patternsForWords, levelsFor, patternsByLevel, markedPieces, inScript, plain, isPatternCard, newPatternWord, knownFrom, glossesFor, levelOfDeck,
-  levelReached, nextPattern, deckForPattern, sentencesToTry, sentenceToAsk, missedLately, mixedPieces, isRightOrder, createPatternRound,
+  START_EXAMPLES,
+  START_LEVELS,
+  createPatternRound,
+  deckForPattern,
+  glossesFor,
+  inScript,
+  isBelowStart,
+  isPatternCard,
+  isRightOrder,
+  knownFrom,
+  levelOfDeck,
+  levelReached,
+  levelsFor,
+  markedPieces,
+  missedLately,
+  mixedPieces,
+  newPatternWord,
+  nextPattern,
+  patternsByLevel,
+  patternsForWords,
+  plain,
+  sentenceToAsk,
+  sentencesToTry,
+  startFrom,
+  suggestedStart,
 } from '../src/grammar.js';
 import { createCardCatalog } from '../src/cardCatalog.js';
 import { cardsOfWord } from '../src/cardManager.js';
@@ -179,6 +202,55 @@ test('one new pattern a day, and one use of a word at a time', () => {
   const card = (state) => new Map([[`${done.id}#meaning`, { fsrsState: { state } }]]);
   assert.equal(next([...words, ...others, done], card(1)), null);
   assert.equal(next([...words, ...others, done], card(2)), 'le-change');
+});
+
+test('the levels grammar can begin at are those of the patterns, each with examples', () => {
+  for (const by of ['hsk', 'tbcl']) {
+    const levels = patternsByLevel(patterns, by).map((group) => group.level).filter(Boolean);
+    assert.deepEqual([1, ...START_LEVELS], levels, by);
+    for (const level of levels) {
+      assert.ok(START_EXAMPLES[by][level].every((id) => byId(id)[by] === level), `${by} ${level}`);
+    }
+  }
+  assert.equal(startFrom('start'), null);
+  assert.deepEqual(startFrom('tbcl 3'), { by: 'tbcl', level: 3 });
+});
+
+test('no pattern below the level where grammar begins comes up', () => {
+  const words = patterns.flatMap((pattern) => wordsFor(pattern.id, { decks: ['hsk-2025/1'] }));
+  const comeUp = (from) => {
+    const seen = [];
+    for (let known = words; ; known = [...known, learnedPattern(seen.at(-1).id)]) {
+      const pattern = nextPattern(patterns, { allWords: known, words, cards: new Map(), now: NOW, from });
+      if (!pattern) {
+        return seen;
+      }
+      seen.push(pattern);
+    }
+  };
+  const fromThree = comeUp('tbcl 3');
+  // Up to the level chosen, though the deck is of HSK 1.
+  assert.ok(fromThree.some((pattern) => pattern.id === 'ba'), fromThree.map((pattern) => pattern.id).join(' '));
+  assert.ok(fromThree.every((pattern) => !isBelowStart(pattern, 'tbcl 3') && pattern.tbcl === 3));
+  assert.ok(comeUp('hsk 2').every((pattern) => pattern.hsk === 2));
+  assert.ok(comeUp('start').every((pattern) => pattern.hsk === 1));
+});
+
+test('the level suggested goes by how many words are learned', () => {
+  const words = patterns.flatMap((pattern) => wordsFor(pattern.id)).filter((word, index, all) => all.findIndex((each) => each.id === word.id) === index);
+  const suggested = (count, by, more = {}) => {
+    const others = Array.from({ length: count - words.length }, (_, index) => learnedWord(`w${index}`, more));
+    const allWords = [...words, ...others];
+    return suggestedStart(patterns, by, { allWords, words: allWords, cards: new Map(), now: NOW });
+  };
+  assert.ok(words.length < 450 && words.length > 100, String(words.length));
+  assert.equal(suggested(words.length, 'tbcl'), 'start');
+  assert.equal(suggested(500, 'tbcl'), 'tbcl 2');
+  assert.equal(suggested(900, 'tbcl'), 'tbcl 3');
+  assert.equal(suggested(900, 'hsk'), 'hsk 2');
+  assert.equal(suggested(1000, 'hsk'), 'hsk 3');
+  assert.equal(suggested(1000, 'hsk', { learnedAt: undefined }), 'start', 'words only waiting');
+  assert.equal(suggested(1000, 'hsk', { kind: 'sentence' }), 'start', 'sentences are not words');
 });
 
 test('the deck a pattern goes into', () => {
