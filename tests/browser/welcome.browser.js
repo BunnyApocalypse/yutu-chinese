@@ -180,7 +180,7 @@ describe('the introduction', { concurrency: false }, () => {
     );
     const next = await textOf(page, 'welcome-next');
     if (next === 'Install the app and start') {
-      assert.match(await textOf(page, 'welcome-keep-note'), /installed app/);
+      assert.match(await textOf(page, 'welcome-keep-note'), /Install the app/);
       assert.equal(await textOf(page, 'welcome-skip'), 'Not now');
     } else {
       assert.equal(next, 'Start in the browser anyway');

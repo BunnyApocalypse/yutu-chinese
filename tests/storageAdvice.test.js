@@ -123,7 +123,7 @@ test('the introduction: one button that does what the browser needs', () => {
   // Chromium keeps only an installed app's data: install, by its own question if it offers one.
   assert.deepEqual(welcomeStorage('chromium', state({ canInstall: true })), {
     action: 'install',
-    line: 'This browser keeps the words of an installed app.',
+    line: "Install the app so your browser doesn't delete your words.",
   });
   // Without it no button can install: the screen is the steps, as in Safari.
   assert.deepEqual(welcomeStorage('chromium', state()), { action: 'later', line: '', addTo: 'installComputer' });
