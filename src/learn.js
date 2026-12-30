@@ -60,6 +60,11 @@ export function createLearn(
   // does (`pattern`, once `patternAt` of them are learned). Made when Learn
   // opens (show), again at "Learn 5 more"; null until then.
   let batch = null;
+  // The pattern to have on screen again once a setting has changed while a
+  // page was up (goalChanged): that page, or the first of the level chosen.
+  let pageAgain = null;
+  // The batch with a pattern before the words left.
+  const withPatternNow = (pattern) => ({ ...batch, size: Math.max(batch.size, batch.ids.length + 1), pattern, patternAt: 0 });
   // How many more "Learn 5 more" offers when the goal is 0.
   const LEARN_MORE_WITHOUT_GOAL = 5;
   // How long the pill stays, in milliseconds.
@@ -490,6 +495,10 @@ export function createLearn(
     if (!batch) {
       batch = firstBatch(learnedToday, waiting, todaysGoal);
     }
+    if (pageAgain) {
+      batch = withPatternNow(pageAgain);
+      pageAgain = null;
+    }
     const next = nextInLearn({
       size: batch.size,
       learned: batch.ids.length,
@@ -532,16 +541,25 @@ export function createLearn(
       repeatedWord = word;
       justLearned = null;
       batch = null;
+      pageAgain = null;
     },
     // Another deck: its words are another sitting.
     newSitting() {
       batch = null;
     },
     // The goal may have changed: today's first words are worked out again
-    // ("Learn 5 more" stays as many as it said).
+    // ("Learn 5 more" stays as many as it said). So may the level grammar
+    // begins at: a page on screen gives way to the first of that level.
     goalChanged() {
-      if (batch?.first) {
+      if (!batch) {
+        return;
+      }
+      pageAgain = batch.pattern && grammar.isUp() ? grammar.ready(learnWords()) : null;
+      if (batch.first) {
         batch = null;
+      } else if (batch.pattern) {
+        const pattern = grammar.next(learnWords());
+        batch = { ...batch, pattern, size: batch.size - (pattern ? 0 : 1) };
       }
     },
 
@@ -563,7 +581,7 @@ export function createLearn(
       card.stopFlows();
       lesson.end();
       setAtEnd(false);
-      batch = { ...batch, size: Math.max(batch.size, batch.ids.length + 1), pattern, patternAt: 0 };
+      batch = withPatternNow(pattern);
       startNextWord();
     },
 

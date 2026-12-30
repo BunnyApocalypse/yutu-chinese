@@ -52,7 +52,7 @@ export function createGrammarChoice({ countsElement }, { settings, lesson, words
     }
     const pattern = asked ?? lesson.ready(words());
     if (pattern) {
-      lesson.start(pattern, words());
+      lesson.start(pattern, words(), { asked: asked !== null });
     } else {
       showEnd({ message: noneReady(), buttons: { grammarList: true } });
     }

@@ -136,7 +136,7 @@ const RECHECK_MS = 15 * 1000;
 // measureLineFor(word, script): a promise for the line of the word's
 //   measure words, or null (wordPage.js), under the meaning of a meaning
 //   card's answer and a new word's first look
-// grammar: { pageOf(pattern), open(pattern), openList(), openSetting() }: a grammar
+// grammar: { pageOf(pattern), open(pattern), openList(), openSetting(), openStartSetting() }: a grammar
 //   pattern's page (grammarPage.js), and the setting for them in Learn
 //
 // Returns { activate, deactivate, practice, refresh, ... }.
@@ -1646,6 +1646,8 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     stopwatch,
     pages: grammar,
     openSetting: grammar.openSetting,
+    openStartSetting: grammar.openStartSetting,
+    words: () => learnDeckWords(),
     putUp(word) {
       current = { word, type: 'meaning', card: null, learning: true };
       screen.card();
@@ -1657,10 +1659,18 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     onDone: (word) => (grammarChoice.isChosen() ? grammarChoice.done(word) : learn.patternDone(word)),
     isLearning: () => active && mode === 'learn' && !formsLesson.isChosen(),
     showFirst() {
-      const pattern = grammarLesson.ready(learnDeckWords());
-      if (pattern && active && mode === 'learn') {
-        learn.patternNow(pattern);
+      if (!active || mode !== 'learn') {
+        return;
       }
+      const pattern = grammarLesson.ready(learnDeckWords());
+      if (pattern && !grammarChoice.isChosen()) {
+        learn.patternNow(pattern);
+        return;
+      }
+      // With no page for the level chosen, grammar says so.
+      grammarChoice.choose(true);
+      showDeckChoice();
+      showNext();
     },
   });
 

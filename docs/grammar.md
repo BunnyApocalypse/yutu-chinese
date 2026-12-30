@@ -23,6 +23,16 @@ The owner chose this from pictures, 2026-12-29; what a learner can ask for (next
 - **A pop-up, once** (`grammar-intro-dialog`; `grammarIntroduced` in the settings store): what this is, and the way to turn it off. As Learn opens on words while a pattern fits, also with the day's goal reached (`introduceIfReady`), or over the first page. "Show me the first page" brings the page up at once, before the words left (`patternNow` in `src/learn.js`).
 - **"Grammar in Learn"** (Settings › Daily study; `grammarInLearn`, on by default, also for those who have decks). Off: no new pages; those learned stay in Review unless "Remove them from Review" is tapped (`grammarCards` false, `src/grammarSetting.js`). Nothing is deleted: the cards stop coming up (`kindFits` in `cardCatalog.js`) and go on where they were when grammar is turned on again.
 
+## Where grammar begins
+
+For a learner past the basics, whom Learn would take through every easy page first (the owner, from pictures, 2026-12-30). A level below which Learn brings up no page: the setting `grammarFrom`, `start` or a level such as `tbcl 3` (`startFrom`, `isBelowStart` in `src/grammar.js`). The pages below it stay in the list, can be learned from there, and have no card in Review until then.
+
+- **"Where should grammar begin?"** in the pop-up, by the learner's list of levels (`levelsFor`), one level suggested (`suggestedStart`): the highest whose words, by their number, are about all learned (`WORDS_THROUGH`; Claude's numbers, from the lists' sizes), and that has a page that fits. The level marked there counts however the pop-up is closed.
+- **"Too easy? Choose where grammar begins"** at the end of a page in Learn while there is a higher level to choose, not on a page the learner asked for. It opens the setting.
+- **"Grammar begins at"** under "Grammar in Learn" (`grammar-from-select`). A page on screen gives way to the first of the new level (`goalChanged` in `src/learn.js`).
+- **The level chosen comes up even in a deck of a lower level**; harder ones still wait for the deck.
+- **A new level of patterns** needs its line in `START_LEVELS`, `START_EXAMPLES` and `WORDS_THROUGH`, and its choice in `src/settingsList.js` and `index.html` (a test fails until the first two have it).
+
 ## Asked for by the learner
 
 The one a day is only for what Learn brings up by itself; mixing patterns in between words stays the way in, and this is beside it (the owner, 2026-12-29). One learned this way counts as the day's one, and toward "New words per day".

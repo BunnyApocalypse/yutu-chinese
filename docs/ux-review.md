@@ -23,4 +23,5 @@ Every screen again, with 17 findings (the git-ignored `local/ux-review-2026-12-2
 
 - **Built:** the red button and Enter canceling, asking before a changed word is lost, the introduction's button (`docs/interface.md`), and how many cards are left (`docs/cards.md`).
 - **Built after them:** the Words tab with no words yet, A of the two drafts (`docs/words.md`).
-- **Not yet discussed:** the twelve others.
+- **Built with the wording check of 2026-12-30:** Basics on grammar (15).
+- **Not yet discussed:** the eleven others.

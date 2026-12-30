@@ -1365,6 +1365,7 @@ async function startUp() {
       open: (pattern) => wordsPanel.grammarPage().openPattern(pattern),
       openList: () => wordsPanel.openGrammar(),
       openSetting: () => grammarSetting.open(),
+      openStartSetting: () => grammarSetting.openStart(),
     },
   );
 

@@ -8,10 +8,27 @@
 // new words in learn.js (`next`), or one after another in grammarChoice.js
 // (`ready`), for a learner who asks for them.
 
-import { deckForPattern, glossesFor, isPatternCard, knownFrom, newPatternWord, nextPattern, sentencesToTry } from './grammar.js';
+import {
+  START_EXAMPLES,
+  START_LEVELS,
+  deckForPattern,
+  glossesFor,
+  isBelowStart,
+  isPatternCard,
+  knownFrom,
+  levelIn,
+  levelsFor,
+  newPatternWord,
+  nextPattern,
+  sentencesToTry,
+  startFrom,
+  suggestedStart,
+} from './grammar.js';
 import { answerParts, askSentence, makeButton, mixedParagraph, paragraph } from './grammarCard.js';
 import { loadPatterns } from './grammarLoader.js';
-import { GRAMMAR_SHOWN } from './grammarPage.js';
+import { GRAMMAR_SHOWN, TOCFL_NEAR } from './grammarPage.js';
+import { levelName } from './grammarText.js';
+import { langFor } from './lang.js';
 import { getSetting, setSetting } from './db.js';
 import { t } from './text.js';
 
@@ -23,20 +40,24 @@ const INTRODUCED = 'grammarIntroduced';
 // pages:       { pageOf(pattern), open(pattern) }: a pattern's page as
 //              elements, and opened over the screen (grammarPage.js)
 // openSetting(): opens the setting that turns grammar in Learn off
+// openStartSetting(): opens the one for the level grammar begins at
+// words():     the words of the deck studied in Learn
 // putUp(word): makes the pattern the one on the card
 // clearFace(): the card's face emptied for a step
 // showStrip(): Learn's top line, drawn again
 // isLast():    whether it is the last of today's words
 // onDone(word): the pattern was learned; its record as saved
 // isLearning(): whether Learn is on screen, on new words
-// showFirst(): "Show me the first page" with no page up yet
+// showFirst(): "Show me the first page", with no page up yet or one of a
+//              level below the one chosen
 export function createGrammarLesson(
   { typeElement, lessonNote, skipLessonButton, cardFace, gradeRow },
-  { settings, data, log, history, stopwatch, pages, openSetting, putUp, clearFace, showStrip, isLast, onDone, isLearning, showFirst },
+  { settings, data, log, history, stopwatch, pages, openSetting, openStartSetting, words: deckWords, putUp, clearFace, showStrip, isLast, onDone, isLearning, showFirst },
 ) {
   let patterns = [];
   // The lesson on screen: { pattern, word, cards, index }, index -1 while the
-  // page is read, else the place of the sentence tried; null otherwise.
+  // page is read, else the place of the sentence tried; `asked` if the learner
+  // asked for this very pattern; null otherwise.
   let lesson = null;
   const dialog = document.getElementById('grammar-intro-dialog');
 
@@ -72,6 +93,7 @@ export function createGrammarLesson(
         ...pages.pageOf(pattern),
         // At the end of the page, where the learner knows what they skip.
         makeButton('link-button pattern-skip', t('grammar.skip'), () => finish(true)),
+        ...(canBeginHigher(pattern) ? [makeButton('link-button pattern-skip pattern-start', t('grammar.tooEasy'), openStartSetting)] : []),
       );
       showButtons(mainButton(t('grammar.tryIt'), () => goTo(0)));
     } else {
@@ -80,6 +102,10 @@ export function createGrammarLesson(
     // From the end of a long page back to the top of the next step.
     window.scrollTo(0, 0);
   }
+
+  // "Too easy? Choose where grammar begins", while a higher level can be
+  // chosen, and not on a page the learner asked for.
+  const canBeginHigher = (pattern) => !lesson.asked && levelIn(pattern, levelsFor(settings)) < START_LEVELS.at(-1);
 
   function askOne(card) {
     const { script } = settings;
@@ -144,29 +170,85 @@ export function createGrammarLesson(
   // page, or as Learn opens once a pattern fits, whether or not the day's
   // words are done: with the goal reached, no page came up to say so (the
   // owner, 2026-12-29).
+  //
+  // introduced: it was up since the app started. That it was seen is saved
+  // only as it closes, a moment after its button has brought up the first
+  // page, which asks here again: without this it opened a second time.
+  let introduced = false;
   async function introduce() {
-    if (await getSetting(INTRODUCED, false)) {
+    if (introduced || (await getSetting(INTRODUCED, false)) || introduced) {
       return;
     }
     if ((lesson !== null || isLearning()) && !document.querySelector('dialog[open]')) {
+      introduced = true;
+      showLevels();
       dialog.showModal();
     }
   }
-  dialog.addEventListener('close', () => setSetting(INTRODUCED, true));
+  // "Where should grammar begin?": the levels, with some of their patterns,
+  // the one suggested chosen (or the one in Settings, once changed there).
+  const levels = document.getElementById('grammar-intro-levels');
+  function showLevels() {
+    const by = levelsFor(settings);
+    const chosen = settings.grammarFrom === 'start' ? suggestedStart(patterns, by, known(deckWords())) : settings.grammarFrom;
+    const values = ['start', ...START_LEVELS.map((level) => `${by} ${level}`)];
+    if (!values.includes(chosen)) {
+      values.push(chosen); // of the other list of levels
+    }
+    levels.replaceChildren(...values.map((value) => levelChoice(value, by, value === chosen)));
+  }
+  function levelChoice(value, by, checked) {
+    const from = startFrom(value) ?? { by, level: 1 };
+    const label = document.createElement('label');
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'grammar-intro-from';
+    radio.value = value;
+    radio.checked = checked;
+    const name = levelName(from.by, from.level);
+    const examples = document.createElement('span');
+    examples.className = 'soft';
+    examples.lang = langFor(settings.script);
+    examples.textContent = START_EXAMPLES[from.by][from.level].map((id) => patterns.find((pattern) => pattern.id === id).title[settings.script]).join(', ');
+    const text = document.createElement('span');
+    text.append(
+      value === 'start' ? t('grammar.startBeginning') : from.by === 'tbcl' ? t('grammar.startNear', { level: name, near: t(TOCFL_NEAR[from.level]) }) : name,
+      document.createElement('br'),
+      examples,
+    );
+    label.append(radio, ' ', text);
+    return label;
+  }
+  // The level chosen there counts however the pop-up is closed. quiet: Learn
+  // is not started over for it, as the first page comes up next.
+  function keepLevel(quiet) {
+    const value = levels.querySelector('input:checked')?.value ?? settings.grammarFrom;
+    if (value !== settings.grammarFrom) {
+      settings.change('grammarFrom', value, { quiet });
+    }
+  }
+  dialog.addEventListener('close', () => {
+    setSetting(INTRODUCED, true);
+    keepLevel(false);
+  });
   document.getElementById('grammar-intro-start').addEventListener('click', () => {
+    keepLevel(true);
     dialog.close();
-    if (lesson === null) {
+    if (lesson === null || (!lesson.asked && isBelowStart(lesson.pattern, settings.grammarFrom))) {
       showFirst();
     }
   });
   document.getElementById('grammar-intro-setting').addEventListener('click', () => {
+    keepLevel(false); // before Settings shows it
     dialog.close();
     openSetting();
   });
 
+  // What nextPattern goes by.
+  const known = (words) => ({ allWords: data.words(), words, cards: data.cards(), now: Date.now() });
   // The next pattern (nextPattern in grammar.js), or null.
   const following = (words, more) =>
-    wanted() && patterns.length > 0 ? nextPattern(patterns, { allWords: data.words(), words, cards: data.cards(), now: Date.now(), ...more }) : null;
+    wanted() && patterns.length > 0 ? nextPattern(patterns, { ...known(words), from: settings.grammarFrom, ...more }) : null;
 
   return {
     // The patterns' texts, needed before `next` can say anything. Without
@@ -196,11 +278,12 @@ export function createGrammarLesson(
     place: () => lesson && { steps: ['read', ...lesson.cards.map(() => 'try')], index: lesson.index + 1 },
     openPage: () => pages.open(lesson.pattern),
 
-    // words: as for `next`, the deck the pattern goes into being theirs
-    start(pattern, words) {
+    // words: as for `next`, the deck the pattern goes into being theirs;
+    // asked: the learner asked for this pattern on its page
+    start(pattern, words, { asked = false } = {}) {
       const all = data.words();
       const word = newPatternWord(pattern, all, deckForPattern(words, settings.studyDeck), Date.now());
-      lesson = { pattern, word, cards: sentencesToTry(pattern, knownFrom(all, data.cards())), index: -1 };
+      lesson = { pattern, word, cards: sentencesToTry(pattern, knownFrom(all, data.cards())), index: -1, asked };
       putUp(word);
       stopwatch.start();
       showStep();

@@ -121,7 +121,12 @@ export const SETTINGS = {
   // true for a page on a grammar pattern now and then among the new words in
   // Learn (grammarLesson.js; the owner, 2026-12-29: on by default). Only in
   // the test copy so far (GRAMMAR_SHOWN in grammarPage.js).
-  grammarInLearn: { default: true, control: { checkbox: 'grammar-checkbox' } },
+  grammarInLearn: { default: true, control: { checkbox: 'grammar-checkbox' }, shows: 'grammar-from' },
+  // The level grammar begins at in Learn, for a learner past the basics:
+  // 'start' for the beginning, or 'hsk 2', 'tbcl 3' (startFrom in grammar.js;
+  // the owner, 2026-12-30). The panel offers those of one list of levels
+  // (grammarSetting.js).
+  grammarFrom: { default: 'start', control: { select: 'grammar-from-select', choices: ['start', 'hsk 2', 'hsk 3', 'tbcl 2', 'tbcl 3'] } },
   // 'four': Again, Hard, Good, Easy; 'two': Wrong and Right, Right recorded
   // as Good (gradeButtons in scheduler.js). The owner, 2026-10-20, after
   // tester 3.
