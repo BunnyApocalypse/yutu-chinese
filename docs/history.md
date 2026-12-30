@@ -9,18 +9,18 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 **Each session adds its handover just below this list** (what was built, tests, what is open); the next cleanup folds them back into the list.
 
 **Handover, 2026-12-30: shorter, clearer wording in the introduction, Basics, the tip on adding a level and the grammar pop-up** (the owner agreed to every one from pictures; `docs/interface.md`, "The introduction"). Texts only, in three languages; the Italian and German are Claude's. Merged with "where grammar begins": the pop-up has the short lines and the choice of level.
-- **Tested before it was merged with "where grammar begins":** `npm test`, and the browser tests of the introduction, Basics, tips, sync settings and grammar. **Nothing was run on the merged code** (the owner: "merge without the tests"): run `npm test` and the full `npm run test:browser` before a push. Not checked in Firefox.
+- **Tested, with everything below that was waiting on `main`** (pushed to `main`, so on the test copy; not in `stable`): `npm test`, a build and the full `npm run test:browser`. One failure, in the Words tab's new test, which took what the style sheet hides for shown; the test was mended and passes, the app was right. Chromium only, **not checked in Firefox**.
 - **Left for later, not asked for yet:** the doubled labels ("Script", "Start with") under the introduction's headings, and a shorter "Tips for learning".
 
 **Handover, 2026-12-30: the pop-up about grammar opened twice** (the owner's report): "Show me the first page" had to be tapped twice, as the page asked for the pop-up before it was saved as seen (`introduced` in `src/grammarLesson.js`). Tested: `npm test`, `grammar.browser.js` (its new check failed before the fix); not the full browser suite, not in Firefox.
 
 **Handover, 2026-12-30: where grammar begins** (the owner, past the basics, was shown 在 and 有; "build all three as drawn"). A level chosen in the pop-up, from a page that is too easy, or in Settings (`docs/grammar.md`, "Where grammar begins"). Test copy only, as all of grammar. The Italian and German texts are Claude's.
-- **Tested:** `npm test`, `grammar.browser.js`; **not the full browser suite** (the owner: another agent runs it before the push), not in Firefox. Pictures: `local/drafts/grammar-start/built/`.
+- **Tested:** `npm test`, `grammar.browser.js`; the full browser suite with the entry at the top; not in Firefox. Pictures: `local/drafts/grammar-start/built/`.
 - **For the owner to try:** the pop-up does not come back for one who has closed it, so Settings › Daily study › "Grammar begins at", or the link at the end of a page.
 - **Next:** the 18 other patterns of HSK 3: from TBCL 3 on there are only 11 pages.
 
 **Handover, 2026-12-30: five things from a new UX review** (the owner agreed to each from pictures): removing, replacing and starting over have a red button and Enter cancels; a word's form asks before a change is lost; the introduction's last button says what it waits for; Review shows how many cards are left, with a setting; the Words tab with no words shows the dictionary's search and three ways to start (`docs/ux-review.md`, "The review of 2026-12-29"). The Italian and German texts are Claude's.
-- **Still to test, before a push** (the owner, 2026-12-30: together with other features): the Words tab was built last and **nothing has been run on it**, neither its new test (`startLevel.browser.js`) nor `npm test`, the full browser suite or a look at it on the screen.
+- **The Words tab, built last,** was tested and looked at on 2026-12-30 (the entry at the top).
 - **Open:** the review's twelve other findings. A release needs a "What's new" entry.
 - **For the owner to try** in Firefox on the tablet, phone and computer: Back and Escape in a word's form with something changed; the card's top line with a deck chosen, whose name is now cut to a letter or two on a phone. Not checked in Firefox.
 - **Tested, the first four:** `npm test`; the full `npm run test:browser` passed but for one sentences test, which closed a form with a change in it and now answers the question (it and the Decks test like it pass since). Chromium only.

@@ -56,8 +56,11 @@ describe('starting with no words', { concurrency: false }, () => {
     await waitUntil(page, `document.getElementById('words-empty').offsetParent !== null`, 'the empty Words tab');
     assert.equal(await textOf(page, 'words-start-level-button'), 'Start with TOCFL Novice 1');
     assert.equal(await textOf(page, 'word-list-note'), '');
+    // Hidden by the style sheet, not by their own `hidden`, which is all
+    // isShown looks at.
+    const onScreen = (id) => page.evaluate(`document.getElementById('${id}').offsetParent !== null`);
     for (const id of ['words-deck-select', 'word-filter', 'word-sort', 'select-words-button', 'word-count']) {
-      assert.equal(await isShown(page, id), false, id);
+      assert.equal(await onScreen(id), false, id);
     }
     assert.equal(await page.evaluate(`document.getElementById('word-search').placeholder`), 'Search the dictionary');
     // Found in the dictionary, in the buttons' place.
@@ -75,7 +78,7 @@ describe('starting with no words', { concurrency: false }, () => {
     await tap(page, 'word-page-close');
     await type(page, 'word-search', '');
     assert.equal(await isShown(page, 'words-empty'), false);
-    assert.equal(await isShown(page, 'word-filter'), true);
+    assert.equal(await onScreen('word-filter'), true);
     assert.equal(await page.evaluate(`document.getElementById('word-search').placeholder`), 'Search characters, pinyin or meaning');
     // Removed while selecting: empty again, nothing left of the selecting.
     await tap(page, 'select-words-button');
