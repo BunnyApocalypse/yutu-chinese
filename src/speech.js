@@ -30,7 +30,7 @@ const AUDIO_CACHE = 'offline-audio';
 // and is kept for next time.
 const NETWORK_WAIT_MS = 1500;
 
-// What recordings there are, read once: { words, syllables, readings, sentences }, Sets.
+// What recordings there are, read once: Sets, as planSpeech takes them.
 let indexPromise = null;
 function loadIndex() {
   if (!indexPromise) {
@@ -41,6 +41,7 @@ function loadIndex() {
         return {
           words: new Set(index.words),
           syllables: new Set(index.syllables),
+          ownSyllables: new Set(index.ownSyllables || []),
           readings: new Set(index.readings || []),
           sentences: new Set(index.sentences || []),
         };
@@ -48,7 +49,7 @@ function loadIndex() {
       // Without the list (no connection yet, say) only the device's voice is left.
       .catch(() => {
         indexPromise = null;
-        return { words: new Set(), syllables: new Set(), readings: new Set(), sentences: new Set() };
+        return { words: new Set(), syllables: new Set(), ownSyllables: new Set(), readings: new Set(), sentences: new Set() };
       });
   }
   return indexPromise;
