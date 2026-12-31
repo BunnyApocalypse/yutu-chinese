@@ -283,9 +283,9 @@ describe('writing grid', { concurrency: BROWSER_COUNT }, () => {
   // Two strokes joined the way a hand does it (the owner's recording,
   // 2026-12-27, where they were refused): begun lower and further right than printed, so nearer
   // to where the second stroke begins, or with a long tail. The top of 辶, the
-  // 子 of 熟, the 阝 of 除. For each: the first stroke of the pair, how far
+  // 子 of 熟, the 阝 of 除, the 廴 of 建 (2026-12-31). For each: the first stroke of the pair, how far
   // right and how much lower it is, how many times as long its second part is.
-  const JOINED_BY_HAND = { 連: [8, 70, 60, 1.8], 造: [8, 50, 90, 1.4], 熟: [5, 50, 60, 1.4], 除: [0, 30, 90, 1.4] };
+  const JOINED_BY_HAND = { 連: [8, 70, 60, 1.8], 造: [8, 50, 90, 1.4], 熟: [5, 50, 60, 1.4], 除: [0, 30, 90, 1.4], 建: [6, 45, 180, 1] };
   for (const [char, [at, right, lower, tail]] of Object.entries(JOINED_BY_HAND)) {
     const { medians } = loadStrokeData(char);
     const first = medians[at].map(([x, y]) => [x + right, y - lower]);
@@ -352,6 +352,46 @@ describe('writing grid', { concurrency: BROWSER_COUNT }, () => {
       });
     }
   }
+
+  // The strokes before the two orders part written smaller than the rest, as a
+  // hand often does with a left part (the owner, 2026-12-31): the 口 of 吸, the
+  // dot and level stroke of the 方 in 於. The size worked out from them is too
+  // small for what follows, which refused the second order far more often than
+  // the usual one (otherOrderAtAnotherSize in src/quiz.js). For each: where the
+  // orders part, how big the strokes before are, and how big those after.
+  const SMALL_START = { 吸: [3, 0.5, 1], 於: [2, 0.6, 1.1] };
+  for (const [char, [at, small, big]] of Object.entries(SMALL_START)) {
+    const { medians } = loadStrokeData(char);
+    const before = medians.slice(0, at).flat();
+    const middle = [0, 1].map((axis) => before.reduce((sum, point) => sum + point[axis], 0) / before.length);
+    const shapes = medians.map((median, strokeNum) =>
+      median.map((point) => point.map((value, axis) => middle[axis] + (value - middle[axis]) * (strokeNum < at ? small : big))),
+    );
+    const usual = medians.map((median, index) => index);
+    for (const [orderName, strokeOrder] of Object.entries({ 'usual order': usual, 'second order': swapped(medians.length, at) })) {
+      const name = `${char} begun small, ${orderName}`;
+      it(name, { timeout: 120000 }, async () => {
+        const result = await browsers.use((page) =>
+          writeChar(page, char, strokeOrder, POSITIONS.centered, makeRandom(name), { ...shapes }),
+        );
+        assert.equal(result.status, 'No mistakes', `stroke ${result.strokesDrawn} of ${strokeOrder.length} was not accepted`);
+      });
+    }
+  }
+
+  // The bent strokes of the small 幺 in 斷: the first of the two written where
+  // and as big as the second, which was refused as the second written too early
+  // (the owner's recordings, 2026-12-31: up to seven times; areBentTwins in
+  // src/strokeMatch.js).
+  it('斷 with the small 幺 written low', { timeout: 120000 }, async () => {
+    const { medians } = loadStrokeData('斷');
+    const low = { 7: medians[8], 10: medians[11] };
+    const strokeOrder = medians.map((median, index) => index);
+    const result = await browsers.use((page) =>
+      writeChar(page, '斷', strokeOrder, POSITIONS.centered, makeRandom('斷 low'), low),
+    );
+    assert.equal(result.status, 'No mistakes', `stroke ${result.strokesDrawn} of ${strokeOrder.length} was not accepted`);
+  });
 
   // Characters whose strokes the big set lists out of order (the audit's second
   // pass, 2026-12-25; CORRECTED_ORDERS in src/standardOrders.js). `loadStrokeData`

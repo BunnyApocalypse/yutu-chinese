@@ -40,6 +40,8 @@ import {
   isStandardOrder,
   steepDotsOf,
   areTwins,
+  areBentTwins,
+  isBentBack,
 } from './strokeMatch.js';
 
 // After this many wrong attempts at one stroke, the correct stroke flashes as a hint.
@@ -105,6 +107,10 @@ const NEAR_IN_PLACE = 2;
 // over the Taiwan set, twins are below 0.035, other strokes above 0.09.
 const TWIN_SHAPE_DIFFERENCE = 0.05;
 
+// A bent stroke of 幺 (isBentBack) can't be a later stroke that is this much
+// less like it in shape, however near that lies (twinStrokeFor).
+const BENT_UNLIKE = 0.2;
+
 // A stroke Hanzi Writer has accepted is still re-read as the other stroke
 // order if that fits clearly better: the misfit (average distance, in the
 // data's units) must be below this share of the current reading's, and lower
@@ -117,6 +123,16 @@ const OTHER_ORDER_MISFIT_MARGIN = 15;
 // where it lies. Both of 學's first strokes are a ノ: the owner's, at the
 // left, were as like the ノ of 爻 as the left one (2026-10-25).
 const SAME_SHAPE_MARGIN = 0.08;
+
+// A stroke of the other order that fits only once it is counted into the size
+// (otherOrderAtAnotherSize) must be this much more like its textbook stroke
+// than like any other still to come, but for those at least this many times
+// further off (於: the ノ of its 人 is as good as the ノ of its 方, but far to
+// the right). Measured over the 507 characters whose orders part after the
+// first stroke (2026-12-31): with the left part small, 86% of right strokes
+// were taken before and 90% with this, and no wrong stroke more.
+const OTHER_ORDER_SHAPE_MARGIN = 0.08;
+const OTHER_ORDER_FAR_OFF = 6;
 
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 
@@ -663,7 +679,8 @@ export function createQuiz(target, size, handlers) {
     const nothingWritten = acceptedStrokes.length === 0 && canFollow();
     const leniency = nothingWritten ? leniencyNow * FIRST_STROKE_EXTRA_LENIENCY : leniencyNow;
     if (!fits(points, reference, leniency, nothingWritten)) {
-      return null;
+      const withSize = otherOrderAtAnotherSize(reading, points);
+      return withSize && { ...reading, frame: withSize };
     }
     if (reading.sinceSync === 0) {
       // At the parting of the ways: it must fit the other order's stroke
@@ -701,6 +718,45 @@ export function createQuiz(target, size, handlers) {
       }
     }
     return { ...reading, frame: otherFrame };
+  }
+
+  // Where the two orders part, a stroke of the other order that doesn't fit
+  // the frame. The strokes so far may give the wrong size: with the 口 of 吸
+  // written small, the ㇌ of its 及 is expected small too, and written at its
+  // usual size it was refused far more often than Hanzi Writer refuses the ノ
+  // of the usual order (the owner, 2026-12-31). So the stroke is counted into
+  // the size, and must fit there. As that allows more, it must also lie nearer
+  // to its place than to any other stroke still to come, and be clearly more
+  // like it in shape than like any of those that isn't far off
+  // (OTHER_ORDER_SHAPE_MARGIN, OTHER_ORDER_FAR_OFF).
+  // Returns the frame with the stroke counted in, or null.
+  function otherOrderAtAnotherSize(reading, points) {
+    if (reading.sinceSync > 0 || acceptedStrokes.length === 0 || !canFollow()) {
+      return null;
+    }
+    const median = baseData.medians[reading.strokeNum];
+    const withSize = fitFrame([...reading.accepted, { reference: toPoints(median), drawn: points }]);
+    if (withSize.scale <= MIN_SCALE) {
+      return null; // as in sizeThatFits
+    }
+    const inFrame = (line) => moved(toPoints(line), withSize).map((point) => [point.x, point.y]);
+    if (!fitsStroke(points, inFrame(median), leniencyNow * Math.min(1, withSize.scale))) {
+      return null;
+    }
+    const toPlace = distanceFromStroke(points, inFrame(median));
+    const likeIt = shapeDifferenceFromStroke(points, median);
+    const others = reading.sequence
+      .slice(reading.sequence.indexOf(reading.strokeNum) + 1)
+      .map((strokeNum) => baseData.medians[strokeNum]);
+    const isClear = others.every((other) => {
+      const toOther = distanceFromStroke(points, inFrame(other));
+      return (
+        toOther > toPlace &&
+        (toOther > OTHER_ORDER_FAR_OFF * toPlace ||
+          shapeDifferenceFromStroke(points, other) > likeIt + OTHER_ORDER_SHAPE_MARGIN)
+      );
+    });
+    return isClear ? withSize : null;
   }
 
   // A rejected stroke can pass both as a shortcut (the next two strokes
@@ -892,19 +948,23 @@ export function createQuiz(target, size, handlers) {
     }
     const toExpected = distanceFromStroke(points, expected);
     const toCome = sequence.slice(stroke.strokeNum + 1).map((strokeNum) => framedData.medians[strokeNum]);
+    const isTwin = (median) => areTwins(median, expected) || areBentTwins(median, expected);
     const [twins, others] = [
-      toCome.filter((median) => areTwins(median, expected)),
-      toCome.filter((median) => !areTwins(median, expected)),
+      toCome.filter(isTwin),
+      toCome.filter((median) => !isTwin(median)),
     ];
     const likeExpected = shapeDifferenceFromStroke(points, expected);
     return (
       twins.some((median) => distanceFromStroke(points, median) < NEAR_IN_PLACE * toExpected) &&
       others.every((median) => {
         const toOther = distanceFromStroke(points, median);
-        return (
-          toOther > toExpected &&
-          (toOther > NEAR_IN_PLACE * toExpected || shapeDifferenceFromStroke(points, median) > likeExpected)
-        );
+        const likeOther = shapeDifferenceFromStroke(points, median);
+        // In a small 幺 the dot after the bent strokes may lie nearer, but is
+        // nothing like them.
+        if (isBentBack(expected) && likeOther > likeExpected + BENT_UNLIKE) {
+          return true;
+        }
+        return toOther > toExpected && (toOther > NEAR_IN_PLACE * toExpected || likeOther > likeExpected);
       })
     );
   }

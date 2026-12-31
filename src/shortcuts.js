@@ -87,8 +87,11 @@ const MAX_LENGTH_RATIO = 2;
 // over than to where the first one begins (times the frame's scale). In a
 // small pair, such as the top of 辶 or the 子 of 熟, the two places are so close
 // that a stroke begun a little low or to the side is nearer the second (the
-// owner's recording, 2026-12-27: up to 63 units nearer, at full size).
-const START_SLACK = 70;
+// owner's recording, 2026-12-27: up to 63 units nearer, at full size). The 廴
+// of 建 is begun lower still, beside the 聿 (their recording, 2026-12-31: up to
+// 212 nearer, refused in 8 of 10 writings). What tells a second stroke alone
+// is its shape, above: measured as before, this lets no more of them pass.
+const START_SLACK = 220;
 
 // The drawn stroke's shape must be this many times closer to the joined pair
 // than to either of the two strokes alone. Above 1 means "clearly closer", so a doubtful

@@ -135,6 +135,10 @@ const TWIN_LENGTH_RATIO = 1.7;
 
 // True if the textbook strokes `a` and `b` ([[x, y], ...]) are twins.
 export function areTwins(a, b) {
+  return areAlike(a, b, TWIN_SHAPE_LIMIT, TWIN_LENGTH_RATIO);
+}
+
+function areAlike(a, b, shapeLimit, longest) {
   const versionsOf = (median) => {
     const points = toPoints(median);
     return points.length >= 3 ? [points, points.slice(1)] : [points];
@@ -143,10 +147,40 @@ export function areTwins(a, b) {
     versionsOf(b).some((other) => {
       const ratio = lineLength(one) / lineLength(other);
       return (
-        ratio < TWIN_LENGTH_RATIO && ratio > 1 / TWIN_LENGTH_RATIO && shapeDifference(resample(one), resample(other)) < TWIN_SHAPE_LIMIT
+        ratio < longest && ratio > 1 / longest && shapeDifference(resample(one), resample(other)) < shapeLimit
       );
     }),
   );
+}
+
+// ---- The bent strokes of 幺 ----
+//
+// A 幺 begins with two strokes that go down to the left and turn back to the
+// right, the second bigger. In a small 幺 (the four of 斷) a hand writes both
+// about alike, but as printed they are too different to be twins: in 斷 up to
+// twice as long, and 0.113 apart in shape. So the first one written a little
+// low was taken for the second, and refused (the owner's recordings,
+// 2026-12-27 and 31: up to seven times). They count as twins with limits of
+// their own. Not every stroke, though: with these limits for all, a 丨 written
+// too early in 牌 would pass for a ノ.
+const BENT_SHAPE_LIMIT = 0.12;
+const BENT_LENGTH_RATIO = 2;
+const BENT_MIN_SHARE = 0.2; // of its length, how far it goes to each side
+
+// True if the textbook stroke `median` goes down to the left, then back right.
+export function isBentBack(median) {
+  const points = toPoints(median);
+  const turn = points.reduce((best, point) => (point.x < best.x ? point : best));
+  // From its rightmost point before the turn, past the dab of the brush.
+  const start = points.slice(0, points.indexOf(turn) + 1).reduce((best, point) => (point.x > best.x ? point : best));
+  const end = points[points.length - 1];
+  const least = BENT_MIN_SHARE * lineLength(points);
+  return start.x - turn.x > least && end.x - turn.x > least && start.y - turn.y > least && end.y < start.y - least;
+}
+
+// True if `a` and `b` are two such strokes, alike enough to be taken for each other.
+export function areBentTwins(a, b) {
+  return isBentBack(a) && isBentBack(b) && areAlike(a, b, BENT_SHAPE_LIMIT, BENT_LENGTH_RATIO);
 }
 
 // ---- A dot written steeply down ----

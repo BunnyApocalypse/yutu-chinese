@@ -17,6 +17,8 @@ import {
   withoutEntry,
   steepDotsOf,
   areTwins,
+  areBentTwins,
+  isBentBack,
 } from '../src/strokeMatch.js';
 import { toPoints } from '../src/lines.js';
 
@@ -379,6 +381,17 @@ test('the strokes of 巛 and the two ノ of 癶 are twins, a short and a long le
   assert.ok(!areTwins(jing[6], jing[7]));
 });
 
+test('the two bent strokes of a small 幺 count as twins, and nothing else does so', () => {
+  // The owner's recordings, 2026-12-27 and 31: the two lower 幺 of 斷.
+  const duan = taiwanData.get('斷').medians;
+  for (const [first, second] of [[7, 8], [10, 11]]) {
+    assert.ok(!areTwins(duan[first], duan[second]) && areBentTwins(duan[first], duan[second]));
+  }
+  // The dot after them is no such stroke, nor are 乚, ㇆ and ノ.
+  assert.ok(!isBentBack(duan[9]) && !isBentBack(duan[13]));
+  assert.ok(!taiwanData.get('方').medians.some(isBentBack));
+});
+
 // The app's rule (twinStrokeFor in quiz.js): it fits the expected stroke, a
 // later twin lies less than twice as far, and every later stroke that is no
 // twin lies further, and if less than twice as far, is less like it.
@@ -390,10 +403,15 @@ function takenForTwin(drawn, entry, strokeNum) {
   const toExpected = distanceFromStroke(drawn, expected);
   const likeExpected = shapeDifferenceFromStroke(drawn, expected);
   const toCome = entry.medians.slice(strokeNum + 1);
+  const isTwin = (median) => areTwins(median, expected) || areBentTwins(median, expected);
   return (
-    toCome.some((median) => areTwins(median, expected) && distanceFromStroke(drawn, median) < 2 * toExpected) &&
+    toCome.some((median) => isTwin(median) && distanceFromStroke(drawn, median) < 2 * toExpected) &&
     toCome.every((median) => {
-      if (areTwins(median, expected)) {
+      if (isTwin(median)) {
+        return true;
+      }
+      // The dot of a small 幺 may lie nearer (BENT_UNLIKE in quiz.js).
+      if (isBentBack(expected) && shapeDifferenceFromStroke(drawn, median) > likeExpected + 0.2) {
         return true;
       }
       const toOther = distanceFromStroke(drawn, median);
@@ -409,7 +427,7 @@ test('a stroke placed toward its twin is accepted, and no later stroke of anothe
   for (const [char, entry] of taiwanData) {
     const random = makeRandom(char.codePointAt(0));
     entry.medians.forEach((median, strokeNum) => {
-      const twins = entry.medians.slice(strokeNum + 1).filter((later) => areTwins(later, median));
+      const twins = entry.medians.slice(strokeNum + 1).filter((later) => areTwins(later, median) || areBentTwins(later, median));
       if (twins.length === 0) {
         return;
       }
@@ -432,7 +450,7 @@ test('a stroke placed toward its twin is accepted, and no later stroke of anothe
       // A later stroke that is no twin, written here too early.
       for (const variation of VARIATIONS) {
         for (let later = strokeNum + 1; later < entry.medians.length; later++) {
-          if (areTwins(entry.medians[later], median)) {
+          if (areTwins(entry.medians[later], median) || areBentTwins(entry.medians[later], median)) {
             continue;
           }
           const drawn = vary(toPoints(entry.medians[later]), variation, random);

@@ -8,6 +8,12 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 
 **Each session adds its handover just below this list** (what was built, tests, what is open); the next cleanup folds them back into the list.
 
+**Handover, 2026-12-31: four refusals from the owner's writing** (`docs/writing.md`: "The second order is not held to a wrong size", "The 廴 of 建 in one stroke", "The small 幺 of 斷"). On the branch `worktree-fang-ji-either-order`, not in `main`.
+- **What it is:** 於 and 吸 in their second order after a small left part; 建's 廴 in one stroke begun low; the first bent stroke of 斷's small 幺. The owner's recordings of 2026-12-27 and 31, written again in the app: 建 and 斷 are taken at the first try where they were refused, and the 35 writings that use a second order are judged as before.
+- **Not recorded, so tested on simulated strokes only:** 吸. **Not changed:** a wide ㇆ after the ノ in one 於, refused for its shape in either order.
+- **For the owner to try** on the tablet: 於, 吸, 建, 斷. A release needs a "What's new" entry.
+- **Open:** 樓, 數 and others with a 婁 take the long 丨 only after the second 口 is closed (the owner asked, 2026-12-31).
+
 **Handover, 2026-12-30: shorter, clearer wording in the introduction, Basics, the tip on adding a level and the grammar pop-up** (the owner agreed to every one from pictures; `docs/interface.md`, "The introduction"). Texts only, in three languages; the Italian and German are Claude's. Merged with "where grammar begins": the pop-up has the short lines and the choice of level.
 - **Tested, with everything below that was waiting on `main`** (pushed to `main`, so on the test copy; not in `stable`): `npm test`, a build and the full `npm run test:browser`. One failure, in the Words tab's new test, which took what the style sheet hides for shown; the test was mended and passes, the app was right. Chromium only, **not checked in Firefox**.
 - **Left for later, not asked for yet:** the doubled labels ("Script", "Start with") under the introduction's headings, and a shorter "Tips for learning".
