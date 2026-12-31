@@ -65,7 +65,7 @@ describe('the offer of the new HSK decks', { concurrency: true }, () => {
   it('stays until answered, adds the decks, puts their words first, and is not asked again', { timeout: 90000 }, () =>
     browsers.use(async (page) => {
       await page.evaluate(OLD_DECKS);
-      // Last here before this release: the HSK lines are the only news.
+      // Last here before the HSK decks: their lines are news, and any after them.
       await page.evaluate(`localStorage.setItem('changes-seen', ${JSON.stringify(CHANGES[CHANGES.findIndex((entry) => entry.toldBy) + 1].id)})`);
       await reloadApp(page);
       await waitUntil(page, OPEN, 'the offer', 20000);
@@ -121,7 +121,16 @@ describe('the offer of the new HSK decks', { concurrency: true }, () => {
       assert.equal(stored.settings.studyDeck, 'hsk-2025/1');
       assert.deepEqual(stored.settings.reviewDecks, ['hsk-3.0/1', 'hsk-2025/1']);
 
-      // Nothing else is new: no "What's new", now or at the next start.
+      // The offer said what the HSK lines say, so they never come up; only
+      // releases after them do, once. With none, no "What's new" at all.
+      const told = CHANGES.findIndex((entry) => entry.toldBy);
+      if (told > 0) {
+        await waitUntil(page, NEWS, "what's new after the HSK decks");
+        const text = await textOf(page, 'whats-new-list');
+        assert.ok(text.includes(CHANGES[0].items[0]), text);
+        assert.ok(!text.includes(CHANGES[told].items[0]), text);
+        await tap(page, 'whats-new-close');
+      }
       await settle();
       assert.equal(await page.evaluate(NEWS), false);
       await reloadApp(page);
