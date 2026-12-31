@@ -5,7 +5,13 @@
 //   - the TOCFL list (the 詞類 column of the committee's spreadsheet);
 //   - Wiktionary, read from kaikki.org's extract of it.
 //
-// Run by hand after the word lists or the dictionary are rebuilt. The sources
+// One thing is added to what the deciding source says: a word that has a
+// measure word (data/measure-words/measure-words.tsv) is also a noun if any
+// of the three calls it one. The HSK list has 支持 as a verb only, but 一個支持
+// is said. A measure word alone is not enough: 打一場架 doesn't make 打架 a noun.
+//
+// Run by hand after the word lists, the dictionary or the measure words are
+// rebuilt. The sources
 // are read from local/ (local/README.md has the commands to fetch them):
 //
 //     node scripts/build-parts-of-speech.js
@@ -34,6 +40,7 @@ import { NOT_MANDARIN, matchReadings } from './wiktionary.js';
 const HSK = 'local/word-list-sources/hsk30-expanded.csv';
 const TOCFL = 'local/word-list-sources/8000zhuyin_202307.zip';
 const WIKTIONARY = 'local/measure-words/kaikki.org-dictionary-Chinese.jsonl.gz';
+const MEASURE_WORDS = 'data/measure-words/measure-words.tsv';
 const TARGET = 'data/parts-of-speech/parts-of-speech.tsv';
 const MOST = 3;
 
@@ -244,13 +251,20 @@ for (const [, , pinyin, wrong, right] of linesOf('data/wordlists/form-fixes.tsv'
 
 // ---- Together ----
 
+const withMeasureWord = new Set(linesOf(MEASURE_WORDS).map(([traditional, pinyin]) => `${traditional}|${pinyin}`));
+const nounsAdded = [];
 const out = [];
 const counts = { h: 0, t: 0, w: 0 };
 for (const id of new Set([...fromHsk.keys(), ...fromTocfl.keys(), ...fromWiktionary.keys()])) {
   const source = fromHsk.has(id) ? 'h' : fromTocfl.has(id) ? 't' : 'w';
-  const kinds = BY_HAND[id] ?? { h: fromHsk, t: fromTocfl, w: fromWiktionary }[source].get(id);
+  const kinds = (BY_HAND[id] ?? { h: fromHsk, t: fromTocfl, w: fromWiktionary }[source].get(id)).slice(0, MOST);
+  const calledNoun = [fromHsk, fromTocfl, fromWiktionary].some((table) => table.get(id)?.includes('noun'));
+  if (!kinds.includes('noun') && kinds.length < MOST && calledNoun && withMeasureWord.has(id)) {
+    kinds.push('noun');
+    nounsAdded.push(id);
+  }
   counts[source] += 1;
-  out.push([...id.split('|'), kinds.slice(0, MOST).map((kind) => letterOf[kind]).join(''), source].join('\t'));
+  out.push([...id.split('|'), kinds.map((kind) => letterOf[kind]).join(''), source].join('\t'));
 }
 out.sort();
 let kaikkiDate = 'unknown';
@@ -262,6 +276,7 @@ try {
 fs.mkdirSync('data/parts-of-speech', { recursive: true });
 fs.writeFileSync(TARGET, `# HSK 3.0 (ivankra/hsk30); TOCFL 2023; Wiktionary via kaikki.org ${kaikkiDate}\n${out.join('\n')}\n`);
 console.log(`Wrote ${TARGET}: ${out.length} words (${counts.h} HSK, ${counts.t} TOCFL, ${counts.w} Wiktionary). Labels not known:`, Object.fromEntries(unknown));
+console.log(`Also nouns, by their measure words (${nounsAdded.length}): ${nounsAdded.join(' ')}`);
 for (const [name, file] of [['HSK 3.0', 'data/wordlists/hsk/hsk-3.0.tsv'], ['HSK 2.0', 'data/wordlists/hsk/hsk-2.0.tsv'], ['TOCFL', 'data/wordlists/tocfl/tocfl.tsv']]) {
   const ids = linesOf(file).map(([, , traditional, pinyin]) => `${traditional}|${pinyin}`);
   const without = ids.filter((id) => !fromHsk.has(id) && !fromTocfl.has(id) && !fromWiktionary.has(id));

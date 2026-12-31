@@ -17,6 +17,10 @@ test('a word is found by its characters and its reading', () => {
   // 好 hǎo and hào are two words.
   assert.equal(partsOfSpeechIn(file, '好|hao3')[0], 'adjective');
   assert.deepEqual(partsOfSpeechIn(file, '好|hao4'), ['verb']);
+  // A verb in the HSK list, a noun too by its measure word (一個支持); 打架 has
+  // one as well (一場架), but no source calls it a noun.
+  assert.deepEqual(partsOfSpeechIn(file, '支持|zhi1chi2'), ['verb', 'noun']);
+  assert.deepEqual(partsOfSpeechIn(file, '打架|da3jia4'), ['verb']);
   // Put right by hand in scripts/build-parts-of-speech.js.
   assert.deepEqual(partsOfSpeechIn(file, '為什麼|wei4shen2me5'), ['adverb']);
 });

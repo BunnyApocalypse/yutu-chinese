@@ -14,8 +14,9 @@ One word per line, tabs between the columns: traditional, pinyin (together the w
 - **Source:** `h` HSK, `t` TOCFL, `w` Wiktionary.
 - Readings are matched: 好 hǎo is an adjective, 好 hào a verb.
 - The TOCFL's state verbs (Vs: 高興) are adjectives here, as in the HSK list; those with an object (Vst: 喜歡) are verbs. 為什麼 and 害怕, which it marks Vs, are put right by hand (`BY_HAND` in the script).
+- **A word with a measure word** (`data/measure-words/measure-words.tsv`) is also a noun if any of the three sources calls it one, whichever source decides: the HSK list has 支持 as a verb only, but 一個支持 is said. 39 words (解釋, 研究, 畫, 被 the quilt). A measure word alone is not enough: 打架 takes 場 and stays a verb.
 
-**Built 2026-12-24:** 62,664 words (9,682 HSK, 1,863 TOCFL, 51,119 Wiktionary): 10,576 of the HSK 3.0 list's 11,041, 7,427 of the TOCFL's 7,433. Without one are mostly phrases (請進, 怎麼辦). Not checked by a person.
+**Built 2026-12-31:** 62,669 words (9,682 HSK, 1,863 TOCFL, 51,124 Wiktionary): 10,576 of the HSK 3.0 list's 11,041, 7,427 of the TOCFL's 7,433. Without one are mostly phrases (請進, 怎麼辦). Not checked by a person.
 
 ## License
 
@@ -23,4 +24,4 @@ Wiktionary's text is under the [Creative Commons Attribution-ShareAlike 4.0 Inte
 
 ## Updating
 
-After rebuilding the dictionary or the word lists, run `node scripts/build-parts-of-speech.js` (its sources in `local/`: `local/README.md`), then `npm test`.
+After rebuilding the dictionary, the word lists or the measure words, run `node scripts/build-parts-of-speech.js` (its sources in `local/`: `local/README.md`), then `npm test`.
