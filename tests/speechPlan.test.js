@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { planSpeech, spokenSyllables, wordFileName, sentenceKey, sentenceRecording } from '../src/speechPlan.js';
-import { wordFileName as copiedFileName, hasOneReading } from '../scripts/copy-audio.js';
+import { wordFileName as copiedFileName, hasOneReading, ownSyllables } from '../scripts/copy-audio.js';
 import { BASICS_RECORDINGS } from '../src/basicsSounds.js';
 
 const index = {
@@ -47,6 +47,30 @@ test('a word with a syllable that has no recording is left to the device\'s voic
   // Few neutral-tone syllables are recorded.
   assert.deepEqual(planSpeech(word('朋友', 'peng2you5'), null, index), { kind: 'voice', text: '朋友' });
   assert.deepEqual(planSpeech(word('好', 'hao3, hao4'), null, { ...index, words: new Set(['好']) }), { kind: 'syllables', files: ['s/hao3'] });
+});
+
+test('the native speaker\'s syllables are used where the whole word can be in her voice', () => {
+  const withOwn = { ...index, words: new Set(['事', '是非']), ownSyllables: new Set(['shi4', 'ni2', 'hao3', 'bu2', 'fei1', 'men5']) };
+  // A single character: before audio-cmn's recording of it.
+  assert.deepEqual(planSpeech(word('事', 'shi4'), null, withOwn), { kind: 'syllables', files: ['y/shi4'] });
+  // A longer word: audio-cmn's recording of the whole word comes first.
+  assert.equal(planSpeech(word('是非', 'shi4fei1'), null, withOwn).file, 'w/662f-975e');
+  // No recording: hers if she has every syllable as it is spoken.
+  assert.deepEqual(planSpeech(word('你好', 'ni3hao3'), null, withOwn).files, ['y/ni2', 'y/hao3']);
+  assert.deepEqual(planSpeech(word('不是', 'bu4shi4'), null, withOwn).files, ['y/bu2', 'y/shi4']);
+  // One is missing: none of hers, or the voice would change within the word.
+  assert.deepEqual(planSpeech(word('一事', 'yi1shi4'), null, withOwn).files, ['s/yi2', 's/shi4']);
+  // Her recording of the word itself comes before everything.
+  assert.equal(planSpeech(word('事', 'shi4'), null, { ...withOwn, readings: new Set(['事|shi4']) }).file, 'r/4e8b_shi4');
+});
+
+test('her one-character words count as syllables, after those recorded as syllables', () => {
+  assert.match(ownSyllables.get('shi4'), /words\/._shi4\.mp3$/);
+  assert.equal(ownSyllables.get('tuo4'), 'data/audio-yutu/syllables/tuo4.mp3');
+  for (const [syllable, file] of ownSyllables) {
+    assert.match(syllable, /^[a-z]+[1-5]$/);
+    assert.ok(fs.existsSync(file), file);
+  }
 });
 
 test('tones are spoken as they change before other tones', () => {

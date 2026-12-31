@@ -14,6 +14,21 @@ import { formatDate } from './text.js';
 
 export const CHANGES = [
   {
+    id: '2026-12-31',
+    items: [
+      'About 3,000 more words on the HSK and TOCFL lists are now spoken in the voice of 查荣, put together from recorded syllables. Far fewer words change from one voice to another halfway.',
+      'Some words that had no recording can now be heard, such as 盒子 and 喜劇.',
+    ],
+    it: [
+      'Circa 3.000 parole in più delle liste HSK e TOCFL si sentono ora con la voce di 查荣, composte da sillabe registrate. Molte meno parole cambiano voce a metà.',
+      'Alcune parole che non avevano una registrazione ora si possono ascoltare, come 盒子 e 喜劇.',
+    ],
+    de: [
+      'Rund 3.000 weitere Wörter der HSK- und TOCFL-Listen sind jetzt in der Stimme von 查荣 zu hören, zusammengesetzt aus aufgenommenen Silben. Viel weniger Wörter wechseln mittendrin die Stimme.',
+      'Einige Wörter ohne Aufnahme sind jetzt zu hören, zum Beispiel 盒子 und 喜劇.',
+    ],
+  },
+  {
     id: '2026-12-28-2',
     toldBy: 'newHskDecks',
     items: [

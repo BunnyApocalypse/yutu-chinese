@@ -4,10 +4,13 @@
 //   data/audio-cmn/words/      →  public/audio/w/   one recording per word
 //   data/audio-cmn/syllables/  →  public/audio/s/   one per syllable and tone
 //   data/audio-yutu/words/     →  public/audio/r/   our own, one per word and reading
+//   data/audio-yutu/           →  public/audio/y/   the native speaker's syllables
 //
-// A syllable recorded for this app by the native speaker
-// (data/audio-yutu/syllables/, docs/word-page.md) takes the place of
-// audio-cmn's.
+// Two sets of syllables, so that a word put together from them is in one
+// voice (planSpeech in src/speechPlan.js chooses): s/ is audio-cmn's, with
+// the native speaker's only where audio-cmn's is faulty; y/ is all of hers,
+// recorded as syllables (data/audio-yutu/syllables/) or as one-character
+// words, which say a syllable just as well (docs/word-page.md).
 //
 // and writes public/audio/index.json, which lists what there is, so that the
 // app never has to ask for a recording that does not exist.
@@ -29,7 +32,7 @@ const OWN = 'data/audio-yutu';
 const TARGET = 'public/audio';
 // Raise this when the script changes what it writes, or existing copies
 // will not be made again.
-const AUDIO_VERSION = 9;
+const AUDIO_VERSION = 10;
 
 // Syllable recordings that are faulty in the source, each replaced by the
 // recording of a one-character word saying exactly that syllable (the other
@@ -74,6 +77,14 @@ const REPLACED_SYLLABLES = {
   xue3: '雪',
   yan2: '盐',
 };
+
+// Faulty in the same way with no such word (or, shuo1, heard as glitchy by
+// the owner, 2026-12-14): the native speaker's take their place in s/ too.
+const FAULTY_SYLLABLES = new Set(
+  ('tuo4 nie2 bang2 chen3 gang2 nve2 tie2 bo2 nu2 men4 pou2 ang5 heng2 tei2 a5 lun1 sen3 lie3 run3 le2 duan2 ' +
+    'wu2 xiu3 lu3 zhe2 kuan2 min3 weng2 ao2 bin2 lun2 shang2 zhua2 zhuo3 hei3 ding2 miu3 nong4 ne1 zhou3 nve3 ' +
+    'me3 mang4 shuo1').split(' '),
+);
 
 // The name of a word's file, without ".mp3". The same function is in
 // src/speech.js; the two must agree.
@@ -121,6 +132,23 @@ const ownWord = (name) => {
   return { simplified, pinyin };
 };
 
+// The native speaker's syllables: each syllable and the file that says it.
+// One recorded as a syllable comes first, then the first one-character word
+// read that way (是 for shi4).
+export const ownSyllables = new Map(
+  (fs.existsSync(`${OWN}/syllables`) ? fs.readdirSync(`${OWN}/syllables`) : [])
+    .filter((name) => /^[a-z]+[1-5]\.mp3$/.test(name))
+    .sort()
+    .map((name) => [itemOf(name), `${OWN}/syllables/${name}`]),
+);
+for (const name of ownWords) {
+  const { simplified, pinyin } = ownWord(name);
+  const syllable = pinyin.toLowerCase();
+  if (Array.from(simplified).length === 1 && /^[a-z]+[1-5]$/.test(syllable) && !ownSyllables.has(syllable)) {
+    ownSyllables.set(syllable, `${OWN}/words/${name}`);
+  }
+}
+
 // Sentences recorded for this app, named by the sentence, punctuation left
 // out (encode-recordings.js): 孩子们都在说话.mp3; copied to p/ under the
 // Unicode numbers of their characters, as words are.
@@ -134,13 +162,15 @@ const READ_AGAIN = { words: ['读_du2'], sentences: ['请读一下这个字'] };
 
 const indexFile = `${TARGET}/index.json`;
 // `replaced`: the files under audio/ (without .mp3) that say something else
-// than they once did: the syllables whose file is not audio-cmn's own (ours,
-// or a word saying it), and what was read again. A device keeps every recording it has played, so when
+// than they once did: the syllables in s/ whose file is not audio-cmn's own
+// (ours, or a word saying it) or was ours in version 9 (all those recorded
+// as syllables), and what was read again. A device keeps every recording it has played, so when
 // `version` changes the app fetches these again if it has them (speech.js).
 const index = {
   version: AUDIO_VERSION,
   words: words.map(itemOf).sort(),
   syllables: syllables.map(itemOf).sort(),
+  ownSyllables: [...ownSyllables.keys()].sort(),
   readings: ownWords.map((name) => readingKey(ownWord(name).simplified, ownWord(name).pinyin)),
   sentences: ownSentences.map((name) => sentenceKey(path.basename(name, '.mp3'))),
   replaced: [
@@ -162,6 +192,7 @@ function isUpToDate() {
       existing.words.length === index.words.length &&
       fs.readdirSync(`${TARGET}/w`).length === words.length &&
       fs.readdirSync(`${TARGET}/s`).length === syllables.length &&
+      fs.readdirSync(`${TARGET}/y`).length === ownSyllables.size &&
       fs.readdirSync(`${TARGET}/r`).length === ownWords.length &&
       fs.readdirSync(`${TARGET}/p`).length === ownSentences.length
     );
@@ -176,6 +207,7 @@ if (isUpToDate()) {
   fs.rmSync(TARGET, { recursive: true, force: true });
   fs.mkdirSync(`${TARGET}/w`, { recursive: true });
   fs.mkdirSync(`${TARGET}/s`, { recursive: true });
+  fs.mkdirSync(`${TARGET}/y`, { recursive: true });
   fs.mkdirSync(`${TARGET}/r`, { recursive: true });
   fs.mkdirSync(`${TARGET}/p`, { recursive: true });
   for (const name of ownSentences) {
@@ -188,14 +220,15 @@ if (isUpToDate()) {
   for (const name of words) {
     fs.copyFileSync(`${SOURCE}/words/${name}`, `${TARGET}/w/${wordFileName(itemOf(name))}.mp3`);
   }
-  let own = 0;
+  for (const [syllable, file] of ownSyllables) {
+    fs.copyFileSync(file, `${TARGET}/y/${syllable}.mp3`);
+  }
   for (const name of syllables) {
     const ownFile = `${OWN}/syllables/${itemOf(name)}.mp3`;
     const replacement = REPLACED_SYLLABLES[itemOf(name)];
     let from = `${SOURCE}/syllables/${name}`;
-    if (fs.existsSync(ownFile)) {
+    if (FAULTY_SYLLABLES.has(itemOf(name))) {
       from = ownFile;
-      own++;
     } else if (replacement) {
       from = `${SOURCE}/words/cmn-${replacement}.mp3`;
     }
@@ -205,5 +238,5 @@ if (isUpToDate()) {
   fs.copyFileSync(`${SOURCE}/README.md`, `${TARGET}/README.md`);
   fs.copyFileSync(`${OWN}/README.md`, `${TARGET}/README-yutu.md`);
   fs.writeFileSync(indexFile, JSON.stringify(index));
-  console.log(`Copied recordings of ${words.length} words and ${syllables.length} syllables to ${TARGET} (${own} syllables, ${ownWords.length} words and ${ownSentences.length} sentences of our own).`);
+  console.log(`Copied recordings of ${words.length} words and ${syllables.length} syllables to ${TARGET} (${ownSyllables.size} syllables, ${ownWords.length} words and ${ownSentences.length} sentences of our own).`);
 }
