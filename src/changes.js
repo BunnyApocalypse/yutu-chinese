@@ -14,6 +14,12 @@ import { formatDate } from './text.js';
 
 export const CHANGES = [
   {
+    id: '2026-12-31-2',
+    items: ['39 words that are also nouns now say so beside their meaning, such as 支持, 解釋 and 研究, which were labeled only as verbs.'],
+    it: ['39 parole che sono anche nomi ora lo indicano accanto al significato, come 支持, 解釋 e 研究, che erano segnate solo come verbi.'],
+    de: ['Bei 39 Wörtern, die auch Nomen sind, steht das jetzt neben der Bedeutung, zum Beispiel bei 支持, 解釋 und 研究, die nur als Verben gekennzeichnet waren.'],
+  },
+  {
     id: '2026-12-31',
     items: [
       'About 3,000 more words on the HSK and TOCFL lists are now spoken in the voice of 查荣, put together from recorded syllables. Far fewer words change from one voice to another halfway.',
