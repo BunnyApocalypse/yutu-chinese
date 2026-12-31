@@ -50,7 +50,7 @@
 // 1024 across, and from about -124 (bottom) to 900 (top) upwards.
 
 import { innerBoxForms } from './innerBox.js';
-import { inTaiwanOrder, withFangInEitherOrder, withChuiUprightLast, withBiDotsFirst, withLaiUprightFirst, withRanUprightFirst, withReversedBranches, jisOf, withJiTurnsFirst } from './shortcuts.js';
+import { inTaiwanOrder, withFangInEitherOrder, withChuiUprightLast, withBiDotsFirst, withLaiUprightFirst, withRanUprightFirst, withReversedBranches, jisOf, withJiTurnsFirst, withLouUprightFirst } from './shortcuts.js';
 import { withListedOrder, inCorrectedOrder } from './standardOrders.js';
 import { withBackwardStrokesTurned } from './backwardStrokes.js';
 
@@ -174,12 +174,13 @@ function withJiTurnsFirstForms(form) {
 
 // `data` with the orders and shapes found by shape: the 方 with its ノ first,
 // the 垂 with its 丨 late, the 必 with its dots first, the 來 with its 丨 early,
-// the 冉 with its 丨 before its short 一, the 及 with its ㇌ first, the 匕 with its first stroke written
+// the 冉 with its 丨 before its short 一, the 及 with its ㇌ first, the 婁 with its
+// long 丨 before its second 口 is closed, the 匕 with its first stroke written
 // right to left; and the few characters whose second order is listed by hand
 // (standardOrders.js), last, since a listed order is only used where none is yet.
 function withMoreWays(data, char) {
   const found = withReversedBranches(
-    withJiTurnsFirst(withRanUprightFirst(withLaiUprightFirst(withBiDotsFirst(withChuiUprightLast(withFangInEitherOrder(data)))))),
+    withLouUprightFirst(withJiTurnsFirst(withRanUprightFirst(withLaiUprightFirst(withBiDotsFirst(withChuiUprightLast(withFangInEitherOrder(data))))))),
   );
   return withListedOrder(char, found);
 }

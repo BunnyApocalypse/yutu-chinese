@@ -332,12 +332,18 @@ describe('writing grid', { concurrency: BROWSER_COUNT }, () => {
     尨: [0, 1, 2, 4, 5, 6, 3], // the dot after the 彡
     // Not the standard's: 及's ㇌ before its ノ (the owner, 2026-11-23).
     吸: swapped(6, 3),
+    // Nor these: the long 丨 of 婁 before its second 口 is closed (the owner, 2026-12-31).
+    樓: swapped(15, 10),
+    數: swapped(15, 6),
+    屢: swapped(14, 9),
+    藪: swapped(19, 10),
   };
   for (const [char, strokeOrder] of Object.entries(STANDARD_ORDERS)) {
     const { medians } = loadStrokeData(char);
     for (const positionName of FEWER_POSITIONS) {
       const position = POSITIONS[positionName];
-      const orderName = char === '吸' ? '㇌ before ノ' : "the mainland standard's order";
+      const orderName =
+        char === '吸' ? '㇌ before ノ' : '樓數屢藪'.includes(char) ? '丨 before 口 is closed' : "the mainland standard's order";
       const name = `${char} in ${orderName}, ${positionName}`;
       if (!canBeWritten(medians, position)) {
         tally[positionName].skipped += 1;

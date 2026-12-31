@@ -25,6 +25,8 @@ import {
   withLaiUprightFirst,
   jisOf,
   withJiTurnsFirst,
+  lousOf,
+  withLouUprightFirst,
   withBiDotsFirst,
   ransOf,
   withRanUprightFirst,
@@ -511,6 +513,24 @@ test('冉 gets its 丨 before its short 一, and nothing else is taken for one',
   // 土 and 木 are written 一 丨 ... too, but have no ㇆ around them.
   assert.equal(withRanUprightFirst(bigSetData('土')).altOrder, undefined);
   assert.equal(withRanUprightFirst(bigSetData('木')).altOrder, undefined);
+});
+
+test('婁 gets its long 丨 before its second 口 is closed, and nothing else is taken for one', () => {
+  // Every character of the big set with a 婁, and where it begins: all that Make
+  // Me a Hanzi lists with one, and no others.
+  const expectedBig = { 僂: 2, 嘍: 3, 婁: 0, 屢: 3, 屨: 6, 摟: 3, 擻: 3, 數: 0, 樓: 4, 瞜: 5, 縷: 6, 藪: 4, 螻: 6, 褸: 5 };
+  const foundBig = {};
+  for (const file of fs.readdirSync('node_modules/hanzi-writer-data')) {
+    if (!file.endsWith('.json') || file === 'package.json') continue;
+    const found = lousOf(JSON.parse(fs.readFileSync(`node_modules/hanzi-writer-data/${file}`, 'utf8')));
+    if (found.length > 0) foundBig[file.slice(0, -5)] = found.length === 1 ? found[0] : found;
+  }
+  assert.deepEqual(foundBig, expectedBig);
+  const taiwan = [...taiwanData.values()].filter((data) => lousOf(data).length > 0).map((data) => data.character);
+  assert.deepEqual(taiwan.sort(), ['數', '樓'].sort());
+  // The closing stroke and the 丨 change places; nothing else does.
+  assert.deepEqual(withLouUprightFirst(taiwanData.get('樓')).altOrder, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10, 12, 13, 14]);
+  assert.equal(withLouUprightFirst(taiwanData.get('樓')).altOrderIsFang, true);
 });
 
 test('及 gets its ㇌ before its ノ, and nothing else is taken for one', () => {

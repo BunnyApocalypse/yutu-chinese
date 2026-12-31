@@ -918,6 +918,84 @@ export function withJiTurnsFirst(charData) {
   return { ...charData, altOrder, ...(!charData.altOrder && { altOrderIsFang: true }) };
 }
 
+// ---- 婁 with its long 丨 before the second 口 is closed ----
+//
+// Both sets write the upper part of 婁 (樓, 數, 屢, 縷…) as a 口 crossed by a long
+// level stroke, a second 口, and then the long 丨 through both. The owner
+// (2026-12-31, in 樓) writes that 丨 before the level stroke that closes the
+// second 口; charData.js adds this as a second order (withLouUprightFirst).
+// Not checked against a source.
+//
+// Found by shape, as eight strokes in a row: 丨 ㇕, a long level stroke, a short
+// one; 丨 ㇕ and a level stroke under them; and a 丨 that begins above all of
+// it and ends near the last level stroke. Distances are measured against the
+// long level stroke's length.
+
+// The stroke numbers at which such a 婁 begins (the 丨 of its first 口): [] for most.
+export function lousOf(charData) {
+  const { medians } = charData;
+  const found = [];
+  const right = (median) => Math.max(...median.map(([x]) => x));
+  // A short 丨 and a ㇕ beginning beside its top, going right and turning down.
+  const isBoxTop = (side, turn, unit) =>
+    endOf(side).y < startOf(side).y - 0.1 * unit &&
+    Math.abs(endOf(side).x - startOf(side).x) < 0.35 * unit &&
+    distance(startOf(side), startOf(turn)) < 0.25 * unit &&
+    right(turn) > startOf(turn).x + 0.3 * unit &&
+    endOf(turn).y < startOf(turn).y;
+  for (let at = 0; at + 7 < medians.length; at++) {
+    const [side, turn, long, short, side2, turn2, closing, upright] = medians.slice(at, at + 8);
+    const unit = endOf(long).x - startOf(long).x;
+    // (The short one in 嘍 and 藪 rises by 17°, more than isLevel allows.)
+    const isShortLevel = (median) => {
+      const across = endOf(median).x - startOf(median).x;
+      return across > 0 && across < 0.85 * unit && Math.abs(endOf(median).y - startOf(median).y) < 0.4 * across;
+    };
+    if (
+      unit > 0 &&
+      isLevel(long) &&
+      isBoxTop(side, turn, unit) &&
+      startOf(long).x < startOf(side).x &&
+      endOf(long).x > right(turn) &&
+      isShortLevel(short) &&
+      heightOf(short) < heightOf(long) &&
+      isBoxTop(side2, turn2, unit) &&
+      startOf(side2).y < heightOf(long) &&
+      isShortLevel(closing) &&
+      heightOf(closing) < heightOf(short) &&
+      // The long 丨: from above everything, through both 口.
+      startOf(upright).y > startOf(side).y &&
+      endOf(upright).y < startOf(side2).y &&
+      Math.abs(endOf(upright).x - startOf(upright).x) < 0.2 * unit &&
+      endOf(upright).x > startOf(closing).x &&
+      endOf(upright).x < endOf(closing).x
+    ) {
+      found.push(at);
+    }
+  }
+  return found;
+}
+
+// A copy of `charData` whose second accepted order (`altOrder`) has the long 丨
+// of each 婁 before the level stroke that closes its second 口; `charData`
+// itself if it has none. Joins a second order already there as the 方 does,
+// and is marked `altOrderIsFang` (a review says 'other') when there was none.
+export function withLouUprightFirst(charData) {
+  const lous = lousOf(charData);
+  if (lous.length === 0) {
+    return charData;
+  }
+  const altOrder = charData.altOrder ? [...charData.altOrder] : charData.strokes.map((stroke, index) => index);
+  for (const at of lous) {
+    const closingAt = altOrder.indexOf(at + 6);
+    // Only where the order has the two next to each other, in that order.
+    if (altOrder[closingAt + 1] === at + 7) {
+      [altOrder[closingAt], altOrder[closingAt + 1]] = [at + 7, at + 6];
+    }
+  }
+  return { ...charData, altOrder, ...(!charData.altOrder && { altOrderIsFang: true }) };
+}
+
 // ---- The branch of 匕 written right to left ----
 //
 // The Taiwan set writes the first stroke of 匕 (北, 比, 化, 死…) as a short
