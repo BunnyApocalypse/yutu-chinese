@@ -2,15 +2,21 @@
 // sound; speech.js does the playing.
 //
 // A sentence is spoken only from a recording of it (sentenceRecording below).
-// A word has three ways, tried in this order:
-//   1. A recording of the word itself (data/audio-cmn/words). They are named
-//      by the word's characters, so a recording speaks the word's usual
-//      (mainland) reading, whatever the card says.
-//   2. Recordings of its syllables, one after another (data/audio-cmn/
-//      syllables). This speaks exactly the reading asked for, a Taiwan
-//      reading included, and needs every syllable to have a recording; few
-//      neutral-tone syllables have one.
-//   3. The device's own voice reading the characters, where the device has a
+// A word has several ways, tried in this order:
+//   1. The native speaker's recording of the word in this reading
+//      (data/audio-yutu/words).
+//   2. A single character: her recording of its syllable, perhaps read as
+//      another character (是 for 事).
+//   3. audio-cmn's recording of the word (data/audio-cmn/words). They are
+//      named by the word's characters, so a recording speaks the word's
+//      usual (mainland) reading, whatever the card says.
+//   4. Recordings of its syllables, one after another: hers if she has read
+//      them all, otherwise audio-cmn's, so that the voice doesn't change
+//      within a word (except where audio-cmn's syllable is faulty and hers
+//      stands in for it, scripts/copy-audio.js). This speaks exactly the
+//      reading asked for, a Taiwan reading included, and needs every
+//      syllable to have a recording; few neutral-tone syllables have one.
+//   5. The device's own voice reading the characters, where the device has a
 //      Chinese voice. It cannot be told the reading.
 
 import { splitSyllables } from './tones.js';
@@ -88,11 +94,13 @@ export function spokenSyllables(chars, syllables) {
 // word:    the word record (simplified, traditional, pinyin)
 // reading: the reading to speak, as stored (e.g. the Taiwan reading where
 //          that is the one shown); word.pinyin if left out
-// index:   what recordings there are: { words, syllables, readings, sentences }, Sets
+// index:   what recordings there are, Sets: { words, syllables, ownSyllables
+//          (the native speaker's), readings, sentences }
 //
 // Returns one of
 //   { kind: 'word', file }           a recording of the word: "w/5b66-4e60"
-//   { kind: 'syllables', files }     its syllables: ["s/xue2", "s/xi2"]
+//   { kind: 'syllables', files }     its syllables: ["s/xue2", "s/xi2"], or
+//                                    the native speaker's: ["y/xue2", "y/xi2"]
 //   { kind: 'voice', text }          the device's voice, reading the characters
 //   { kind: 'none' }                 a sentence with no recording: not spoken
 //                                    (the owner, 2026-12-14: its syllables one
@@ -111,6 +119,14 @@ export function planSpeech(word, reading, index) {
   if (index.readings?.has(key)) {
     return { kind: 'word', file: `r/${readingFileName(word.simplified, wanted)}` };
   }
+  const chars = Array.from(word.simplified);
+  const syllables = splitSyllables(wanted.split(',')[0]);
+  const spoken = spokenSyllables(chars.length === syllables.length ? chars : null, syllables);
+  const allHers = spoken.length > 0 && spoken.every((syllable) => index.ownSyllables?.has(syllable));
+  const hers = { kind: 'syllables', files: spoken.map((syllable) => `y/${syllable}`) };
+  if (allHers && chars.length === 1) {
+    return hers;
+  }
   // A recording speaks the usual reading. A word with several listed
   // readings ("hai2, huan2") is ambiguous, and one whose reading here is
   // another than the listed one is not what was recorded.
@@ -121,9 +137,9 @@ export function planSpeech(word, reading, index) {
       return { kind: 'word', file: `w/${wordFileName(recorded)}` };
     }
   }
-  const syllables = splitSyllables(wanted.split(',')[0]);
-  const chars = Array.from(word.simplified);
-  const spoken = spokenSyllables(chars.length === syllables.length ? chars : null, syllables);
+  if (allHers) {
+    return hers;
+  }
   if (spoken.length > 0 && spoken.every((syllable) => index.syllables.has(syllable))) {
     return { kind: 'syllables', files: spoken.map((syllable) => `s/${syllable}`) };
   }

@@ -293,12 +293,12 @@ describe('recordings over a slow connection', { concurrency: false }, () => {
   };
 
   it('keeps the old copy of a replaced recording until the new one has come', async () => {
-    // 拓: no recording of its own, so it is spoken from its syllable's, a
-    // replaced one (鳥 until 查荣 recorded it).
+    // 拓星, a made-up word: no recording of its own, and 查荣 has not read
+    // xing1, so it is spoken from the syllables in s/, tuo4 a replaced one.
     await openDeckPage(page);
-    await type(page, 'add-traditional', '拓');
-    await type(page, 'add-simplified', '拓');
-    await type(page, 'add-pinyin', 'tuo4');
+    await type(page, 'add-traditional', '拓星');
+    await type(page, 'add-simplified', '拓星');
+    await type(page, 'add-pinyin', 'tuo4xing1');
     await type(page, 'add-definition', 'to expand');
     await page.evaluate(`document.getElementById('add-word-form').requestSubmit()`);
     await waitUntil(page, `document.querySelectorAll('#word-list li').length === 1`, 'the word');
@@ -308,6 +308,8 @@ describe('recordings over a slow connection', { concurrency: false }, () => {
       const old = await (await fetch('audio/s/ma1.mp3')).arrayBuffer();
       const cache = await caches.open('offline-audio');
       await cache.put(new URL('audio/s/tuo4.mp3', location.href).href, new Response(old, { headers: { 'Content-Type': 'audio/mpeg' } }));
+      // The other syllable is on the device already, so only tuo4 is at stake.
+      await cache.put(new URL('audio/s/xing1.mp3', location.href).href, await fetch('audio/s/xing1.mp3'));
       for (const key of Object.keys(localStorage)) if (key.startsWith('audio-version')) localStorage.removeItem(key);
       localStorage.setItem('audio-version', '5');
     })()`);
@@ -316,7 +318,7 @@ describe('recordings over a slow connection', { concurrency: false }, () => {
     await reloadApp(page);
     // The first word spoken reads the list of recordings, which starts the
     // new one's fetching: the tap plays the old copy, still there.
-    assert.equal(await tapListen(), '拓|tuo4 syllables');
+    assert.equal(await tapListen(), '拓星|tuo4xing1 syllables');
     // Watched while the new one is fetched: never missing.
     const seen = new Set();
     const end = Date.now() + 20000;
