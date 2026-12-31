@@ -6,7 +6,7 @@
 //   1. The native speaker's recording of the word in this reading
 //      (data/audio-yutu/words).
 //   2. A single character: her recording of its syllable, perhaps read as
-//      another character (是 for 事).
+//      another character (为 wèi for 味).
 //   3. audio-cmn's recording of the word (data/audio-cmn/words). They are
 //      named by the word's characters, so a recording speaks the word's
 //      usual (mainland) reading, whatever the card says.
