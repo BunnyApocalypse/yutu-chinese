@@ -52,7 +52,7 @@ import { isSentence, sentenceWriting } from './sentences.js';
 import { isRadical } from './radicals.js';
 import { glossesFor, isPatternCard, knownFrom, missedLately, plain, sentenceToAsk } from './grammar.js';
 import { loadPatterns } from './grammarLoader.js';
-import { answerParts, askSentence, makeButton } from './grammarCard.js';
+import { answerParts, askSentence, makeButton, tappableFor } from './grammarCard.js';
 import { anotherLook, createGrammarLesson } from './grammarLesson.js';
 import { faceArrow, BACK } from './faceArrow.js';
 import { cardTip } from './cardTip.js';
@@ -1416,7 +1416,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       // Missed again and again: its page is offered first.
       const lost = !answer.right && missedLately(reviews, AGAIN);
       cardFace.replaceChildren(
-        ...answerParts(sentence, script, glosses, answer, settings, tappableText),
+        ...answerParts(sentence, script, glosses, answer, settings, tappableFor(pattern, tappableText)),
         ...(lost ? [anotherLook(script)] : [makeButton('link-button', t('grammar.readPage', { title: pattern.title[script] }), () => grammar.open(pattern))]),
       );
       offerGrades(answer.right ? GOOD : AGAIN, { asked: plain(sentence.traditional), chosen: answer.given.replaceAll('*', '') });

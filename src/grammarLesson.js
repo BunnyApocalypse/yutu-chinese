@@ -24,7 +24,7 @@ import {
   startFrom,
   suggestedStart,
 } from './grammar.js';
-import { answerParts, askSentence, makeButton, mixedParagraph, paragraph } from './grammarCard.js';
+import { answerParts, askSentence, makeButton, mixedParagraph, paragraph, tappableFor } from './grammarCard.js';
 import { loadPatterns } from './grammarLoader.js';
 import { GRAMMAR_SHOWN, TOCFL_NEAR } from './grammarPage.js';
 import { levelName } from './grammarText.js';
@@ -117,7 +117,7 @@ export function createGrammarLesson(
       const next = answer.right
         ? mainButton(last ? (isLast() ? t('review.done') : t('review.nextWord')) : t('grammar.nextSentence'), () => (last ? finish(false) : goTo(lesson.index + 1)))
         : mainButton(t('grammar.tryAgain'), () => showStep());
-      cardFace.replaceChildren(stepLabel(), ...answerParts(card, script, glosses, answer, settings, tappableText));
+      cardFace.replaceChildren(stepLabel(), ...answerParts(card, script, glosses, answer, settings, tappableFor(lesson.pattern, tappableText)));
       showButtons(pageButton(), next);
       next.focus({ preventScroll: true });
     });

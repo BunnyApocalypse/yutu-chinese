@@ -8,6 +8,11 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 
 **Each session adds its handover just below this list** (what was built, tests, what is open); the next cleanup folds them back into the list.
 
+**Handover, 2027-01-01: grammar pages can be tapped, and all levels have pages** (the owner: "the chinese text is not tappable", "generate the other levels", and Taiwan's list too; `docs/grammar.md`). Only in the test copy, as all of grammar.
+- **What it is:** the Chinese on a grammar page and in an answer opens the popup with reading and meaning; 71 new pages, 126 in all, HSK 1 to 7–9 and TBCL 1 to 6, each with six practice sentences; grammar can begin at level 4 or 5 too. TOCFL decks 4 and 5 now bring up pages of TBCL 5 and 6, by the committee's chart.
+- **Tested:** `npm test` (690) and the full `npm run test:browser`, whose one fault (Chinese in the English line of 將, four accessibility tests) was mended, that file and the grammar one passing since. Chromium only, **not checked in Firefox**.
+- **Open:** no speaker of Chinese has read the new pages, and unlike the first 55 they had no blind test by AI judges (`docs/grammar.md`, "Open").
+
 **Handover, 2026-12-31: refusals from the owner's writing** (`docs/writing.md`: "The second order is not held to a wrong size", "The 廴 of 建 in one stroke", "The small 幺 of 斷"). In `main`, so on the test copy; not in `stable`.
 - **What it is:** 於 and 吸 in their second order after a small left part; 建's 廴 in one stroke begun low; the first bent stroke of 斷's small 幺. The owner's recordings of 2026-12-27 and 31, written again in the app: 建 and 斷 are taken at the first try where they were refused, and the 35 writings that use a second order are judged as before.
 - **Not recorded, so tested on simulated strokes only:** 吸. **Not changed:** a wide ㇆ after the ノ in one 於, refused for its shape in either order.

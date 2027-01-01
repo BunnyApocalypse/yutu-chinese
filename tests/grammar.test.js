@@ -18,6 +18,7 @@ import {
   isPatternCard,
   isRightOrder,
   knownFrom,
+  levelIn,
   levelOfDeck,
   levelReached,
   levelsFor,
@@ -50,6 +51,7 @@ test('the patterns are complete, in both scripts', () => {
   assert.equal(new Set(patterns.map((pattern) => pattern.id)).size, patterns.length);
   for (const pattern of patterns) {
     assert.ok(pattern.meaning && pattern.hsk, pattern.id);
+    assert.doesNotMatch(pattern.meaning, /\p{Script=Han}/u, `${pattern.id}: a meaning is shown as English`);
     for (const id of pattern.words) {
       assert.ok(dictionary.has(id), `${id} is not in the dictionary`);
     }
@@ -119,7 +121,7 @@ test('the list goes by HSK level or by Taiwan’s, lowest first, those not in it
   for (const by of ['hsk', 'tbcl']) {
     const groups = patternsByLevel(patterns, by);
     assert.equal(groups.flatMap((group) => group.patterns).length, patterns.length);
-    assert.deepEqual(groups.map((group) => group.level), by === 'hsk' ? [1, 2, 3] : [1, 2, 3, null]);
+    assert.deepEqual(groups.map((group) => group.level), by === 'hsk' ? [1, 2, 3, 4, 5, 6, 7] : [1, 2, 3, 4, 5, 6, null]);
   }
 });
 
@@ -167,6 +169,8 @@ test("a pattern's card is asked one way only, until grammar is taken out of Revi
 test('the levels of the ready-made decks', () => {
   assert.deepEqual(levelOfDeck('hsk-2025/2'), { by: 'hsk', level: 2 });
   assert.deepEqual(levelOfDeck('tocfl/Novice 2/03'), { by: 'tbcl', level: 2 });
+  assert.deepEqual(levelOfDeck('hsk-2025/7-9'), { by: 'hsk', level: 7 });
+  assert.deepEqual(levelOfDeck('tocfl/4'), { by: 'tbcl', level: 5 });
   assert.equal(levelOfDeck('tocfl'), null);
   assert.equal(levelOfDeck('chinese'), null);
   const words = [learnedWord('書', { decks: ['hsk-2025/1'] }), learnedWord('比', { decks: ['hsk-2025/2'], learnedAt: undefined })];
@@ -206,10 +210,8 @@ test('one new pattern a day, and one use of a word at a time', () => {
 
 test('the levels grammar can begin at are those of the patterns, each with examples', () => {
   for (const by of ['hsk', 'tbcl']) {
-    const levels = patternsByLevel(patterns, by).map((group) => group.level).filter(Boolean);
-    assert.deepEqual([1, ...START_LEVELS], levels, by);
-    for (const level of levels) {
-      assert.ok(START_EXAMPLES[by][level].every((id) => byId(id)[by] === level), `${by} ${level}`);
+    for (const level of [1, ...START_LEVELS]) {
+      assert.ok(START_EXAMPLES[by][level].length === 3 && START_EXAMPLES[by][level].every((id) => byId(id)[by] === level), `${by} ${level}`);
     }
   }
   assert.equal(startFrom('start'), null);
@@ -231,24 +233,28 @@ test('no pattern below the level where grammar begins comes up', () => {
   const fromThree = comeUp('tbcl 3');
   // Up to the level chosen, though the deck is of HSK 1.
   assert.ok(fromThree.some((pattern) => pattern.id === 'ba'), fromThree.map((pattern) => pattern.id).join(' '));
-  assert.ok(fromThree.every((pattern) => !isBelowStart(pattern, 'tbcl 3') && pattern.tbcl === 3));
+  assert.ok(fromThree.every((pattern) => !isBelowStart(pattern, 'tbcl 3') && levelIn(pattern, 'tbcl') === 3));
   assert.ok(comeUp('hsk 2').every((pattern) => pattern.hsk === 2));
   assert.ok(comeUp('start').every((pattern) => pattern.hsk === 1));
 });
 
 test('the level suggested goes by how many words are learned', () => {
-  const words = patterns.flatMap((pattern) => wordsFor(pattern.id)).filter((word, index, all) => all.findIndex((each) => each.id === word.id) === index);
-  const suggested = (count, by, more = {}) => {
+  const wordsUpTo = (level) => patterns.filter((pattern) => pattern.hsk <= level).flatMap((pattern) => wordsFor(pattern.id)).filter((word, index, all) => all.findIndex((each) => each.id === word.id) === index);
+  const suggested = (count, by, more = {}, words = wordsUpTo(3)) => {
     const others = Array.from({ length: count - words.length }, (_, index) => learnedWord(`w${index}`, more));
     const allWords = [...words, ...others];
     return suggestedStart(patterns, by, { allWords, words: allWords, cards: new Map(), now: NOW });
   };
-  assert.ok(words.length < 450 && words.length > 100, String(words.length));
-  assert.equal(suggested(words.length, 'tbcl'), 'start');
+  const few = wordsUpTo(1);
+  assert.ok(few.length < 450 && few.length > 100, String(few.length));
+  assert.equal(suggested(few.length, 'tbcl', {}, few), 'start');
   assert.equal(suggested(500, 'tbcl'), 'tbcl 2');
   assert.equal(suggested(900, 'tbcl'), 'tbcl 3');
   assert.equal(suggested(900, 'hsk'), 'hsk 2');
   assert.equal(suggested(1000, 'hsk'), 'hsk 3');
+  assert.equal(suggested(2000, 'hsk', {}, wordsUpTo(5)), 'hsk 4');
+  assert.equal(suggested(3600, 'hsk', {}, wordsUpTo(5)), 'hsk 5');
+  assert.equal(suggested(3600, 'tbcl', {}, wordsUpTo(5)), 'tbcl 5');
   assert.equal(suggested(1000, 'hsk', { learnedAt: undefined }), 'start', 'words only waiting');
   assert.equal(suggested(1000, 'hsk', { kind: 'sentence' }), 'start', 'sentences are not words');
 });

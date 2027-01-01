@@ -85,29 +85,32 @@ describe('grammar patterns', { concurrency: false }, () => {
     assert.deepEqual(errors, [], 'the page threw errors');
   });
 
+  // (Of the seven folds of the HSK levels; 把 is the first page there.)
+  const HSK_3 = '#grammar-body .grammar-level:nth-last-child(5)';
+
   it('lists the patterns from the menu, and Back goes from a page to the list', async () => {
     await tap(page, 'grammar-button');
     await waitUntil(page, `${SHOWN} === 'list'`, 'the list');
-    assert.equal(await page.evaluate(`document.querySelectorAll('#grammar-body .pattern-row').length`), 55);
+    assert.equal(await page.evaluate(`document.querySelectorAll('#grammar-body .pattern-row').length`), patterns.length);
     // Learning traditional, so by Taiwan's levels, the first unfolded.
     const levels = `[...document.querySelectorAll('#grammar-body .grammar-level')].map((fold) => [fold.querySelector('.grammar-level-name').textContent, fold.open])`;
-    assert.deepEqual(await page.evaluate(levels), [['TBCL 1', true], ['TBCL 2', false], ['TBCL 3', false], ['Not in Taiwan’s list', false]]);
+    assert.deepEqual(await page.evaluate(levels), [['TBCL 1', true], ['TBCL 2', false], ['TBCL 3', false], ['TBCL 4', false], ['TBCL 5', false], ['TBCL 6', false], ['Not in Taiwan’s list', false]]);
     await click('#grammar-body .section-switch button');
     await waitUntil(page, `document.querySelector('#grammar-body .grammar-level-name').textContent === 'HSK 1'`, 'the HSK levels');
-    assert.deepEqual(await page.evaluate(levels), [['HSK 1', true], ['HSK 2', false], ['HSK 3', false]]);
+    assert.deepEqual(await page.evaluate(levels), [['HSK 1', true], ['HSK 2', false], ['HSK 3', false], ['HSK 4', false], ['HSK 5', false], ['HSK 6', false], ['HSK 7–9', false]]);
     assert.equal((await stored(page, 'settings')).find((setting) => setting.key === 'grammarLevels').value, 'hsk');
-    await click('#grammar-body .grammar-level:last-child summary');
-    await click('#grammar-body .grammar-level:last-child .pattern-row');
+    await click(`${HSK_3} summary`);
+    await click(`${HSK_3} .pattern-row`);
     await waitUntil(page, `${SHOWN} === 'ba'`, "把's page");
     assert.ok(await page.evaluate(`document.querySelectorAll('#grammar-body .pattern-example .pattern-key').length > 2`));
     assert.match(await textOf(page, '#grammar-body .pattern-short'), /In short/);
     assert.match(await textOf(page, '#grammar-body .page-sources'), /on Tatoeba \(CC BY\)/);
     await tap(page, 'grammar-back');
     assert.equal(await page.evaluate(SHOWN), 'list');
-    assert.equal((await page.evaluate(levels)).at(-1)[1], true, 'its level is still unfolded');
+    assert.equal((await page.evaluate(levels)).find(([name]) => name === 'HSK 3')[1], true, 'its level is still unfolded');
     assert.equal(await isShown(page, 'grammar-back'), false);
     // From a page to another it names, and back again.
-    await click('#grammar-body .grammar-level:last-child .pattern-row');
+    await click(`${HSK_3} .pattern-row`);
     await press('#grammar-body', patterns.find((pattern) => pattern.id === 'bei').title.traditional);
     await waitUntil(page, `${SHOWN} === 'bei'`, 'the page it points to');
     await tap(page, 'grammar-back');
@@ -343,7 +346,7 @@ describe('grammar patterns', { concurrency: false }, () => {
     assert.match(await textOf(page, 'deck-grammar'), /17 patterns, such as /);
     await tap(page, 'deck-grammar');
     await waitUntil(page, `document.getElementById('grammar-dialog').open`, 'the list');
-    assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('#grammar-body .grammar-level')].map((fold) => fold.open)`), [true, false, false]);
+    assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('#grammar-body .grammar-level')].map((fold) => fold.open)`), [true, false, false, false, false, false, false]);
     await tap(page, 'grammar-close');
   });
 
@@ -361,8 +364,8 @@ describe('grammar patterns', { concurrency: false }, () => {
     await tap(page, 'review-tab');
     await tap(page, 'grammar-button');
     await waitUntil(page, `${SHOWN} === 'list'`, 'the list');
-    await click('#grammar-body .grammar-level:last-child summary');
-    await click('#grammar-body .grammar-level:last-child .pattern-row');
+    await click(`${HSK_3} summary`);
+    await click(`${HSK_3} .pattern-row`);
     await waitUntil(page, `${SHOWN} === 'ba'`, "把's page");
     await tap(page, 'grammar-learn');
     await waitUntil(page, pageUp, 'its lesson');
@@ -380,7 +383,7 @@ describe('grammar patterns', { concurrency: false }, () => {
     assert.match(await textOf(page, 'done-message'), /No new pattern fits/);
     await tap(page, 'grammar-button');
     await waitUntil(page, `${SHOWN} === 'list'`, 'the list');
-    await click('#grammar-body .grammar-level:last-child .pattern-row');
+    await click(`${HSK_3} .pattern-row`);
     await waitUntil(page, `${SHOWN} === 'ba'`, "把's page");
     assert.equal(await isShown(page, 'grammar-learn'), false);
     await tap(page, 'grammar-close');
@@ -477,17 +480,16 @@ describe('grammar patterns', { concurrency: false }, () => {
     await learnTocfl();
     await page.evaluate(`document.getElementById('learn-tab').click()`);
     await waitUntil(page, `document.getElementById('grammar-intro-dialog').open`, 'the pop-up');
-    assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('#grammar-intro-levels input')].map((radio) => [radio.value, radio.checked])`), [['start', false], ['tbcl 2', false], ['tbcl 3', true]]);
+    assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('#grammar-intro-levels input')].map((radio) => [radio.value, radio.checked])`), [['start', false], ['tbcl 2', false], ['tbcl 3', true], ['tbcl 4', false], ['tbcl 5', false]]);
     await tap(page, 'grammar-intro-start');
     await waitUntil(page, level('TBCL 3'), 'a page of TBCL 3');
     await new Promise((resolve) => setTimeout(resolve, 500));
     assert.equal(await page.evaluate(`document.getElementById('grammar-intro-dialog').open`), false, 'the pop-up is gone');
     assert.equal(await savedStart(), 'tbcl 3');
-    assert.equal(await page.evaluate(`document.querySelector('#card-face .pattern-start')`), null, 'no higher level to choose');
     // From the beginning after all: the page up gives way to the first there
     // is, which has the way back.
     await openSettings(page, 'settings-studying');
-    assert.deepEqual(await page.evaluate(`[...document.getElementById('grammar-from-select').options].map((option) => option.textContent)`), ['From the beginning', 'TBCL 2', 'TBCL 3']);
+    assert.deepEqual(await page.evaluate(`[...document.getElementById('grammar-from-select').options].map((option) => option.textContent)`), ['From the beginning', 'TBCL 2', 'TBCL 3', 'TBCL 4', 'TBCL 5']);
     const pick = (value) => page.evaluate(`(() => { const select = document.getElementById('grammar-from-select'); select.value = '${value}'; select.dispatchEvent(new Event('change', { bubbles: true })); })()`);
     await pick('start');
     await waitUntil(page, level('TBCL 1'), 'a page of TBCL 1');

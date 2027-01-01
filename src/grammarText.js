@@ -11,7 +11,11 @@ import { t, formatList } from './text.js';
 
 // "HSK 1", or Taiwan's "TBCL 1".
 export function levelName(by, level) {
-  return level === null ? t('grammar.noTbcl') : t(by === 'hsk' ? 'grammar.hskLevel' : 'grammar.tbclLevel', { level });
+  if (level === null) {
+    return t('grammar.noTbcl');
+  }
+  // (HSK's list has 7 to 9 as one level.)
+  return by === 'hsk' ? t('grammar.hskLevel', { level: level === 7 ? '7–9' : level }) : t('grammar.tbclLevel', { level });
 }
 
 function formulaRow(formula, script) {

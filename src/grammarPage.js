@@ -13,7 +13,7 @@
 
 import { patternsForWords, levelsFor, patternsByLevel, createPatternRound, glossesFor, knownFrom, sentencesToTry } from './grammar.js';
 import { loadPatterns } from './grammarLoader.js';
-import { answerParts, askSentence } from './grammarCard.js';
+import { answerParts, askSentence, tappableFor } from './grammarCard.js';
 import { levelName, pageOf } from './grammarText.js';
 import { closeOnTapBeside } from './dialogs.js';
 import { langFor } from './lang.js';
@@ -28,8 +28,8 @@ const LINKED_AT_ONCE = 3;
 
 // About where Taiwan's levels are on its test, TOCFL, from the chart of its
 // committee (https://tocfl.edu.tw/assets/files/announcement/TOCFLandTBCL01.pdf,
-// read 2026-12-29).
-export const TOCFL_NEAR = { 1: 'grammar.tocfl1', 2: 'grammar.tocfl2', 3: 'grammar.tocfl3' };
+// read 2026-12-29 and 2027-01-01).
+export const TOCFL_NEAR = { 1: 'grammar.tocfl1', 2: 'grammar.tocfl2', 3: 'grammar.tocfl3', 4: 'grammar.tocfl4', 5: 'grammar.tocfl5', 6: 'grammar.tocfl6' };
 
 // How many sentences "Practice this pattern" goes through.
 const SENTENCES_IN_PRACTICE = 6;
@@ -163,7 +163,7 @@ export function createGrammarPage({ getSettings, openText, trustBadge, tappableT
         return line;
       }),
     );
-    return pageOf(pattern, { settings: getSettings(), known: known(), trustBadge, tappable: tappableText, extra: pattern.seeAlso.length > 0 ? [seeAlso] : [] });
+    return pageOf(pattern, { settings: getSettings(), known: known(), trustBadge, tappable: tappableFor(pattern, tappableText), extra: pattern.seeAlso.length > 0 ? [seeAlso] : [] });
   }
 
   // ---- Practice: the pattern's sentences, once ----
@@ -191,7 +191,7 @@ export function createGrammarPage({ getSettings, openText, trustBadge, tappableT
     const glosses = glossesFor(card, known());
     const asked = askSentence(card, script, glosses, (answer) => {
       round.answered(answer.right);
-      face.replaceChildren(...answerParts(card, script, glosses, answer, settings, tappableText));
+      face.replaceChildren(...answerParts(card, script, glosses, answer, settings, tappableFor(pattern, tappableText)));
       const next = button('primary', t('grammar.nextSentence'), () => {
         round.next();
         showCard(pattern, round);
@@ -316,7 +316,7 @@ export function createGrammarPage({ getSettings, openText, trustBadge, tappableT
       start({ screen: 'pattern', pattern }, { over: true });
     },
     // The same page as elements, for the lesson.
-    pageOf: (pattern) => pageOf(pattern, { settings: getSettings(), known: known(), trustBadge, tappable: tappableText, inLesson: true }),
+    pageOf: (pattern) => pageOf(pattern, { settings: getSettings(), known: known(), trustBadge, tappable: tappableFor(pattern, tappableText), inLesson: true }),
     // For a word's page: a section linking to the patterns the word belongs
     // to, or null. ids: the word's ID, or those of its dictionary entries;
     // word: its record, if it is one of the learner's.

@@ -20,6 +20,10 @@ export function paragraph(className, text = '') {
 // `tappable`, here and below: optional, tappableText in wordPage.js, for the
 // Chinese words to be tapped for the popup with their reading and meaning.
 
+// That one for the texts of a pattern, whose own words are read as its page
+// says: 得 "de", not dé.
+export const tappableFor = (pattern, tappableText) => (element, text, script, more) => tappableText(element, text, script, { words: pattern.words, ...more });
+
 // English with Chinese in it, the Chinese marked for screen readers.
 export function mixedParagraph(className, text, script, tappable = fillMixed) {
   const element = document.createElement('p');
@@ -72,7 +76,7 @@ export function markedSentence(className, text, script, tappable = null, pinyin 
   words.textContent = plain(text);
   element.append(words);
   // Filled anew once the dictionary is there, and so colored again.
-  tappable?.(words, plain(text), script, pinyin).then((anew) => anew && colorKeys(words, text));
+  tappable?.(words, plain(text), script, { pinyin }).then((anew) => anew && colorKeys(words, text));
   colorKeys(words, text);
   return element;
 }

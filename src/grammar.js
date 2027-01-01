@@ -104,7 +104,7 @@ export const glossesFor = (sentence, known) => (sentence.glosses ?? []).filter((
 
 // Where the ready-made decks stand in the patterns' levels: TOCFL's in
 // Taiwan's (TBCL), about, from the chart of its committee (grammarPage.js).
-const TOCFL_IN_TBCL = { 'Novice 1': 1, 'Novice 2': 2, 1: 3, 2: 4, 3: 4, 4: 4, 5: 4 };
+const TOCFL_IN_TBCL = { 'Novice 1': 1, 'Novice 2': 2, 1: 3, 2: 4, 3: 4, 4: 5, 5: 6 };
 
 // The level of a ready-made deck or of a group inside one ("hsk-2025/2",
 // "tocfl/Novice 1/03"), as { by: 'hsk' or 'tbcl', level }, or null.
@@ -159,16 +159,28 @@ const NEW_CHARACTERS = { level: 2, own: 1 };
 // 'tbcl 3'). The owner, from pictures, 2026-12-30.
 
 // The levels it can begin at, above the first, in both lists of levels, and
-// the pages named as examples of each.
-export const START_LEVELS = [2, 3];
+// the pages named as examples of each. Not above 5: there are few pages there.
+export const START_LEVELS = [2, 3, 4, 5];
 export const START_EXAMPLES = {
-  hsk: { 1: ['shi-hen', 'zai-you-shi', 'de-whose'], 2: ['guo', 'bi', 'yinwei'], 3: ['ba', 'bei', 'jiu-cai'] },
-  tbcl: { 1: ['shi-hen', 'zai-you-shi', 'de-whose'], 2: ['tai-le', 'bi', 'yinwei'], 3: ['ba', 'kuaiyao', 'bi-more'] },
+  hsk: {
+    1: ['shi-hen', 'zai-you-shi', 'de-whose'],
+    2: ['guo', 'bi', 'yinwei'],
+    3: ['ba', 'bei', 'jiu-cai'],
+    4: ['lian-dou', 'buguan', 'jiran'],
+    5: ['yidan', 'suizhe', 'zicong'],
+  },
+  tbcl: {
+    1: ['shi-hen', 'zai-you-shi', 'de-whose'],
+    2: ['tai-le', 'bi', 'yinwei'],
+    3: ['ba', 'kuaiyao', 'bi-more'],
+    4: ['jishi', 'jiran', 'chayidian'],
+    5: ['yidan', 'suizhe', 'daodi'],
+  },
 };
 
 // How many words a learner knows who has gone through that level: about the
 // words of the HSK 3.0 list and, for Taiwan's levels, of the TOCFL list.
-const WORDS_THROUGH = { hsk: { 2: 500, 3: 1000 }, tbcl: { 2: 450, 3: 850 } };
+const WORDS_THROUGH = { hsk: { 2: 500, 3: 1000, 4: 2000, 5: 3600 }, tbcl: { 2: 450, 3: 850, 4: 2400, 5: 3500 } };
 
 // 'tbcl 3' → { by: 'tbcl', level: 3 }; null for the beginning.
 export function startFrom(value) {

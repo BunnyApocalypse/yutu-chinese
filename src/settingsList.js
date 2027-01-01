@@ -126,7 +126,7 @@ export const SETTINGS = {
   // 'start' for the beginning, or 'hsk 2', 'tbcl 3' (startFrom in grammar.js;
   // the owner, 2026-12-30). The panel offers those of one list of levels
   // (grammarSetting.js).
-  grammarFrom: { default: 'start', control: { select: 'grammar-from-select', choices: ['start', 'hsk 2', 'hsk 3', 'tbcl 2', 'tbcl 3'] } },
+  grammarFrom: { default: 'start', control: { select: 'grammar-from-select', choices: ['start', 'hsk 2', 'hsk 3', 'hsk 4', 'hsk 5', 'tbcl 2', 'tbcl 3', 'tbcl 4', 'tbcl 5'] } },
   // 'four': Again, Hard, Good, Easy; 'two': Wrong and Right, Right recorded
   // as Good (gradeButtons in scheduler.js). The owner, 2026-10-20, after
   // tester 3.

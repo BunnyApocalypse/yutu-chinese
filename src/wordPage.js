@@ -1378,17 +1378,22 @@ export function createWordPage({
   // it), which is the one shown, since a word with two readings is read one
   // way there. A word of a learning note has no such reading (null): one of
   // the learner's words shows theirs, any other the usual one (likeliestEntry).
+  // `piece.words`: optional, the IDs of the words the text is about: 得 on the
+  // grammar page about 得 "de" is that one, not dé, its usual reading.
   async function peek(button, piece) {
     peeked = piece;
     const settings = getSettings();
-    const own = wordWritten(piece.text);
-    let entry = null;
-    if (!own && piece.pinyin) {
+    const meant = piece.words?.length > 0 ? (await lookUp(piece.text)).find((found) => piece.words.includes(`${found.traditional}|${found.pinyin}`)) : null;
+    const own = meant ? getWords().find((word) => word.id === `${meant.traditional}|${meant.pinyin}`) : wordWritten(piece.text);
+    let entry = meant ?? null;
+    if (own || meant) {
+      // Found.
+    } else if (piece.pinyin) {
       // The dictionary's entry for the reading in the sentence, if it has one.
       const entries = await lookUp(piece.text);
       const plain = (pinyin) => (pinyin || '').toLowerCase().replace(/\s+/g, '');
       entry = entries.find((candidate) => plain(formatPinyin(candidate.pinyin)) === plain(piece.pinyin)) || entries[0];
-    } else if (!own) {
+    } else {
       entry = await likeliestEntry(piece.text);
     }
     if (peeked !== piece) {
@@ -1501,7 +1506,7 @@ export function createWordPage({
   // A button for a word of a learning note, which shows the popup. On a
   // card, a tap on the card's face reveals or moves on; a tap on this must
   // not.
-  function noteWordButton(piece, script) {
+  function noteWordButton(piece, script, words) {
     const button = element('button', 'note-word', piece.text);
     button.type = 'button';
     // Marked as Chinese in the note's script, for screen readers and the
@@ -1510,7 +1515,7 @@ export function createWordPage({
     button.addEventListener('pointerup', (event) => event.stopPropagation());
     button.addEventListener('click', (event) => {
       event.stopPropagation();
-      peek(button, { text: piece.text, pinyin: null });
+      peek(button, { text: piece.text, pinyin: null, words });
     });
     return button;
   }
@@ -1560,10 +1565,11 @@ export function createWordPage({
   //
   // pinyin: for a sentence, its own, which says where its words begin and how
   // each is read there. Its words are then buttons at once.
+  // words: the IDs of the words the text is about, for their readings (peek).
   //
   // Returns a promise, done once the words are buttons: true if `target` was
   // filled anew for it, after this function returned.
-  function tappableText(target, text, script = getSettings().script, pinyin = null) {
+  function tappableText(target, text, script = getSettings().script, { pinyin = null, words = [] } = {}) {
     if (pinyin && sentenceWords(text, pinyin).some((piece) => piece.pinyin)) {
       target.replaceChildren();
       fillSentence(target, text, pinyin);
@@ -1606,10 +1612,10 @@ export function createWordPage({
         const punctuation = next && !isWord(next) ? next.text.match(/^[^\s\p{L}\p{N}]+/u)?.[0] : null;
         if (punctuation) {
           const together = element('span', 'nowrap');
-          together.append(noteWordButton(piece, script), punctuation);
+          together.append(noteWordButton(piece, script, words), punctuation);
           parts.push(together);
         } else {
-          parts.push(noteWordButton(piece, script));
+          parts.push(noteWordButton(piece, script, words));
         }
       });
       putBetween();
