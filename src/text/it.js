@@ -2017,6 +2017,7 @@ export default {
   'grammar.notSaved': "Questo esercizio non viene salvato e non conta come ripasso.",
   'settings.grammarInLearn': "Grammatica in Impara",
   'settings.grammarInLearnHint': "Brevi pagine su come funziona il cinese, tra le tue parole nuove. Seguono il livello del tuo mazzo HSK o TOCFL, oppure le parole che conosci. Al massimo una pagina nuova al giorno.",
+  'settings.grammarLevels': "Livelli di grammatica",
   'settings.grammarFrom': "La grammatica comincia da",
   'settings.grammarFromHint': "Impara non propone pagine dei livelli più bassi. Puoi comunque studiarle dall’elenco, alla voce Grammatica.",
   'grammar.inShort': "In breve",

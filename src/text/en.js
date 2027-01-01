@@ -2074,6 +2074,7 @@ export default {
   'grammar.notSaved': "This practice isn’t saved, and doesn’t count as reviews.",
   'settings.grammarInLearn': "Grammar in Learn",
   'settings.grammarInLearnHint': "Short pages about how Chinese works, among your new words. They follow the level of your HSK or TOCFL deck, or else the words you know. At most one new page a day.",
+  'settings.grammarLevels': "Grammar levels",
   'settings.grammarFrom': "Grammar begins at",
   'settings.grammarFromHint': "Learn brings up no pages of lower levels. You can still learn any of them from the list under Grammar.",
   'grammar.inShort': "In short",

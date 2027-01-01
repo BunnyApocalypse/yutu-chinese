@@ -490,6 +490,18 @@ describe('grammar patterns', { concurrency: false }, () => {
     // is, which has the way back.
     await openSettings(page, 'settings-studying');
     assert.deepEqual(await page.evaluate(`[...document.getElementById('grammar-from-select').options].map((option) => option.textContent)`), ['From the beginning', 'TBCL 2', 'TBCL 3', 'TBCL 4', 'TBCL 5']);
+    // By HSK's levels instead, and back: the level begun at stays.
+    const options = `[...document.getElementById('grammar-from-select').options].map((option) => option.value)`;
+    const chosen = `document.querySelector('#grammar-levels [aria-pressed="true"].selected').value`;
+    assert.equal(await page.evaluate(chosen), 'tbcl');
+    await click('#grammar-levels [value="hsk"]');
+    await waitUntil(page, `${chosen} === 'hsk'`, "HSK's levels");
+    assert.deepEqual(await page.evaluate(options), ['start', 'hsk 2', 'hsk 3', 'hsk 4', 'hsk 5', 'tbcl 3']);
+    assert.equal(await page.evaluate(`document.getElementById('grammar-from-select').value`), 'tbcl 3');
+    assert.equal(await savedStart(), 'tbcl 3');
+    assert.equal((await stored(page, 'settings')).find((setting) => setting.key === 'grammarLevels').value, 'hsk');
+    await click('#grammar-levels [value="tbcl"]');
+    await waitUntil(page, `${chosen} === 'tbcl'`, "Taiwan's levels");
     const pick = (value) => page.evaluate(`(() => { const select = document.getElementById('grammar-from-select'); select.value = '${value}'; select.dispatchEvent(new Event('change', { bubbles: true })); })()`);
     await pick('start');
     await waitUntil(page, level('TBCL 1'), 'a page of TBCL 1');

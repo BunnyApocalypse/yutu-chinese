@@ -2016,6 +2016,7 @@ export default {
   'grammar.notSaved': "Diese Übung wird nicht gespeichert und zählt nicht als Wiederholung.",
   'settings.grammarInLearn': "Grammatik beim Lernen",
   'settings.grammarInLearnHint': "Kurze Seiten darüber, wie Chinesisch funktioniert, zwischen deinen neuen Wörtern. Sie richten sich nach der Stufe deines HSK- oder TOCFL-Stapels, sonst nach den Wörtern, die du kennst. Höchstens eine neue Seite am Tag.",
+  'settings.grammarLevels': "Grammatikstufen",
   'settings.grammarFrom': "Grammatik beginnt bei",
   'settings.grammarFromHint': "Beim Lernen kommen keine Seiten niedrigerer Stufen. Du kannst sie weiterhin über die Liste unter „Grammatik“ lernen.",
   'grammar.inShort': "Kurz gesagt",

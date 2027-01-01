@@ -215,7 +215,8 @@ export const SETTINGS = {
   // with grammarInLearn off, and means something only then (grammarSetting.js).
   grammarCards: { default: true },
   // The levels the Grammar list is sorted by: 'hsk' or 'tbcl' (Taiwan's), as
-  // chosen on the list; '' until then (levelsFor in grammar.js).
+  // chosen on the list or in Settings (grammarSetting.js); '' until then
+  // (levelsFor in grammar.js).
   grammarLevels: { default: '' },
   // The ID of the deck studied in Learn, or '' for all words. Chosen at the
   // top of Learn.

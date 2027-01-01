@@ -32,6 +32,7 @@ For a learner past the basics, whom Learn would take through every easy page fir
 
 - **"Where should grammar begin?"** in the pop-up, by the learner's list of levels (`levelsFor`), one level suggested (`suggestedStart`): the highest whose words, by their number, are about all learned (`WORDS_THROUGH`; Claude's numbers, from the lists' sizes), and that has a page that fits. The level marked there counts however the pop-up is closed.
 - **"Too easy? Choose where grammar begins"** at the end of a page in Learn while there is a higher level to choose, not on a page the learner asked for. It opens the setting.
+- **"Grammar levels"**, HSK or Taiwan (TBCL), in Settings above "Grammar begins at" (`grammar-levels`; the owner, 2027-01-01, two buttons chosen from pictures): the same choice as at the top of the Grammar list (`grammarLevels`). The level begun at stays when it is changed, though of the other list, until another is picked.
 - **"Grammar begins at"** under "Grammar in Learn" (`grammar-from-select`). A page on screen gives way to the first of the new level (`goalChanged` in `src/learn.js`).
 - **The level chosen comes up even in a deck of a lower level**; harder ones still wait for the deck.
 - **A new level of patterns** can be begun at with a line in `START_LEVELS`, `START_EXAMPLES` and `WORDS_THROUGH`, and its choice in `src/settingsList.js` and `index.html`. They go up to 5: above it there are few pages.
