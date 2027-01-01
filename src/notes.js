@@ -125,6 +125,7 @@ export function sentenceWords(sentence, pinyin) {
   const chars = Array.from(sentence);
   // The pinyin's words, without the punctuation attached to them.
   const readings = pinyin
+    .replaceAll('’', "'") // the typographic one, as in xīngqī’èr
     .split(/\s+/)
     .map((word) => word.replace(/[^\p{L}']/gu, ''))
     .filter(Boolean);

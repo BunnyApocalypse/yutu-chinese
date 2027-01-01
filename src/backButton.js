@@ -136,6 +136,10 @@ function onOpenChanged(changes) {
       open.push(dialog);
     } else if (!dialog.open && listed !== -1) {
       open.splice(listed, 1);
+    } else if (dialog.open && listed !== -1) {
+      // Closed and opened again in one go, which brings it to the top (a
+      // word's page under a grammar pattern's).
+      open.push(...open.splice(listed, 1));
     }
   }
   reconcile();

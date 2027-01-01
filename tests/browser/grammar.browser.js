@@ -115,6 +115,43 @@ describe('grammar patterns', { concurrency: false }, () => {
     await tap(page, 'grammar-close');
   });
 
+  // Taps a word in the grammar page for its popup, and returns what it says.
+  const PEEK = `document.getElementById('word-peek')`;
+  async function peekAt(selector, text) {
+    await page.evaluate(`[...document.querySelectorAll(${JSON.stringify(selector)})].find((button) => button.textContent === ${JSON.stringify(text)}).click()`);
+    await waitUntil(page, `${PEEK}.matches(':popover-open') && document.getElementById('word-peek-word').textContent === ${JSON.stringify(text)}`, `the popup of ${text}`);
+    return page.evaluate(`document.getElementById('word-peek-pinyin').textContent`);
+  }
+
+  it('has Chinese that can be tapped, its own words still in color', async () => {
+    await tap(page, 'grammar-button');
+    await waitUntil(page, `${SHOWN} === 'list'`, 'the list');
+    const pattern = patterns.find((each) => each.id === 'youdian-yidian');
+    await page.evaluate(`document.querySelectorAll('#grammar-body .grammar-level').forEach((fold) => (fold.open = true))`);
+    await page.evaluate(`[...document.querySelectorAll('#grammar-body .pattern-row')].find((row) => row.querySelector('.pattern-row-title').textContent === ${JSON.stringify(pattern.title.traditional)}).click()`);
+    await waitUntil(page, `${SHOWN} === 'youdian-yidian'`, 'the page');
+    await waitUntil(page, `document.querySelector('#grammar-body .pattern-short .note-word') && document.querySelector('#grammar-body .pattern-zh.no .note-word')`, 'the words of the texts');
+    // Filled with buttons, the sentences say the same and are colored the same.
+    const sentences = pattern.parts.flatMap((part) => part.items).flatMap((item) => [item.example, item.wrong, item.right]).filter(Boolean).map((sentence) => sentence.traditional);
+    assert.deepEqual(
+      await page.evaluate(`[...document.querySelectorAll('#grammar-body .pattern-zh')].map((line) => line.textContent.replace(/^[✕✓] /, ''))`),
+      sentences.map((sentence) => sentence.replaceAll('*', '')),
+    );
+    assert.deepEqual(
+      await page.evaluate(`[...document.querySelectorAll('#grammar-body .pattern-zh .pattern-key')].map((key) => key.textContent)`),
+      sentences.flatMap((sentence) => sentence.split('*').filter((_, index) => index % 2 === 1)),
+    );
+    // In a sentence, read as its pinyin says; in a text, as usual.
+    assert.equal(await peekAt('#grammar-body .pattern-zh .sentence-word', '累'), 'lèi');
+    assert.equal(await peekAt('#grammar-body .pattern-short .note-word', '一點'), 'yīdiǎn');
+    // Its page opens over this one, which is there again afterwards.
+    await tap(page, 'word-peek-open');
+    await waitUntil(page, `document.getElementById('word-page').open && document.getElementById('word-page').dataset.shown`, "the word's page");
+    await tap(page, 'word-page-close');
+    assert.equal(await page.evaluate(`document.getElementById('grammar-dialog').open && ${SHOWN}`), 'youdian-yidian');
+    await tap(page, 'grammar-close');
+  });
+
   it("is linked from a word's page, and practices without saving", async () => {
     await openDeckPage(page);
     await type(page, 'add-traditional', '才');
@@ -127,6 +164,16 @@ describe('grammar patterns', { concurrency: false }, () => {
     await waitUntil(page, `document.querySelector('#word-page .pattern-row')`, 'the link to the pattern');
     await click('#word-page .pattern-row');
     await waitUntil(page, `${SHOWN} === 'jiu-cai'`, "the pattern's page");
+    // A word tapped there opens its page on top, over the word's page this
+    // one came from; the phone's Back closes them from the top.
+    const onTop = (id) => `(() => { const box = document.getElementById('${id}').getBoundingClientRect(); return document.elementFromPoint(box.left + box.width / 2, box.top + 20)?.closest('dialog')?.id === '${id}'; })()`;
+    await page.evaluate(`document.querySelector('#grammar-body .pattern-zh .sentence-word').click()`);
+    await waitUntil(page, `${PEEK}.matches(':popover-open')`, 'the popup');
+    await tap(page, 'word-peek-open');
+    await waitUntil(page, `document.getElementById('word-page').dataset.shown && ${onTop('word-page')}`, 'the page of the word, on top');
+    await page.evaluate('history.back()');
+    await waitUntil(page, `!document.getElementById('word-page').open && ${onTop('grammar-dialog')}`, 'the grammar page again');
+    assert.equal(await page.evaluate(SHOWN), 'jiu-cai');
     await tap(page, 'grammar-practice');
     // Six sentences, the first missed, which then comes back.
     assert.equal(await page.evaluate(SHOWN), 'card');
@@ -139,7 +186,6 @@ describe('grammar patterns', { concurrency: false }, () => {
     assert.match(await textOf(page, 'grammar-body'), /5 of 6 right the first time/);
     assert.deepEqual(await stored(page, 'reviews'), []);
     await tap(page, 'grammar-close');
-    await tap(page, 'word-page-close');
   });
 
   // The words of HSK 1 learned but the last three, in its deck, and a goal

@@ -1159,7 +1159,7 @@ export function createWordsPanel(data, history, getSettings, studyDeck, practice
     // Adds a sentence to a deck (addSentenceForm.js), for the setting
     // addExampleSentences (main.js).
     addSentence: (sentence, deckId) => sentenceForm.addSentence(sentence, deckId),
-    tappableText: (element, text, script) => wordPage.tappableText(element, text, script),
+    tappableText: (...given) => wordPage.tappableText(...given),
     // The line of a word's measure words for a card (wordPage.js).
     measureLineFor: (word, script) => wordPage.measureLineFor(word, script),
     // A text's dictionary entries (lookUp in dictionary.js), the dictionary

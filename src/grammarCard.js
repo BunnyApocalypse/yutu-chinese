@@ -3,7 +3,7 @@
 // "Try it" (grammarLesson.js), by Review (review.js) and by the practice on a
 // pattern's page (grammarPage.js). See docs/grammar.md.
 
-import { inScript, isRightOrder, markedPieces, mixedPieces } from './grammar.js';
+import { inScript, isRightOrder, markedPieces, mixedPieces, plain } from './grammar.js';
 import { langFor, fillMixed } from './lang.js';
 import { withSentenceListen } from './sentenceListen.js';
 import { t } from './text.js';
@@ -17,35 +17,69 @@ export function paragraph(className, text = '') {
   return element;
 }
 
+// `tappable`, here and below: optional, tappableText in wordPage.js, for the
+// Chinese words to be tapped for the popup with their reading and meaning.
+
 // English with Chinese in it, the Chinese marked for screen readers.
-export function mixedParagraph(className, text, script) {
+export function mixedParagraph(className, text, script, tappable = fillMixed) {
   const element = document.createElement('p');
   element.className = className;
-  fillMixed(element, inScript(text, script), script);
+  tappable(element, inScript(text, script), script);
   return element;
 }
 
+// Colors the pattern's own words in `element`, which holds the sentence
+// `text` without its asterisks. Done on what is there, since a word to tap
+// and the pattern's own need not be the same: in 看*到* only half of the word
+// is colored.
+function colorKeys(element, text) {
+  const pieces = markedPieces(text);
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) {
+    nodes.push(walker.currentNode);
+  }
+  let piece = pieces.shift();
+  let left = piece?.text.length ?? 0; // of this piece, still to come
+  for (const node of nodes) {
+    let rest = node;
+    while (rest && piece) {
+      const length = Math.min(left, rest.length);
+      const after = length < rest.length ? rest.splitText(length) : null;
+      if (piece.key) {
+        const word = document.createElement('span');
+        word.className = 'pattern-key';
+        rest.replaceWith(word);
+        word.append(rest);
+      }
+      left -= length;
+      if (left === 0) {
+        piece = pieces.shift();
+        left = piece?.text.length ?? 0;
+      }
+      rest = after;
+    }
+  }
+}
+
 // A Chinese sentence, the pattern's own words (between asterisks) in color.
-export function markedSentence(className, text, script) {
+// pinyin: the sentence's, if it is known, for the readings in the popup.
+export function markedSentence(className, text, script, tappable = null, pinyin = null) {
   const element = paragraph(className);
   element.lang = langFor(script);
-  element.append(
-    ...markedPieces(text).map((piece) => {
-      if (!piece.key) {
-        return piece.text;
-      }
-      const word = document.createElement('span');
-      word.className = 'pattern-key';
-      word.textContent = piece.text;
-      return word;
-    }),
-  );
+  // In a part of its own: a ✕ or ✓ may be put before it.
+  const words = document.createElement('span');
+  words.textContent = plain(text);
+  element.append(words);
+  // Filled anew once the dictionary is there, and so colored again.
+  tappable?.(words, plain(text), script, pinyin).then((anew) => anew && colorKeys(words, text));
+  colorKeys(words, text);
   return element;
 }
 
 // The same after a ✕ or ✓, which a screen reader is told in words.
-export function signedSentence(right, text, script) {
-  const element = markedSentence(`pattern-zh ${right ? 'yes' : 'no'}`, text, script);
+export function signedSentence(right, text, script, tappable = null, pinyin = null) {
+  const element = markedSentence(`pattern-zh ${right ? 'yes' : 'no'}`, text, script, tappable, pinyin);
   const sign = document.createElement('span');
   sign.className = 'pattern-sign';
   sign.setAttribute('role', 'img');
@@ -184,17 +218,17 @@ export function askSentence(card, script, glosses, onAnswer) {
 
 // What the card shows once answered: the learner's sentence if it was wrong,
 // or right in another order; the sentence, how it is read, and why.
-export function answerParts(card, script, glosses, { right, given }, settings) {
+export function answerParts(card, script, glosses, { right, given }, settings, tappable) {
   const bare = (text) => text.replace(/[*，]/g, '');
   const ownOrder = right && card.kind === 'build' && !given.startsWith(card.pieces[script].join(''));
-  const sentence = withSentenceListen(signedSentence(true, card[script], script), bare(card.simplified), settings);
+  const sentence = withSentenceListen(signedSentence(true, card[script], script, tappable, card.pinyin), bare(card.simplified), settings);
   return [
     englishLine('pattern-card-english', card),
-    ...(right ? [] : [signedSentence(false, given, script)]),
-    ...(ownOrder ? [signedSentence(true, given, script), paragraph('hint', t('grammar.alsoRight'))] : []),
+    ...(right ? [] : [signedSentence(false, given, script, tappable)]),
+    ...(ownOrder ? [signedSentence(true, given, script, tappable), paragraph('hint', t('grammar.alsoRight'))] : []),
     sentence,
     paragraph('pattern-card-pinyin', card.pinyin),
-    mixedParagraph('pattern-rule', card.rule, script),
+    mixedParagraph('pattern-rule', card.rule, script, tappable),
     ...glossLine(glosses, script),
   ];
 }

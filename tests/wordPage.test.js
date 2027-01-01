@@ -24,6 +24,7 @@ test('an example sentence is split into its words by its pinyin', () => {
   assert.deepEqual(texts('我饿了，我们吃饭吧。', 'Wǒ è le, wǒmen chīfàn ba.'), ['我', '饿', '了', '，', '我们', '吃饭', '吧', '。']);
   assert.deepEqual(texts('你坐这儿吧。', 'Nǐ zuò zhèr ba.'), ['你', '坐', '这儿', '吧', '。']);
   assert.deepEqual(texts('我女儿很高。', "Wǒ nǚ'ér hěn gāo."), ['我', '女儿', '很', '高', '。']);
+  assert.deepEqual(texts('今天是星期二。', 'Jīntiān shì xīngqī’èr.'), ['今天', '是', '星期二', '。']);
   assert.deepEqual(texts('他有儿子。', 'Tā yǒu érzi.'), ['他', '有', '儿子', '。']);
   // Pinyin that does not fit: one piece per character, without readings.
   assert.deepEqual(sentenceWords('你好吗', 'Nǐ hǎo'), [

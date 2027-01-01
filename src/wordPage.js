@@ -239,7 +239,12 @@ export function createWordPage({
       if (Array.from(piece.text).some(isHan)) {
         const button = element('button', 'sentence-word', piece.text);
         button.type = 'button';
-        button.addEventListener('click', () => peek(button, piece));
+        // Not a tap on the card's face too, as in noteWordButton.
+        button.addEventListener('pointerup', (event) => event.stopPropagation());
+        button.addEventListener('click', (event) => {
+          event.stopPropagation();
+          peek(button, piece);
+        });
         if (opening) {
           const together = element('span', 'nowrap', opening);
           together.append(button);
@@ -1437,9 +1442,9 @@ export function createWordPage({
   byId('word-peek-open').addEventListener('click', () => {
     const { text } = peeked;
     closePeek();
-    // From a word's page, on to the next with Back to return; from a card,
-    // the page opens.
-    if (dialog.open) {
+    // From a word's page, on to the next with Back to return; from a card or
+    // a grammar pattern's page, the page opens over it.
+    if (dialog.contains(peekCard)) {
       go({ text });
     } else {
       start({ text });
@@ -1450,11 +1455,14 @@ export function createWordPage({
   // tapped, and it closed that word's popup, so the next tap went to the card
   // (a lesson moved on; found 2026-10-17 by a browser test failing one run in
   // five).
-  dialog.addEventListener('close', () => {
-    if (dialog.contains(peekCard)) {
-      closePeek();
-    }
-  });
+  // The same for a grammar pattern's page (grammarPage.js).
+  for (const page of [dialog, byId('grammar-dialog')]) {
+    page.addEventListener('close', () => {
+      if (!page.open && page.contains(peekCard)) {
+        closePeek();
+      }
+    });
+  }
   // A tap beside the page closes it too (dialogs.js).
   closeOnTapBeside(dialog);
 
@@ -1549,15 +1557,26 @@ export function createWordPage({
   // buttons once the dictionary is there to split it into words (the first
   // time, it is fetched). The owner asked for this on 2026-10-15, in place of
   // pinyin written into the notes of the beginner levels.
-  function tappableText(target, text, script = getSettings().script) {
+  //
+  // pinyin: for a sentence, its own, which says where its words begin and how
+  // each is read there. Its words are then buttons at once.
+  //
+  // Returns a promise, done once the words are buttons: true if `target` was
+  // filled anew for it, after this function returned.
+  function tappableText(target, text, script = getSettings().script, pinyin = null) {
+    if (pinyin && sentenceWords(text, pinyin).some((piece) => piece.pinyin)) {
+      target.replaceChildren();
+      fillSentence(target, text, pinyin);
+      return Promise.resolve(false);
+    }
     // Its Chinese marked as Chinese from the start (lang.js), as the buttons
     // below are.
     fillMixed(target, text, script);
-    splitWords(text).then((pieces) => {
+    return splitWords(text).then((pieces) => {
       // (Unless the element was given other text meanwhile, or the text has
       // no Chinese in it.)
       if (target.textContent !== text || !pieces.some((piece) => piece.word)) {
-        return;
+        return false;
       }
       // Only words with characters in them are tapped: a reading in zhuyin
       // ("門 ㄇㄣˊ gives the sound: 們 ˙ㄇㄣ") stays text.
@@ -1595,6 +1614,7 @@ export function createWordPage({
       });
       putBetween();
       target.replaceChildren(...parts);
+      return true;
     });
   }
 
@@ -1676,6 +1696,11 @@ export function createWordPage({
     backButton.hidden = true;
     body.replaceChildren();
     delete dialog.dataset.shown;
+    // Open already, with a grammar pattern's page over it: closed and opened
+    // again, it comes to the top.
+    if (dialog.open && byId('grammar-dialog').open) {
+      dialog.close();
+    }
     if (!dialog.open) {
       dialog.showModal();
       // A tip the first time (tips.js); after the page is open, so it lies above it.
@@ -1689,6 +1714,7 @@ export function createWordPage({
     getSettings,
     openText: (text) => start({ text }),
     trustBadge,
+    tappableText,
     getWords,
     getCards,
     isStudying: () => !canPractice(),

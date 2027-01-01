@@ -1353,7 +1353,7 @@ async function startUp() {
     (word) => wordsPanel.edit(word),
     (word, thisCard, options) => wordsPanel.showWord(word, thisCard, options),
     (word) => wordsPanel.noteOf(word),
-    (element, text, script) => wordsPanel.tappableText(element, text, script),
+    (...given) => wordsPanel.tappableText(...given),
     createStreakScreen(() => settings.change('streaks', false)),
     catalog,
     studyData,

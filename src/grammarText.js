@@ -42,9 +42,11 @@ function section(...parts) {
 // settings:   the settings, for the script being learned and the sound
 // known:      what the learner knows (knownFrom in grammar.js)
 // trustBadge: the box saying how far to trust a text (wordPage.js)
+// tappable:   fills an element with text whose Chinese words can be tapped
+//             (tappableText in wordPage.js)
 // extra:      optional, elements to put before the credits
 // inLesson:   true in Learn, where it says that this is new
-export function pageOf(pattern, { settings, known, trustBadge, extra = [], inLesson = false }) {
+export function pageOf(pattern, { settings, known, trustBadge, tappable, extra = [], inLesson = false }) {
   const { script } = settings;
   const heading = document.createElement('div');
   heading.className = 'page-heading';
@@ -63,7 +65,7 @@ export function pageOf(pattern, { settings, known, trustBadge, extra = [], inLes
     block.className = 'pattern-example bar';
     block.append(
       ...before,
-      withSentenceListen(markedSentence('pattern-zh', sentence[script], script), sentence.simplified.replaceAll('*', ''), settings),
+      withSentenceListen(markedSentence('pattern-zh', sentence[script], script, tappable, sentence.pinyin), sentence.simplified.replaceAll('*', ''), settings),
       paragraph('page-pinyin', sentence.pinyin),
       englishLine('pattern-english', sentence),
       ...glossLine(glossesFor(sentence, known), script),
@@ -72,19 +74,18 @@ export function pageOf(pattern, { settings, known, trustBadge, extra = [], inLes
   };
   const draw = (item) => {
     if (item.text !== undefined) {
-      return mixedParagraph('page-note', item.text, script);
+      return mixedParagraph('page-note', item.text, script, tappable);
     }
     if (item.word) {
-      const word = paragraph('pattern-when-word', item.word[script]);
-      word.lang = langFor(script);
-      return example(item.example, word, mixedParagraph('pattern-when', item.when, script));
+      const word = mixedParagraph('pattern-when-word', item.word, script, tappable);
+      return example(item.example, word, mixedParagraph('pattern-when', item.when, script, tappable));
     }
     if (item.example) {
       return example(item.example);
     }
     const block = document.createElement('div');
     block.className = 'pattern-example';
-    block.append(signedSentence(false, item.wrong[script], script), signedSentence(true, item.right[script], script), englishLine('pattern-english', item));
+    block.append(signedSentence(false, item.wrong[script], script, tappable), signedSentence(true, item.right[script], script, tappable), englishLine('pattern-english', item));
     return block;
   };
   const parts = pattern.parts.map((part) => {
@@ -93,13 +94,13 @@ export function pageOf(pattern, { settings, known, trustBadge, extra = [], inLes
       return section(...items);
     }
     const headingLine = document.createElement('h3');
-    fillMixed(headingLine, inScript(part.heading, script), script);
+    tappable(headingLine, inScript(part.heading, script), script);
     return section(headingLine, ...items);
   });
 
   const short = document.createElement('div');
   short.className = 'pattern-short';
-  short.append(paragraph('pattern-short-title', t('grammar.inShort')), mixedParagraph('', pattern.short, script));
+  short.append(paragraph('pattern-short-title', t('grammar.inShort')), mixedParagraph('', pattern.short, script, tappable));
 
   return [
     heading,
@@ -108,7 +109,7 @@ export function pageOf(pattern, { settings, known, trustBadge, extra = [], inLes
     badgeText,
     ...parts,
     short,
-    ...(pattern.later ? [mixedParagraph('hint', pattern.later, script)] : []),
+    ...(pattern.later ? [mixedParagraph('hint', pattern.later, script, tappable)] : []),
     ...extra,
     credits(pattern),
   ];

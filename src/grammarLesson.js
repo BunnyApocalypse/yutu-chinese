@@ -39,6 +39,7 @@ const INTRODUCED = 'grammarIntroduced';
 // settings, data, log, history, stopwatch: as in review.js
 // pages:       { pageOf(pattern), open(pattern) }: a pattern's page as
 //              elements, and opened over the screen (grammarPage.js)
+// tappableText: as in review.js
 // openSetting(): opens the setting that turns grammar in Learn off
 // openStartSetting(): opens the one for the level grammar begins at
 // words():     the words of the deck studied in Learn
@@ -52,7 +53,7 @@ const INTRODUCED = 'grammarIntroduced';
 //              level below the one chosen
 export function createGrammarLesson(
   { typeElement, lessonNote, skipLessonButton, cardFace, gradeRow },
-  { settings, data, log, history, stopwatch, pages, openSetting, openStartSetting, words: deckWords, putUp, clearFace, showStrip, isLast, onDone, isLearning, showFirst },
+  { settings, data, log, history, stopwatch, pages, tappableText, openSetting, openStartSetting, words: deckWords, putUp, clearFace, showStrip, isLast, onDone, isLearning, showFirst },
 ) {
   let patterns = [];
   // The lesson on screen: { pattern, word, cards, index }, index -1 while the
@@ -116,7 +117,7 @@ export function createGrammarLesson(
       const next = answer.right
         ? mainButton(last ? (isLast() ? t('review.done') : t('review.nextWord')) : t('grammar.nextSentence'), () => (last ? finish(false) : goTo(lesson.index + 1)))
         : mainButton(t('grammar.tryAgain'), () => showStep());
-      cardFace.replaceChildren(stepLabel(), ...answerParts(card, script, glosses, answer, settings));
+      cardFace.replaceChildren(stepLabel(), ...answerParts(card, script, glosses, answer, settings, tappableText));
       showButtons(pageButton(), next);
       next.focus({ preventScroll: true });
     });

@@ -1416,7 +1416,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
       // Missed again and again: its page is offered first.
       const lost = !answer.right && missedLately(reviews, AGAIN);
       cardFace.replaceChildren(
-        ...answerParts(sentence, script, glosses, answer, settings),
+        ...answerParts(sentence, script, glosses, answer, settings, tappableText),
         ...(lost ? [anotherLook(script)] : [makeButton('link-button', t('grammar.readPage', { title: pattern.title[script] }), () => grammar.open(pattern))]),
       );
       offerGrades(answer.right ? GOOD : AGAIN, { asked: plain(sentence.traditional), chosen: answer.given.replaceAll('*', '') });
@@ -1645,6 +1645,7 @@ export function createReview(elements, flows, settings, editWord, showWord, note
     history,
     stopwatch,
     pages: grammar,
+    tappableText,
     openSetting: grammar.openSetting,
     openStartSetting: grammar.openStartSetting,
     words: () => learnDeckWords(),

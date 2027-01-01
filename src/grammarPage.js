@@ -16,7 +16,7 @@ import { loadPatterns } from './grammarLoader.js';
 import { answerParts, askSentence } from './grammarCard.js';
 import { levelName, pageOf } from './grammarText.js';
 import { closeOnTapBeside } from './dialogs.js';
-import { langFor, fillMixed } from './lang.js';
+import { langFor } from './lang.js';
 import { TESTER_SETTINGS_SHOWN } from './testerSettings.js';
 import { t, formatNumber } from './text.js';
 
@@ -57,6 +57,8 @@ function button(className, text, onClick) {
 // getSettings: () → the settings, for the script being learned
 // openText:    (characters) → opens the page of a word
 // trustBadge:  the box saying how far to trust a text (wordPage.js)
+// tappableText: fills an element with text whose Chinese words can be tapped
+//              (wordPage.js)
 // getWords, getCards: the learner's words, and a Map of their cards
 // isStudying:  whether Review or Learn is open
 // learnPattern(pattern): opens Learn on that pattern (main.js)
@@ -64,7 +66,7 @@ function button(className, text, onClick) {
 //
 // Returns { open(), openLevel(by, level), openPattern(pattern),
 // pageOf(pattern), sectionFor(ids, word) }.
-export function createGrammarPage({ getSettings, openText, trustBadge, getWords, getCards, isStudying, setLevels, learnPattern }) {
+export function createGrammarPage({ getSettings, openText, trustBadge, tappableText, getWords, getCards, isStudying, setLevels, learnPattern }) {
   const dialog = byId('grammar-dialog');
   const body = byId('grammar-body');
   const backButton = byId('grammar-back');
@@ -156,12 +158,12 @@ export function createGrammarPage({ getSettings, openText, trustBadge, getWords,
             });
         name.lang = langFor(script);
         const why = element('span');
-        fillMixed(why, other.why[script], script);
+        tappableText(why, other.why[script], script);
         line.append(name, ': ', why);
         return line;
       }),
     );
-    return pageOf(pattern, { settings: getSettings(), known: known(), trustBadge, extra: pattern.seeAlso.length > 0 ? [seeAlso] : [] });
+    return pageOf(pattern, { settings: getSettings(), known: known(), trustBadge, tappable: tappableText, extra: pattern.seeAlso.length > 0 ? [seeAlso] : [] });
   }
 
   // ---- Practice: the pattern's sentences, once ----
@@ -189,7 +191,7 @@ export function createGrammarPage({ getSettings, openText, trustBadge, getWords,
     const glosses = glossesFor(card, known());
     const asked = askSentence(card, script, glosses, (answer) => {
       round.answered(answer.right);
-      face.replaceChildren(...answerParts(card, script, glosses, answer, settings));
+      face.replaceChildren(...answerParts(card, script, glosses, answer, settings, tappableText));
       const next = button('primary', t('grammar.nextSentence'), () => {
         round.next();
         showCard(pattern, round);
@@ -281,6 +283,11 @@ export function createGrammarPage({ getSettings, openText, trustBadge, getWords,
     trail = [place];
     overLesson = over;
     show();
+    // Open already, with a word's page over it that was opened from it:
+    // closed and opened again, it comes to the top.
+    if (dialog.open) {
+      dialog.close();
+    }
     dialog.showModal();
     body.scrollTop = place.screen === 'list' ? listScroll : 0;
   }
@@ -309,7 +316,7 @@ export function createGrammarPage({ getSettings, openText, trustBadge, getWords,
       start({ screen: 'pattern', pattern }, { over: true });
     },
     // The same page as elements, for the lesson.
-    pageOf: (pattern) => pageOf(pattern, { settings: getSettings(), known: known(), trustBadge, inLesson: true }),
+    pageOf: (pattern) => pageOf(pattern, { settings: getSettings(), known: known(), trustBadge, tappable: tappableText, inLesson: true }),
     // For a word's page: a section linking to the patterns the word belongs
     // to, or null. ids: the word's ID, or those of its dictionary entries;
     // word: its record, if it is one of the learner's.
