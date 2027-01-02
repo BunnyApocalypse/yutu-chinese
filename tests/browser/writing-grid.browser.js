@@ -400,11 +400,11 @@ describe('writing grid', { concurrency: BROWSER_COUNT }, () => {
   });
 
   // Characters whose strokes the big set lists out of order (the audit's second
-  // pass, 2026-12-25; CORRECTED_ORDERS in src/standardOrders.js). `loadStrokeData`
+  // pass, 2026-12-25, and 虛 and 噓, 2027-01-02; CORRECTED_ORDERS in src/standardOrders.js). `loadStrokeData`
   // gives them corrected, so 0, 1, 2 … is the standard's order; the data's own is
   // read from the file here. Accepted too, or refused, as the owner said.
   const OLD_ORDER_REFUSED = '肠裒袤蠹翰瀚毂蒯';
-  for (const char of '肠裒袤蠹寝髓翰瀚兜蔸篼衙燮躞夔蒯齑郓皲毂') {
+  for (const char of '肠裒袤蠹寝髓翰瀚兜蔸篼衙燮躞夔蒯齑郓皲毂虛噓') {
     const { medians, strokes } = loadStrokeData(char);
     const inFile = JSON.parse(fs.readFileSync(`public/char-data/${char.codePointAt(0).toString(16)}.json`, 'utf8'));
     const orders = {

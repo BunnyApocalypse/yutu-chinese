@@ -36,7 +36,7 @@ test('anything not listed, or not as listed, is left as it is', () => {
 
 test('a corrected character has the same strokes in the standard order, and the old order only where it is accepted', () => {
   const onlyStandard = [...'肠裒袤蠹翰瀚毂蒯'];
-  assert.equal(CORRECTED_CHARS.length, 20);
+  assert.equal(CORRECTED_CHARS.length, 22);
   for (const char of CORRECTED_CHARS) {
     const data = bigSetData(char);
     const corrected = inCorrectedOrder(char, data);
@@ -59,6 +59,15 @@ test('a corrected character has the same strokes in the standard order, and the 
   }
   // 肠: the 𠃓 before both ノ.
   assert.deepEqual(inCorrectedOrder('肠', bigSetData('肠')).medians[4], bigSetData('肠').medians[5]);
+  // 虛 and 噓: the two middle 丨 of the bottom, then the corner at the left.
+  for (const [char, first] of [['虛', 6], ['噓', 9]]) {
+    const { medians } = bigSetData(char);
+    assert.deepEqual(
+      inCorrectedOrder(char, bigSetData(char)).medians.slice(first, first + 3),
+      [medians[first + 1], medians[first + 2], medians[first]],
+      char,
+    );
+  }
   const chang = bigSetData('场');
   assert.equal(inCorrectedOrder('场', chang), chang);
 });

@@ -83,6 +83,11 @@ const CORRECTED_ORDERS = {
   齑: { order: [0, 1, 2, 3, 4, 14, ...upTo(5, 13)], oldToo: true },
   郓: { order: [0, 1, 2, 3, 5, 4, 6, 7], oldToo: true },
   皲: { order: [0, 1, 2, 3, 5, 4, ...upTo(6, 10)], oldToo: true },
+  // Not from the audit: the standard's table has neither. The two middle 丨 of the
+  // bottom come first, as in the data's own 歔 and the standard's 虚 (the owner,
+  // 2027-01-02); the data goes from left to right.
+  虛: { order: [...upTo(0, 5), 7, 8, 6, 9, 10, 11], oldToo: true },
+  噓: { order: [...upTo(0, 8), 10, 11, 9, 12, 13, 14], oldToo: true },
 };
 
 export const CORRECTED_CHARS = Object.keys(CORRECTED_ORDERS);
