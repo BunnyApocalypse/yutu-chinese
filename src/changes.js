@@ -14,6 +14,33 @@ import { formatDate } from './text.js';
 
 export const CHANGES = [
   {
+    id: '2027-01-02',
+    items: [
+      'Writing: more natural handwriting is accepted. This covers strokes joined in one go, as in 連, 建, 熟 and 除, the small 幺 of 斷, and a second stroke order for 於, 吸, 樓 and 數.',
+      'In traditional, 韋 and characters with it, such as 圍 and 韓, are now taught in Taiwan\'s stroke order. 虛 and 噓 have a more natural order in traditional. The old orders are still accepted.',
+      'Review shows how many cards are left. You can turn this off in Settings › Daily study.',
+      'Closing a word you have changed asks whether to save. Removing words, replacing your data and starting over now have a red button, and Enter cancels.',
+      'The introduction is shorter and clearer, and the Words tab has a dictionary search and ways to start when you have no words yet.',
+      'Fixes: tapping twice at the end of a lesson no longer counts the word twice, and "Learn new words" after Review no longer goes past your daily goal by itself.',
+    ],
+    it: [
+      'Scrittura: viene accettata una grafia più naturale. Vale per i tratti uniti in uno solo, come in 連, 建, 熟 e 除, per il piccolo 幺 di 斷 e per un secondo ordine dei tratti in 於, 吸, 樓 e 數.',
+      'In tradizionale, 韋 e i caratteri che lo contengono, come 圍 e 韓, si insegnano ora nell\'ordine dei tratti di Taiwan. 虛 e 噓 hanno un ordine più naturale in tradizionale. Gli ordini precedenti sono ancora accettati.',
+      'Il ripasso mostra quante carte restano. Puoi disattivarlo in Impostazioni › Studio quotidiano.',
+      'Se chiudi una parola che hai modificato, l\'app chiede se salvare. Per rimuovere parole, sostituire i dati e ricominciare c\'è ora un pulsante rosso, e Invio annulla.',
+      'L\'introduzione è più breve e chiara, e la scheda Parole offre la ricerca nel dizionario e alcuni modi per iniziare quando non hai ancora parole.',
+      'Correzioni: toccare due volte alla fine di una lezione non conta più la parola due volte, e imparare nuove parole dopo il ripasso non supera più da solo l\'obiettivo del giorno.',
+    ],
+    de: [
+      'Schreiben: Eine natürlichere Handschrift wird akzeptiert. Das gilt für Striche, die in einem Zug geschrieben werden, wie in 連, 建, 熟 und 除, für das kleine 幺 in 斷 und für eine zweite Strichfolge bei 於, 吸, 樓 und 數.',
+      'Im traditionellen Chinesisch werden 韋 und Zeichen damit, etwa 圍 und 韓, jetzt in der Strichfolge Taiwans gelehrt. 虛 und 噓 haben dort eine natürlichere Strichfolge. Die bisherigen Strichfolgen werden weiterhin akzeptiert.',
+      'Beim Wiederholen siehst du, wie viele Karten übrig sind. Ausschalten kannst du das unter Einstellungen › Tägliches Lernen.',
+      'Schließt du ein Wort, das du geändert hast, fragt die App, ob sie speichern soll. Zum Entfernen von Wörtern, Ersetzen deiner Daten und Neuanfangen gibt es jetzt eine rote Schaltfläche, und die Eingabetaste bricht ab.',
+      'Die Einführung ist kürzer und klarer, und der Tab „Wörter“ bietet eine Wörterbuchsuche und Möglichkeiten zum Einstieg, wenn du noch keine Wörter hast.',
+      'Korrekturen: Doppeltes Tippen am Ende einer Lektion zählt das Wort nicht mehr zweimal, und neue Wörter nach dem Wiederholen gehen nicht mehr von selbst über dein Tagesziel hinaus.',
+    ],
+  },
+  {
     id: '2026-12-31-2',
     items: ['39 words that are also nouns now say so beside their meaning, such as 支持, 解釋 and 研究, which were labeled only as verbs.'],
     it: ['39 parole che sono anche nomi ora lo indicano accanto al significato, come 支持, 解釋 e 研究, che erano segnate solo come verbi.'],
