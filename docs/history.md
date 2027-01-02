@@ -8,10 +8,13 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 
 **Each session adds its handover just below this list** (what was built, tests, what is open); the next cleanup folds them back into the list.
 
+**Handover, 2027-01-02: a word's small popup goes with the card it was opened on** (found by `npm run compare`, 嗎 in walk 8; the owner asked for the fix; `docs/word-page.md`, "small popup"). Committed after the release below; not in `stable`, where it needs a line in the next "What's new".
+- **What it was:** graded with a key, or with the tapped word still being looked up, a card left its popup over the next screen.
+- **Tested:** `npm test` (692), the seven browser test files that open the popup (104; the new check in `review.browser.js` failed before the fix), and walk 8 again, where only the popup's going differs from `stable`. Not the full browser suite; Chromium only, **not checked in Firefox**.
+
 **Handover, 2027-01-02: all that waited on the test copy released to `stable`, but for grammar, which stays hidden there** ("What's new" `2027-01-02`, its English read and agreed to by the owner; the Italian and German are Claude's).
 - **Tested:** `npm test` (692), the full `npm run test:browser` (no failures, 30 of the writing grid skipped) and `npm run compare` twice (24 walks each, no rule broken), once as the test copy is and once with grammar off: only the changes meant, and the grammar line in "Credits and licenses", which `stable` shows too. Chromium only, **not checked in Firefox**.
 - **For the owner to try** in Firefox: Back and Escape in a word's form with something changed, and the characters of the entries below with the stylus.
-- **Next:** the small popup of a word stays open when the screen changes other than by a tap beside it (also in `stable` before this).
 
 **Handover, 2027-01-02: 韋 in one stroke order everywhere** (the owner noticed it differing; `docs/writing.md`, "韋 with its ㇕ before its 丨"). Pushed to `main` at the owner's word, so on the test copy; not in `stable`.
 - **What it is:** in traditional, 韋 and every character with it teach the ㇕ before the 丨, as Taiwan's Ministry of Education does and 偉 already did; the 丨 first is still accepted.

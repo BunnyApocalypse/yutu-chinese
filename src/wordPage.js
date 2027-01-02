@@ -1371,6 +1371,18 @@ export function createWordPage({
   const PEEK_GAP = 6;
   const PEEK_MARGIN = 12;
 
+  // The popup goes with the word it was opened from. A tap beside it closes
+  // it, but a card can go in other ways: graded with a key, or before the
+  // tapped word was looked up. An IntersectionObserver is told by the browser
+  // when an element comes into view or leaves it, also by being removed or
+  // hidden. A word only scrolled out of view keeps its popup.
+  const isGone = (button) => button.getClientRects().length === 0;
+  const peekWatcher = new IntersectionObserver((changes) => {
+    if (isGone(changes.at(-1).target)) {
+      closePeek();
+    }
+  });
+
   // Shows the popup for a word that was tapped, under the word (or above
   // it, if there is no room under it). `piece`: { text, pinyin }, the word
   // and, for a word of an example sentence, its reading there with tone
@@ -1396,8 +1408,8 @@ export function createWordPage({
     } else {
       entry = await likeliestEntry(piece.text);
     }
-    if (peeked !== piece) {
-      return; // another word was tapped meanwhile
+    if (peeked !== piece || isGone(button)) {
+      return; // another word was tapped meanwhile, or this one's card has gone
     }
 
     byId('word-peek-word').textContent = piece.text;
@@ -1428,6 +1440,8 @@ export function createWordPage({
       host.append(peekCard);
     }
     peekCard.showPopover();
+    peekWatcher.disconnect(); // from the word before
+    peekWatcher.observe(button);
     const box = button.getBoundingClientRect();
     const width = peekCard.offsetWidth;
     const height = peekCard.offsetHeight;
@@ -1439,6 +1453,7 @@ export function createWordPage({
 
   function closePeek() {
     peeked = null;
+    peekWatcher.disconnect();
     if (peekCard.matches(':popover-open')) {
       peekCard.hidePopover();
     }

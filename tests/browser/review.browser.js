@@ -385,9 +385,22 @@ describe('grading in Review', { concurrency: false }, () => {
     await waitUntil(page, `document.getElementById('word-peek').matches(':popover-open') && document.getElementById('word-peek-pinyin').textContent === 'gè'`, 'the popup');
     assert.equal(await isShown(page, 'grade-row'), true);
     assert.match(await textOf(page, 'card-face'), /老師/);
-    await page.evaluate(`document.getElementById('word-peek').hidePopover()`);
-    await chooseGrade('Good');
+    // Graded with a key, which closes no popup by itself as a tap beside it
+    // does: the popup goes with the card its word was on.
+    const pressGood = `document.dispatchEvent(new KeyboardEvent('keydown', { key: '3', bubbles: true }))`;
+    const peekOpen = `document.getElementById('word-peek').matches(':popover-open')`;
+    await page.evaluate(pressGood);
     await waitUntil(page, `!document.getElementById('done-panel').hidden`, 'the end of Review');
+    await waitUntil(page, `!${peekOpen}`, 'the popup gone with its card');
+    // Graded while the tapped word is still being looked up: no popup after.
+    await makeDue(['老師|lao3shi1#meaning', '老師|lao3shi1', 'meaning']);
+    await waitUntil(page, `!document.getElementById('card-face').hidden && document.getElementById('card-face').textContent.includes('老師')`, 'the card again');
+    await page.evaluate(`['pointerdown', 'pointerup'].forEach((type) => document.getElementById('card-face').dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true })))`);
+    await waitUntil(page, `document.querySelector('#card-face .face-measure-words') && !document.getElementById('grade-row').hidden`, 'the answer again');
+    await page.evaluate(`document.querySelector('#card-face .measure-word').click(); ${pressGood}`);
+    await waitUntil(page, `!document.getElementById('done-panel').hidden`, 'the end of Review again');
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    assert.equal(await page.evaluate(peekOpen), false);
     // Gone again, so that the tests after this one have their three words only.
     await inDatabase(`
       stores.words.delete('老師|lao3shi1');
