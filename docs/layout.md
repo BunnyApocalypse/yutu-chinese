@@ -109,7 +109,7 @@
 - `src/charData.js`: the only place stroke data is loaded from. `loadCharData(char, script)` returns `null` when a character has no data. For `'traditional'` it uses the Taiwan set where that has the character and the big set otherwise; for `'simplified'` only the big set.
 - `src/backwardStrokes.js`: the few big-set strokes stored the wrong way round (獻 鬳 讞 哌 豱 裒 笫), turned round as they are loaded. Plain calculation.
 - `src/shortcuts.js`: recognizes handwriting shortcuts (two textbook strokes written as one). Plain calculation, no page or Hanzi Writer.
-- `src/standardOrders.js`: the few characters whose second stroke order (the mainland standard's) is listed by hand, `withListedOrder`, and the 22 the big set lists out of order, `inCorrectedOrder` (`docs/writing.md`, "Two accepted stroke orders"). Plain calculation.
+- `src/standardOrders.js`: the few characters whose second stroke order (the mainland standard's) is listed by hand, `withListedOrder`, the 22 the big set lists out of order, `inCorrectedOrder`, and those with a 韋, put in Taiwan's order, `withTaiwanWei` (`docs/writing.md`, "Two accepted stroke orders"). Plain calculation.
 - `src/gestures.js`: tells a long hold or a swipe up on the writing area from a stroke (acted on in `src/quiz.js`). Plain calculation.
 - `src/strokeMatch.js`: judges whether a drawn stroke fits a given textbook stroke, and keeps track of two stroke orders. Plain calculation.
 - `src/innerBox.js`: the box at the top of 骨 written in either order or as two strokes: finds it in a character's stroke data and builds the second forms for it. Plain calculation.

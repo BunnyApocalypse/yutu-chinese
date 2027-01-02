@@ -431,6 +431,32 @@ describe('writing grid', { concurrency: BROWSER_COUNT }, () => {
     }
   }
 
+  // The ㇕ of 韋 before its 丨 (Taiwan's order, taught) and after it (the mainland
+  // one): withTaiwanWei in src/standardOrders.js. The place of the ㇕ is written
+  // out here by hand; 偉 is so in the Taiwan set itself.
+  const WEI_TURNS = { 韋: 0, 偉: 2, 圍: 2, 衛: 3, 葦: 4, 韓: 8 };
+  for (const [char, at] of Object.entries(WEI_TURNS)) {
+    const { medians } = loadStrokeData(char);
+    const orders = { '㇕ then 丨': medians.map((median, index) => index), '丨 then ㇕': swapped(medians.length, at) };
+    for (const [orderName, strokeOrder] of Object.entries(orders)) {
+      for (const positionName of FEWER_POSITIONS) {
+        const position = POSITIONS[positionName];
+        const name = `${char} with ${orderName}, ${positionName}`;
+        if (!canBeWritten(medians, position)) {
+          tally[positionName].skipped += 1;
+          it.skip(name);
+          continue;
+        }
+        it(name, { timeout: 120000 }, async () => {
+          const result = await browsers.use((page) => writeChar(page, char, strokeOrder, position, makeRandom(name)));
+          const passed = result.status === 'No mistakes';
+          tally[positionName][passed ? 'passed' : 'failed'] += 1;
+          assert.ok(passed, `${result.status}, after stroke ${result.strokesDrawn} of ${strokeOrder.length}`);
+        });
+      }
+    }
+  }
+
   // A character begun so big that the rest of it would land beyond the
   // writing area: the strokes so far shrink to make room (a tester, twice,
   // 2026-10-17). Its left part is written 1.5 times the size, so big that

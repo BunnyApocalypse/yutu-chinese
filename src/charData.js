@@ -30,7 +30,8 @@
 //               Also added when loaded to the big set's characters with a
 //               艹 written 丨 一 丨 一 (the data's own order) or a 忄 written
 //               丶 丶 丨 (the Taiwan order, then marked altOrderIsTaiwan;
-//               inTaiwanOrder in shortcuts.js). In both scripts, also
+//               inTaiwanOrder in shortcuts.js), and to those with a 韋, its
+//               丨 first (withTaiwanWei in standardOrders.js). In both scripts, also
 //               added to every character with a 方, its ノ before its ㇆
 //               (withFangInEitherOrder; marked altOrderIsFang when that is
 //               all that differs).
@@ -51,7 +52,7 @@
 
 import { innerBoxForms } from './innerBox.js';
 import { inTaiwanOrder, withFangInEitherOrder, withChuiUprightLast, withBiDotsFirst, withLaiUprightFirst, withRanUprightFirst, withReversedBranches, jisOf, withJiTurnsFirst, withLouUprightFirst } from './shortcuts.js';
-import { withListedOrder, inCorrectedOrder } from './standardOrders.js';
+import { withListedOrder, inCorrectedOrder, withTaiwanWei } from './standardOrders.js';
 import { withBackwardStrokesTurned } from './backwardStrokes.js';
 
 // BASE_URL is the folder the app is served from ("/" during development).
@@ -121,7 +122,7 @@ export async function loadCharData(char, script) {
       const bigSetData = await fetchCharFile('char-data', char);
       data = bigSetData && inTaiwanOrder(correctedBigSet(char, bigSetData));
     }
-    return data && withSecondForms(char, withMoreWays(data, char));
+    return data && withSecondForms(char, withMoreWays(withTaiwanWei(char, data), char));
   }
   const data = await fetchCharFile('char-data', char);
   return data && withMoreWays(correctedBigSet(char, data), char);

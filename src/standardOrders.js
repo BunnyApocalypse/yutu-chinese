@@ -114,3 +114,56 @@ export function inCorrectedOrder(char, charData) {
   }
   return oldToo ? { ...corrected, altOrder: newPlace, altOrderIsFang: true } : corrected;
 }
+
+// ---- 韋 in the Taiwan order ----
+//
+// Taiwan's Ministry of Education writes the ㇕ at the top of 韋 before the short 丨
+// through it. The big set (mainland style) has the 丨 first, and so, unlike
+// its own 偉, does the Taiwan set in 圍 and 衛. Checked on 2027-01-02 in the
+// pictures of every stroke at stroke-order.learningweb.moe.edu.tw for all of
+// these but 禕, which has none there and follows the rest.
+//
+// For each character, the number (from 0) of the 丨 in the data, which the ㇕
+// comes right after, and how many strokes the data has.
+const WEI_UPRIGHTS = {
+  韋: [0, 9],
+  違: [0, 12],
+  韌: [0, 12],
+  韜: [0, 19],
+  圍: [2, 12],
+  幃: [3, 12],
+  衛: [3, 15],
+  瑋: [4, 13],
+  禕: [4, 13],
+  葦: [4, 13],
+  緯: [6, 15],
+  諱: [7, 16],
+  韓: [8, 17],
+  闈: [8, 17],
+  韙: [9, 18],
+};
+
+export const WEI_CHARS = Object.keys(WEI_UPRIGHTS);
+
+// A copy of `charData` with the ㇕ of its 韋 before the 丨, for writing
+// traditional. The 丨 first, the mainland order, is the second accepted order
+// (`altOrder`), as it is in 偉; where there is one already (the 艹 of 葦), the 丨
+// comes first in that one too. `charData` itself for any other character.
+export function withTaiwanWei(char, charData) {
+  const [upright, strokeCount] = WEI_UPRIGHTS[char] ?? [];
+  if (upright === undefined || charData.strokes.length !== strokeCount) {
+    return charData;
+  }
+  // Swapping two strokes is undone by the same swap, so `order` gives both the
+  // old number of each new stroke and the new number of each old one.
+  const order = charData.strokes.map((stroke, index) => index);
+  [order[upright], order[upright + 1]] = [upright + 1, upright];
+  const oldOrder = charData.altOrder ?? charData.strokes.map((stroke, index) => index);
+  return {
+    ...charData,
+    strokes: order.map((index) => charData.strokes[index]),
+    medians: order.map((index) => charData.medians[index]),
+    ...(charData.radStrokes && { radStrokes: charData.radStrokes.map((index) => order[index]).sort((a, b) => a - b) }),
+    altOrder: oldOrder.map((index) => order[index]),
+  };
+}
