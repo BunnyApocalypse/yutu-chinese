@@ -8,7 +8,7 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 
 **Each session adds its handover just below this list** (what was built, tests, what is open); the next cleanup folds them back into the list.
 
-**Handover, 2027-01-02: 韋 in one stroke order everywhere** (the owner noticed it differing; `docs/writing.md`, "韋 with its ㇕ before its 丨"). On the branch `worktree-wei-stroke-order`, **not pushed and not in `main`**.
+**Handover, 2027-01-02: 韋 in one stroke order everywhere** (the owner noticed it differing; `docs/writing.md`, "韋 with its ㇕ before its 丨"). Pushed to `main` at the owner's word, so on the test copy; not in `stable`.
 - **What it is:** in traditional, 韋 and every character with it teach the ㇕ before the 丨, as Taiwan's Ministry of Education does and 偉 already did; the 丨 first is still accepted.
 - **Tested:** `npm test` (692), and the writing grid with `CHARS=韋偉圍衛葦韓韌違` (254 pass, 10 skipped: they do not fit on the screen there). Not the full browser suite; Chromium only, **not checked in Firefox**.
 - **For the owner to try** on the tablet: 韋, 圍 and 韓 in either order, and their animation. A release needs a "What's new" entry.
