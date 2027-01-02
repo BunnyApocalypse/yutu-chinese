@@ -8,7 +8,7 @@ Where the work stands, the roadmap, and what the testing sessions taught. Trimme
 
 **Each session adds its handover just below this list** (what was built, tests, what is open); the next cleanup folds them back into the list.
 
-**Handover, 2027-01-02: 虛 and 噓 in a better stroke order** (the owner found 虛's odd and agreed to the change; `docs/writing.md`, "虛 and 噓 with the two middle 丨"). Not pushed; a release needs a "What's new" entry.
+**Handover, 2027-01-02: 虛 and 噓 in a better stroke order** (the owner found 虛's odd and agreed to the change; `docs/writing.md`, "虛 and 噓 with the two middle 丨"). Pushed to `main` at the owner's word, so on the test copy; not in `stable`: a release needs a "What's new" entry.
 - **What it is:** the two middle 丨 of the bottom are taught first; the old order is still accepted.
 - **Tested:** `npm test` (690), and the writing grid with `CHARS=虛噓歔` (168 pass, 2 skipped: 噓 shifted left does not fit on the screen): both orders, centered, small, shifted and larger. Not the full browser suite; Chromium only, **not checked in Firefox**.
 - **For the owner to try** on the tablet: 虛 in either order, and its animation.
